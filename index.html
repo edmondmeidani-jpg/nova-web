@@ -1758,6 +1758,23 @@ body.hl .ms{background:#f1eee9f7!important;-webkit-backdrop-filter:blur(20px);ba
 body.hl .ms .grab{background:#0000002e}
 body.hl .ms h3,body.hl .ms b,body.hl .ms strong{color:#2b2620}
 body.hl .ms button:not(.golive):not([class*="send"]){color:#2b2620}
+
+.pfeed{position:absolute;inset:0;z-index:20;overflow-y:auto;scroll-snap-type:y mandatory;background:#000;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pfeed::-webkit-scrollbar{display:none}.pfeed.lock{overflow:hidden}
+.pfeed .pfv{position:relative;inset:auto;height:100%;scroll-snap-align:start;scroll-snap-stop:always;touch-action:pan-y}
+
+.sxa{gap:4px!important;padding:12px 8px 8px!important}
+.sxa a,.sxa button{width:76px!important;font-size:12.5px;gap:7px!important;text-align:center}
+.sxa i.bri,.sxmg i.bri{width:56px!important;height:56px!important;border-radius:50%;display:grid!important;place-items:center;box-shadow:0 3px 10px #0002}
+.bri-more{border:1px solid #0000001a}
+.sxmbg{position:fixed;inset:0;z-index:320;background:#0007;display:flex;align-items:flex-end;justify-content:center;animation:mkfade .2s}
+.sxm{width:100%;max-width:520px;max-height:82vh;overflow-y:auto;background:#1a2027;color:#eef3f6;border-radius:24px 24px 0 0;padding:8px 12px calc(18px + env(safe-area-inset-bottom));animation:mkup .25s ease}
+.sxmh{display:flex;align-items:center;gap:6px;margin:2px 0 8px}.sxmh h3{font-size:19px;margin:0}
+.sxmg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;padding:6px 4px 8px}
+.sxmg a,.sxmg button{display:grid;justify-items:center;gap:7px;font-size:12.5px;color:inherit;text-align:center}
+body.hl .sxm{background:#f1eee9f7;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#2b2620}
+body.hl .sxa a,body.hl .sxa button{color:#2b2620}
+.sxmg a,.sxa a{text-decoration:none!important}
 </style>
 <script>
 {
@@ -1920,8 +1937,8 @@ const SKH=`<div class="sk" aria-label="Kalo videon"><div class="skt"><i></i><b><
  const loop=()=>{document.querySelectorAll(".sk").forEach(sk=>{const r=sk.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)draw(sk)});requestAnimationFrame(loop)};requestAnimationFrame(loop);
  let st=null,lt=null,eat=0;
  const show=sk=>{sk.classList.add("show");clearTimeout(sk._h);sk._h=setTimeout(()=>sk.classList.remove("show"),2600)};
- const start=(sk,x)=>{const c=box(sk);sk.classList.add("drag","show");c.classList.add("skdrag");window.__skDrag=1;st={sk,c};seek(c,x/innerWidth);draw(sk);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
- const end=()=>{if(!st)return;const {sk,c}=st;sk.classList.remove("drag");c.classList.remove("skdrag");show(sk);st=null;eat=Date.now();setTimeout(()=>window.__skDrag=0,60)};
+ const start=(sk,x)=>{const c=box(sk);$("#pfeed")?.classList.add("lock");sk.classList.add("drag","show");c.classList.add("skdrag");window.__skDrag=1;st={sk,c};seek(c,x/innerWidth);draw(sk);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+ const end=()=>{$("#pfeed")?.classList.remove("lock");if(!st)return;const {sk,c}=st;sk.classList.remove("drag");c.classList.remove("skdrag");show(sk);st=null;eat=Date.now();setTimeout(()=>window.__skDrag=0,60)};
  document.addEventListener("pointerdown",e=>{const sk=e.target.closest&&e.target.closest(".sk");
   if(sk){e.preventDefault();start(sk,e.clientX);return}
   const c=e.target.closest&&e.target.closest(".pfv,.vid");if(!c||e.target.closest("button,a,input,textarea,.sheet"))return;
@@ -1936,26 +1953,26 @@ const SKH=`<div class="sk" aria-label="Kalo videon"><div class="skt"><i></i><b><
  document.addEventListener("click",e=>{if(Date.now()-eat<400||(e.target.closest&&e.target.closest(".sk"))){e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest(".pfv,.vid"))e.preventDefault()});})();
 const NOVAX=[[51,"city","LIVE me PK ⚡ Sfido miqtë në duel LIVE dhe fito me dhuratat e fansave!",8420,511,233],[52,"sunset","Dhuratat e reja 🎁 Super Makina, VIP Boss, Kështjella e Ëndrrave dhe Thesari i Piratëve tani në LIVE!",10230,704,388],[53,"lake","Asistenti NOVA 🤖 Përkthen chat-in, kontrollon sigurinë dhe të ndihmon kur të duhet.",6110,298,141],[54,"night","Rregullat e komunitetit 📘 Respekto të tjerët, mos ndaj të dhëna personale dhe raporto çdo abuzim.",5470,187,96],[55,"sunset","Përditësim i ri ✨ NOVA Market, përkthim në chat dhe njoftime në e-mail. Provoji tani!",9380,615,274]].map(([id,img,txt,l,c,s])=>({id,who:"NOVA",t:"Sot",txt,img,l,c,s}));
-function pfGo(d){const v=$(".pfv");if(!v)return;const cur=+v.dataset.pftap,l=S.pfl||[],i=l.indexOf(cur);if(i<0)return;const j=i+d;
- if(j<0||j>=l.length){v.animate([{transform:"none"},{transform:`translateY(${-d*36}px)`},{transform:"none"}],{duration:280,easing:"ease-out"});return}
- pfull(l[j]);$(".pfv")?.animate([{transform:`translateY(${d*100}%)`},{transform:"none"}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)"})}
-(()=>{let y0=null,x0=0;const ok=e=>e.target.closest&&e.target.closest(".pfv")&&!e.target.closest("input,textarea,.sheet,#sxs");
- document.addEventListener("touchstart",e=>{if(!ok(e)){y0=null;return}const t=e.touches[0];y0=t.clientY;x0=t.clientX},{passive:true});
- document.addEventListener("touchend",e=>{if(y0==null)return;if(window.__skDrag){y0=null;return}const t=e.changedTouches[0],dy=t.clientY-y0,dx=t.clientX-x0;y0=null;if(Math.abs(dy)>55&&Math.abs(dy)>Math.abs(dx)*1.3)pfGo(dy<0?1:-1)},{passive:true});
- let wl=0;document.addEventListener("wheel",e=>{if(!ok(e))return;const n=Date.now();if(n-wl<650||Math.abs(e.deltaY)<25)return;wl=n;pfGo(e.deltaY>0?1:-1)},{passive:true});
- document.addEventListener("keydown",e=>{if(!$(".pfv"))return;if(e.key=="ArrowDown")pfGo(1);if(e.key=="ArrowUp")pfGo(-1)})})();
-function pfull(id){const p=allPosts().find(x=>x.id==id);if(!p)return;const pe=p.mine?[ME.name,ME.seed,ME.long]:P(p.who),e=ed(p);
- const inner=p.video?`<video src="${p.video}" playsinline autoplay loop></video>`:p.photo?`<img src="${p.photo}" alt="">`:scene(p.img,p.id);
+function pfGo(d){const f=$("#pfeed");if(!f)return;f.scrollBy({top:d*f.clientHeight,behavior:"smooth"})}
+(()=>{document.addEventListener("keydown",e=>{if(!$(".pfv"))return;if(e.key=="ArrowDown")pfGo(1);if(e.key=="ArrowUp")pfGo(-1)})})();
+function pfSec(p){const pe=p.mine?[ME.name,ME.seed,ME.long]:P(p.who)||[p.who,3,0],e=ed(p);
+ const inner=p.video?`<video src="${p.video}" playsinline loop preload="metadata"></video>`:p.photo?`<img src="${p.photo}" alt="">`:scene(p.img,p.id);
  const lk=S.liked.has(p.id),sv=S.saved.has(p.id);
- $("#ovl").innerHTML=`<div class="pfv m3" data-pftap="${p.id}"><div class="pfm" style="filter:${e.filter||p.filter||"none"}">${inner}</div>${txo(e)}<div class="thz" id="thz"></div>
+ return `<div class="pfv m3" data-pftap="${p.id}"><div class="pfm" style="filter:${e.filter||p.filter||"none"}">${inner}</div>${txo(e)}<div class="thz"></div>
  <button class="pfb" data-close aria-label="Mbrapa">${ic("back")}</button>
  <div class="v3info"><div class="v3au"><span class="v3av" ${pe[0]=="NOVA"?"data-nprof":""}>${pe[0]=="NOVA"?av("nova",40,0):av(pe[1],40,pe[2])}</span><b>@${esc(pe[0].toLowerCase())}${VB(pe[0])}</b>${p.mine||pe[0]=="NOVA"?"":`<button data-pff="${esc(pe[0])}" class="v3f ${(S.fol||new Set).has(pe[0])?"done":""}"><i>${(S.fol||new Set).has(pe[0])?"✓ Po ndjek":"Ndiq"}</i></button>`}</div>
  ${p.txt?`<p>${esc(p.txt)}</p>`:""}<button class="v3mus" data-toast="♪ ${esc(pe[0])}"><span class="v3eq"><i></i><i></i><i></i></span><span>Tingull</span><span class="notr">· ${esc(pe[0])}</span></button></div>
  <div class="v3bar"><button data-pflike="${p.id}" class="lk ${lk?"on":""}">${ic("tkHeart")}<span class="notr">${(p.l+(lk?1:0)).toLocaleString("fr")}</span></button><button data-cmt="${p.id}">${ic("tkCmt")}<span class="notr">${p.c}</span></button><button data-save="${p.id}" class="sv ${sv?"on":""}">${ic("tkSave")}<span class="notr">${Math.round(p.l/9)+(sv?1:0)}</span></button><button data-shp="post:${p.id}">${ic("tkShare")}<span class="notr">${p.s}</span></button></div>
  <button class="pfmore" data-pmenu="${p.id}" aria-label="Më shumë">⋯</button>
  ${SKH}</div>`}
+function pfull(id){const p=allPosts().find(x=>x.id==id);if(!p)return;
+ let l=(S.pfl||[]).filter(i=>allPosts().some(q=>q.id==i));if(!l.includes(+id))l=[+id];S.pfl=l;
+ $("#ovl").innerHTML=`<div class="pfeed" id="pfeed">${l.map(i=>pfSec(allPosts().find(q=>q.id==i))).join("")}</div>`;
+ const f=$("#pfeed"),k=l.indexOf(+id);f.scrollTop=k*f.clientHeight;
+ const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target.querySelector("video");if(!v)return;if(en.isIntersecting&&en.intersectionRatio>.6){v.play().catch(()=>{})}else{v.pause()}}),{root:f,threshold:[0,.6,1]});
+ f.querySelectorAll(".pfv").forEach(x=>io.observe(x))}
 function pfLike(id,x,y){const i=+id;const was=S.liked.has(i);if(!was){S.liked.add(i);try{render(true)}catch(e){}}const b=document.querySelector(`[data-pflike="${id}"]`);if(b){b.classList.add("on");const p=allPosts().find(q=>q.id==i);if(p)b.querySelector("span").textContent=(p.l+1).toLocaleString("fr")}
- if(x!=null){const r=$(".pfv").getBoundingClientRect();tapHeart(x-r.left,y-r.top)}}
+ if(x!=null){const sec=document.querySelector(`.pfv[data-pftap="${id}"]`)||$(".pfv");const r=sec.getBoundingClientRect();window.__thz=sec.querySelector(".thz");tapHeart(x-r.left,y-r.top);window.__thz=null}}
 
 function novaProfile(){S.nf=S.nf||0;const ps=[["night",50],["city",51],["sunset",52],["lake",53],["night",54],["sunset",55]],caps=["Mirë se erdhe në NOVA 💙","LIVE me PK ⚡","Dhuratat e reja 🎁","Asistenti NOVA 🤖","Rregullat e komunitetit 📘","Përditësim i ri ✨"];
  sub(`nova${VB("NOVA")}`,`<div class="npf"><div class="npc"></div><div class="npa">${av("nova",96,0)}</div>
@@ -2446,7 +2463,7 @@ function lc(html,cls=""){const b=$("#lcm");if(!b)return;if(L&&L.ban&&cls!="sys")
  b.appendChild(d);while(b.children.length>14)b.firstChild.remove()}
 function ljoin(n){const b=$("#lcm");if(!b)return;const d=document.createElement("div");d.className="lc ljn";d.innerHTML=`<span class="wv">👋</span><span>${esc(n)} u bashkua</span>`;b.appendChild(d);while(b.children.length>14)b.firstChild.remove()}
 const THC=[["#ff2d6f","#ff7aa8"],["#ff3b5c","#ff9a7a"],["#e8335f","#ffb3c7"],["#ff4f8b","#ffd1e0"]];
-function tapHeart(x,y){const z=$("#thz");if(!z)return;const c=THC[Math.random()*THC.length|0],id="thg"+Math.random().toString(36).slice(2,7);
+function tapHeart(x,y){const z=window.__thz||$("#thz");if(!z)return;const c=THC[Math.random()*THC.length|0],id="thg"+Math.random().toString(36).slice(2,7);
  const h=document.createElement("div");h.className="th";h.style.left=x+"px";h.style.top=y+"px";h.style.setProperty("--r",(Math.random()*40-20)+"deg");h.style.setProperty("--dx",(Math.random()*60-30)+"px");
  h.innerHTML=`<svg viewBox="0 0 24 24"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient></defs><path d="M12 21.2S2.5 15.3 2.5 8.9A5 5 0 0 1 12 6.4a5 5 0 0 1 9.5 2.5c0 6.4-9.5 12.3-9.5 12.3z" fill="url(#${id})"/><ellipse cx="7.6" cy="8.6" rx="2" ry="1.3" fill="#fff" opacity=".55" transform="rotate(-35 7.6 8.6)"/></svg>`;
  z.appendChild(h);setTimeout(()=>h.remove(),1150);
@@ -3655,12 +3672,44 @@ function postMenu(id){const p=allPosts().find(q=>q.id==id);if(!p)return;const wh
   +sxIt(`data-sxrep="post:${id}"`,"⚠️","Raporto postimin",1)+(who!="NOVA"?sxIt(`data-sxblk="${esc(who)}"`,"⛔",`<span>Blloko</span> <b class="notr">${esc(who)}</b>`,1):"")}</div>
  <button class="sxcancel" data-sxclose>Anulo</button>`)}
 function sxUrl(key){const [k,v]=key.split(":");return "https://nova.app/"+(k=="user"?"@"+v.toLowerCase():k=="vid"?"v/"+v:"p/"+v)}
+
+const BRI={
+wa:['#25d366','<svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.6a9.3 9.3 0 0 0-8 14.1L2.8 21.3l4.7-1.2A9.3 9.3 0 1 0 12 2.6z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 7.6c.3-.4.8-.4 1 0l1 2.1c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l2.1 1c.4.2.4.7 0 1-.6.6-1.3.9-2.1.8-3-.4-5.4-2.8-5.9-5.9-.1-.8.2-1.5.8-2.1z" fill="#fff"/></svg>'],
+ms:['linear-gradient(45deg,#0a7cff,#a334fa 60%,#ff5c87)','<svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.8c-5.2 0-9.2 3.8-9.2 8.9 0 2.7 1.1 5 2.9 6.6v3.2l3-1.7c1 .3 2.1.4 3.3.4 5.2 0 9.2-3.8 9.2-8.9S17.2 2.8 12 2.8z" fill="#fff"/><path d="M6.6 14.6l3.2-5 2.6 2 3.4-2-3.2 5-2.6-2z" fill="#7b3cff"/></svg>'],
+tg:['#2aa3e0','<svg viewBox="0 0 24 24" width="28" height="28"><path d="M21 4L3 11l6 2.2L18 7l-7 7.4V20l3.2-3.6L18.5 19z" fill="#fff"/></svg>'],
+fb:['#1877f2','<svg viewBox="0 0 24 24" width="30" height="30"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z" fill="#fff"/></svg>'],
+ig:['radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)','<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4.8"/><circle cx="12" cy="12" r="3.8"/><circle cx="17" cy="7" r=".9" fill="#fff" stroke="none"/></svg>'],
+vb:['#7360f2','<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M12 3c-4.6 0-8 1.6-8 7.4 0 3.3 1.1 5.3 3.2 6.3V21l2.9-2.7c.6.1 1.2.1 1.9.1 4.6 0 8-1.6 8-7.6S16.6 3 12 3z"/><path d="M9.4 7.9c.3-.3.7-.3.9 0l.8 1.4c.1.3 0 .5-.2.7l-.4.4c.4 1 1.2 1.8 2.2 2.2l.4-.4c.2-.2.5-.3.7-.2l1.4.8c.3.2.3.6 0 .9-.5.5-1.1.6-1.7.5-2.2-.5-3.9-2.2-4.4-4.4-.1-.6.1-1.3.5-1.8z" fill="#fff" stroke="none"/><path d="M13 6.6a3.6 3.6 0 0 1 3.4 3.4M13 8.4a1.8 1.8 0 0 1 1.6 1.6"/></svg>'],
+sms:['#22c55e','<svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 5h16v11H9l-5 4z" fill="#fff"/><circle cx="9" cy="10.5" r="1.2" fill="#22c55e"/><circle cx="12" cy="10.5" r="1.2" fill="#22c55e"/><circle cx="15" cy="10.5" r="1.2" fill="#22c55e"/></svg>'],
+x:['#000','<svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 4h4.6l11.4 16h-4.6z" fill="#fff"/><path d="M19.4 4h-1.9L13 9.2l1 1.4zM4.6 20h1.9l5-5.6-1-1.4z" fill="#fff"/></svg>'],
+li:['#0a66c2','<svg viewBox="0 0 24 24" width="26" height="26"><rect x="5" y="9.2" width="3" height="9.8" fill="#fff"/><circle cx="6.5" cy="6" r="1.8" fill="#fff"/><path d="M10.6 9.2h2.9v1.4c.5-.9 1.6-1.6 3-1.6 2.6 0 3.5 1.6 3.5 4.2V19h-3v-5.1c0-1.2-.3-2.1-1.5-2.1s-1.9.9-1.9 2.2v5H10.6z" fill="#fff"/></svg>'],
+em:['#ea4335','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>'],
+rd:['#ff4500','<svg viewBox="0 0 24 24" width="28" height="28"><ellipse cx="12" cy="14" rx="7" ry="5" fill="#fff"/><circle cx="18.5" cy="10.5" r="1.7" fill="#fff"/><circle cx="5.5" cy="10.5" r="1.7" fill="#fff"/><circle cx="16.5" cy="4.8" r="1.4" fill="#fff"/><path d="M12 9l1.2-4.4 3.3.8" stroke="#fff" stroke-width="1.2" fill="none"/><circle cx="9.4" cy="13.4" r="1.1" fill="#ff4500"/><circle cx="14.6" cy="13.4" r="1.1" fill="#ff4500"/><path d="M9.6 16.2c1.4.9 3.4.9 4.8 0" stroke="#ff4500" stroke-width="1" fill="none" stroke-linecap="round"/></svg>'],
+pi:['#e60023','<svg viewBox="0 0 24 24" width="28" height="28"><path d="M12.3 3C7.4 3 5 6.4 5 9.3c0 1.7.7 3.3 2.1 3.9.2.1.4 0 .5-.2l.2-.8c.1-.3 0-.4-.2-.6-.4-.5-.7-1.2-.7-2.1 0-2.7 2-5.1 5.3-5.1 2.9 0 4.5 1.8 4.5 4.1 0 3.1-1.4 5.7-3.4 5.7-1.1 0-2-.9-1.7-2.1.3-1.4 1-2.9 1-3.9 0-.9-.5-1.6-1.5-1.6-1.2 0-2.1 1.2-2.1 2.8 0 1 .3 1.7.3 1.7l-1.4 5.9c-.4 1.7-.1 3.9 0 4.1 0 .1.2.2.3.1.1-.2 1.4-1.8 1.9-3.4l.7-2.8c.4.7 1.4 1.3 2.6 1.3 3.4 0 5.7-3.1 5.7-7.3C19.6 6 17 3 12.3 3z" fill="#fff"/></svg>'],
+sn:['#fffc00','<svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 3.2c2.9 0 4.8 2.1 4.8 4.9v2.3c.5.2 1.1 0 1.6-.2.5-.1.9.4.6.8-.4.5-1.3.8-2 1.1.3 1.4 1.6 3.1 3.3 3.6.4.1.4.6 0 .8-.8.4-1.7.5-2.2.6-.2.4-.2 1-.6 1.1-.7.2-1.6-.3-2.6 0-1 .3-1.6 1.4-2.9 1.4s-1.9-1.1-2.9-1.4c-1-.3-1.9.2-2.6 0-.4-.1-.4-.7-.6-1.1-.5-.1-1.4-.2-2.2-.6-.4-.2-.4-.7 0-.8 1.7-.5 3-2.2 3.3-3.6-.7-.3-1.6-.6-2-1.1-.3-.4.1-.9.6-.8.5.2 1.1.4 1.6.2V8.1c0-2.8 1.9-4.9 4.8-4.9z" fill="#fff" stroke="#222" stroke-width=".9"/></svg>'],
+cp:['#3d4a57','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'],
+more:['#ffffff','<svg viewBox="0 0 24 24" width="28" height="28"><circle cx="5.5" cy="12" r="1.9" fill="#2b2620"/><circle cx="12" cy="12" r="1.9" fill="#2b2620"/><circle cx="18.5" cy="12" r="1.9" fill="#2b2620"/></svg>']};
+const bri=(k,lbl,attrs)=>`<${attrs.startsWith("href")?"a":"button"} ${attrs}${attrs.startsWith("href")?' target="_blank" rel="noopener"':""}><i class="bri bri-${k}" style="background:${BRI[k][0]}">${BRI[k][1]}</i><span>${lbl}</span></${attrs.startsWith("href")?"a":"button"}>`;
+const shareLinks=(url)=>{const m=encodeURIComponent(url),t=encodeURIComponent("Shiko këtë në NOVA ");return {
+ wa:["WhatsApp",`href="https://wa.me/?text=${t}${m}"`],ms:["Messenger",`href="fb-messenger://share/?link=${m}"`],tg:["Telegram",`href="https://t.me/share/url?url=${m}"`],fb:["Facebook",`href="https://www.facebook.com/sharer/sharer.php?u=${m}"`],
+ ig:["Instagram",`data-sxnative="${url}"`],vb:["Viber",`href="viber://forward?text=${t}${m}"`],sms:["SMS",`href="sms:?&body=${t}${m}"`],x:["X",`href="https://twitter.com/intent/tweet?url=${m}"`],
+ li:["LinkedIn",`href="https://www.linkedin.com/sharing/share-offsite/?url=${m}"`],em:["E-mail",`href="mailto:?subject=NOVA&body=${t}${m}"`],rd:["Reddit",`href="https://www.reddit.com/submit?url=${m}"`],pi:["Pinterest",`href="https://pinterest.com/pin/create/button/?url=${m}"`],
+ sn:["Snapchat",`href="https://www.snapchat.com/scan?attachmentUrl=${m}"`],cp:["Kopjo linkun",`data-sxcopy="${url}"`]}};
+function nativeShare(url){const C=window.Capacitor,SP=C&&C.Plugins&&C.Plugins.Share;
+ if(SP&&C.isNativePlatform&&C.isNativePlatform()){SP.share({title:"NOVA",text:"Shiko këtë në NOVA",url,dialogTitle:"Shpërndaje me…"}).catch(()=>{});return true}
+ if(navigator.share){navigator.share({url,title:"NOVA"}).catch(()=>{});return true}return false}
+function shareMore(url){const L=shareLinks(url);$("#sxmore")?.remove();
+ document.body.insertAdjacentHTML("beforeend",`<div class="sxmbg" id="sxmore" data-sxmclose><div class="sxm"><div class="gph"></div><div class="sxmh"><button class="ib" data-sxmclose aria-label="Mbrapa">${ic("back")}</button><h3>Aplikacionet</h3></div>
+ <div class="sxmg">${["wa","ms","ig","fb","tg","vb","sms","x","li","em","sn","pi","rd","cp"].map(k=>bri(k,L[k][0],L[k][1])).join("")}${(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||navigator.share?bri("more","Të tjera",`data-sxnative="${url}"`):""}</div></div></div>`)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sxmore],[data-sxmclose]");if(!b)return;
+ if(b.dataset.sxmclose!=null){if(e.target===b||b.tagName=="BUTTON"){$("#sxmore")?.remove()}return}
+ e.stopPropagation();shareMore(b.dataset.sxmore)},true);
 function shareSheet(key){const url=sxUrl(key),m=encodeURIComponent(url);
  sxSheet(`<h3 class="sxh">Dërgo te</h3><label class="sxq">${ic("search",18)}<input id="sxq" placeholder="Kërko miq" aria-label="Kërko miq" autocomplete="off"></label>
  <div class="sxf" id="sxf">${PEOPLE.filter(p=>!S.blocked.has(p[0])).map(p=>`<button data-sxsend="${p[0]}" data-key="${key}" data-n="${p[0].toLowerCase()}" aria-label="Dërgo te ${p[0]}"><span class="sxav">${av(p[1],56,p[2])}<i class="sxck"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><span class="notr">${p[0]}</span></button>`).join('')}</div>
- <div class="sxa"><a href="https://wa.me/?text=${m}" target="_blank" rel="noopener"><i style="background:#25d366"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z"/><path d="M9 8.2c.3-.4.7-.4.9-.1l.9 1.9c.1.3 0 .5-.2.7l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.7-.2l1.9.9c.3.2.3.6-.1.9-.5.5-1.1.8-1.8.7-2.6-.4-4.8-2.6-5.2-5.2-.1-.7.2-1.3.7-1.8z" fill="#fff" stroke="none"/></svg></i>WhatsApp</a><a href="https://t.me/share/url?url=${m}" target="_blank" rel="noopener"><i style="background:#2aa3e0"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l6 2.2L18 7l-7 7.4V20l3.2-3.6L18.5 19z" fill="#fff" stroke="none"/></svg></i>Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=${m}" target="_blank" rel="noopener"><i style="background:#1877f2"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z" fill="#fff"/></svg></i>Facebook</a><a href="sms:?&body=${m}"><i style="background:#22c55e"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" fill="#fff" stroke="none"/><circle cx="9" cy="10.5" r="1.2" fill="#22c55e" stroke="none"/><circle cx="12" cy="10.5" r="1.2" fill="#22c55e" stroke="none"/><circle cx="15" cy="10.5" r="1.2" fill="#22c55e" stroke="none"/></svg></i>SMS</a><button data-copy="${url}"><i style="background:#3a4652"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/></svg></i>Kopjo linkun</button></div>
+ <div class="sxa">${(L=>["wa","ms","fb","tg","ig","sms","cp"].map(k=>bri(k,L[k][0],L[k][1])).join(""))(shareLinks(url))}${bri("more","Më shumë",`data-sxmore="${url}"`)}</div>
  <button class="sxcancel" data-sxclose>Anulo</button>`);
- if(navigator.share)$("#sxs .sxa").insertAdjacentHTML("beforeend",`<button data-sxnative="${url}"><i style="background:#3a4652"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#fff"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></i>Më shumë</button>`)}
+if(0)$("#sxs .sxa").insertAdjacentHTML("beforeend",`<button data-sxnative="${url}"><i style="background:#3a4652"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#fff"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></i>Më shumë</button>`)}
 const REPR=["Spam","Ngacmim ose bullizëm","Gjuhë urrejtjeje","Dhunë ose kërcënim","Nuditet ose përmbajtje seksuale","Mashtrim ose skemë","Informacion i rremë","Vetëlëndim ose rrezik","Shkelje e të drejtave të autorit","Diçka tjetër"];
 function reportSheet(key){sxSheet(`<h3 class="sxh">Raporto</h3><p class="sxp">Pse po e raporton? Raportimi është anonim, personi nuk e merr vesh.</p><div class="sxl">${REPR.map(r=>sxIt(`data-sxrr="${r}" data-key="${key}"`,"›",r)).join('')}</div>`)}
 function blockList(){const b=[...S.blocked];sxSheet(`<h3 class="sxh">Të bllokuarit</h3>${b.length?`<div class="sxl">${b.map(n=>{const p=P(n);return `<div class="sxi">${p?av(p[1],40,p[2]):""}<span class="grow notr">${esc(n)}</span><button class="sxub" data-sxunb="${esc(n)}">Zhblloko</button></div>`}).join('')}</div>`:`<p class="sxp" style="text-align:center;padding:24px">Lista e të bllokuarve është bosh</p>`}<button class="sxcancel" data-sxclose>Mbyll</button>`)}
@@ -3687,8 +3736,8 @@ document.addEventListener("click",e=>{
  if(d.pmenu){postMenu(+d.pmenu);return}
  if(d.shp||d.sxshare){shareSheet(d.shp||d.sxshare);return}
  if(d.sxsend){const n=d.sxsend;if(b.classList.contains("done"))return;(S.msgs[n]=S.msgs[n]||[]).push("📤 "+sxUrl(d.key));save();b.classList.add("done");toast("U dërgua te "+n);return}
- if(d.sxcopy){const u=sxUrl(d.sxcopy);navigator.clipboard?.writeText(u).then(()=>toast("Linku u kopjua"),()=>toast(u));close();return}
- if(d.sxnative){navigator.share({url:d.sxnative,title:"NOVA"}).catch(()=>{});return}
+ if(d.sxcopy){const u=/^https?:/.test(d.sxcopy)?d.sxcopy:sxUrl(d.sxcopy);$("#sxmore")?.remove();navigator.clipboard?.writeText(u).then(()=>toast("Linku u kopjua"),()=>toast(u));close();return}
+ if(d.sxnative){if(!nativeShare(d.sxnative))shareMore(d.sxnative);return}
  if(d.sxrep){reportSheet(d.sxrep);return}
  if(d.sxrr){let L2=[];try{L2=JSON.parse(localStorage.getItem("nova-reps")||"[]")}catch(er){}L2.unshift({k:d.key,r:d.sxrr,at:Date.now()});try{localStorage.setItem("nova-reps",JSON.stringify(L2.slice(0,50)))}catch(er){}
   const [k,v]=d.key.split(":"),who=k=="user"?v:k=="post"?(allPosts().find(p=>p.id==v)||{}).who:"",pp=k=="post"?allPosts().find(p=>p.id==v):null;
