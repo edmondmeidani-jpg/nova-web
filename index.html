@@ -1634,6 +1634,26 @@ nav .meav{display:grid;place-items:center}
 .v3bar button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:16px;font-weight:700;font-size:13.5px}
 .v3bar svg{width:24px;height:24px;color:#fff}.v3bar .lk.on svg{color:#fe2c55;animation:pop .35s}.v3bar .lk.on{background:#fe2c5522}.v3bar .sv.on svg{color:#e8b04a}.v3bar .sv.on{background:#e8b04a22}
 .m3 .shade{background:linear-gradient(transparent 50%,#000c)}
+
+/* ngjyra e çelët e faqes kryesore: xham i tejdukshëm */
+body.hl #app,body.hl main{background:linear-gradient(180deg,#e9e7e3 0%,#dcd8d1 45%,#cfc9bf 100%)!important}
+body.hl .hometop{margin:6px 10px 4px;padding:6px 10px 6px 16px;border-radius:999px;background:#ffffff4d!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #ffffffa6;box-shadow:0 6px 20px #5a50401a}
+body.hl .hometop h1{color:#2b2620;-webkit-text-fill-color:#2b2620;background:none}
+body.hl .hometop .ib{color:#3a332b}body.hl .hometop .lbtn{background:#f3d9dc99;color:#c2414d;border:0}
+body.hl .st{color:#3a332b}
+body.hl .igpost{color:#2b2620;background:#ffffff40;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #ffffffb3;box-shadow:0 8px 24px #5a504020,inset 0 1px 0 #ffffffcc}
+body.hl .igpost .pimg{box-shadow:0 0 0 6px #ffffff59,0 6px 16px #5a504026}
+body.hl .igpost .ph b{color:#2b2620}body.hl .igpost .ph small{color:#7d756b}
+body.hl .phf{background:#ffffff8c!important;color:#3a332b!important;border:1px solid #ffffffcc;border-radius:999px;box-shadow:0 2px 8px #5a50401a}
+body.hl .ia{background:#ffffff4d;border:1px solid #ffffffb3;color:#3a332b}
+body.hl .ia svg{color:#3a332b}
+body.hl .igpost .cap,body.hl .igpost .cap b,body.hl .igpost .ptext{color:#2b2620}body.hl .igpost .when{color:#7d756b}
+body.hl .sugg{background:#ffffff40;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:#ffffffb3;color:#2b2620}body.hl .sc{background:#ffffff59;border-color:#ffffffb3;color:#2b2620}body.hl .sc small,body.hl .sc span{color:#7d756b}
+body.hl .demo{color:#7d756b}
+body.hl nav{background:#ffffff40!important;-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);border:1px solid #ffffffb3!important;box-shadow:0 8px 26px #5a504026,inset 0 1px 0 #ffffffcc!important}
+body.hl nav button{color:#5a5248!important}body.hl nav button.on{color:#2b2620!important;text-shadow:none}body.hl nav button.on svg{filter:none}
+body.hl nav .plus{background:#7d93b3a6!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #ffffff99;box-shadow:0 6px 16px #5b718633!important;color:#fff!important}
+body.hl nav .meav .av{box-shadow:0 0 0 2px #ffffffb3!important}
 </style>
 <script>
 {
@@ -1869,7 +1889,7 @@ function livePrev(i){const lv=LIVES[i];if(!lv)return"";const [n,s,l,t,v]=lv,fo=(
  <div class="lvh">${[0,1,2,3,4].map(k=>`<i style="--d:${(k*.7).toFixed(1)}s;--x:${(k%2?1:-1)*(6+k*3)}px">${["💜","❤️","🩷","💜","❤️"][k]}</i>`).join("")}</div>
  <div class="lvtap"><span class="eq"><i></i><i></i><i></i></span>Prek për të parë LIVE-in</div>
  <div class="lvb"><div class="lvtg"><span class="lvtag">LIVE tani</span>${fo?`<span class="lvfo">Ndjek</span>`:""}</div><b>${esc(n)}${VB(n)}</b><small>${esc(t)} · 👁 ${kfmt(v)}</small></div></article>`}
-function homeView(){
+function homeView(){document.body.classList.add("hl");
  return `<div class="top hometop"><h1>NOVA</h1><span class="sp"></span><button class="lbtn" data-golist aria-label="LIVE tani">LIVE</button><button class="ib" data-open="com" aria-label="Komunitete" style="display:var(--mcom,grid)">${ic("com")}</button><button class="ib" data-open="search" aria-label="Kërko">${ic("search")}</button><button class="ib" data-open="notif" aria-label="Njoftime">${ic("bell")}${S.notifSeen?"":`<span class="badge">4</span>`}</button></div>
  <div class="stories"><div class="st" style="position:relative">${S.myStory?`<button data-mystory class="ring rgb" style="display:block;width:66px;height:66px">${S.myStory.vid?`<video src="${S.myStory.vid}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--bg)"></video>`:`<img src="${S.myStory.img}" alt="Story jote" style="border:3px solid var(--bg)">`}</button>`:`<button data-addstory class="ring seen" style="display:block;width:66px;height:66px">${av(ME.seed,0,1).replace('width:0px;height:0px','')}</button>`}<button class="add" data-addstory aria-label="Shto story" style="position:absolute;right:0;top:46px">+</button>${S.myStory?"Story jote":"Shto Story"}</div>
  ${LIVES.map(([n,s,l],i)=>`<button class="st" data-watch="${i}"><div class="ring live">${av(s,0,l).replace('width:0px;height:0px','')}<span class="lt">LIVE</span></div>${n}</button>`).join('')}
@@ -1930,7 +1950,7 @@ function meViewOld(){
  <div class="ptabs">${[["posts","Postimet"],["about","Rreth meje"],["friends","Miqtë"]].map(([k,l])=>`<button data-pt="${k}" class="${S.pt==k?"on":""}">${l}</button>`).join('')}</div>${body}`;
 }
 
-function render(keep){
+function render(keep){document.body.classList.remove("hl");
  if(render.last&&render.last!=S.tab&&!navBack.busy){navBack.tabs.push(render.last);if(navBack.tabs.length>20)navBack.tabs.shift()}render.last=S.tab;
  nav();const v=$("#view"),y=v.scrollTop;
  v.innerHTML=({home:homeView,vid:vidView,com:comView,shop:shopView,msg:msgView,me:meView})[S.tab]();
