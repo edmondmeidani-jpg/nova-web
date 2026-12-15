@@ -1710,6 +1710,33 @@ body.hl .mkshb{background:#f1eee9f5!important;-webkit-backdrop-filter:blur(20px)
 body.hl .sxq,body.hl .sxs input{background:#ffffff80!important;border:1px solid #ffffffcc!important;color:#2b2620!important}
 body.hl .sxck{border-color:#f1eee9}
 body.hl .cmsh .cmn,body.hl .cmsh b{color:#2b2620}
+
+/* rregullime v3 */
+.call .small{width:104px!important;height:146px!important;border-radius:20px!important;border:2px solid #ffffffd9!important}
+.call .small.back>*{filter:hue-rotate(160deg) saturate(.7) brightness(.85)}
+.cbar button.on{background:#ffffff59}
+body.hl .mkcc{display:none}
+body.hl .pcov .cbtn,body.hl .pcov .ib,body.hl .pcov button{background:#00000059!important;color:#fff!important;border:1px solid #ffffff40!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.hl .pcov .cbtn svg,body.hl .pcov .ib svg{color:#fff}
+/* butonat: një ngjyrë e vetme në gjithë aplikacionin */
+body.hl{--btn:linear-gradient(135deg,#6f87a8,#4f6a86)}
+body.hl nav .plus{background:var(--btn)!important;border:1px solid #ffffff80!important;box-shadow:0 6px 16px #4f6a8659!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.hl .pbtn .p1,body.hl .ab.go,body.hl .golive:not([disabled]),body.hl .pill.on,body.hl .chips button.on,body.hl .asf button,body.hl .send2 .cam{background:var(--btn)!important;color:#fff!important;border:0!important}
+body.hl .phf:not(.done){background:var(--btn)!important;color:#fff!important;border:0!important}
+body.hl .pbtn .p2,body.hl .phf.done{background:#ffffffa6!important;color:#2b2620!important;border:1px solid #ffffffcc!important}
+/* hyrja dhe regjistrimi */
+body.hl #auth{background:linear-gradient(180deg,#ecebe7,#dcd8d1 50%,#cfc9bf)!important;color:#2b2620}
+body.hl .au .lang{background:#ffffff66;border-color:#ffffffcc}body.hl .au .lang select{color:#2b2620}body.hl .au .lang svg{color:#3a332b}
+body.hl .au .logo{background:linear-gradient(90deg,#2b2620,#5b7186);-webkit-background-clip:text;background-clip:text;filter:none}
+body.hl .au .tag,body.hl .au .sub,body.hl .au label,body.hl .au .legal,body.hl .or{color:#6f685e}
+body.hl .au h1,body.hl .au h2,body.hl .au .sw2{color:#2b2620}
+body.hl .au .legal button{color:#4f6a86}
+body.hl .ab.p{background:#ffffff73;color:#2b2620;border-color:#ffffffcc}body.hl .ab.x,body.hl .ab.a{border-color:#0000}
+body.hl .or::before,body.hl .or::after{background:#0000001f}
+body.hl .au input{background:#ffffff80;border-color:#ffffffcc;color:#2b2620}body.hl .au input::placeholder{color:#8a8075}
+body.hl .au .back{background:#ffffff73;color:#2b2620}
+body.hl .wheels{color:#2b2620}body.hl .wheels::before{background:#ffffff80;border-color:#6f87a8}
+body.hl .au .emo button,body.hl .au .emos button,body.hl .au [data-nemo]{background:#ffffff66}
 </style>
 <script>
 {
@@ -2163,7 +2190,7 @@ function sendMsg(n,m){(S.msgs[n]=S.msgs[n]||[]).push({w:"me",...m});save();chatR
 function openCall(n,acc){
  const pe=P(n);let sec=0,live=!!acc;
  $("#ovl").innerHTML=`<div class="call"><div class="big">${face(pe[1],pe[2])}</div><div class="small">${window.__myPhoto?`<img src="${window.__myPhoto}" alt="">`:face(ME.seed,1)}</div><div class="cinfo"><h2>${n}</h2><div id="ctime">${acc?"00:00":"Po thërret…"}</div></div>
- <div class="cbar"><button data-tg aria-label="Mikrofoni">${ic("mic")}</button><button data-tg aria-label="Kamera">${ic("vid")}</button><button class="end" data-endcall aria-label="Mbyll thirrjen">${ic("end",28)}</button><button data-tg aria-label="Shto njeri">${ic("group")}</button></div></div>`;
+ <div class="cbar"><button data-tg aria-label="Mikrofoni">${ic("mic")}</button><button data-tg aria-label="Kamera">${ic("vid")}</button><button data-cflip aria-label="Kthe kamerën"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h2.6L8.2 6h7.6l1.6 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><path d="M9 12.6a3 3 0 0 1 5.2-1.6l.8.9M15 15.4a3 3 0 0 1-5.2 1.6l-.8-.9"/><path d="M15.2 10.2v1.8h-1.8M8.8 17.8V16h1.8"/></svg></button><button class="end" data-endcall aria-label="Mbyll thirrjen">${ic("end",28)}</button><button data-tg aria-label="Shto njeri">${ic("group")}</button></div></div>`;
  if(acc)SND.conn();else{SND.ringback();clearTimeout(openCall.c);openCall.c=setTimeout(()=>{if(!$("#ctime"))return;live=true;SND.conn();$("#ctime").textContent="00:00"},4200+Math.random()*2500)}
  clearInterval(openCall.t);openCall.t=setInterval(()=>{const e=$("#ctime");if(!e){SND.stopRing();return clearInterval(openCall.t)}if(!live)return;sec++;e.textContent=`${String(sec/60|0).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`},1000);
 }
@@ -3013,6 +3040,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-incno],[da
  if(d.incno!=null){SND.end();toast("Thirrja u refuzua");return}
  if(d.incmsg){closeOv();openChat(d.incmsg);return}
  if(d.incok){closeOv();openCall(d.incok,1)}},true);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cflip]");if(!b)return;e.stopPropagation();const sm=$(".call .small");if(!sm)return;const back=!sm.classList.contains("back");sm.animate([{transform:"rotateY(0)"},{transform:"rotateY(90deg)"},{transform:"rotateY(0)"}],{duration:420,easing:"ease-in-out"});setTimeout(()=>sm.classList.toggle("back",back),210);b.classList.toggle("on",back);toast(back?"Kamera e pasme":"Kamera e përparme")},true);
 document.addEventListener("change",e=>{const id=e.target.id;if(id=="mtone"||id=="rtone"){S.set[id]=e.target.value;saveSet();id=="mtone"?SND.tone(e.target.value):SND.ringOnce(e.target.value)}});
 
 
