@@ -2424,7 +2424,7 @@ const kfmtC=n=>n>=1e4?(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(n);
 function gpSwipe(p){if(!p)return;let y0=null,dy=0;const sc=p.querySelector(".gsc");
  const st=e=>{const t=e.touches?e.touches[0]:e;if(sc&&sc.contains(e.target)&&sc.scrollTop>0)return;y0=t.clientY;dy=0;p.style.transition="none"};
  const mv=e=>{if(y0==null)return;const t=e.touches?e.touches[0]:e;dy=t.clientY-y0;if(dy<=0){p.style.transform="";return}if(e.cancelable)e.preventDefault();p.style.transform=`translateY(${dy}px)`};
- const en=()=>{if(y0==null)return;y0=null;p.style.transition="transform .25s ease";if(dy>70){p.style.transform="translateY(110%)";setTimeout(()=>p.remove(),250)}else p.style.transform=""};
+ const en=()=>{if(y0==null)return;y0=null;p.style.transition="transform .25s ease";if(dy>70){p.style.transform="translateY(110%)";const h=p.parentElement,bg=h&&h!==document.body&&h.children.length==1&&getComputedStyle(h).position=="fixed";if(bg){h.style.transition="opacity .25s";h.style.opacity="0"}setTimeout(()=>(bg?h:p).remove(),250)}else p.style.transform=""};
  p.addEventListener("touchstart",st,{passive:true});p.addEventListener("touchmove",mv,{passive:false});p.addEventListener("touchend",en);
  p.addEventListener("pointerdown",e=>{if(e.pointerType=="mouse"&&e.target.closest(".gph,.gpt"))st(e)});window.addEventListener("pointermove",e=>{if(e.pointerType=="mouse")mv(e)});window.addEventListener("pointerup",e=>{if(e.pointerType=="mouse")en()})}
 
