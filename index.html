@@ -856,6 +856,7 @@ nav .meav.has{border-radius:50%;padding:2px}nav .meav.has .av{box-shadow:0 0 0 2
 .pfb{position:absolute;left:10px;top:12px;width:40px;height:40px;border-radius:50%;background:#0006;display:grid;place-items:center;z-index:3}
 .pfr{position:absolute;right:8px;bottom:110px;display:flex;flex-direction:column;align-items:center;gap:16px;z-index:3}
 .pfr .av{border:2px solid #fff}
+.pfr .disc{justify-content:center;margin-top:0}.pfr .disc .av{border:0}.pfr .note{right:40px;bottom:30px}
 .pfr button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;text-shadow:0 1px 3px #000a}
 .pfr button svg{width:38px;height:38px;filter:drop-shadow(0 2px 4px #0008)}
 .pfr button.on svg{color:#fe2c55;fill:#fe2c55}
@@ -1704,12 +1705,21 @@ function nav(){
 }
 
 
+const NOVAX=[[51,"city","LIVE me PK ⚡ Sfido miqtë në duel LIVE dhe fito me dhuratat e fansave!",8420,511,233],[52,"sunset","Dhuratat e reja 🎁 Super Makina, VIP Boss, Kështjella e Ëndrrave dhe Thesari i Piratëve tani në LIVE!",10230,704,388],[53,"lake","Asistenti NOVA 🤖 Përkthen chat-in, kontrollon sigurinë dhe të ndihmon kur të duhet.",6110,298,141],[54,"night","Rregullat e komunitetit 📘 Respekto të tjerët, mos ndaj të dhëna personale dhe raporto çdo abuzim.",5470,187,96],[55,"sunset","Përditësim i ri ✨ NOVA Market, përkthim në chat dhe njoftime në e-mail. Provoji tani!",9380,615,274]].map(([id,img,txt,l,c,s])=>({id,who:"NOVA",t:"Sot",txt,img,l,c,s}));
+function pfGo(d){const v=$(".pfv");if(!v)return;const cur=+v.dataset.pftap,l=S.pfl||[],i=l.indexOf(cur);if(i<0)return;const j=i+d;
+ if(j<0||j>=l.length){v.animate([{transform:"none"},{transform:`translateY(${-d*36}px)`},{transform:"none"}],{duration:280,easing:"ease-out"});return}
+ pfull(l[j]);$(".pfv")?.animate([{transform:`translateY(${d*100}%)`},{transform:"none"}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)"})}
+(()=>{let y0=null,x0=0;const ok=e=>e.target.closest&&e.target.closest(".pfv")&&!e.target.closest("input,textarea,.sheet,#sxs");
+ document.addEventListener("touchstart",e=>{if(!ok(e)){y0=null;return}const t=e.touches[0];y0=t.clientY;x0=t.clientX},{passive:true});
+ document.addEventListener("touchend",e=>{if(y0==null)return;const t=e.changedTouches[0],dy=t.clientY-y0,dx=t.clientX-x0;y0=null;if(Math.abs(dy)>55&&Math.abs(dy)>Math.abs(dx)*1.3)pfGo(dy<0?1:-1)},{passive:true});
+ let wl=0;document.addEventListener("wheel",e=>{if(!ok(e))return;const n=Date.now();if(n-wl<650||Math.abs(e.deltaY)<25)return;wl=n;pfGo(e.deltaY>0?1:-1)},{passive:true});
+ document.addEventListener("keydown",e=>{if(!$(".pfv"))return;if(e.key=="ArrowDown")pfGo(1);if(e.key=="ArrowUp")pfGo(-1)})})();
 function pfull(id){const p=allPosts().find(x=>x.id==id);if(!p)return;const pe=p.mine?[ME.name,ME.seed,ME.long]:P(p.who),e=ed(p);
  const inner=p.video?`<video src="${p.video}" playsinline autoplay loop></video>`:p.photo?`<img src="${p.photo}" alt="">`:scene(p.img,p.id);
  const lk=S.liked.has(p.id),sv=S.saved.has(p.id);
  $("#ovl").innerHTML=`<div class="pfv" data-pftap="${p.id}"><div class="pfm" style="filter:${e.filter||p.filter||"none"}">${inner}</div>${txo(e)}<div class="thz" id="thz"></div>
  <button class="pfb" data-close aria-label="Mbrapa">${ic("back")}</button>
- <div class="pfr" ${pe[0]=="NOVA"?"":""}>${pe[0]=="NOVA"?`<span data-nprof>${av("nova",46,0)}</span>`:p.mine?av(pe[1],46,pe[2]):`<div class="vav">${av(pe[1],46,pe[2])}<button data-pff="${esc(pe[0])}" aria-label="Ndiq"><i class="${(S.fol||new Set).has(pe[0])?"done":""}">${(S.fol||new Set).has(pe[0])?"✓":"+"}</i></button></div>`}<button data-pflike="${p.id}" class="${lk?"on":""}">${ic("tkHeart")}<span>${(p.l+(lk?1:0)).toLocaleString("fr")}</span></button><button data-cmt="${p.id}">${ic("tkCmt")}<span>${p.c}</span></button><button data-save="${p.id}" class="${sv?"on":""}">${ic("tkSave")}<span>${Math.round(p.l/9)+(sv?1:0)}</span></button><button data-shp="post:${p.id}">${ic("tkShare")}<span>${p.s}</span></button></div>
+ <div class="pfr" ${pe[0]=="NOVA"?"":""}>${pe[0]=="NOVA"?`<span data-nprof>${av("nova",46,0)}</span>`:p.mine?av(pe[1],46,pe[2]):`<div class="vav">${av(pe[1],46,pe[2])}<button data-pff="${esc(pe[0])}" aria-label="Ndiq"><i class="${(S.fol||new Set).has(pe[0])?"done":""}">${(S.fol||new Set).has(pe[0])?"✓":"+"}</i></button></div>`}<button data-pflike="${p.id}" class="${lk?"on":""}">${ic("tkHeart")}<span>${(p.l+(lk?1:0)).toLocaleString("fr")}</span></button><button data-cmt="${p.id}">${ic("tkCmt")}<span>${p.c}</span></button><button data-save="${p.id}" class="${sv?"on":""}">${ic("tkSave")}<span>${Math.round(p.l/9)+(sv?1:0)}</span></button><button data-shp="post:${p.id}">${ic("tkShare")}<span>${p.s}</span></button><button class="disc" data-toast="♪ Tingull origjinal – ${esc(pe[0])}" aria-label="Muzika">${pe[0]=="NOVA"?av("nova",26,0):av(pe[1],26,pe[2])}</button><span class="note">♪</span><span class="note n2">♫</span></div>
  <button class="pfmore" data-pmenu="${p.id}" aria-label="Më shumë">⋯</button>
  <div class="pfc"><b>@${esc(pe[0].toLowerCase())}${VB(pe[0])}</b>${p.txt?`<p>${esc(p.txt)}</p>`:""}<small>♪ Tingull origjinal – ${esc(pe[0])}</small></div></div>`}
 function pfLike(id,x,y){const i=+id;const was=S.liked.has(i);if(!was){S.liked.add(i);try{render(true)}catch(e){}}const b=document.querySelector(`[data-pflike="${id}"]`);if(b){b.classList.add("on");const p=allPosts().find(q=>q.id==i);if(p)b.querySelector("span").textContent=(p.l+1).toLocaleString("fr")}
@@ -1721,7 +1731,7 @@ function novaProfile(){S.nf=S.nf||0;const ps=[["night",50],["city",51],["sunset"
  <div class="nps"><div><b>2,4 M</b><small>Ndjekës</small></div><div><b>12</b><small>Ndjek</small></div><div><b>18,6 M</b><small>Pëlqime</small></div></div>
  <p class="npb">Llogaria zyrtare e NOVA-s 💙 Lajme, përditësime dhe këshilla. Nuk të kërkojmë kurrë fjalëkalim ose kod.</p>
  <div class="npbt">${OFFICIAL?`<button class="npfol done" data-editp>Ndrysho profilin</button><button class="npmsg" data-sharep>Shpërndaje</button>`:`<button class="npfol ${S.nf?"done":""}" data-nfol>${S.nf?"Po ndjek ✓":"Ndiq"}</button><button class="npmsg" data-chat="NOVA">Mesazh</button>`}</div>
- <div class="npg">${ps.map(([sc,id],i)=>`<div class="npt" ${i==0?'data-pfull="50"':""}>${scene(sc,id)}<span>${caps[i]}</span></div>`).join("")}</div></div>`)}
+ <div class="npg">${ps.map(([sc,id],i)=>`<div class="npt" data-pfull="${id}">${scene(sc,id)}<span>${caps[i]}</span></div>`).join("")}</div></div>`)}
 
 function acctSheet(){const ov=$("#ovl");$("#acs")?.remove();
  const row=(k,n,u,a,badge)=>`<button class="acr" data-acsw="${k}">${a}<div class="grow"><b>${n}${badge}</b><small>@${u}</small></div>${ACCT==k?'<span class="acok">✓</span>':""}</button>`;
@@ -3354,7 +3364,7 @@ const saveBH=()=>{try{localStorage.setItem("nova-blk",JSON.stringify([...S.block
 const WICON={"wcoin": "<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"9\" cy=\"7\" rx=\"6\" ry=\"2.6\"/><path d=\"M3 7v4c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6V7\"/><path d=\"M3 11v4c0 1.4 2.7 2.6 6 2.6 1 0 2-.1 2.8-.3\"/><circle cx=\"17\" cy=\"16\" r=\"4.2\"/><path d=\"M17 14.3v3.4\"/></svg>", "wmon": "<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></svg>", "wcamp": "<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z\"/><path d=\"M8.7 12.2l2.3 2.3 4.4-4.6\"/></svg>", "wsub": "<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 3h10M7 21h10M8 3c0 4.5 4 6 4 9s-4 4.5-4 9M16 3c0 4.5-4 6-4 9s4 4.5 4 9\"/></svg>"};
 function sxSheet(h){$("#sxs")?.remove();document.body.insertAdjacentHTML("beforeend",`<div class="mksh sxs" id="sxs" data-sxx><div class="mkshb"><div class="grab"></div>${h}</div></div>`)}
 const sxIt=(a,icn,l,red)=>`<button class="sxi${red?" red":""}" ${a}><span class="sxic">${icn}</span><span class="grow">${l}</span></button>`;
-const allPosts=()=>[...S.mine,...MYSAMPLE,...POSTS];
+const allPosts=()=>[...S.mine,...MYSAMPLE,...POSTS,...NOVAX];
 const tagify=h=>h.replace(/(^|[^&\p{L}\p{N}_])#([\p{L}_][\p{L}\p{N}_]{1,29})/gu,'$1<button class="htag" data-htag="$2">#$2</button>');
 function postMenu(id){const p=allPosts().find(q=>q.id==id);if(!p)return;const who=p.mine?ME.name:p.who,fol=(S.fol||new Set()).has(who);
  sxSheet(`<div class="sxl">${p.mine?
@@ -3574,7 +3584,7 @@ document.addEventListener("click",e=>{
  if(d.acclose!=null&&e.target==b){b.remove();return}
  if(d.nprof!=null){novaProfile();return}
  if(d.nfol!=null){S.nf=!S.nf;b.classList.toggle("done",!!S.nf);b.textContent=S.nf?"Po ndjek ✓":"Ndiq";if(S.nf)toast("Po ndjek NOVA-n");return}
- if(d.pfull!=null){pfull(+d.pfull);return}
+ if(d.pfull!=null){const r=b.closest("#ovl")||document;S.pfl=[...new Set([...r.querySelectorAll("[data-pfull]")].map(x=>+x.dataset.pfull))].filter(i=>allPosts().some(q=>q.id==i));pfull(+d.pfull);return}
  if(d.pff!=null){S.fol=S.fol||new Set();const n=d.pff,i=b.querySelector("i");if(S.fol.has(n)){S.fol.delete(n);i.className="";i.textContent="+"}else{S.fol.add(n);i.className="done";i.textContent="✓";toast("Po ndjek "+n)}return}
  if(d.pftap!=null){pfLike(d.pftap,e.clientX,e.clientY);return}
  if(d.asq!=null){asSend(d.asq);return}
