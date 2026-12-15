@@ -2029,7 +2029,7 @@ function sendMsg(n,m){(S.msgs[n]=S.msgs[n]||[]).push({w:"me",...m});save();chatR
  sendMsg.t2=setTimeout(()=>{S.typing=null;(S.msgs[n]=S.msgs[n]||[]).push({w:"t",t:n=="NOVA"?"Faleminderit që na shkrove! 💙 Për ndihmë të menjëhershme hap 🤖 Asistentin NOVA te menyja ☰. Ekipi ynë nuk të kërkon kurrë fjalëkalim ose kod.":(n=="Klea"?REPL_FR:REPLIES)[Math.random()*(n=="Klea"?REPL_FR:REPLIES).length|0]});save();chatRefresh(n);try{const lm=S.msgs[n][S.msgs[n].length-1];if($("#send")?.dataset.n==n)SND.inc();else pushN("msg",n,n,String(lm.t||"").slice(0,80),{chat:n})}catch(e){}{const L2=S.msgs[n][S.msgs[n].length-1];if(L2&&L2.t&&emoOnly(L2.t))setTimeout(()=>{const els=document.querySelectorAll("#bub .mr.them .bb2.st");emoFx(L2.t.trim(),els[els.length-1])},80)}},2600)}
 function openCall(n,acc){
  const pe=P(n);let sec=0,live=!!acc;
- $("#ovl").innerHTML=`<div class="call"><div class="big">${face(pe[1],pe[2])}</div><div class="small">${face(ME.seed,1)}</div><div class="cinfo"><h2>${n}</h2><div id="ctime">${acc?"00:00":"Po thërret…"}</div></div>
+ $("#ovl").innerHTML=`<div class="call"><div class="big">${face(pe[1],pe[2])}</div><div class="small">${window.__myPhoto?`<img src="${window.__myPhoto}" alt="">`:face(ME.seed,1)}</div><div class="cinfo"><h2>${n}</h2><div id="ctime">${acc?"00:00":"Po thërret…"}</div></div>
  <div class="cbar"><button data-tg aria-label="Mikrofoni">${ic("mic")}</button><button data-tg aria-label="Kamera">${ic("vid")}</button><button class="end" data-endcall aria-label="Mbyll thirrjen">${ic("end",28)}</button><button data-tg aria-label="Shto njeri">${ic("group")}</button></div></div>`;
  if(acc)SND.conn();else{SND.ringback();clearTimeout(openCall.c);openCall.c=setTimeout(()=>{if(!$("#ctime"))return;live=true;SND.conn();$("#ctime").textContent="00:00"},4200+Math.random()*2500)}
  clearInterval(openCall.t);openCall.t=setInterval(()=>{const e=$("#ctime");if(!e){SND.stopRing();return clearInterval(openCall.t)}if(!live)return;sec++;e.textContent=`${String(sec/60|0).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`},1000);
@@ -2847,8 +2847,8 @@ setTimeout(function loop(){pushTick();setTimeout(loop,35000+Math.random()*25000)
 /* ===== Tingujt: mesazhe, njoftime, thirrje (tinguj origjinalë NOVA) ===== */
 ["sndMsg","sndNtf","sndRing","vib"].forEach(k=>{if(S.set[k]==null)S.set[k]=true});S.set.mtone=S.set.mtone||"Kristal";S.set.rtone=S.set.rtone||"NOVA";
 const MTONES=["Kristal","Pika","Zile","Flluskë"],RTONES=["NOVA","Valë","Klasike","Marimba"];
-const SND={ok(){try{if(!audio())return false;AC.state=="suspended"&&AC.resume&&AC.resume();return true}catch(e){return false}},
- vib(p){if(S.set.vib===false)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}},
+const SND={ok(){try{if(document.hidden)return false;if(!audio())return false;AC.state=="suspended"&&AC.resume&&AC.resume();return true}catch(e){return false}},
+ vib(p){if(S.set.vib===false||document.hidden)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}},
  notes(seq,kind,step,vol,t0){if(!this.ok())return;const t=(t0||AC.currentTime)+.02;seq.forEach((m,i)=>m!=null&&voice(t+i*step,m,kind,step*1.2,vol))},
  sweep(f1,f2,d,vol,type){if(!this.ok())return;const t=AC.currentTime+.01,o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(g).connect(BUS.mst);env(g,t,.004,vol,d+.05);o.start(t);o.stop(t+d+.15)},
  tone(name){({Kristal:()=>this.notes([88,95],"bell",.09,.22),Pika:()=>{this.sweep(520,1250,.09,.35);setTimeout(()=>this.sweep(700,1500,.07,.25),110)},Zile:()=>this.notes([84,88,91],"bell",.08,.2),Flluskë:()=>{this.sweep(300,900,.06,.4);setTimeout(()=>this.sweep(450,1200,.06,.3),90)}}[name]||(()=>{}))()},
@@ -2863,8 +2863,9 @@ const SND={ok(){try{if(!audio())return false;AC.state=="suspended"&&AC.resume&&A
  stopRing(){clearInterval(SND._r);SND._r=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}},
  conn(){this.stopRing();this.notes([76,83],"keys",.09,.18)},
  end(){this.stopRing();this.notes([79,76,72],"keys",.11,.18);this.vib(60)}};
+document.addEventListener("visibilitychange",()=>{try{if(document.hidden){SND.stopRing();AC&&AC.state=="running"&&AC.suspend();document.querySelectorAll("video").forEach(v=>{if(!v.paused){v.pause();v.dataset.bgp=1}})}else{AC&&AC.state=="suspended"&&AC.resume();document.querySelectorAll("video[data-bgp]").forEach(v=>{delete v.dataset.bgp;v.play().catch(()=>{})})}}catch(e){}});
 document.addEventListener("pointerdown",function un(){SND.ok();document.removeEventListener("pointerdown",un)},{passive:true});
-function incomingCall(n){if($("#inc")||$("#ovl .call")||document.querySelector(".lroom"))return;const pe=P(n)||[n,3,0];
+function incomingCall(n){if(document.hidden||$("#inc")||$("#ovl .call")||document.querySelector(".lroom"))return;const pe=P(n)||[n,3,0];
  document.body.insertAdjacentHTML("beforeend",`<div id="inc" class="inc"><div class="incbg">${face(pe[1],pe[2])}</div><div class="inctop"><span class="incl"><img src="img/nova-icon.png" alt=""><span>NOVA · Video thirrje</span></span>
  <div class="incav">${av(pe[1],110,pe[2])}</div><h2>${esc(n)}</h2><p>po të thërret…</p></div>
  <div class="incb"><div><button class="incno" data-incno aria-label="Refuzo">${ic("end",30)}</button><small>Refuzo</small></div><div><button class="incmsg" data-incmsg="${esc(n)}" aria-label="Mesazh">${ic("msg",26)}</button><small>Mesazh</small></div><div><button class="incok" data-incok="${esc(n)}" aria-label="Prano">${ic("vid",30)}</button><small>Prano</small></div></div></div>`);
