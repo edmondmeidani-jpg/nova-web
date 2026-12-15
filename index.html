@@ -2853,11 +2853,11 @@ function cmSend(){const sh=$(".cmsh"),i=$("#cmi");if(!sh||!i)return;const v=i.va
 function ntType(t){t=String(t);return /pëlqeu|liked|❤️/.test(t)?"like":/koment|comment/.test(t)?"cmt":/ndjek|follow/.test(t)?"fol":/LIVE/.test(t)?"live":"other"}
 /* ===== activity bubble over the inbox (TikTok-like), shows ~4 s ===== */
 S.act=S.act||{cmt:14,at:2,like:262,fol:7};
-function actBubble(){if(!S.authed||S.tab!="home"||$("#ovl")?.children.length||document.querySelector(".lroom")||$("#ovl .ov,#ovl .story,#ovl .pfv"))return;const nb=[...document.querySelectorAll('[data-open="notif"]')].find(x=>x.offsetParent);if(!nb)return;
+function actBubble(){if(actBubble.done)return;if(!S.authed||S.tab!="home"||$("#ovl")?.children.length||document.querySelector(".lroom")||$("#ovl .ov,#ovl .story,#ovl .pfv"))return;const nb=[...document.querySelectorAll('[data-open="notif"]')].find(x=>x.offsetParent);if(!nb)return;
  $("#actb")?.remove();const a=S.act;
  const it=(icon,n)=>n?`<span>${icon}<b>${n>999?(n/1000).toFixed(1).replace(".0","")+"K":n}</b></span>`:"";
  const html=`<span class="actb" id="actb" data-actgo>${it('<svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.2 1.1 4.2 3 5.6V21l4-2.3c.9.2 1.9.3 3 .3 5.5 0 10-3.6 10-8s-4.5-8-10-8Z" fill="#fff"/></svg>',a.cmt)}${it('<i>@</i>',a.at)}${it('<svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.3-8.5-11.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z" fill="#fff"/></svg>',a.like)}${it('<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#fff"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#fff"/></svg>',a.fol)}<em></em></span>`;
- nb.style.position="relative";nb.insertAdjacentHTML("beforeend",html);
+ nb.style.position="relative";nb.insertAdjacentHTML("beforeend",html);actBubble.done=1;
  clearTimeout(actBubble.t);actBubble.t=setTimeout(()=>{const e=$("#actb");if(e){e.classList.add("out");setTimeout(()=>e.remove(),300)}},4000)}
 setTimeout(actBubble,1800);
 
