@@ -2171,6 +2171,24 @@ body.hl .mlen button:not(.on){background:#2b26200f}body.hl .mlen button.on{backg
 .sdbar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff14;padding:14px 4px 2px;font-size:17px}.sdbar b{font-size:18px}.sdbar button{color:#fff;font-size:17px;padding:4px 6px}
 .sdfxo{position:absolute;inset:0;pointer-events:none;z-index:1}
 .svbar{height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden}.svbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f5bff,#c56bff);transition:width .3s}
+
+/* dhurata e zgjedhur + dërgimi */
+.gp2 .gi.on{box-shadow:inset 0 0 0 2px #ff4fa3,0 0 18px #ff4fa366!important;background:linear-gradient(180deg,#ff4fa31f,#ffffff08)!important}
+.gp2 .gi.on .gn{display:block!important}
+.gp2 .gi.hit{animation:gihit .35s ease}
+@keyframes gihit{40%{transform:scale(.94)}}
+.gp2 .gi .gs.hit{animation:gshit .5s ease}
+@keyframes gshit{0%{background:linear-gradient(135deg,#ff1f3d,#e0002a);box-shadow:0 0 0 4px #ff1f3d55,0 4px 18px #ff1f3d99;transform:scale(.92)}100%{}}
+.gcombo{position:absolute;left:50%;top:-30px;transform:translateX(-50%);display:grid;justify-items:center;line-height:1;pointer-events:none;z-index:5;white-space:nowrap}
+.gcombo b{font:italic 900 24px Outfit,Inter,sans-serif;color:#ffd84d;-webkit-text-stroke:1px #7a3b00;text-shadow:0 2px 6px #000a}
+.gcombo i{font-style:normal;font:italic 800 11px Inter,sans-serif;color:#ffd84d;text-shadow:0 1px 4px #000c}
+.gcombo.go{animation:gcb .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gcb{0%{transform:translateX(-50%) scale(.4)}100%{transform:translateX(-50%) scale(1)}}
+.gp2 .gg{overflow:visible}.gp2 .gsc{padding-top:26px}
+.gfly{position:fixed;z-index:200;pointer-events:none;object-fit:contain;filter:drop-shadow(0 0 10px #ffd84d) drop-shadow(0 4px 8px #0008);animation:gfly .9s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes gfly{0%{transform:translate(0,0) scale(1)}60%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.8);opacity:0}}
+.gspk{position:fixed;z-index:199;width:7px;height:7px;margin:-3px;border-radius:50%;background:#ffe27a;box-shadow:0 0 8px #ffd84d;pointer-events:none;animation:gspk .8s ease-out forwards}
+@keyframes gspk{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
 </style>
 <script>
 {
@@ -3053,7 +3071,9 @@ function sendGift(){
  const x=GIFTS[L.pick];
  if(S.coins<x[2]){toast("S'ke mjaft monedha");return}
  S.coins-=x[2];saveL();L.gifts+=x[2];
- if(x[4]||!$(".gp2"))$("#gp")?.remove();else{const c=$("#gpc");if(c)c.textContent=kfmtC(S.coins)}
+ const big=!!x[4]||x[2]>=100,tile=document.querySelector(`#gp .gi[data-gpick="${L.pick}"].on`)||document.querySelector(`#gp .gi[data-gpick="${L.pick}"]`);
+ if(tile&&!big)giftFly(tile,x);
+ if(big||!$(".gp2"))$("#gp")?.remove();else{const c=$("#gpc");if(c)c.textContent=kfmtC(S.coins)}
  S.freq=[L.pick,...S.freq.filter(i=>i!=L.pick)].slice(0,4);
  if(!giftBanner(ME.name,ME.seed,1,x))lc(`<b>${ME.name}</b>dërgoi ${x[1]} 🎁`,"gift");
 }
@@ -3774,6 +3794,16 @@ document.addEventListener("click",e=>{if(!SD)return;const b=e.target.closest&&e.
  if(d.sfx){SD.fx=d.sfx;sdApplyLook();document.querySelectorAll("[data-sfx]").forEach(x=>x.classList.toggle("on",x==b));return}
  if(d.cfx!=null){SD.cf=SD.cf0;sdApplyLook()}if(d.sfxx!=null){SD.fx=SD.fx0;sdApplyLook()}
  if(d.cfok!=null)sdPush&&0;$("#sdpanel").classList.remove("full");sdClosePanel()},true);
+
+/* dërgimi i dhuratave të vogla: butoni i kuq, combo dhe dhurata që fluturon */
+function giftFly(tile,x){const sb=tile.querySelector(".gs");if(sb){sb.classList.remove("hit");void sb.offsetWidth;sb.classList.add("hit")}tile.classList.remove("hit");void tile.offsetWidth;tile.classList.add("hit");
+ const k=L.pick,now=Date.now();if(giftFly.k==k&&now-giftFly.t<2200)giftFly.n++;else giftFly.n=1;giftFly.k=k;giftFly.t=now;
+ let cb=tile.querySelector(".gcombo");if(!cb){cb=document.createElement("span");cb.className="gcombo";tile.appendChild(cb)}cb.innerHTML=`<b>x${giftFly.n}</b><i>COMBO ⚡</i>`;cb.classList.remove("go");void cb.offsetWidth;cb.classList.add("go");
+ clearTimeout(giftFly.h);giftFly.h=setTimeout(()=>cb.remove(),2200);
+ const r=tile.querySelector("img").getBoundingClientRect(),f=document.createElement("img");f.src=x[3];f.className="gfly";f.style.left=r.left+"px";f.style.top=r.top+"px";f.style.width=r.width+"px";f.style.height=r.height+"px";
+ f.style.setProperty("--dx",(innerWidth*.28-r.left)+"px");f.style.setProperty("--dy",(innerHeight*.42-r.top)+"px");document.body.appendChild(f);setTimeout(()=>f.remove(),950);
+ for(let i=0;i<7;i++){const sp=document.createElement("i");sp.className="gspk";sp.style.left=r.left+r.width/2+"px";sp.style.top=r.top+"px";sp.style.setProperty("--x",(Math.random()*80-40)+"px");sp.style.setProperty("--y",-(40+Math.random()*90)+"px");sp.style.animationDelay=i*40+"ms";document.body.appendChild(sp);setTimeout(()=>sp.remove(),900)}
+ if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}}
 /* foto e personit gjatë thirrjes */
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-csnap],[data-csview]");if(!b)return;e.stopPropagation();
  if(b.dataset.csview!==undefined){const u=b.dataset.u;const o=document.createElement("div");o.className="csfull";o.innerHTML=`<img decoding="async" loading="lazy" src="${u}" alt=""><div class="csact"><a download="Rodoc-thirrje.jpg" href="${u}">Ruaj</a><button data-csx>Mbyll</button></div>`;o.addEventListener("click",ev=>{if(ev.target.closest("[data-csx]")||ev.target==o)o.remove()});document.body.appendChild(o);return}
