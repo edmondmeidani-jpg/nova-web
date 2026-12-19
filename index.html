@@ -1828,6 +1828,7 @@ body.hl .incav,body.hl .incav .av{border-radius:30%!important}
 body.hl .call .small{border-radius:22%!important}
 body.hl .v3av .av,body.hl .pav .av{border:0!important}
 body.hl .npfol{background:var(--btn)!important;color:#fff!important;border:0!important}body.hl .npfol.done,body.hl .npmsg{background:#ffffffa6!important;color:#2b2620!important;border:1px solid #ffffffcc!important}body.hl .npfol.done[data-editp]{background:var(--btn)!important;color:#fff!important;border:0!important}body.hl .npt span{color:#fff!important}
+body.hl #app{border:0!important}#app{border-inline:0}
 </style>
 <script>
 {
@@ -1941,8 +1942,9 @@ function capText(p){const t=TR[p.id],to=S.set.trLang;if(!S.set.tr||!t||t.from==t
  return {txt:t[to],note:`<div class="trn">🌐 Përkthyer automatikisht nga ${LNAME[t.from]||t.from} · <button data-trshow="${p.id}">Shiko origjinalin</button></div>`}}
 try{if(!localStorage.getItem("nova-reset2")){localStorage.setItem("nova-reset1","1");localStorage.setItem("nova-reset2","1");["nova-me","nova-media"].forEach(k=>localStorage.removeItem(k))}if(!localStorage.getItem("nova-reset1")){["nova-me","nova-media","nova-acct","nova-me-lira","nova-media-lira"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("nova-reset1","1")}}catch(e){}
 const ACCT="nova",AK=k=>k,OFFICIAL=true;
-const ME={name:"Rodoc",seed:"nova",long:0,user:"nova",bio:"Llogaria zyrtare e Rodoc-ut 💙 Lajme, përditësime dhe këshilla. Nuk të kërkojmë kurrë fjalëkalim ose kod.",from:"Korça",live:"Paris",job:"Dizajn grafik",link:""};
+const ME={name:"Rodoc",seed:"nova",long:0,user:"rodoc",bio:"Llogaria zyrtare e Rodoc-ut 💙 Lajme, përditësime dhe këshilla. Nuk të kërkojmë kurrë fjalëkalim ose kod.",from:"Korça",live:"Paris",job:"Dizajn grafik",link:""};
 try{const o=JSON.parse(localStorage.getItem(AK("nova-me"))||"null");if(o){Object.assign(ME,o.me);window.__myPhoto=o.photo||null}}catch(e){}
+try{if(/^nova$/i.test(ME.name))ME.name="Rodoc";if(/^nova$/i.test(ME.user))ME.user="rodoc";if(ME.bio)ME.bio=ME.bio.replace(/NOVA-s/g,"Rodoc-ut").replace(/NOVA-n/g,"Rodoc-un").replace(/\bNOVA\b/g,"Rodoc")}catch(e){}
 const saveMe=()=>{try{localStorage.setItem(AK("nova-me"),JSON.stringify({me:{name:ME.name,user:ME.user,bio:ME.bio,from:ME.from,live:ME.live,job:ME.job,link:ME.link},photo:window.__myPhoto}))}catch(e){toast("Foto është e madhe për t'u ruajtur, por shfaqet tani")}};
 
 const POSTS=[
@@ -3888,7 +3890,7 @@ document.addEventListener("click",e=>{
  if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>toast("Linku u kopjua"),()=>toast(d.copy));return}
  if(d.sendp){(S.msgs[d.sendp]=S.msgs[d.sendp]||[]).push("Shiko profilin tim: rodoc.app/@"+ME.user);save();b.classList.add("done");toast("U dërgua te "+d.sendp);return}
  if(d.rmphoto!=null){window.__myPhoto=null;saveMe();editProfile();render(true);return}
- if(d.mypost){const L0=myPosts(),k=L0.findIndex(x=>String(x.id)==d.mypost);if(k<0)return;sub("Postimet",`<div class="mpl">${L0.map(postHtml).join('')}</div>`);const el=document.querySelectorAll("#ovl .mpl>article")[k];if(el)el.scrollIntoView({block:"start"});return}
+ if(d.mypost){const L0=myPosts(),k=L0.findIndex(x=>String(x.id)==d.mypost);if(k<0)return;S.pfl=L0.map(x=>x.id).filter(i=>allPosts().some(q=>q.id==i));pfull(L0[k].id);return}
  if(d.drawer!=null){openDrawer();return}
  if(d.dgo){dgo(d.dgo);return}
  if(d.dclose!=null){if(!e.target.closest(".dpanel"))closeOv();return}
