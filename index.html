@@ -1940,6 +1940,12 @@ body.hl .ppan .padd,body.hl .pav .padd{width:22px!important;height:22px!importan
 /* plusi poshtë: i zi */
 body.hl nav [data-plus] .plus{background:linear-gradient(180deg,#f1eee9,#e2ddd6)!important;color:#111!important;border:1px solid #ffffffcc!important;box-shadow:0 4px 12px #0000001f,inset 0 1px 0 #fff!important;font-weight:400!important}
 
+
+/* unaza e profilit katrore si avatari */
+.srg,.npa,.npa .srg{border-radius:30%!important}
+.npa .av,.srg .av{border-radius:28%!important}
+/* postimet më të gjera, deri afër buzës */
+body.hl article.igpost{margin-left:3px!important;margin-right:3px!important}
 </style>
 <script>
 {
@@ -1949,7 +1955,8 @@ const rnd=s=>{let x=Math.sin(s*999)*10000;return x-Math.floor(x)};
 
 // drawn people (no photos): a soft portrait in a few looks
 const SKIN=["#f1c7a5","#d9a27e","#b97a56","#8d5a3b","#f5d3b8"],HAIR=["#2b1a12","#5a3217","#111","#a0612b","#e2b66b","#3b2a4a"],BG=[["#4d6e84","#7393a8"],["#3b82f6","#5f8096"],["#f97316","#364d5d"],["#14b8a6","#6366f1"],["#5f8096","#1e1b4b"]];
-function face(seed,long){if(seed==="nova")return NOVA_AV;const s=SKIN[seed%5],h=HAIR[(seed*3)%6],b=BG[seed%5],id="g"+seed+(long?"l":"");
+const PHF={1:"Arta",2:"Dardan",3:"Elira",4:"Lea",5:"Albi",6:"Bledi",7:"Klea",8:"Era",9:"Genti"};
+function face(seed,long){if(seed==="nova")return NOVA_AV;if(PHF[seed])return `<img src="img/ph/${face.sm?"av":"big"}-${PHF[seed]}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`;const s=SKIN[seed%5],h=HAIR[(seed*3)%6],b=BG[seed%5],id="g"+seed+(long?"l":"");
  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b[0]}"/><stop offset="1" stop-color="${b[1]}"/></linearGradient></defs>
  <rect width="100" height="100" fill="url(#${id})"/>
  ${long?`<path d="M26 52 Q24 20 50 18 Q76 20 74 52 L78 84 L22 84Z" fill="${h}"/>`:""}
@@ -1960,7 +1967,7 @@ function face(seed,long){if(seed==="nova")return NOVA_AV;const s=SKIN[seed%5],h=
  <circle cx="43" cy="47" r="1.8" fill="#2a1a12"/><circle cx="57" cy="47" r="1.8" fill="#2a1a12"/>
  <path d="M44 56 Q50 60 56 56" stroke="#9a4b3a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
 const NOVA_AV=`<img src="img/rodoc-av.png" alt="Rodoc" style="width:100%;height:100%;object-fit:cover;display:block;background:#000">`;
-const av=(seed,size,long)=>`<div class="av${seed==="nova"?" nvav":""}" style="width:${size}px;height:${size}px">${seed==="nova"&&!window.__myPhoto?NOVA_AV:(seed===12||seed==="nova")&&window.__myPhoto?`<img src="${window.__myPhoto}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:face(seed,long)}</div>`;
+const av=(seed,size,long)=>`<div class="av${seed==="nova"?" nvav":""}" style="width:${size}px;height:${size}px">${seed==="nova"&&!window.__myPhoto?NOVA_AV:(seed===12||seed==="nova")&&window.__myPhoto?`<img src="${window.__myPhoto}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:(face.sm=1,face.r=face(seed,long),face.sm=0,face.r)}</div>`;
 
 // drawn scenes for posts and covers
 function scene(k,seed){return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sceneIn(k,seed)}</svg>`}
@@ -2047,7 +2054,7 @@ const VB=n=>n=="Rodoc"||n=="nova"?`<svg class="vbn" viewBox="0 0 24 24" aria-lab
 const TR={1:{from:"Shqip",Shqip:"Jeta është më e bukur kur ke njerëzit e duhur pranë 💜",English:"Life is more beautiful with the right people around 💜",Français:"La vie est plus belle avec les bonnes personnes autour 💜",Italiano:"La vita è più bella con le persone giuste accanto 💜",Deutsch:"Das Leben ist schöner mit den richtigen Menschen 💜"},
  2:{from:"Italiano",Shqip:"Ende besoj në gjëra të mira… ✨",English:"I still believe in good things… ✨",Français:"Je crois encore aux belles choses… ✨",Italiano:"Credo ancora nelle cose belle… ✨",Deutsch:"Ich glaube noch an schöne Dinge… ✨"},
  3:{from:"Français",Shqip:"Mbrëmje në qytet. Kush del sonte?",English:"Evening in the city. Who's going out tonight?",Français:"Soirée en ville. Qui sort ce soir ?",Italiano:"Serata in città. Chi esce stasera?",Deutsch:"Abend in der Stadt. Wer geht heute aus?"},
- 4:{from:"Shqip",Shqip:"Sot fillova një kurs kitare. Gishtat më dhembin, por ia vlen 🎸",English:"Started a guitar course today. My fingers hurt, but it's worth it 🎸",Français:"J'ai commencé un cours de guitare. J'ai mal aux doigts, mais ça vaut le coup 🎸",Italiano:"Oggi ho iniziato un corso di chitarra. Mi fanno male le dita, ma ne vale la pena 🎸",Deutsch:"Heute einen Gitarrenkurs angefangen. Die Finger tun weh, aber es lohnt sich 🎸"}};
+ 4:{from:"Shqip",Shqip:"Sot fillova një kurs fotografie 📷 Qyteti im i gurtë është plot drita",English:"Started a guitar course today. My fingers hurt, but it's worth it 🎸",Français:"J'ai commencé un cours de guitare. J'ai mal aux doigts, mais ça vaut le coup 🎸",Italiano:"Oggi ho iniziato un corso di chitarra. Mi fanno male le dita, ma ne vale la pena 🎸",Deutsch:"Heute einen Gitarrenkurs angefangen. Die Finger tun weh, aber es lohnt sich 🎸"}};
 const LNAME={Shqip:"shqipja",English:"anglishtja",Français:"frëngjishtja",Italiano:"italishtja",Deutsch:"gjermanishtja"};
 function capText(p){const t=TR[p.id],to=S.set.trLang;if(!S.set.tr||!t||t.from==to||!t[to]||S.orig?.has(p.id))return {txt:p.txt,note:t&&t.from!=to&&S.set.tr&&t[to]?`<div class="trn">🌐 Origjinali · <button data-trshow="${p.id}">Shiko përkthimin</button></div>`:""};
  return {txt:t[to],note:`<div class="trn">🌐 Përkthyer automatikisht nga ${LNAME[t.from]||t.from} · <button data-trshow="${p.id}">Shiko origjinalin</button></div>`}}
@@ -2060,10 +2067,14 @@ const saveMe=()=>{try{localStorage.setItem(AK("nova-me"),JSON.stringify({me:{nam
 
 const POSTS=[
  {id:50,who:"Rodoc",t:"Sot",txt:"Mirë se erdhe në Rodoc 💙 Rrjeti social ku flet gjuhën tënde. Provo LIVE-in me PK, dhuratat e reja dhe Asistentin Rodoc 🤖",img:"night",l:12840,c:932,s:410},
- {id:1,who:"Era",t:"2 min më parë",txt:"Jeta është më e bukur kur ke njerëzit e duhur pranë 💜 #miqësi #perëndim",img:"sunset",l:248,c:36,s:12},
- {id:2,who:"Albi",t:"12 min më parë",txt:"Credo ancora nelle cose belle… ✨",img:"night",l:131,c:14,s:3},
- {id:3,who:"Klea",t:"1 orë më parë",txt:"Soirée en ville. Qui sort ce soir ?",img:"city",l:402,c:58,s:21},
- {id:4,who:"Dardan",t:"3 orë më parë",txt:"Sot fillova një kurs kitare. Gishtat më dhembin, por ia vlen 🎸",img:"night",l:87,c:22,s:1}
+ {id:1,who:"Era",t:"2 min më parë",txt:"Jeta është më e bukur kur ke njerëzit e duhur pranë 💜 #miqësi #perëndim",img:"sunset",photo:"img/ph/friends.jpg",l:248,c:36,s:12},
+ {id:2,who:"Albi",t:"12 min më parë",txt:"Credo ancora nelle cose belle… ✨",img:"night",photo:"img/ph/hike.jpg",l:131,c:14,s:3},
+ {id:3,who:"Klea",t:"1 orë më parë",txt:"Soirée en ville. Qui sort ce soir ?",img:"city",photo:"img/ph/dinner.jpg",l:402,c:58,s:21},
+ {id:4,who:"Dardan",t:"3 orë më parë",txt:"Sot fillova një kurs fotografie 📷 Qyteti im i gurtë është plot drita",img:"night",photo:"img/ph/camera.jpg",l:87,c:22,s:1},
+ {id:5,who:"Arta",t:"4 orë më parë",txt:"Kafja e mëngjesit në qytetin tim ☕️☀️",img:"sunset",photo:"img/ph/cafe.jpg",l:356,c:41,s:6},
+ {id:6,who:"Lea",t:"5 orë më parë",txt:"Muzikë, zjarr dhe deti 🌅🎸 #verë",img:"sunset",photo:"img/ph/beach.jpg",l:512,c:63,s:19},
+ {id:7,who:"Klea",t:"Dje",txt:"Pazari i vjetër, ngjyra kudo 🧡",img:"city",photo:"img/ph/market.jpg",l:298,c:27,s:8},
+ {id:8,who:"Bledi",t:"Dje",txt:"Kafe me pamje nga qyteti i gurtë 🏡",img:"sunset",photo:"img/ph/balcony.jpg",l:187,c:19,s:4}
 ];
 const COMS=[
  ["Dreamers 🌙","24.8K",["#2c3e4b","#7393a8"],"Interesa"],["Gamers Zone 🎮","18.6K",["#1e3a8a","#5f8096"],"Lojëra"],
@@ -3917,7 +3928,7 @@ function blockList(){const b=[...S.blocked];sxSheet(`<h3 class="sxh">Të bllokua
 function userProfile(n){if(n=="Rodoc"){novaProfile();return}const pe=P(n);if(!pe)return;
  const fol=(S.fol||new Set()).has(n),blk=S.blocked.has(n),ps=POSTS.filter(p=>p.who==n),h=[...n].reduce((a,c)=>a+c.charCodeAt(0)*7,0);
  const fmt=x=>x>=1000?(x/1000).toFixed(1).replace(".0","").replace(".",",")+" K":String(x),scs=["sunset","night","city","lake"];
- const grid=ps.map(p=>`<div class="npt" data-pfull="${p.id}">${p.img?scene(p.img,p.id):`<p class="uptx">${esc(p.txt)}</p>`}</div>`).join("")+[0,1,2,3].map(i=>`<div class="npt">${scene(scs[(h+i)%4],900+h%50+i)}</div>`).join("");
+ const grid=ps.map(p=>`<div class="npt" data-pfull="${p.id}">${p.photo?`<img src="${p.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:p.img?scene(p.img,p.id):`<p class="uptx">${esc(p.txt)}</p>`}</div>`).join("")+[0,1,2,3].map(i=>`<div class="npt">${scene(scs[(h+i)%4],900+h%50+i)}</div>`).join("");
  sub(`${esc(n.toLowerCase())}<button class="ib upmore" data-umenu="${esc(n)}" aria-label="Më shumë">⋯</button>`,`<div class="npf"><div class="npc"></div><div class="npa">${stRing(n,av(pe[1],96,pe[2]))}</div>
  <h2 class="npn notr">${esc(n)}</h2><div class="npu">@${esc(n.toLowerCase())} · ${["Tiranë","Prishtinë","Zürich","Paris","Milano","Durrës","Shkodër","Vlorë"][h%8]}</div>
  <div class="nps"><div><b class="notr">${fmt(h%9000+600+(fol?1:0))}</b><small>Ndjekës</small></div><div><b class="notr">${h%300+40}</b><small>Ndjek</small></div><div><b class="notr">${fmt(h*13%90000+2000)}</b><small>Pëlqime</small></div></div>
