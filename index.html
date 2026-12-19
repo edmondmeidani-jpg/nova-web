@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Rodoc">
 <meta name="claude:search" content="A clickable phone and desktop app demo of a dark purple neon social network with a vertical video feed, LIVE rooms with gifts, a second-hand shop, search, notifications, settings with birthday wheels and 20 languages, a moderation panel and community rules: stories row, a feed of posts with pictures and likes, communities to join, messages with a chat and a video-call screen, a create menu, people to follow and a profile with a night-sky cover. In a glowing violet night theme.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link id="gfonts" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:dark;--bg:#0e1417;--bg2:#172129;--card:#1a252d;--line:#2c3e4b;--ink:#eef3f6;--dim:#9fb8c8;--pur:#5f8096;--pur2:#4d6e84;--pink:#7393a8;--glow:0 0 18px #5f809688}
 *{box-sizing:border-box;min-width:0}
@@ -1972,6 +1972,10 @@ body.hl .lvp .lvtap{border-radius:0}
 body.hl .ppan .padd,body.hl .pav .padd{bottom:5px!important;right:3px!important}
 
 body.hl .stories .st>.add{width:24px!important;height:24px!important;bottom:27px!important}
+
+/* shpejtësi: shfaq vetëm atë që duket në ekran */
+#view article.igpost,#view .lvp,#view .sugg{content-visibility:auto;contain-intrinsic-size:auto 620px}
+img{image-rendering:auto}
 </style>
 <script>
 {
@@ -1982,7 +1986,7 @@ const rnd=s=>{let x=Math.sin(s*999)*10000;return x-Math.floor(x)};
 // drawn people (no photos): a soft portrait in a few looks
 const SKIN=["#f1c7a5","#d9a27e","#b97a56","#8d5a3b","#f5d3b8"],HAIR=["#2b1a12","#5a3217","#111","#a0612b","#e2b66b","#3b2a4a"],BG=[["#4d6e84","#7393a8"],["#3b82f6","#5f8096"],["#f97316","#364d5d"],["#14b8a6","#6366f1"],["#5f8096","#1e1b4b"]];
 const PHF={1:"Arta",2:"Dardan",3:"Elira",4:"Lea",5:"Albi",6:"Bledi",7:"Klea",8:"Era",9:"Genti"};
-function face(seed,long){if(seed==="nova")return NOVA_AV;if(PHF[seed])return `<img src="img/ph/${face.sm?"av":"big"}-${PHF[seed]}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`;const s=SKIN[seed%5],h=HAIR[(seed*3)%6],b=BG[seed%5],id="g"+seed+(long?"l":"");
+function face(seed,long){if(seed==="nova")return NOVA_AV;if(PHF[seed])return `<img decoding="async" loading="lazy" src="img/ph/${face.sm?"av":"big"}-${PHF[seed]}.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`;const s=SKIN[seed%5],h=HAIR[(seed*3)%6],b=BG[seed%5],id="g"+seed+(long?"l":"");
  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b[0]}"/><stop offset="1" stop-color="${b[1]}"/></linearGradient></defs>
  <rect width="100" height="100" fill="url(#${id})"/>
  ${long?`<path d="M26 52 Q24 20 50 18 Q76 20 74 52 L78 84 L22 84Z" fill="${h}"/>`:""}
@@ -1992,8 +1996,8 @@ function face(seed,long){if(seed==="nova")return NOVA_AV;if(PHF[seed])return `<i
  <path d="M32 44 Q32 24 50 24 Q68 24 68 44 Q60 32 50 33 Q40 32 32 44Z" fill="${h}"/>
  <circle cx="43" cy="47" r="1.8" fill="#2a1a12"/><circle cx="57" cy="47" r="1.8" fill="#2a1a12"/>
  <path d="M44 56 Q50 60 56 56" stroke="#9a4b3a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
-const NOVA_AV=`<img src="img/rodoc-av.png" alt="Rodoc" style="width:100%;height:100%;object-fit:cover;display:block;background:#000">`;
-const av=(seed,size,long)=>`<div class="av${seed==="nova"?" nvav":""}" style="width:${size}px;height:${size}px">${seed==="nova"&&!window.__myPhoto?NOVA_AV:(seed===12||seed==="nova")&&window.__myPhoto?`<img src="${window.__myPhoto}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:(face.sm=1,face.r=face(seed,long),face.sm=0,face.r)}</div>`;
+const NOVA_AV=`<img decoding="async" loading="lazy" src="img/rodoc-av.png" alt="Rodoc" style="width:100%;height:100%;object-fit:cover;display:block;background:#000">`;
+const av=(seed,size,long)=>`<div class="av${seed==="nova"?" nvav":""}" style="width:${size}px;height:${size}px">${seed==="nova"&&!window.__myPhoto?NOVA_AV:(seed===12||seed==="nova")&&window.__myPhoto?`<img decoding="async" loading="lazy" src="${window.__myPhoto}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:(face.sm=1,face.r=face(seed,long),face.sm=0,face.r)}</div>`;
 
 // drawn scenes for posts and covers
 function scene(k,seed){return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sceneIn(k,seed)}</svg>`}
@@ -2093,14 +2097,14 @@ const saveMe=()=>{try{localStorage.setItem(AK("nova-me"),JSON.stringify({me:{nam
 
 const POSTS=[
  {id:50,who:"Rodoc",t:"Sot",txt:"Mirë se erdhe në Rodoc 💙 Rrjeti social ku flet gjuhën tënde. Provo LIVE-in me PK, dhuratat e reja dhe Asistentin Rodoc 🤖",img:"night",l:12840,c:932,s:410},
- {id:1,who:"Era",t:"2 min më parë",txt:"Jeta është më e bukur kur ke njerëzit e duhur pranë 💜 #miqësi #perëndim",img:"sunset",photo:"img/ph/friends.jpg",l:248,c:36,s:12},
- {id:2,who:"Albi",t:"12 min më parë",txt:"Credo ancora nelle cose belle… ✨",img:"night",photo:"img/ph/hike.jpg",l:131,c:14,s:3},
- {id:3,who:"Klea",t:"1 orë më parë",txt:"Soirée en ville. Qui sort ce soir ?",img:"city",photo:"img/ph/dinner.jpg",l:402,c:58,s:21},
- {id:4,who:"Dardan",t:"3 orë më parë",txt:"Sot fillova një kurs fotografie 📷 Qyteti im i gurtë është plot drita",img:"night",photo:"img/ph/camera.jpg",l:87,c:22,s:1},
- {id:5,who:"Arta",t:"4 orë më parë",txt:"Kafja e mëngjesit në qytetin tim ☕️☀️",img:"sunset",photo:"img/ph/cafe.jpg",l:356,c:41,s:6},
- {id:6,who:"Lea",t:"5 orë më parë",txt:"Muzikë, zjarr dhe deti 🌅🎸 #verë",img:"sunset",photo:"img/ph/beach.jpg",l:512,c:63,s:19},
- {id:7,who:"Klea",t:"Dje",txt:"Pazari i vjetër, ngjyra kudo 🧡",img:"city",photo:"img/ph/market.jpg",l:298,c:27,s:8},
- {id:8,who:"Bledi",t:"Dje",txt:"Kafe me pamje nga qyteti i gurtë 🏡",img:"sunset",photo:"img/ph/balcony.jpg",l:187,c:19,s:4}
+ {id:1,who:"Era",t:"2 min më parë",txt:"Jeta është më e bukur kur ke njerëzit e duhur pranë 💜 #miqësi #perëndim",img:"sunset",photo:"img/ph/friends.webp",l:248,c:36,s:12},
+ {id:2,who:"Albi",t:"12 min më parë",txt:"Credo ancora nelle cose belle… ✨",img:"night",photo:"img/ph/hike.webp",l:131,c:14,s:3},
+ {id:3,who:"Klea",t:"1 orë më parë",txt:"Soirée en ville. Qui sort ce soir ?",img:"city",photo:"img/ph/dinner.webp",l:402,c:58,s:21},
+ {id:4,who:"Dardan",t:"3 orë më parë",txt:"Sot fillova një kurs fotografie 📷 Qyteti im i gurtë është plot drita",img:"night",photo:"img/ph/camera.webp",l:87,c:22,s:1},
+ {id:5,who:"Arta",t:"4 orë më parë",txt:"Kafja e mëngjesit në qytetin tim ☕️☀️",img:"sunset",photo:"img/ph/cafe.webp",l:356,c:41,s:6},
+ {id:6,who:"Lea",t:"5 orë më parë",txt:"Muzikë, zjarr dhe deti 🌅🎸 #verë",img:"sunset",photo:"img/ph/beach.webp",l:512,c:63,s:19},
+ {id:7,who:"Klea",t:"Dje",txt:"Pazari i vjetër, ngjyra kudo 🧡",img:"city",photo:"img/ph/market.webp",l:298,c:27,s:8},
+ {id:8,who:"Bledi",t:"Dje",txt:"Kafe me pamje nga qyteti i gurtë 🏡",img:"sunset",photo:"img/ph/balcony.webp",l:187,c:19,s:4}
 ];
 const COMS=[
  ["Dreamers 🌙","24.8K",["#2c3e4b","#7393a8"],"Interesa"],["Gamers Zone 🎮","18.6K",["#1e3a8a","#5f8096"],"Lojëra"],
@@ -2159,7 +2163,7 @@ const NOVAX=[[51,"city","LIVE me PK ⚡ Sfido miqtë në duel LIVE dhe fito me d
 function pfGo(d){const f=$("#pfeed");if(!f)return;f.scrollBy({top:d*f.clientHeight,behavior:"smooth"})}
 (()=>{document.addEventListener("keydown",e=>{if(!$(".pfv"))return;if(e.key=="ArrowDown")pfGo(1);if(e.key=="ArrowUp")pfGo(-1)})})();
 function pfSec(p){const pe=p.mine?[ME.name,ME.seed,ME.long]:P(p.who)||[p.who,3,0],e=ed(p);
- const inner=p.video?`<video src="${p.video}" playsinline loop preload="metadata"></video>`:p.photo?`<img src="${p.photo}" alt="">`:scene(p.img,p.id);
+ const inner=p.video?`<video src="${p.video}" playsinline loop preload="metadata"></video>`:p.photo?`<img decoding="async" loading="lazy" src="${p.photo}" alt="">`:scene(p.img,p.id);
  const lk=S.liked.has(p.id),sv=S.saved.has(p.id);
  return `<div class="pfv m3" data-pftap="${p.id}"><div class="pfm" style="filter:${e.filter||p.filter||"none"}">${inner}</div>${txo(e)}<div class="thz"></div>
  <button class="pfb" data-close aria-label="Mbrapa">${ic("back")}</button>
@@ -2216,7 +2220,7 @@ function livePrev(i){const lv=LIVES[i];if(!lv)return"";const [n,s,l,t,v]=lv,fo=(
  <div class="lvb"><div class="lvtg"><span class="lvtag">LIVE tani</span>${fo?`<span class="lvfo">Ndjek</span>`:""}</div><b>${esc(n)}${VB(n)}</b><small>${esc(t)} · 👁 ${kfmt(v)}</small></div></article>`}
 function homeView(){document.body.classList.add("hl");
  return `<div class="top hometop"><h1>Rodoc</h1><span class="sp"></span><button class="lbtn" data-golist aria-label="LIVE tani">LIVE</button><button class="ib" data-open="com" aria-label="Komunitete" style="display:var(--mcom,grid)">${ic("com")}</button><button class="ib" data-open="search" aria-label="Kërko">${ic("search")}</button><button class="ib" data-open="notif" aria-label="Njoftime">${ic("bell")}${S.notifSeen?"":`<span class="badge">4</span>`}</button></div>
- <div class="stories"><div class="st" style="position:relative">${S.myStory?`<button data-mystory class="ring rgb" style="display:block;width:66px;height:66px">${S.myStory.vid?`<video src="${S.myStory.vid}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--bg)"></video>`:`<img src="${S.myStory.img}" alt="Story jote" style="border:3px solid var(--bg)">`}</button>`:`<button data-addstory class="ring seen" style="display:block;width:66px;height:66px">${av(ME.seed,0,1).replace('width:0px;height:0px','')}</button>`}<button class="add" data-addstory aria-label="Shto story" style="position:absolute;right:0;top:46px">+</button>${S.myStory?"Story jote":"Shto Story"}</div>
+ <div class="stories"><div class="st" style="position:relative">${S.myStory?`<button data-mystory class="ring rgb" style="display:block;width:66px;height:66px">${S.myStory.vid?`<video src="${S.myStory.vid}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--bg)"></video>`:`<img decoding="async" loading="lazy" src="${S.myStory.img}" alt="Story jote" style="border:3px solid var(--bg)">`}</button>`:`<button data-addstory class="ring seen" style="display:block;width:66px;height:66px">${av(ME.seed,0,1).replace('width:0px;height:0px','')}</button>`}<button class="add" data-addstory aria-label="Shto story" style="position:absolute;right:0;top:46px">+</button>${S.myStory?"Story jote":"Shto Story"}</div>
  ${LIVES.map(([n,s,l],i)=>`<button class="st" data-watch="${i}"><div class="ring live">${av(s,0,l).replace('width:0px;height:0px','')}<span class="lt">LIVE</span></div>${n}</button>`).join('')}
  ${PEOPLE.slice(0,7).map(([n,s,l],i)=>`<button class="st" data-story="${i}"><div class="ring ${S.seen.has(i)?"seen":""}">${av(s,0,l).replace('width:0px;height:0px','')}</div>${n}</button>`).join('')}</div>
  ${(a=>a.slice(0,2).map(postHtml).join('')+livePrev(0)+`<div class="sugg"><h3>Njih njerëz</h3><div class="srow">${SUGG.map((_,i)=>suggCard(i)).join('')}</div></div>`+a.slice(2,5).map(postHtml).join('')+livePrev(2)+a.slice(5,9).map(postHtml).join('')+livePrev(1)+a.slice(9).map(postHtml).join(''))([...S.mine,...POSTS])}<p class="demo">Demo · njerëzit dhe postimet janë shembull</p>`;
@@ -2237,7 +2241,7 @@ function msgView(){
 }
 const MYSAMPLE=[{id:999,mine:1,t:"1 orë më parë",txt:"Vera është gjithmonë një ndjenjë… 💜",img:"lake",l:1840,c:96,s:14},{id:998,mine:1,t:"3 ditë më parë",txt:"Perëndim në Sarandë 🌅",img:"sunset",l:2210,c:130,s:22},{id:997,mine:1,t:"1 javë më parë",txt:"Paris natën ✨",img:"city",l:960,c:41,s:6},{id:996,mine:1,t:"2 javë më parë",txt:"Qetësi 🌙",img:"night",l:1310,c:58,s:9}];
 const myPosts=()=>[...S.mine,...MYSAMPLE];
-function tile(p,cls=""){const e=ed(p);return `<button class="${cls}" data-mypost="${p.id}" aria-label="Hap postimin"><span class="tw" style="filter:${e.filter||p.filter||"none"}">${p.video?`<video src="${p.video}" muted playsinline preload="none"></video>`:p.photo?`<img src="${p.photo}" alt="" loading="lazy">`:p.img?scene(p.img,p.id):`<span class="tt">${esc(p.txt)}</span>`}</span>${e.fx?`<span class="fxo fx-${e.fx}"></span>`:""}${txo(e)}${S.pinned&&S.pinned.has(p.id)&&(S.gt||"grid")=="grid"?`<span class="pin">E fiksuar</span>`:""}<span class="vw">${ic("play",15)}${fmtV(views(p))}</span>${e.music!=null?`<span class="mn">♪</span>`:""}</button>`}
+function tile(p,cls=""){const e=ed(p);return `<button class="${cls}" data-mypost="${p.id}" aria-label="Hap postimin"><span class="tw" style="filter:${e.filter||p.filter||"none"}">${p.video?`<video src="${p.video}" muted playsinline preload="none"></video>`:p.photo?`<img decoding="async" loading="lazy" src="${p.photo}" alt="" loading="lazy">`:p.img?scene(p.img,p.id):`<span class="tt">${esc(p.txt)}</span>`}</span>${e.fx?`<span class="fxo fx-${e.fx}"></span>`:""}${txo(e)}${S.pinned&&S.pinned.has(p.id)&&(S.gt||"grid")=="grid"?`<span class="pin">E fiksuar</span>`:""}<span class="vw">${ic("play",15)}${fmtV(views(p))}</span>${e.music!=null?`<span class="mn">♪</span>`:""}</button>`}
 function starsCover(){return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="pcg" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#2c3e4b"/><stop offset=".55" stop-color="#172129"/><stop offset="1" stop-color="#0e1417"/></radialGradient></defs><rect width="400" height="300" fill="url(#pcg)"/>${[...Array(160)].map((_,i)=>`<circle cx="${(rnd(i*3+1)*400).toFixed(1)}" cy="${(rnd(i*7+2)*300).toFixed(1)}" r="${(rnd(i*11)*1.1+.2).toFixed(2)}" fill="#fff" opacity="${(.25+rnd(i*5)*.75).toFixed(2)}"/>`).join('')}<path d="M-20 240 Q120 150 420 120" stroke="#fff" stroke-opacity=".06" stroke-width="60" fill="none"/></svg>`}
 function mosaic(list){
  if(!list.length)return `<p class="demo" style="padding:30px">Asgjë ende. Publiko foton ose videon e parë 💜</p>`;
@@ -2249,7 +2253,7 @@ function meView(){
  const vids=[...mp.filter(p=>p.video),...VIDS.map((v,i)=>({vtile:c=>`<button class="${c}" data-tab="vid" aria-label="Video">${scene(v.sc,i+40)}<span class="vc">▷ ${(v.lk/400).toFixed(1)}K</span></button>`}))];
  const body=pt=="about"?`<div class="about"><p>📍 Jeton në <b>${esc(ME.live)}</b>, nga <b>${esc(ME.from)}</b></p><p>💼 <b>${esc(ME.job)}</b></p><p>🗓 Në Rodoc që nga <b>janari 2026</b></p></div>`
   :mosaic(pt=="all"?mp:pt=="photo"?mp.filter(p=>!p.video):vids);
- return `<div class="pv2"><div class="pcov">${S.cover?`<img src="${S.cover}" alt="Sfondi im" style="${covStyle()}">`:starsCover()}<div class="pshade"></div><button class="menu-btn" data-drawer aria-label="Menyja">${ic("burger")}</button><button class="cbtn" data-file="cover" aria-label="Ndrysho sfondin">${ic("img")}Sfondi</button></div>
+ return `<div class="pv2"><div class="pcov">${S.cover?`<img decoding="async" loading="lazy" src="${S.cover}" alt="Sfondi im" style="${covStyle()}">`:starsCover()}<div class="pshade"></div><button class="menu-btn" data-drawer aria-label="Menyja">${ic("burger")}</button><button class="cbtn" data-file="cover" aria-label="Ndrysho sfondin">${ic("img")}Sfondi</button></div>
  <div class="ppan"><div class="prow"><div class="pst"><b>2,4 M</b><span>Ndjekës</span></div>
   <div class="pav ${S.myStory?"has":""}"><button class="pv" data-mystory aria-label="${S.myStory?"Shiko story-n":"Shto story"}">${av(ME.seed,0,1).replace('width:0px;height:0px','')}</button><button class="padd" data-file="story" aria-label="Shto story">+</button></div>
   <div class="pst"><b>12</b><span>Ndjek</span></div></div>
@@ -2264,7 +2268,7 @@ function meViewOld(){
  const body=S.pt=="posts"?(S.mine.length?S.mine.map(postHtml).join(''):postHtml({id:999,mine:1,t:"1 orë më parë",txt:"Vera është gjithmonë një ndjenjë… 💜",img:"lake",l:1840,c:96,s:14}))
   :S.pt=="about"?`<div class="about"><p>📍 Jeton në <b>${esc(ME.live)}</b>, nga <b>${esc(ME.from)}</b></p><p>💼 <b>${esc(ME.job)}</b></p><p>💜 Pëlqen: udhëtimet, muzikën, fotografinë</p><p>🗓 Në Rodoc që nga <b>janari 2026</b></p></div>`
   :`<div class="grid3">${PEOPLE.map(p=>`<div>${face(p[1],p[2])}</div>`).join('')}</div>`;
- return `<div class="cover">${S.cover?`<img src="${S.cover}" alt="Sfondi im">`:scene("lake",3)}<button class="menu-btn" data-drawer aria-label="Menyja">${ic("burger")}</button><button class="cbtn" data-file="cover" aria-label="Ndrysho sfondin">${ic("img")}Ndrysho sfondin</button>
+ return `<div class="cover">${S.cover?`<img decoding="async" loading="lazy" src="${S.cover}" alt="Sfondi im">`:scene("lake",3)}<button class="menu-btn" data-drawer aria-label="Menyja">${ic("burger")}</button><button class="cbtn" data-file="cover" aria-label="Ndrysho sfondin">${ic("img")}Ndrysho sfondin</button>
  <div class="pav ${S.myStory?"has":""}"><button class="pv" data-mystory aria-label="${S.myStory?"Shiko story-n":"Shto story"}">${av(ME.seed,0,1).replace('width:0px;height:0px','')}</button><button class="padd" data-file="story" aria-label="Shto story">+</button></div></div>
  
  <div class="pinfo"><h2>${esc(ME.name)}${VB("Rodoc")}</h2><div class="h">@${esc(ME.user)}</div>${ME.link?`<div style="margin-top:4px"><a href="${esc(ME.link.startsWith("http")?ME.link:"https://"+ME.link)}" style="color:#9fb8c8" target="_blank" rel="noopener">🔗 ${esc(ME.link)}</a></div>`:""}</div>
@@ -2393,7 +2397,7 @@ function chatBody(n){const pe=P(n),c=CHATS.find(c=>c[0]==n),L=[{w:"t",t:n=="Rodo
  const lastMe=L.map(m=>m.w).lastIndexOf("me"),seen=lastMe>=0&&lastMe<L.length-1||(S.seenChat&&S.seenChat[n]);
  return L.map((m,i)=>{const nx=L[i+1],tail=!nx||nx.w!=m.w,first=i==0||L[i-1].w!=m.w;
   const jc=!m.img&&!m.st&&m.t?emoOnly(m.t):0;
-  const ct=m.w!="me"&&m.t&&!jc?chatTr(m.t,n+":"+i):{t:m.t,note:""},body=jc?`<span class="jmb j${jc>1?2:1}" data-emofx="${esc(m.t.trim())}">${esc(m.t.trim())}</span>`:m.img?`<img src="${m.img}" alt="">`:m.st?`<span class="stk ${m.st.startsWith("e:")?"":"stu"}" data-emofx="${esc(m.st)}">${m.st.startsWith("e:")?e3svg(m.st.slice(2),72,1):`<span class="ua">${m.st}</span>`}</span>`:esc(ct.t)+(ct.note?`<span class="cnote">${ct.note}</span>`:"");
+  const ct=m.w!="me"&&m.t&&!jc?chatTr(m.t,n+":"+i):{t:m.t,note:""},body=jc?`<span class="jmb j${jc>1?2:1}" data-emofx="${esc(m.t.trim())}">${esc(m.t.trim())}</span>`:m.img?`<img decoding="async" loading="lazy" src="${m.img}" alt="">`:m.st?`<span class="stk ${m.st.startsWith("e:")?"":"stu"}" data-emofx="${esc(m.st)}">${m.st.startsWith("e:")?e3svg(m.st.slice(2),72,1):`<span class="ua">${m.st}</span>`}</span>`:esc(ct.t)+(ct.note?`<span class="cnote">${ct.note}</span>`:"");
   return `<div class="mr ${m.w=="me"?"me":"them"} ${tail?"tail":""} ${first?"first":""}">${m.w!="me"?(tail?av(pe[1],30,pe[2]):`<span class="avsp"></span>`):""}<div class="bb2 ${m.img?"pic":""} ${m.st||jc?"st":""}">${body}</div></div>${i==lastMe&&seen?`<div class="seen">Parë</div>`:""}`}).join('')+(S.typing==n?`<div class="mr them tail">${av(pe[1],30,pe[2])}<div class="bb2 typ"><i></i><i></i><i></i></div></div>`:"")}
 function openChat(n){
  S.read=S.read||{};if(!S.read[n]){S.read[n]=1;const c=CHATS.find(c=>c[0]==n);S.unread=Math.max(0,S.unread-(c?c[3]:0))}
@@ -2432,7 +2436,7 @@ function sendMsg(n,m){(S.msgs[n]=S.msgs[n]||[]).push({w:"me",...m});save();chatR
  sendMsg.t2=setTimeout(()=>{S.typing=null;(S.msgs[n]=S.msgs[n]||[]).push({w:"t",t:n=="Rodoc"?"Faleminderit që na shkrove! 💙 Për ndihmë të menjëhershme hap 🤖 Asistentin Rodoc te menyja ☰. Ekipi ynë nuk të kërkon kurrë fjalëkalim ose kod.":(n=="Klea"?REPL_FR:REPLIES)[Math.random()*(n=="Klea"?REPL_FR:REPLIES).length|0]});save();chatRefresh(n);try{const lm=S.msgs[n][S.msgs[n].length-1];if($("#send")?.dataset.n==n)SND.inc();else pushN("msg",n,n,String(lm.t||"").slice(0,80),{chat:n})}catch(e){}{const L2=S.msgs[n][S.msgs[n].length-1];if(L2&&L2.t&&emoOnly(L2.t))setTimeout(()=>{const els=document.querySelectorAll("#bub .mr.them .bb2.st");emoFx(L2.t.trim(),els[els.length-1])},80)}},2600)}
 function openCall(n,acc){
  const pe=P(n);let sec=0,live=!!acc;
- $("#ovl").innerHTML=`<div class="call"><div class="big">${face(pe[1],pe[2])}</div><div class="small">${window.__myPhoto?`<img src="${window.__myPhoto}" alt="">`:face(ME.seed,1)}</div><div class="cinfo"><h2>${n}</h2><div id="ctime">${acc?"00:00":"Po thërret…"}</div></div>
+ $("#ovl").innerHTML=`<div class="call"><div class="big">${face(pe[1],pe[2])}</div><div class="small">${window.__myPhoto?`<img decoding="async" loading="lazy" src="${window.__myPhoto}" alt="">`:face(ME.seed,1)}</div><div class="cinfo"><h2>${n}</h2><div id="ctime">${acc?"00:00":"Po thërret…"}</div></div>
  <div class="cbar"><button data-tg aria-label="Mikrofoni">${ic("mic")}</button><button data-tg aria-label="Kamera">${ic("vid")}</button><button data-cflip aria-label="Kthe kamerën"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h2.6L8.2 6h7.6l1.6 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><path d="M9 12.6a3 3 0 0 1 5.2-1.6l.8.9M15 15.4a3 3 0 0 1-5.2 1.6l-.8-.9"/><path d="M15.2 10.2v1.8h-1.8M8.8 17.8V16h1.8"/></svg></button><button data-csnap aria-label="Fotografo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button class="end" data-endcall aria-label="Mbyll thirrjen">${ic("end",28)}</button><button data-tg aria-label="Shto njeri">${ic("group")}</button></div></div>`;
  if(acc)SND.conn();else{SND.ringback();clearTimeout(openCall.c);openCall.c=setTimeout(()=>{if(!$("#ctime"))return;live=true;SND.conn();$("#ctime").textContent="00:00"},4200+Math.random()*2500)}
  clearInterval(openCall.t);openCall.t=setInterval(()=>{const e=$("#ctime");if(!e){SND.stopRing();return clearInterval(openCall.t)}if(!live)return;sec++;e.textContent=`${String(sec/60|0).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`},1000);
@@ -2441,7 +2445,8 @@ function openCall(n,acc){
 try{const m=JSON.parse(localStorage.getItem(AK("nova-media"))||"null");if(m){S.cover=m.cover||null;S.coverAdj=m.coverAdj||null;S.myStory=m.story||null}}catch(e){}
 if(S.myStory&&Date.now()-S.myStory.at>864e5)S.myStory=null;
 const saveM=()=>{try{localStorage.setItem(AK("nova-media"),JSON.stringify({cover:S.cover,coverAdj:S.coverAdj||null,story:S.myStory&&S.myStory.vid?null:S.myStory}))}catch(e){toast("Foto është shumë e madhe për t'u ruajtur, por shfaqet tani")}};
-function shrink(file,max){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.82))};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+const SUPW=(()=>{try{return document.createElement("canvas").toDataURL("image/webp").startsWith("data:image/webp")}catch(e){return false}})();
+function shrink(file,max){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(SUPW?c.toDataURL("image/webp",.86):c.toDataURL("image/jpeg",.85))};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
 function pickFile(kind){const f=document.getElementById({cover:"fCover",post:"fPost",avatar:"fAvatar",aied:"fAied",music:"fMusic",chatpic:"fChatpic"}[kind]||"fStory");f.value="";f.click()}
 document.addEventListener("change",async e=>{
  if(e.target.id=="fAvatar"){const f=e.target.files&&e.target.files[0];if(!f)return;try{window.__myPhoto=await shrink(f,400);saveMe();const p=$("#ph2 .av");if(p)p.outerHTML=av(ME.seed,96,1);render(true);toast("Fotoja e profilit u ndryshua")}catch(err){toast("Kjo foto nuk u hap")}return}
@@ -2470,7 +2475,7 @@ function musBtn(cur){const t=cur&&trk(cur);return `<button class="mpickbtn" data
 function musChips(cur){const {loc,all}=myTracks(),L=[...S.myMusic,...loc,...all];
  return `<button data-npm="-" class="${cur==null?"on":""}">Pa muzikë</button><button data-file="music" class="up">📱 Nga telefoni</button>${L.map(t=>`<button data-npm="${t.id}" class="${cur==t.id?"on":""}">${t.url?"📱 ":"♪ "}${esc(t.n)}</button>`).join('')}`}
 function upChip(post){$("#upc")?.remove();const chk=aiJudge("post",{text:post.txt||"",media:post.video?"video":"photo"});
- const th=post.video?`<video src="${post.video}" muted playsinline preload="metadata"></video>`:`<img src="${post.photo}" alt="">`;
+ const th=post.video?`<video src="${post.video}" muted playsinline preload="metadata"></video>`:`<img decoding="async" loading="lazy" src="${post.photo}" alt="">`;
  document.body.insertAdjacentHTML("beforeend",`<div class="upc" id="upc" role="status" aria-live="polite">${th}<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="bg"/><circle cx="24" cy="24" r="21" class="fg" id="upring"/></svg><b id="uppct" class="notr">0%</b></div>`);
  const C=2*Math.PI*21,ring=$("#upring"),pct=$("#uppct"),el=$("#upc");ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
  let v=0;const tick=()=>{if(!document.body.contains(el))return;
@@ -2484,7 +2489,7 @@ function upChip(post){$("#upc")?.remove();const chk=aiJudge("post",{text:post.tx
  setTimeout(tick,350)}
 function newPost(m){
  $("#ovl").innerHTML=`<div class="ov"><div class="top"><button class="ib" data-close aria-label="Anulo">${ic("back")}</button><h2>Postim i ri</h2><span class="sp"></span><button class="savebtn" data-publish>Publiko</button></div>
- <div class="np"><div class="npv">${m.video?`<video src="${m.video}" controls playsinline autoplay muted loop style="filter:${m.filter||"none"}"></video>`:`<img src="${m.photo}" alt="">`}</div>
+ <div class="np"><div class="npv">${m.video?`<video src="${m.video}" controls playsinline autoplay muted loop style="filter:${m.filter||"none"}"></video>`:`<img decoding="async" loading="lazy" src="${m.photo}" alt="">`}</div>
  ${m.video?`<p class="demo" style="text-align:left">Video · ${Math.floor((m.dur||0)/60)}:${String(Math.round((m.dur||0)%60)).padStart(2,"0")} (deri në 5 min)</p>`:""}
  <textarea id="npcap" rows="3" maxlength="300" placeholder="Shkruaj një përshkrim… #hashtag"></textarea>${S.set.aiCap?`<button class="aib" data-aicap>${ic("spark")}Shkruaj me AI</button>`:""}
  <h4 class="th4" style="display:flex;gap:8px;align-items:center">${i3d("mus",26)}<span>Muzika</span></h4><div id="mchips">${musBtn(m.music)}</div>
@@ -2498,7 +2503,7 @@ function storyAct(){const v=storyViewers(),l=v.filter(x=>x.like).length;return `
 function storyLeft(){const st=S.myStory;if(!st)return"";const h=Math.max(0,24-(Date.now()-st.at)/36e5);return h>=1?`zhduket pas ${Math.floor(h)} orësh`:`zhduket pas ${Math.max(1,Math.round(h*60))} min`}
 function storySheet(tab){clearTimeout(openStory.t);const sv=$(".story video");if(sv)sv.pause();const bi=$(".story .sbar i");if(bi)bi.style.animationPlayState="paused";
  const st=S.myStory;if(!st)return;const v=storyViewers(),l=v.filter(x=>x.like).length;tab=tab||"v";$("#svs")?.remove();
- const th=st.vid?`<video src="${st.vid}" muted playsinline preload="metadata"></video>`:`<img src="${st.img}" alt="">`;
+ const th=st.vid?`<video src="${st.vid}" muted playsinline preload="metadata"></video>`:`<img decoding="async" loading="lazy" src="${st.img}" alt="">`;
  const uname=n=>n.toLowerCase().replace(/\s+/g,".").normalize("NFD").replace(/[̀-ͯ]/g,"")+"_"+(hsh(n)%90+10);
  const city=n=>["Tiranë","Prishtinë","Zürich 🇨🇭","Paris 🇫🇷","Milano 🇮🇹","Durrës","Shkodër","Vlorë"][hsh(n)%8];
  const body=tab=="s"?`<div class="svst2"><div><b>${v.length}</b><span>Shikime</span></div><div><b>${l}</b><span>Pëlqime</span></div><div><b>${Math.round(v.length*.3)}</b><span>Ndarje</span></div><div><b>${Math.max(0,v.length-l-1)}</b><span>Profili u hap</span></div></div><p class="svleft">⏳ ${storyLeft()}</p>`
@@ -2631,7 +2636,7 @@ function bigFx(kind,who,name){const room=$(".lroom");if(!room)return;
   const spark=Array.from({length:30},()=>{const a=Math.random()*Math.PI*2,r=110+Math.random()*140;return `<i style="--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;--d:${(.9+Math.random()*.8).toFixed(2)}s;--w:${(burstAt+Math.random()*.5).toFixed(2)}s"></i>`}).join("")
    +Array.from({length:14},()=>{const a=Math.random()*Math.PI*2,r=90+Math.random()*120;return `<i style="--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;--d:1.4s;--w:${(burstAt+.8+Math.random()*2).toFixed(2)}s"></i>`}).join("");
   const snow=k=="wolf"?Array.from({length:34},()=>`<b class="sn" style="left:${(Math.random()*100).toFixed(0)}%;--x:${(Math.random()*80-40).toFixed(0)}px;--d:${(3+Math.random()*2).toFixed(1)}s;--w:${(Math.random()*2.5).toFixed(2)}s"></b>`).join(""):"";
-  d.innerHTML=`<div class="ry"></div><div class="gl"></div>${snow}<div class="sw" style="--sw:${burstAt}s"></div>${spark}<div class="ob"><div class="mv2"><img src="${g[3]}" alt=""></div></div>`;
+  d.innerHTML=`<div class="ry"></div><div class="gl"></div>${snow}<div class="sw" style="--sw:${burstAt}s"></div>${spark}<div class="ob"><div class="mv2"><img decoding="async" loading="lazy" src="${g[3]}" alt=""></div></div>`;
   room.appendChild(d);const snd=giftSound(k,0);
   if(k=="phoenix"){const ob=d.querySelector(".ob"),t0=Date.now(),iv=setInterval(()=>{if(Date.now()-t0>4600||!d.isConnected){clearInterval(iv);return}const r=ob.getBoundingClientRect(),R=room.getBoundingClientRect();for(let n=0;n<2;n++){const f=document.createElement("b");f.className="fi";f.style.left=(r.left-R.left+r.width*(.35+Math.random()*.3))+"px";f.style.top=(r.top-R.top+r.height*(.75+Math.random()*.15))+"px";d.appendChild(f);setTimeout(()=>f.remove(),900)}},70)}
   setTimeout(()=>{try{if(snd)snd.stop(AC.currentTime+.6)}catch(e){}},5000);setTimeout(()=>d.remove(),5600);return}
@@ -2695,7 +2700,7 @@ function liveScreen(host,seed,long,title,viewers,me){
  <div class="thz" id="thz"></div><div class="gwin" id="gwin"></div><button class="pkgo" data-lpk aria-label="Fillo lojën PK"><b>PK</b><small>Fillo</small></button><div class="lcm" id="lcm"></div><div class="hearts" id="hearts"></div><div id="gfx"></div>
  <form class="lbar" id="lform"><label class="lin"><input id="lin" placeholder="${me?"Shkruaj diçka për shikuesit…":"Shkruaj një mesazh…"}" autocomplete="off"><button type="button" class="lemo" data-lemo aria-label="Emoji">${ic("smiley")}</button></label><button type="submit" class="lsend" aria-label="Dërgo">${ic("sendF")}</button>
  ${me?`<button type="button" class="lb guest" data-lguest aria-label="Fto në LIVE"><svg class="g3d" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><defs><linearGradient id="g3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfd8e3"/><stop offset="1" stop-color="#8796a8"/></linearGradient><linearGradient id="g3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#7b8899"/></linearGradient><radialGradient id="g3s"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="32" cy="58" rx="22" ry="3.5" fill="url(#g3s)"/><circle cx="44" cy="22" r="8.5" fill="url(#g3b)"/><path d="M30 54c0-10 6-17 14-17s14 7 14 17z" fill="url(#g3b)"/><circle cx="25" cy="21" r="10.5" fill="#5b6778"/><circle cx="25" cy="19.5" r="10.5" fill="url(#g3a)"/><path d="M6 56c0-12 8.5-20 19-20s19 8 19 20z" fill="#5b6778"/><path d="M6 54.5c0-12 8.5-20 19-20s19 8 19 20z" fill="url(#g3a)"/><ellipse cx="21" cy="14.5" rx="4" ry="2.2" fill="#fff" opacity=".9"/><path d="M12 46c2-5 6-8 10-9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></svg></button><button type="button" class="lb" data-lmod aria-label="Moderimi">${ic("shield")}</button>`
-  :`<button type="button" class="lb guest" data-lguest aria-label="Bashkohu si mysafir"><svg class="g3d" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><defs><linearGradient id="g3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfd8e3"/><stop offset="1" stop-color="#8796a8"/></linearGradient><linearGradient id="g3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#7b8899"/></linearGradient><radialGradient id="g3s"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="32" cy="58" rx="22" ry="3.5" fill="url(#g3s)"/><circle cx="44" cy="22" r="8.5" fill="url(#g3b)"/><path d="M30 54c0-10 6-17 14-17s14 7 14 17z" fill="url(#g3b)"/><circle cx="25" cy="21" r="10.5" fill="#5b6778"/><circle cx="25" cy="19.5" r="10.5" fill="url(#g3a)"/><path d="M6 56c0-12 8.5-20 19-20s19 8 19 20z" fill="#5b6778"/><path d="M6 54.5c0-12 8.5-20 19-20s19 8 19 20z" fill="url(#g3a)"/><ellipse cx="21" cy="14.5" rx="4" ry="2.2" fill="#fff" opacity=".9"/><path d="M12 46c2-5 6-8 10-9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></svg></button><button type="button" class="lb" data-lrose="${rose}" aria-label="Dërgo trëndafil"><img src="${GIFTS[rose][3]}" alt=""></button><button type="button" class="lb gift" data-lgifts aria-label="Dhurata">${ic("giftF")}</button>`}
+  :`<button type="button" class="lb guest" data-lguest aria-label="Bashkohu si mysafir"><svg class="g3d" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><defs><linearGradient id="g3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfd8e3"/><stop offset="1" stop-color="#8796a8"/></linearGradient><linearGradient id="g3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#7b8899"/></linearGradient><radialGradient id="g3s"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="32" cy="58" rx="22" ry="3.5" fill="url(#g3s)"/><circle cx="44" cy="22" r="8.5" fill="url(#g3b)"/><path d="M30 54c0-10 6-17 14-17s14 7 14 17z" fill="url(#g3b)"/><circle cx="25" cy="21" r="10.5" fill="#5b6778"/><circle cx="25" cy="19.5" r="10.5" fill="url(#g3a)"/><path d="M6 56c0-12 8.5-20 19-20s19 8 19 20z" fill="#5b6778"/><path d="M6 54.5c0-12 8.5-20 19-20s19 8 19 20z" fill="url(#g3a)"/><ellipse cx="21" cy="14.5" rx="4" ry="2.2" fill="#fff" opacity=".9"/><path d="M12 46c2-5 6-8 10-9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></svg></button><button type="button" class="lb" data-lrose="${rose}" aria-label="Dërgo trëndafil"><img decoding="async" loading="lazy" src="${GIFTS[rose][3]}" alt=""></button><button type="button" class="lb gift" data-lgifts aria-label="Dhurata">${ic("giftF")}</button>`}
  <button type="button" class="lb" data-lshare aria-label="Shpërndaj">${ic("shareF")}<small id="lsh">${L0.shares}</small></button></form></div>`;
 }
 let L0={likes:0,shares:0};
@@ -2771,7 +2776,7 @@ function pkEnd(){const k=L.pk;clearInterval(k.t);k.sec=0;$("#pkt").textContent="
  const tA=k.team&&k.team.length==3?`${esc(L.me?ME.name:L.host)} & ${esc(k.team[0])}`:esc(L.me?ME.name:L.host),tB=k.team&&k.team.length==3?`${esc(k.team[1])} & ${esc(k.team[2])}`:esc(k.opp[0]);lc(res[0]=="w"?`🏆 ${tA} fitoi PK-në ${k.a}–${k.b}! Faleminderit për dhuratat`:res[0]=="l"?`${tB} fitoi PK-në ${k.b}–${k.a}. Herën tjetër!`:`Barazim ${k.a}–${k.b}!`,"sys");
  k.e=setTimeout(()=>{if(!L||L.pk!==k)return;$("#pk")?.remove();$(".lroom")?.classList.remove("pkon");L.pk=null;},6000)}
 S.freq=S.freq||[];
-function giftItem(x,i,on){return `<div class="gi${on?" on":""}${x[4]?" mv":""}" data-gpick="${i}">${x[4]?'<span class="nw">I RI</span>':""}<img src="${x[3]}" alt="" decoding="async"><span class="gn">${x[1]}</span><span class="gc">${coinI(12)}${x[2]}</span><button class="gs" data-gsend>Dërgo</button></div>`}
+function giftItem(x,i,on){return `<div class="gi${on?" on":""}${x[4]?" mv":""}" data-gpick="${i}">${x[4]?'<span class="nw">I RI</span>':""}<img decoding="async" loading="lazy" src="${x[3]}" alt="" decoding="async"><span class="gn">${x[1]}</span><span class="gc">${coinI(12)}${x[2]}</span><button class="gs" data-gsend>Dërgo</button></div>`}
 const kfmtC=n=>n>=1e4?(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(n);
 function gpSwipe(p){if(!p)return;let y0=null,dy=0;const sc=p.querySelector(".gsc");
  const st=e=>{const t=e.touches?e.touches[0]:e;if(sc&&sc.contains(e.target)&&sc.scrollTop>0)return;y0=t.clientY;dy=0;p.style.transition="none"};
@@ -2834,7 +2839,7 @@ function giftPanel(){
  const g=$(".lroom");if(!g)return;let p=$(".gp");if(p){p.remove();return}
  const def=L.pick!=null&&GIFTS[L.pick]?L.pick:GIFTS.findIndex(x=>!x[4]);L.pick=def;
  const fr=S.freq.filter(i=>GIFTS[i]).slice(0,4);
- const top=L.pk?`<div class="gpt"><img src="${GIFTS[0][3]}" alt=""><span>Dërgo dhuratë për ekipin tënd</span><b>›</b></div>`:"";
+ const top=L.pk?`<div class="gpt"><img decoding="async" loading="lazy" src="${GIFTS[0][3]}" alt=""><span>Dërgo dhuratë për ekipin tënd</span><b>›</b></div>`:"";
  g.insertAdjacentHTML("beforeend",`<div class="gp gp2" id="gp"><div class="gph"></div>${top}<div class="gsc">
  ${fr.length?`<div class="gsh">Të përdorura shpesh</div><div class="gg">${fr.map(i=>giftItem(GIFTS[i],i,i==def)).join("")}</div>`:""}
  <div class="gsh">Dhurata</div><div class="gg">${GIFTS.map((x,i)=>giftItem(x,i,i==def&&!fr.includes(i))).join("")}</div></div>
@@ -2845,7 +2850,7 @@ function giftBanner(name,seed,long,g){pkScore(name,g[2]);if(g[4])bigQueue(g[4],n
  let el=[...box.children].find(x=>x.dataset.k==key&&!x.classList.contains("out"));
  let combo=!!el;if(el){el.n++;const x=el.querySelector(".gx");x.textContent="x"+el.n;x.classList.remove("bump");void x.offsetWidth;x.classList.add("bump")}
  else{el=document.createElement("div");el.className="gb";el.dataset.k=key;el.n=1;
-  el.innerHTML=`${av(seed,38,long)}<div class="gt"><b>${esc(name)}</b><span>dërgoi ${g[1]}</span></div><img src="${g[3]}" alt=""><i class="gx">x1</i>`;
+  el.innerHTML=`${av(seed,38,long)}<div class="gt"><b>${esc(name)}</b><span>dërgoi ${g[1]}</span></div><img decoding="async" loading="lazy" src="${g[3]}" alt=""><i class="gx">x1</i>`;
   box.appendChild(el);while(box.children.length>2)box.firstChild.remove()}
  clearTimeout(el.t);el.t=setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),300)},3000);return combo}
 function sendGift(){
@@ -3050,7 +3055,7 @@ function mkArt(k,col){
  mug:`<g><rect x="40" y="110" width="50" height="62" rx="8" fill="${c}"/><path d="M90 124Q106 124 106 140Q106 156 90 156" fill="none" stroke="${c}" stroke-width="7"/><rect x="40" y="110" width="50" height="8" fill="#fff3"/></g><g><rect x="104" y="92" width="54" height="68" rx="8" fill="#f6efe2"/><path d="M158 106Q174 106 174 124Q174 142 158 142" fill="none" stroke="#f6efe2" stroke-width="7"/><path d="M104 130H158" stroke="${c}" stroke-width="6"/></g><g fill="none" stroke="#bbb" stroke-width="2" stroke-linecap="round"><path d="M56 100q4-8 0-14M72 100q4-8 0-14M124 82q4-8 0-14M138 82q4-8 0-14"/></g>`,
  cards:`<g transform="rotate(-18 100 200)"><rect x="66" y="60" width="68" height="96" rx="7" fill="#fff" stroke="#ccc"/><rect x="72" y="66" width="56" height="84" rx="4" fill="#e63946"/></g><g transform="rotate(0 100 200)"><rect x="66" y="56" width="68" height="96" rx="7" fill="#fff" stroke="#ccc"/><rect x="72" y="62" width="56" height="84" rx="4" fill="${c}"/><path d="M100 80l8 18 18 2-14 12 4 18-16-10-16 10 4-18-14-12 18-2z" fill="#ffd166"/></g><g transform="rotate(18 100 200)"><rect x="66" y="60" width="68" height="96" rx="7" fill="#fff" stroke="#ccc"/><rect x="72" y="66" width="56" height="84" rx="4" fill="#06d6a0"/></g>`};
  return `<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice">${bg}${A[k]||A.bag}</svg>`}
-function mkPic(x,i=0){return x.ph&&x.ph.length?`<img src="${x.ph[Math.min(i,x.ph.length-1)]}" alt="">`:mkArt(x.k||"bag",x.col)}
+function mkPic(x,i=0){return x.ph&&x.ph.length?`<img decoding="async" loading="lazy" src="${x.ph[Math.min(i,x.ph.length-1)]}" alt="">`:mkArt(x.k||"bag",x.col)}
 function mkSub(x){return [x.sz?`<span class="notr">${esc(x.sz)}</span>`:"",`<span>${MKCOND[x.cd||0]}</span>`].filter(Boolean).join(" · ")}
 function mkCard(x){const f=S.fav.has(x.id),n=(x.lk||0)+(f?1:0);
  return `<div class="mkc" data-s="${esc((x.t+" "+(I18N_EN[x.t]||"")+" "+(x.br||"")+" "+x.c+" "+(I18N_EN[x.c]||"")).toLowerCase())}"><div class="mkpw"><button class="mkp" data-mkit="${x.id}">${mkPic(x)}</button><span class="mkpp notr">${mkE(x.p)}</span>${x.sold?`<span class="mksold">Shitur</span>`:""}<button class="mkh ${f?"on":""}" data-mkfav="${x.id}" aria-label="Pëlqe"><svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z" stroke-linejoin="round"/></svg><b>${n||""}</b></button></div>
@@ -3096,7 +3101,7 @@ function mkOrder(i){const z=(S.mkord||[])[i];if(!z)return;S.mkcurOrd=i;const x=m
  <div class="mkrow" style="padding:10px 14px"><span class="mkmini">${mkPic(x)}</span><div class="grow"><b>${esc(z.t)}</b><small class="notr">${mkE(z.tot)}</small><small><span>Shitësi</span>: <span class="notr">${sel[0]}</span></small></div></div>
  <div class="mktl">${MKST.map((s2,k)=>`<div class="${k<=h?"on":""}"><i></i><b>${s2}</b><small class="notr">${k<=h?when(z.at+k*60000):""}</small></div>`).join('')}
   <div class="${z.st?"on":""}"><i></i><b>${z.st?(z.st=="prob"?"Problem i raportuar":z.st=="refund"?"Rimbursuar":"Përfunduar"):"Konfirmimi yt"}</b><small class="notr">${z.st&&z.fAt?when(z.fAt):""}</small></div></div>
- ${z.ev&&z.ev.length?`<p class="mkfh">📷 Provat e tua</p><div class="mkphs" style="padding:0 14px 6px">${z.ev.map(x=>`<div>${x.t=="vid"?`<img src="${x.f[0]}" alt=""><span class="evv">▶</span>`:`<img src="${x.src}" alt="">`}</div>`).join('')}</div>`:""}
+ ${z.ev&&z.ev.length?`<p class="mkfh">📷 Provat e tua</p><div class="mkphs" style="padding:0 14px 6px">${z.ev.map(x=>`<div>${x.t=="vid"?`<img decoding="async" loading="lazy" src="${x.f[0]}" alt=""><span class="evv">▶</span>`:`<img decoding="async" loading="lazy" src="${x.src}" alt="">`}</div>`).join('')}</div>`:""}
  ${fin?`<div class="mkbox ${z.st=="prob"?"pr":"ok"}"><b>${fin}</b>${z.aiw?`<p class="aiw">🤖 <span>${esc(z.aiw)}</span></p>`:z.ai=="pending"?`<p class="aiw">🤖 <span>Asistenti AI po e shqyrton…</span></p>`:""}<p>${z.st=="refund"?"Të gjitha paratë (artikulli, mbrojtja dhe dërgesa) të kthehen brenda 3–5 ditëve.":z.st=="prob"?"Ekipi i Rodoc-ut po e shqyrton brenda 24–48 orëve. Pagesa e shitësit mbetet e bllokuar deri në vendim. Nëse ke të drejtë, të kthehen të gjitha paratë.":z.st=="auto"?"Afati kaloi pa asnjë problem të raportuar, ndaj porosia u konfirmua vetë dhe shitësi u pagua.":"Faleminderit! Shitësi mori pagesën. Mund ta vlerësosh më poshtë."}</p>${z.st=="ok"&&!z.rated?`<div class="mkrate">${[1,2,3,4,5].map(n=>`<button data-mkrate="${i}:${n}">★</button>`).join('')}</div>`:z.rated?`<p class="notr" style="color:#f5b301">${"★".repeat(z.rated)}</p>`:""}</div>`
  :z.dAt?`<div class="mkbox"><b>📦 Porosia u dorëzua</b><p><span>Kontrolloje artikullin dhe konfirmo ose raporto një problem deri më</span> <b class="notr">${when(dl)}</b> (<span class="notr">${hrs} ${mkU()}</span>).</p><p><span>Nëse s'bën asgjë, porosia konfirmohet automatikisht dhe shitësi paguhet.</span></p><div class="mkdl"><span>Koha që të mbetet</span><b class="notr">${mkLeft(dl-Date.now())}</b></div></div>
   <button class="mkbtn" data-mkok="${i}">✓ Gjithçka në rregull</button><button class="mkbtn o red" data-mkprob="${i}">⚠️ Kam një problem</button>`
@@ -3111,7 +3116,7 @@ function mkProb(i,more){const z=S.mkord[i];S.mkev=more&&z&&z.ev?z.ev.slice():[];
  <div class="mkphs" id="mkevs" style="padding:0 14px"></div><label class="mkadd" style="margin:6px 14px"><input type="file" id="mkevf" accept="image/*,video/*" multiple hidden><span>＋ Shto foto ose video</span><small>Deri në 6 · video deri 60 sekonda</small></label>
  ${more?"":`<label class="mkofi"><textarea id="mkprd" rows="3" placeholder="Përshkruaje shkurt problemin…" style="width:100%;border-radius:10px;background:#0c1116;border:1px solid var(--line);color:var(--ink);padding:10px;font:inherit;font-size:15px;resize:none"></textarea></label>`}
  <button class="mkbtn red2" data-mkprsend="${i}" ${more?'data-more="1"':""}>${more?"Dërgo provat":"Dërgo raportin"}</button>`);mkEvDraw()}
-function mkEvDraw(){const w=$("#mkevs");if(!w)return;w.innerHTML=S.mkev.map((e,k)=>`<div>${e.t=="vid"?`<video src="${e.url||""}" poster="${e.f[0]}" muted playsinline></video><span class="evv">▶</span>`:`<img src="${e.src}" alt="">`}<button type="button" data-mkevrm="${k}">×</button></div>`).join('')}
+function mkEvDraw(){const w=$("#mkevs");if(!w)return;w.innerHTML=S.mkev.map((e,k)=>`<div>${e.t=="vid"?`<video src="${e.url||""}" poster="${e.f[0]}" muted playsinline></video><span class="evv">▶</span>`:`<img decoding="async" loading="lazy" src="${e.src}" alt="">`}<button type="button" data-mkevrm="${k}">×</button></div>`).join('')}
 function evShrink(src,max=768){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};im.onerror=rej;im.src=src})}
 function evFrames(url){return new Promise(res=>{const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=url;const out=[];let ts=[];
  v.onloadedmetadata=()=>{const d=v.duration||1;if(d>61){res({err:"long"});return}ts=[.15,.5,.85].map(x=>x*d);v.currentTime=ts[0]};
@@ -3138,7 +3143,7 @@ function itemView(id){
  const x=mkFind(id);if(!x)return;S.mkcur=x.id;const sel=PEOPLE[x.sel!=null?x.sel:0],f=S.fav.has(x.id),fee=mkFee(x.p),ph=x.ph||[];
  $("#ovl").innerHTML=`<div class="ov mkd"><div class="mkdtop"><button class="ib" data-mkx aria-label="Mbrapa">${ic("back")}</button><span class="sp"></span><button class="ib" data-mkshare="${x.id}" aria-label="Shpërndaj">${ic("share")}</button></div>
  <div class="mkdsc"><div class="mkdp" id="mkdp">${mkPic(x)}<button class="mkh ${f?"on":""}" data-mkfav="${x.id}"><svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z" stroke-linejoin="round"/></svg><b>${(x.lk||0)+(f?1:0)||""}</b></button>${ph.length>1?`<div class="mkdots">${ph.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join('')}</div>`:""}</div>
- ${ph.length>1?`<div class="mkths">${ph.map((p,i)=>`<button data-mkph="${i}" data-mkid="${x.id}"><img src="${p}" alt=""></button>`).join('')}</div>`:""}
+ ${ph.length>1?`<div class="mkths">${ph.map((p,i)=>`<button data-mkph="${i}" data-mkid="${x.id}"><img decoding="async" loading="lazy" src="${p}" alt=""></button>`).join('')}</div>`:""}
  <div class="mkdi"><h2>${esc(x.t)}</h2><p class="mks">${mkSub(x)}${x.br?` · <span class="notr">${esc(x.br)}</span>`:""}</p>
  <p class="mkpr notr">${mkE(x.p)}</p><p class="mkin big"><b class="notr">${mkE(x.p+fee)}</b> <span>Përfshin Mbrojtjen e blerësit</span> <i data-mkinfo="1">ⓘ</i></p>
  ${x.mine?`<div class="mkcalc" style="margin:4px 14px 8px"><div><span>Çmimi</span><b class="notr">${mkE(x.p)}</b></div><div><span>Komisioni i Rodoc-ut</span><b class="notr">− ${mkE(mkCom(x.p))} (${mkPct(S.mkcfg.com)})</b></div><div class="tot"><span>Do të marrësh</span><b class="notr">${mkE(r2(x.p-mkCom(x.p)))}</b></div></div><button class="mkbtn" data-mksold="${x.id}">${x.sold?"Shëno si në shitje":"Shëno si të shitur"}</button><button class="mkbtn o" data-mkprice="${x.id}">Ndrysho çmimin</button><button class="mkbtn o red" data-mkdel="${x.id}">Fshi artikullin</button>`:x.sold?`<p class="mksoldp">Ky artikull është shitur</p>`:`<button class="mkbtn" data-mkbuy="${x.id}">Bli</button><button class="mkbtn o" data-mkoffer="${x.id}">Bëj një ofertë</button><button class="mkbtn o" data-mkask="${x.id}">Pyet shitësin</button>`}
@@ -3167,7 +3172,7 @@ function sellView(){
 function mkFilter(){const q=(S.mkq||"").toLowerCase().trim(),g=$("#mkg");if(!g)return;let n=0;g.querySelectorAll(".mkc").forEach(c=>{const ok=!q||c.dataset.s.includes(q);c.style.display=ok?"":"none";if(ok)n++});const e=$("#mknone");if(e)e.style.display=n?"none":"block"}
 document.addEventListener("input",e=>{if(e.target.id=="sp"&&$("#mkc1")){const v=+e.target.value||0,c=mkCom(v);$("#mkc1").textContent=mkE(v);$("#mkc2").textContent="− "+mkE(c)+" ("+mkPct(S.mkcfg.com)+")";$("#mkc3").textContent=mkE(r2(v-c));return}if(e.target.id=="shopq"){S.mkq=e.target.value;if(S.mkt!="home"){S.mkt="home";S.mkcat="";render();const i=$("#shopq");i&&(i.focus(),i.setSelectionRange(i.value.length,i.value.length))}mkFilter()}});
 document.addEventListener("change",e=>{
- if(e.target.id=="mkfile"){const fs=[...e.target.files].slice(0,5-S.mkph.length);fs.forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.mkph.push(c.toDataURL("image/jpeg",.78));$("#mkphs").innerHTML=S.mkph.map((p,i)=>`<div><img src="${p}" alt=""><button type="button" data-mkrm="${i}">×</button></div>`).join('')};im.src=r.result};r.readAsDataURL(f)});e.target.value=""}
+ if(e.target.id=="mkfile"){const fs=[...e.target.files].slice(0,5-S.mkph.length);fs.forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.mkph.push(c.toDataURL("image/jpeg",.78));$("#mkphs").innerHTML=S.mkph.map((p,i)=>`<div><img decoding="async" loading="lazy" src="${p}" alt=""><button type="button" data-mkrm="${i}">×</button></div>`).join('')};im.src=r.result};r.readAsDataURL(f)});e.target.value=""}
  if(e.target.id=="mkcamf"){toast("Kërkimi me foto: po kërkojmë artikuj të ngjashëm (demo)");e.target.value=""}
 });
 document.addEventListener("submit",async e=>{if(e.target.id!="sell")return;e.preventDefault();e.stopImmediatePropagation();
@@ -3186,7 +3191,7 @@ document.addEventListener("click",e=>{
  if(d.mkit!=null){itemView(d.mkit);return}
  if(d.mkx!=null){closeOv();return}
  if(d.mkph!=null){const x=mkFind(d.mkid);$("#mkdp").querySelector("img").src=x.ph[+d.mkph];$("#mkdp").querySelectorAll(".mkdots i").forEach((z,i)=>z.classList.toggle("on",i==+d.mkph));return}
- if(d.mkrm!=null){S.mkph.splice(+d.mkrm,1);$("#mkphs").innerHTML=S.mkph.map((p,i)=>`<div><img src="${p}" alt=""><button type="button" data-mkrm="${i}">×</button></div>`).join('');return}
+ if(d.mkrm!=null){S.mkph.splice(+d.mkrm,1);$("#mkphs").innerHTML=S.mkph.map((p,i)=>`<div><img decoding="async" loading="lazy" src="${p}" alt=""><button type="button" data-mkrm="${i}">×</button></div>`).join('');return}
  if(d.mkbuy!=null){const x=mkFind(d.mkbuy),f=mkFee(x.p);mkSheet(`<h3>Përmbledhja e porosisë</h3><div class="mkrow">${'<span class="mkmini">'+mkPic(x)+'</span>'}<div class="grow"><b>${esc(x.t)}</b><small>${mkSub(x)}</small></div></div><div class="mktab"><div><span>Artikulli</span><b class="notr">${mkE(x.p)}</b></div><div><span>Mbrojtja e blerësit</span><b class="notr">${mkE(f)}</b></div><div><span>Dërgesa</span><b class="notr">${mkE(2.99)}</b></div><div class="tot"><span>Totali</span><b class="notr">${mkE(x.p+f+2.99)}</b></div></div><button class="mkbtn" data-mkpay="1">Paguaj</button><p class="demo">Demo · asnjë pagesë nuk kryhet. Pagesat lidhen me Google Play / Stripe në versionin e plotë.</p>`);return}
  if(d.mkpay!=null){const x=mkFind(S.mkcur);$("#mksheet")?.remove();if(x){S.mkord=S.mkord||[];S.mkord.unshift({id:x.id,t:x.t,p:x.p,tot:x.p+mkFee(x.p)+2.99,at:Date.now(),sel:x.sel||0});const fe=mkFee(x.p),co=mkCom(x.p);S.mkrev.fee=r2(S.mkrev.fee+fe);S.mkrev.com=r2(S.mkrev.com+co);S.mkrev.t=r2(S.mkrev.t+fe+co);S.mkrev.n++;saveMkCfg();try{localStorage.setItem("nova-mkord",JSON.stringify(S.mkord.slice(0,30)))}catch(e){}}if(x)mailQ("mk","Konfirmim blerjeje: "+x.t,"Faleminderit për blerjen! Totali: "+mkE(x.p+mkFee(x.p)+2.99)+". Paratë i mban Rodoc derisa ta konfirmosh porosinë. Do të të njoftojmë kur të niset.","Shiko porosinë");
  closeOv();S.tab="shop";S.mkt="me";S.mkme="ord";render();toast("Porosia u krijua (demo · pa pagesë të vërtetë)");return}
@@ -3244,7 +3249,7 @@ function pushN(k,who,title,body,act,thumb){
  try{if(document.hidden&&"Notification" in window&&Notification.permission=="granted"){const n=new Notification(title,{body,icon:"img/nova-icon.png",badge:"img/nova-icon.png",tag:k+who});n.onclick=()=>{window.focus();pushGo(act);n.close()}}}catch(e){}
  if(document.querySelector(".lroom.typing"))return;
  $("#pushn")?.remove();const p=P(who)||LIVES.find(x=>x[0]==who)||[who,3,0];
- document.body.insertAdjacentHTML("beforeend",`<div class="pushn" id="pushn" data-pushgo='${JSON.stringify(act).replace(/'/g,"&#39;")}'><div class="pnb"><span class="pnic"><img src="img/nova-icon.png" alt=""></span><div class="pnt"><div class="pntl"><b>${esc(title)}</b><i>tani</i></div><span>${esc(body)}</span></div><div class="pna">${thumb||av(p[1],50,p[2])}${k=="live"?'<em>LIVE</em>':""}</div><span class="pnchev">⌄</span></div></div>`);
+ document.body.insertAdjacentHTML("beforeend",`<div class="pushn" id="pushn" data-pushgo='${JSON.stringify(act).replace(/'/g,"&#39;")}'><div class="pnb"><span class="pnic"><img decoding="async" loading="lazy" src="img/nova-icon.png" alt=""></span><div class="pnt"><div class="pntl"><b>${esc(title)}</b><i>tani</i></div><span>${esc(body)}</span></div><div class="pna">${thumb||av(p[1],50,p[2])}${k=="live"?'<em>LIVE</em>':""}</div><span class="pnchev">⌄</span></div></div>`);
  const el=$("#pushn");let y0=null;el.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});el.addEventListener("touchmove",e=>{if(y0!=null&&e.touches[0].clientY-y0<-25){el.classList.add("out");setTimeout(()=>el.remove(),250);y0=null}},{passive:true});
  clearTimeout(pushN.t);pushN.t=setTimeout(()=>{const e=$("#pushn");if(e){e.classList.add("out");setTimeout(()=>e.remove(),250)}},5200)}
 function pushGo(a){if(!a)return;$("#pushn")?.remove();try{if(a.live!=null){stopLive();watchLive(a.live)}else if(a.post!=null){stopLive();pfull(a.post)}else if(a.story!=null){stopLive();closeOv();openStory(a.story)}else if(a.chat){stopLive();closeOv();openChat(a.chat)}else{stopLive();openNotif()}}catch(e){}}
@@ -3278,7 +3283,7 @@ const SND={ok(){try{if(document.hidden)return false;if(!audio())return false;AC.
 document.addEventListener("visibilitychange",()=>{try{if(document.hidden){SND.stopRing();AC&&AC.state=="running"&&AC.suspend();document.querySelectorAll("video").forEach(v=>{if(!v.paused){v.pause();v.dataset.bgp=1}})}else{AC&&AC.state=="suspended"&&AC.resume();document.querySelectorAll("video[data-bgp]").forEach(v=>{delete v.dataset.bgp;v.play().catch(()=>{})})}}catch(e){}});
 document.addEventListener("pointerdown",function un(){SND.ok();document.removeEventListener("pointerdown",un)},{passive:true});
 function incomingCall(n){if(document.hidden||$("#inc")||$("#ovl .call")||document.querySelector(".lroom"))return;const pe=P(n)||[n,3,0];
- document.body.insertAdjacentHTML("beforeend",`<div id="inc" class="inc"><div class="incbg">${face(pe[1],pe[2])}</div><div class="inctop"><span class="incl"><img src="img/nova-icon.png" alt=""><span>Rodoc · Video thirrje</span></span>
+ document.body.insertAdjacentHTML("beforeend",`<div id="inc" class="inc"><div class="incbg">${face(pe[1],pe[2])}</div><div class="inctop"><span class="incl"><img decoding="async" loading="lazy" src="img/nova-icon.png" alt=""><span>Rodoc · Video thirrje</span></span>
  <div class="incav">${av(pe[1],110,pe[2])}</div><h2>${esc(n)}</h2><p>po të thërret…</p></div>
  <div class="incb"><div><button class="incno" data-incno aria-label="Refuzo">${ic("end",30)}</button><small>Refuzo</small></div><div><button class="incmsg" data-incmsg="${esc(n)}" aria-label="Mesazh">${ic("msg",26)}</button><small>Mesazh</small></div><div><button class="incok" data-incok="${esc(n)}" aria-label="Prano">${ic("vid",30)}</button><small>Prano</small></div></div></div>`);
  SND.ring();clearTimeout(incomingCall.t);incomingCall.t=setTimeout(()=>{if(!$("#inc"))return;$("#inc").remove();SND.stopRing();pushN("msg",n,"Thirrje e humbur 📞",`${n} të thirri me video`,{chat:n})},28000)}
@@ -3310,7 +3315,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 function covStyle(a){a=a||S.coverAdj||{z:1,x:50,y:50};return `width:100%;height:100%;object-fit:cover;object-position:${a.x}% ${a.y}%;transform:scale(${a.z});transform-origin:${a.x}% ${a.y}%`}
 function coverEditor(src){const A={z:1,x:50,y:50,...(src==S.cover&&S.coverAdj||{})};
  const o=document.createElement("div");o.className="cved";o.innerHTML=`<div class="cvtop"><button data-cvx>Anulo</button><b>Rregullo kopertinën</b><button data-cvok class="ok">Ruaj</button></div>
- <div class="cvfr"><img src="${src}" alt=""><div class="cvgrid"></div></div>
+ <div class="cvfr"><img decoding="async" loading="lazy" src="${src}" alt=""><div class="cvgrid"></div></div>
  <p class="cvtip">Lëvize me gisht · zmadho ose zvogëlo me dy gishta ose me shiritin</p>
  <div class="cvz"><span>−</span><input type="range" min="1" max="3" step="0.01" value="${A.z}"><span>+</span></div>`;
  document.body.appendChild(o);const fr=o.querySelector(".cvfr"),im=fr.querySelector("img"),rg=o.querySelector("input");
@@ -3334,7 +3339,7 @@ function coverEditor(src){const A={z:1,x:50,y:50,...(src==S.cover&&S.coverAdj||{
   const n=Date.now();if(n-t0<2000){App.exitApp();return}t0=n;toast("Shtyp përsëri “mbrapa” për të dalë")})})();
 /* foto e personit gjatë thirrjes */
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-csnap],[data-csview]");if(!b)return;e.stopPropagation();
- if(b.dataset.csview!==undefined){const u=b.dataset.u;const o=document.createElement("div");o.className="csfull";o.innerHTML=`<img src="${u}" alt=""><div class="csact"><a download="Rodoc-thirrje.jpg" href="${u}">Ruaj</a><button data-csx>Mbyll</button></div>`;o.addEventListener("click",ev=>{if(ev.target.closest("[data-csx]")||ev.target==o)o.remove()});document.body.appendChild(o);return}
+ if(b.dataset.csview!==undefined){const u=b.dataset.u;const o=document.createElement("div");o.className="csfull";o.innerHTML=`<img decoding="async" loading="lazy" src="${u}" alt=""><div class="csact"><a download="Rodoc-thirrje.jpg" href="${u}">Ruaj</a><button data-csx>Mbyll</button></div>`;o.addEventListener("click",ev=>{if(ev.target.closest("[data-csx]")||ev.target==o)o.remove()});document.body.appendChild(o);return}
  const big=$(".call .big");if(!big)return;const W=720,H=1280,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
  const draw=src=>{const iw=src.videoWidth||src.naturalWidth||src.width,ih=src.videoHeight||src.naturalHeight||src.height,k=Math.max(W/iw,H/ih);g.drawImage(src,(W-iw*k)/2,(H-ih*k)/2,iw*k,ih*k)};
  try{const v=big.querySelector("video"),im=big.querySelector("img"),sv=big.querySelector("svg");
@@ -3343,7 +3348,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
  }catch(err){toast("Fotoja nuk u bë");return}
  const url=c.toDataURL("image/jpeg",.9);const f=document.createElement("div");f.className="csflash";$(".call").appendChild(f);setTimeout(()=>f.remove(),450);
  try{const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createBufferSource(),buf=A.createBuffer(1,A.sampleRate*.06,A.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2*.5;o.buffer=buf;o.connect(A.destination);o.start()}catch(err){}
- $(".call .csthumb")?.remove();const t=document.createElement("button");t.className="csthumb";t.dataset.csview="";t.dataset.u=url;t.innerHTML=`<img src="${url}" alt="">`;$(".call").appendChild(t);
+ $(".call .csthumb")?.remove();const t=document.createElement("button");t.className="csthumb";t.dataset.csview="";t.dataset.u=url;t.innerHTML=`<img decoding="async" loading="lazy" src="${url}" alt="">`;$(".call").appendChild(t);
  (S.callShots=S.callShots||[]).unshift(url);toast("📸 Foto u bë · prek për ta parë")},true);
 document.addEventListener("change",e=>{const id=e.target.id;if(id=="mtone"||id=="rtone"){S.set[id]=e.target.value;saveSet();id=="mtone"?SND.tone(e.target.value):SND.ringOnce(e.target.value)}});
 
@@ -3676,7 +3681,7 @@ const TXS=[["clean","Klasik"],["box","Kuti e bardhë"],["dark","Kuti e zezë"],[
 const txo=e=>e&&e.text&&e.text.t?`<span class="ptx st-${e.text.st||"clean"} ps-${e.text.pos||"top"}"><span>${esc(e.text.t)}</span></span>`:"";
 const CROPS=[["auto","Origjinal"],["4/5","4:5"],["1/1","1:1"],["9/16","9:16"],["16/9","16:9"]];
 function mediaBox(p){const e=ed(p),tr=e.trim;
- const inner=p.video?`<video src="${p.video}" controls playsinline preload="metadata" ${tr?`data-a="${tr[0]}" data-b="${tr[1]}"`:""}></video>`:p.photo?`<img src="${p.photo}" alt="" loading="lazy" decoding="async">`:scene(p.img,p.id);
+ const inner=p.video?`<video src="${p.video}" controls playsinline preload="metadata" ${tr?`data-a="${tr[0]}" data-b="${tr[1]}"`:""}></video>`:p.photo?`<img decoding="async" loading="lazy" src="${p.photo}" alt="" loading="lazy" decoding="async">`:scene(p.img,p.id);
  const nat=(!e.crop||e.crop=="auto")&&(p.video||p.photo);
  return `<div class="pimg${nat?" nat":""}" style="${nat?"":`aspect-ratio:${e.crop||"4/5"}`}"><div class="tw" style="filter:${e.filter||p.filter||"none"}">${inner}</div>${e.fx?`<span class="fxo fx-${e.fx}"></span>`:""}${txo(e)}${e.music!=null&&trk(e.music)?`<button class="mus" data-music="${trk(e.music).id}" data-vol="${e.vol??.6}">${ic("musicnotes",16)} ${trk(e.music).n}</button>`:""}</div>`}
 function aiPick(){const mp=myPosts();sub("Rregullo me AI",`<p class="demo" style="text-align:left;padding:12px 16px 4px">Zgjidh postimin që do të rregullosh:</p><div class="gq" style="padding:6px 12px 20px">${mp.map(p=>tile(p).replace('data-mypost=','data-aiedit=')).join('')}</div>`)}
@@ -3717,11 +3722,11 @@ function editPost(id){
  epDraw();epPanel();
 }
 function epDraw(){const p=EP.p,e=EP.e,box=$("#epbox");if(!box)return;
- box.style.aspectRatio=e.crop=="auto"?"":e.crop;box.classList.toggle("nat",e.crop=="auto");box.innerHTML=`<div class="tw" style="filter:${fstr(e.v)}">${p.video?`<video id="epv" src="${p.video}" playsinline controls autoplay muted loop></video>`:p.photo?`<img src="${p.photo}" alt="">`:scene(p.img,p.id)}</div>${e.fx?`<span class="fxo fx-${e.fx}"></span>`:""}${txo(e)}`;
+ box.style.aspectRatio=e.crop=="auto"?"":e.crop;box.classList.toggle("nat",e.crop=="auto");box.innerHTML=`<div class="tw" style="filter:${fstr(e.v)}">${p.video?`<video id="epv" src="${p.video}" playsinline controls autoplay muted loop></video>`:p.photo?`<img decoding="async" loading="lazy" src="${p.photo}" alt="">`:scene(p.img,p.id)}</div>${e.fx?`<span class="fxo fx-${e.fx}"></span>`:""}${txo(e)}`;
  const v=$("#epv");if(v){v.dataset.a=e.trim[0];v.dataset.b=e.trim[1]}}
 function epFilt(){const t=$("#epbox .tw");if(t)t.style.filter=fstr(EP.e.v)}
 function busy(msg){const w=$("#aiv");w.classList.add("busy");setTimeout(()=>{w.classList.remove("busy");if(msg)toast(msg)},1000)}
-function thumb(v,fx){const p=EP.p;return `<span class="th3"><span class="tw" style="filter:${v?fstr(v):"none"}">${p.photo?`<img src="${p.photo}" alt="">`:p.img?scene(p.img,p.id):`<video src="${p.video}" muted preload="metadata"></video>`}</span>${fx?`<span class="fxo fx-${fx}"></span>`:""}</span>`}
+function thumb(v,fx){const p=EP.p;return `<span class="th3"><span class="tw" style="filter:${v?fstr(v):"none"}">${p.photo?`<img decoding="async" loading="lazy" src="${p.photo}" alt="">`:p.img?scene(p.img,p.id):`<video src="${p.video}" muted preload="metadata"></video>`}</span>${fx?`<span class="fxo fx-${fx}"></span>`:""}</span>`}
 function epPanel(){const e=EP.e,p=EP.p,P=$("#epp");
  if(EP.tab=="ai")P.innerHTML=`<div class="g3d">${[["auto","auto","Rregullim auto"],["clean","clean","Pastro"],["light","light","Ndriço"],["sharp","sharp","Qartëso"],["obj","obj","Hiq objekte"],["bg","bg","Hiq sfondin"]].map(([k,i,l])=>`<button data-eai="${k}">${i3d(i,46)}<span>${l}</span></button>`).join('')}</div>`;
  if(EP.tab=="txt"){const t=e.text;P.innerHTML=`<label class="txin"><input id="eptx" maxlength="90" placeholder="Shkruaj tekstin këtu…" value="${esc(t.t)}"></label>
@@ -3979,11 +3984,11 @@ if(0)$("#sxs .sxa").insertAdjacentHTML("beforeend",`<button data-sxnative="${url
 const REPR=["Spam","Ngacmim ose bullizëm","Gjuhë urrejtjeje","Dhunë ose kërcënim","Nuditet ose përmbajtje seksuale","Mashtrim ose skemë","Informacion i rremë","Vetëlëndim ose rrezik","Shkelje e të drejtave të autorit","Diçka tjetër"];
 function reportSheet(key){sxSheet(`<h3 class="sxh">Raporto</h3><p class="sxp">Pse po e raporton? Raportimi është anonim, personi nuk e merr vesh.</p><div class="sxl">${REPR.map(r=>sxIt(`data-sxrr="${r}" data-key="${key}"`,"›",r)).join('')}</div>`)}
 function blockList(){const b=[...S.blocked];sxSheet(`<h3 class="sxh">Të bllokuarit</h3>${b.length?`<div class="sxl">${b.map(n=>{const p=P(n);return `<div class="sxi">${p?av(p[1],40,p[2]):""}<span class="grow notr">${esc(n)}</span><button class="sxub" data-sxunb="${esc(n)}">Zhblloko</button></div>`}).join('')}</div>`:`<p class="sxp" style="text-align:center;padding:24px">Lista e të bllokuarve është bosh</p>`}<button class="sxcancel" data-sxclose>Mbyll</button>`)}
-const CVR={Arta:"img/ph/cafe.jpg",Dardan:"img/ph/camera.jpg",Klea:"img/ph/market.jpg",Era:"img/ph/friends.jpg",Albi:"img/ph/hike.jpg",Elira:"img/ph/friends.jpg",Lea:"img/ph/beach.jpg",Bledi:"img/ph/balcony.jpg",Genti:"img/ph/dinner.jpg"};
+const CVR={Arta:"img/ph/cafe.webp",Dardan:"img/ph/camera.webp",Klea:"img/ph/market.webp",Era:"img/ph/friends.webp",Albi:"img/ph/hike.webp",Elira:"img/ph/friends.webp",Lea:"img/ph/beach.webp",Bledi:"img/ph/balcony.webp",Genti:"img/ph/dinner.webp"};
 function userProfile(n){if(n=="Rodoc"){novaProfile();return}const pe=P(n);if(!pe)return;
  const fol=(S.fol||new Set()).has(n),blk=S.blocked.has(n),ps=POSTS.filter(p=>p.who==n),h=[...n].reduce((a,c)=>a+c.charCodeAt(0)*7,0);
  const fmt=x=>x>=1000?(x/1000).toFixed(1).replace(".0","").replace(".",",")+" K":String(x),scs=["sunset","night","city","lake"];
- const grid=ps.map(p=>`<div class="npt" data-pfull="${p.id}">${p.photo?`<img src="${p.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:p.img?scene(p.img,p.id):`<p class="uptx">${esc(p.txt)}</p>`}</div>`).join("")+[0,1,2,3].map(i=>`<div class="npt">${scene(scs[(h+i)%4],900+h%50+i)}</div>`).join("");
+ const grid=ps.map(p=>`<div class="npt" data-pfull="${p.id}">${p.photo?`<img decoding="async" loading="lazy" src="${p.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:p.img?scene(p.img,p.id):`<p class="uptx">${esc(p.txt)}</p>`}</div>`).join("")+[0,1,2,3].map(i=>`<div class="npt">${scene(scs[(h+i)%4],900+h%50+i)}</div>`).join("");
  sub(`${esc(n.toLowerCase())}<button class="ib upmore" data-umenu="${esc(n)}" aria-label="Më shumë">⋯</button>`,`<div class="npf"><div class="npc${CVR[n]?" hasimg":""}" style="${CVR[n]?`background-image:linear-gradient(180deg,#0000 55%,#0006),url(${CVR[n]})`:""}"></div><div class="npa">${stRing(n,av(pe[1],96,pe[2]))}</div>
  <h2 class="npn notr">${esc(n)}</h2><div class="npu">@${esc(n.toLowerCase())} · ${["Tiranë","Prishtinë","Zürich","Paris","Milano","Durrës","Shkodër","Vlorë"][h%8]}</div>
  <div class="nps"><div><b class="notr">${fmt(h%9000+600+(fol?1:0))}</b><small>Ndjekës</small></div><div><b class="notr">${h%300+40}</b><small>Ndjek</small></div><div><b class="notr">${fmt(h*13%90000+2000)}</b><small>Pëlqime</small></div></div>
