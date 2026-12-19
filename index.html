@@ -2232,6 +2232,15 @@ body.hl .stories .ring.live .av{box-shadow:0 0 0 2px #f3f0eb!important}
 
 .ctxlist{max-height:52vh;overflow-y:auto;display:flex!important;flex-wrap:wrap;gap:8px;padding:4px 14px 8px}
 .ctxlist button{flex:none}
+
+/* butoni Send i rrumbullakët */
+.gp2 .gi .gs{width:40px!important;height:40px!important;min-width:40px;margin:6px auto 0!important;padding:0!important;border-radius:50%!important;display:none;align-items:center;justify-content:center}
+.gp2 .gi.on .gs{display:flex!important}
+.gp2 .gi .gs span{display:none}
+.gp2 .gi .gs svg{width:18px!important;height:18px!important;margin-left:-2px}
+.gp2 .gi .gs:active{background:linear-gradient(135deg,#ff2b45,#d9001f)!important;box-shadow:0 0 0 4px #ff2b4544,0 4px 14px #ff2b4588!important}
+.gp2 .gi .gs.hit::after{animation:gsred .9s ease forwards}
+@keyframes gsred{0%,60%{opacity:1}100%{opacity:0}}
 </style>
 <script>
 {
