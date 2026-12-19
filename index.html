@@ -2028,7 +2028,8 @@ const NOVA_AV=`<img decoding="async" loading="lazy" src="img/rodoc-av.png" alt="
 const av=(seed,size,long)=>`<div class="av${seed==="nova"?" nvav":""}" style="width:${size}px;height:${size}px">${seed==="nova"&&!window.__myPhoto?NOVA_AV:(seed===12||seed==="nova")&&window.__myPhoto?`<img decoding="async" loading="lazy" src="${window.__myPhoto}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:(face.sm=1,face.r=face(seed,long),face.sm=0,face.r)}</div>`;
 
 // drawn scenes for posts and covers
-function scene(k,seed){return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sceneIn(k,seed)}</svg>`}
+function scene(k,seed){const h=typeof seed=="number"?(seed*7+String(k).length*3)>>>0:[...String(k)+"|"+String(seed)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);return `<img class="scph" decoding="async" loading="lazy" src="img/pp/p${h%30}.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`}
+function sceneSvg(k,seed){return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sceneIn(k,seed)}</svg>`}
 function sceneIn(k,seed){const id="sc"+k+seed;
  const skies={sunset:["#2a1155","#c2417a","#f59e6b"],night:["#05031a","#1e1250","#4c1d95"],lake:["#0b0726","#2e1065","#7c3aed"],city:["#0b0726","#3b0764","#db2777"]}[k];
  let g=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${skies[0]}"/><stop offset=".6" stop-color="${skies[1]}"/><stop offset="1" stop-color="${skies[2]}"/></linearGradient></defs><rect width="400" height="300" fill="url(#${id})"/>`;
