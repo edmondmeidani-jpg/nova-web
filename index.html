@@ -2216,6 +2216,19 @@ body.hl .sugg .sc .fol:not(.done)::before,body.hl .igpost .phf:not(.done)::befor
 body.hl .igpost .phf{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:linear-gradient(180deg,#8aa2c2d9,#5d7896d9)!important}
 body.hl .sugg .sc .fol.done,body.hl .igpost .phf.done{background:#ffffffcc!important;color:#2b2620!important;box-shadow:0 2px 8px #0001!important}
 body.hl .sugg .sc .fol:active,body.hl .igpost .phf:active{transform:scale(.95)}
+
+/* LIVE: unazë neoni blu-vjollcë-rozë */
+body.hl .stories .ring.live{padding:4px!important;background:linear-gradient(135deg,#22d3ee,#3b82f6 35%,#8b5cf6 65%,#ec4899)!important;box-shadow:0 0 10px #3b82f699,0 0 18px #ec489966!important;animation:lvneon 1.8s ease-in-out infinite!important}
+body.hl .stories .ring.live .av{box-shadow:0 0 0 2px #f3f0eb!important}
+@keyframes lvneon{0%,100%{box-shadow:0 0 8px #3b82f688,0 0 14px #ec489955}50%{box-shadow:0 0 16px #22d3eebb,0 0 26px #ec4899aa}}
+/* dhurata e zgjedhur: jeshile */
+.gp2 .gi.on{box-shadow:inset 0 0 0 2px #22c55e,0 0 18px #22c55e55!important;background:linear-gradient(180deg,#22c55e1a,#ffffff08)!important}
+.gp2 .gi .gs{background:linear-gradient(135deg,#34d399,#16a34a)!important;box-shadow:0 4px 14px #16a34a66,inset 0 1px 0 #ffffff55!important}
+/* pika jeshile online */
+.npa{position:relative}
+.ondot{position:absolute;right:4px;bottom:4px;width:20px;height:20px;border-radius:50%;background:#22c55e;border:3px solid #f3f0eb;box-shadow:0 2px 6px #0003;z-index:3}
+.ondot.sm{width:12px;height:12px;border-width:2px;right:-1px;bottom:-1px}
+.cav{position:relative;display:inline-block}
 </style>
 <script>
 {
@@ -2643,7 +2656,7 @@ function chatBody(n){const pe=P(n),c=CHATS.find(c=>c[0]==n),L=[{w:"t",t:n=="Rodo
 function openChat(n){
  S.read=S.read||{};if(!S.read[n]){S.read[n]=1;const c=CHATS.find(c=>c[0]==n);S.unread=Math.max(0,S.unread-(c?c[3]:0))}
  const pe=P(n);
- $("#ovl").innerHTML=`<div class="ov chat"><div class="ctop"><button class="ib" data-close aria-label="Mbrapa">${ic("back")}</button><span class="cav" ${n=="Rodoc"?"data-nprof":""}>${av(pe[1],40,pe[2])}</span><div class="cn"><b>${n.toLowerCase()}${VB(n)}</b><small>${n=="Rodoc"?"Llogari zyrtare · Rodoc":"Aktiv tani"}</small></div><span class="sp"></span><button class="ib" data-call="${n}" aria-label="Thirrje">${ic("phone")}</button><button class="ib" data-call="${n}" aria-label="Video thirrje">${ic("vid")}</button><button class="ib cmore" data-chbg="${esc(n)}" aria-label="Më shumë"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button></div>
+ $("#ovl").innerHTML=`<div class="ov chat"><div class="ctop"><button class="ib" data-close aria-label="Mbrapa">${ic("back")}</button><span class="cav" ${n=="Rodoc"?"data-nprof":""}>${av(pe[1],40,pe[2])}${n!="Rodoc"&&isOnline(n)?`<i class="ondot sm"></i>`:""}</span><div class="cn"><b>${n.toLowerCase()}${VB(n)}</b><small>${n=="Rodoc"?"Llogari zyrtare · Rodoc":"Aktiv tani"}</small></div><span class="sp"></span><button class="ib" data-call="${n}" aria-label="Thirrje">${ic("phone")}</button><button class="ib" data-call="${n}" aria-label="Video thirrje">${ic("vid")}</button><button class="ib cmore" data-chbg="${esc(n)}" aria-label="Më shumë"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button></div>
  <div class="bubbles2" id="bub">${chatBody(n)}</div>
  <div class="emo" id="emo" hidden><div class="emh">✨ Rodoc 3D</div><div class="emg">${E3.map(x=>`<button data-stk="e:${x[0]}" aria-label="${x[0]}">${e3svg(x[0],40)}</button>`).join('')}</div>${Object.entries(EMO_ALL).map(([c,l])=>`<div class="emh">${c}</div><div class="emg u">${l.split(" ").map(x=>`<button data-stk="${x}">${x}</button>`).join("")}</div>`).join("")}</div>
  <form class="send2" id="send" data-n="${n}"><button type="button" class="cam" data-chatpic aria-label="Kamera">${ic("camera")}</button><input id="stext" placeholder="Mesazhi juaj…" autocomplete="off"><span class="cic" id="cic"><button type="button" data-toast="Mbaj shtypur për mesazh zanor" aria-label="Mesazh zanor">${ic("mic")}</button><button type="button" data-chatpic aria-label="Foto">${ic("img")}</button><button type="button" data-emo aria-label="Ngjitëse">${ic("smiley")}</button><button type="button" data-toast="Më shumë: vendndodhja, dokumente, sondazhe" aria-label="Më shumë">${ic("plusc")}</button></span><button type="button" class="ctxb" id="ctxb" data-ctx aria-label="Përkthe mesazhin" hidden>🌐</button><button class="sendt" id="sendt" aria-label="Dërgo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 10.8 13.2"/><path d="M21.5 2.5 14.6 21.5l-3.8-8.3-8.3-3.8z"/></svg></button></form></div>`;
@@ -4531,11 +4544,12 @@ const REPR=["Spam","Ngacmim ose bullizëm","Gjuhë urrejtjeje","Dhunë ose kërc
 function reportSheet(key){sxSheet(`<h3 class="sxh">Raporto</h3><p class="sxp">Pse po e raporton? Raportimi është anonim, personi nuk e merr vesh.</p><div class="sxl">${REPR.map(r=>sxIt(`data-sxrr="${r}" data-key="${key}"`,"›",r)).join('')}</div>`)}
 function blockList(){const b=[...S.blocked];sxSheet(`<h3 class="sxh">Të bllokuarit</h3>${b.length?`<div class="sxl">${b.map(n=>{const p=P(n);return `<div class="sxi">${p?av(p[1],40,p[2]):""}<span class="grow notr">${esc(n)}</span><button class="sxub" data-sxunb="${esc(n)}">Zhblloko</button></div>`}).join('')}</div>`:`<p class="sxp" style="text-align:center;padding:24px">Lista e të bllokuarve është bosh</p>`}<button class="sxcancel" data-sxclose>Mbyll</button>`)}
 const CVR={Arta:"img/ph/cafe.webp",Dardan:"img/ph/camera.webp",Klea:"img/ph/market.webp",Era:"img/ph/friends.webp",Albi:"img/ph/hike.webp",Elira:"img/ph/friends.webp",Lea:"img/ph/beach.webp",Bledi:"img/ph/balcony.webp",Genti:"img/ph/dinner.webp"};
+function isOnline(n){return LIVES.some(l=>l[0]==n)||[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%3!=0}
 function userProfile(n){if(n=="Rodoc"){novaProfile();return}const pe=P(n);if(!pe)return;
  const fol=(S.fol||new Set()).has(n),blk=S.blocked.has(n),ps=POSTS.filter(p=>p.who==n),h=[...n].reduce((a,c)=>a+c.charCodeAt(0)*7,0);
  const fmt=x=>x>=1000?(x/1000).toFixed(1).replace(".0","").replace(".",",")+" K":String(x),scs=["sunset","night","city","lake"];
  const grid=ps.map(p=>`<div class="npt" data-pfull="${p.id}">${p.photo?`<img decoding="async" loading="lazy" src="${p.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:p.img?scene(p.img,p.id):`<p class="uptx">${esc(p.txt)}</p>`}</div>`).join("")+[0,1,2,3].map(i=>`<div class="npt">${scene(scs[(h+i)%4],900+h%50+i)}</div>`).join("");
- sub(`${esc(n.toLowerCase())}<button class="ib upmore" data-umenu="${esc(n)}" aria-label="Më shumë">⋯</button>`,`<div class="npf"><div class="npc${CVR[n]?" hasimg":""}" style="${CVR[n]?`background-image:linear-gradient(180deg,#0000 55%,#0006),url(${CVR[n]})`:""}"></div><div class="npa">${stRing(n,av(pe[1],96,pe[2]))}</div>
+ sub(`${esc(n.toLowerCase())}<button class="ib upmore" data-umenu="${esc(n)}" aria-label="Më shumë">⋯</button>`,`<div class="npf"><div class="npc${CVR[n]?" hasimg":""}" style="${CVR[n]?`background-image:linear-gradient(180deg,#0000 55%,#0006),url(${CVR[n]})`:""}"></div><div class="npa">${stRing(n,av(pe[1],96,pe[2]))}${isOnline(n)?`<i class="ondot" title="Online"></i>`:""}</div>
  <h2 class="npn notr">${esc(n)}</h2><div class="npu">@${esc(n.toLowerCase())} · ${["Tiranë","Prishtinë","Zürich","Paris","Milano","Durrës","Shkodër","Vlorë"][h%8]}</div>
  <div class="nps"><div><b class="notr">${fmt(h%9000+600+(fol?1:0))}</b><small>Ndjekës</small></div><div><b class="notr">${h%300+40}</b><small>Ndjek</small></div><div><b class="notr">${fmt(h*13%90000+2000)}</b><small>Pëlqime</small></div></div>
  <p class="npb">${["Jeta është më e bukur me njerëzit e duhur 💜","Udhëtime, muzikë dhe kafe ☕","LIVE çdo të premte në 21:00 🎤","Fotografi 📷 · Natyrë 🌿","Sport, miq dhe humor 😄"][h%5]}</p>
