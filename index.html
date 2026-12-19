@@ -1775,6 +1775,58 @@ body.hl .ms button:not(.golive):not([class*="send"]){color:#2b2620}
 body.hl .sxm{background:#f1eee9f7;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#2b2620}
 body.hl .sxa a,body.hl .sxa button{color:#2b2620}
 .sxmg a,.sxa a{text-decoration:none!important}
+
+/* ===== modeli 4: karta me kokë dhe butona mbi foto ===== */
+:root{--rim:linear-gradient(135deg,#ffffff,#9fb3cf 45%,#c9b8e6 70%,#ffffff)}
+body.hl .igpost.m4{padding:6px;border:1.5px solid transparent;border-radius:30px;background:linear-gradient(#ffffff59,#ffffff40) padding-box,var(--rim) border-box;box-shadow:0 10px 28px #5a504026}
+.pmw{position:relative;border-radius:24px;overflow:hidden}
+.pmw .pimg{margin:0!important;border-radius:24px!important;box-shadow:none!important;width:100%!important}
+.pmw .ph{position:absolute;top:0;left:0;right:0;z-index:3;padding:12px 12px 26px;background:linear-gradient(#000a,#0000);pointer-events:none}
+.pmw .ph>*{pointer-events:auto}
+body.hl .pmw .ph b,.pmw .ph b{color:#fff!important;text-shadow:0 1px 4px #0008}body.hl .pmw .ph small,.pmw .ph small{color:#ffffffd0!important}
+.pmw .ph .ib{width:38px;height:38px;border-radius:50%;background:#ffffff33;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #ffffff80;color:#fff;font-size:18px}
+.pmw .ph .phf{background:#ffffff33!important;color:#fff!important;border:1px solid #ffffff99!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pmw .ia{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;margin:0!important;padding:0!important;background:none!important;border:0!important;gap:6px;justify-content:flex-start}
+.pmw .ia .sp{display:block!important;flex:1}
+.pmw .ia button{height:42px;min-height:42px;padding:0 13px!important;border-radius:999px!important;background:#ffffff38!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #ffffffa6!important;color:#fff!important;font-weight:700;font-size:14px;gap:6px;box-shadow:0 4px 14px #0003}
+.pmw .ia button svg{color:#fff!important;width:22px;height:22px}
+.pmw .ia button[data-shp],.pmw .ia .sv{width:42px;padding:0!important;justify-content:center}
+.pmw .ia .lk.on{background:#ff4d7a66!important;border-color:#ffb3c6!important}.pmw .ia .lk.on svg{color:#fff!important}
+.pmw .ia .sv.on{background:#e8b04a66!important}
+body.hl .igpost.m4 .cap{padding:10px 8px 0}body.hl .igpost.m4 .when{padding:0 8px 6px}
+/* story-t si karta */
+body.hl .stories{gap:10px!important}
+body.hl .stories .st{width:86px;font-size:12px}
+body.hl .stories .ring{width:86px!important;height:116px!important;border-radius:20px!important;padding:3px!important}
+body.hl .stories .ring .av,body.hl .stories .ring img,body.hl .stories .ring video{width:100%!important;height:100%!important;border-radius:17px!important;border:0!important}
+body.hl .stories .ring .av svg{width:100%;height:100%}
+body.hl .stories .ring.live{background:linear-gradient(135deg,#ff4d7a,#c94dff)!important}
+body.hl .stories .ring.seen{background:#ffffffb3!important}
+body.hl .stories .ring:not(.live):not(.seen){background:linear-gradient(135deg,#8fa6c4,#c9b8e6)!important}
+body.hl .stories .lt{bottom:6px!important}
+body.hl .stories .st>.add{right:auto!important;left:50%!important;top:44px!important;transform:translateX(-50%);width:34px;height:34px;font-size:22px}
+/* komentet si karta */
+body.hl .cmr{gap:10px;padding:6px 0;align-items:stretch}
+body.hl .cmr>.av{width:52px!important;height:52px!important;border-radius:14px!important;padding:2px;background:var(--rim);flex:none}
+body.hl .cmr>.av svg,body.hl .cmr>.av img{border-radius:12px;width:100%;height:100%}
+body.hl .cmt{padding:8px 12px;border-radius:18px;border:1.5px solid transparent;background:linear-gradient(#fffffff0,#fffffff0) padding-box,var(--rim) border-box;box-shadow:0 3px 10px #5a50401a}
+body.hl .cmt b{color:#2b2620!important}body.hl .cmt p{color:#2b2620}body.hl .cmt small,body.hl .cmt small button{color:#7d756b!important}
+body.hl .cmlk{align-self:center;color:#7d756b}body.hl .cmlk svg path{stroke:#c94d8a}
+body.hl .cmemo{gap:6px;margin:6px 10px;padding:8px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(#ffffffd9,#ffffffd9) padding-box,var(--rim) border-box}
+body.hl .cmf input{background:linear-gradient(#fffffff2,#fffffff2) padding-box,var(--rim) border-box!important;border:1.5px solid transparent!important;color:#2b2620!important;border-radius:999px!important;padding:12px 16px!important}
+body.hl .cmf>button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--btn,linear-gradient(135deg,#6f87a8,#4f6a86));color:#fff!important;box-shadow:0 4px 12px #4f6a8659}
+.pmw .ia button[data-shp]{font-size:0!important;gap:0!important}.pmw .ia button{padding:0 11px!important}
+.pmw .ia{gap:5px!important;left:8px;right:8px}.pmw .ia button{padding:0 9px!important;font-size:13px!important;gap:5px!important;height:40px;min-height:40px}.pmw .ia button svg{width:20px!important;height:20px!important}.pmw .ia button[data-shp],.pmw .ia .sv{width:40px!important;padding:0!important}.pmw .ia .sp{min-width:0}
+
+/* ===== profilet kudo si katror me qoshe të buta dhe kornizë ===== */
+body.hl .av{border-radius:30%!important;padding:2px;background:var(--rim)!important;box-shadow:0 3px 10px #5a504026}
+body.hl .av>svg,body.hl .av>img{border-radius:26%!important;overflow:hidden;display:block}
+body.hl .ring:not(.stories .ring){border-radius:32%!important}
+body.hl .ring:not(.stories .ring) .av{border-radius:26%!important;padding:0;box-shadow:none}
+body.hl .pushn .pna .av,body.hl .pushn .pnth,body.hl .pnic{border-radius:30%!important}
+body.hl .incav,body.hl .incav .av{border-radius:30%!important}
+body.hl .call .small{border-radius:22%!important}
+body.hl .v3av .av,body.hl .pav .av{border:0!important}
 </style>
 <script>
 {
@@ -1986,13 +2038,14 @@ function acctSheet(){const ov=$("#ovl");$("#acs")?.remove();
  const row=(k,n,u,a,badge)=>`<button class="acr" data-acsw="${k}">${a}<div class="grow"><b>${n}${badge}</b><small>@${u}</small></div>${ACCT==k?'<span class="acok">✓</span>':""}</button>`;
  document.body.insertAdjacentHTML("beforeend",`<div class="acbg" id="acs" data-acclose><div class="acsh"><div class="gph"></div><h3>Ndërro llogarinë</h3>
  ${row("nova","NOVA Officiel","nova",av("nova",44,0),VB("NOVA"))}${row("lira","Lira","lira_nova",`<div class="av" style="width:44px;height:44px">${face(12,1)}</div>`,"")}</div></div>`)}
+const kf=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,"")+"K":String(n);
 function postHtml(p){
  if(!p.mine&&S.blocked&&S.blocked.has(p.who))return "";
  if(!p.mine&&S.hidden&&S.hidden.has(p.id))return `<div class="phid"><span>Postimi u fsheh. Do të shohësh më pak si ky.</span><button data-punhide="${p.id}">Zhbëj</button></div>`;
  const pe=p.mine?[ME.name,ME.seed,ME.long]:P(p.who),lk=S.liked.has(p.id),sv=S.saved.has(p.id),rp=S.rep&&S.rep.has(p.id);
- return `<article class="igpost"><div class="ph" ${pe[0]=="NOVA"?"data-nprof":""}>${stRing(pe[0],av(pe[1],34,pe[2]))}<div class="sp" ${!p.mine&&pe[0]!="NOVA"?`data-uprof="${esc(pe[0])}"`:""}><b>${esc(pe[0].toLowerCase())}${VB(pe[0])}</b><small>${pe[0]=="NOVA"?"Llogari zyrtare":p.img&&!p.mine?"♪ Tingull origjinal":""}</small></div>${!p.mine&&pe[0]!="NOVA"?`<button class="phf ${(S.fol||new Set()).has(pe[0])?"done":""}" data-phf="${esc(pe[0])}">${(S.fol||new Set()).has(pe[0])?"Po ndjek":"Ndiq"}</button>`:""}<button class="ib" data-pmenu="${p.id}" aria-label="Më shumë">⋯</button></div>
+ const md=!!(p.video||p.photo||p.img);return `<article class="igpost ${md?"m4":""}">${md?'<div class="pmw">':""}<div class="ph" ${pe[0]=="NOVA"?"data-nprof":""}>${stRing(pe[0],av(pe[1],34,pe[2]))}<div class="sp" ${!p.mine&&pe[0]!="NOVA"?`data-uprof="${esc(pe[0])}"`:""}><b>${esc(pe[0].toLowerCase())}${VB(pe[0])}</b><small>${pe[0]=="NOVA"?"Llogari zyrtare":p.img&&!p.mine?"♪ Tingull origjinal":""}</small></div>${!p.mine&&pe[0]!="NOVA"?`<button class="phf ${(S.fol||new Set()).has(pe[0])?"done":""}" data-phf="${esc(pe[0])}">${(S.fol||new Set()).has(pe[0])?"Po ndjek":"Ndiq"}</button>`:""}<button class="ib" data-pmenu="${p.id}" aria-label="Më shumë">⋯</button></div>
  ${(p.video||p.photo||p.img)?mediaBox(p).replace('<div class="pimg"',`<div class="pimg" data-pfull="${p.id}"`):`<p class="ptext">${tagify(esc(p.txt))}</p>`}
- <div class="ia"><button data-like="${p.id}" class="lk ${lk?"on":""}" aria-label="Pëlqej">${ic(lk?"igHeartF":"igHeart")}${(p.l+(lk?1:0)).toLocaleString("fr")}</button><button data-cmt="${p.id}" aria-label="Komento">${ic("igCmt")}${p.c}</button><button data-repost="${p.id}" class="${rp?"on":""}" aria-label="Ripostoje">${ic("igRepost")}${p.s+(rp?1:0)}</button><button data-shp="post:${p.id}" aria-label="Dërgo">${ic("igSend")}${Math.round(p.l*1.7)}</button><span class="sp"></span><button data-save="${p.id}" class="sv ${sv?"on":""}" aria-label="Ruaj">${ic(sv?"igSaveF":"igSave")}</button></div>
+ <div class="ia"><button data-like="${p.id}" class="lk ${lk?"on":""}" aria-label="Pëlqej">${ic(lk?"igHeartF":"igHeart")}${md?kf(p.l+(lk?1:0)):(p.l+(lk?1:0)).toLocaleString("fr")}</button><button data-cmt="${p.id}" aria-label="Komento">${ic("igCmt")}${p.c}</button><button data-repost="${p.id}" class="${rp?"on":""}" aria-label="Ripostoje">${ic("igRepost")}${p.s+(rp?1:0)}</button><button data-shp="post:${p.id}" aria-label="Dërgo">${ic("igSend")}${Math.round(p.l*1.7)}</button><span class="sp"></span><button data-save="${p.id}" class="sv ${sv?"on":""}" aria-label="Ruaj">${ic(sv?"igSaveF":"igSave")}</button></div>${md?"</div>":""}
  ${(p.img||p.photo||p.video)&&p.txt?(c=>`<div class="cap"><b>${esc(pe[0].toLowerCase())}</b>${tagify(esc(c.txt+((p.txt||"").match(/#[\p{L}_][\p{L}\p{N}_]*/gu)||[]).filter(t=>!c.txt.includes(t)).map(t=>" "+t).join("")))}</div>${c.note}`)(capText(p)):""}<div class="when">${esc(p.t)}</div></article>`;
 }
 function postHtmlOld(p){
