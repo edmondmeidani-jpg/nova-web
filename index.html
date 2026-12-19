@@ -2189,6 +2189,17 @@ body.hl .mlen button:not(.on){background:#2b26200f}body.hl .mlen button.on{backg
 @keyframes gfly{0%{transform:translate(0,0) scale(1)}60%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.8);opacity:0}}
 .gspk{position:fixed;z-index:199;width:7px;height:7px;margin:-3px;border-radius:50%;background:#ffe27a;box-shadow:0 0 8px #ffd84d;pointer-events:none;animation:gspk .8s ease-out forwards}
 @keyframes gspk{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+
+/* dhurata e zgjedhur: ar + butoni blu */
+.gp2 .gi.on{box-shadow:inset 0 0 0 2px #f5c542,0 0 18px #f5c54255!important;background:linear-gradient(180deg,#f5c5421a,#ffffff08)!important}
+.gp2 .gi .gs{background:linear-gradient(135deg,#5aa0ff,#3b6fe0)!important;box-shadow:0 4px 14px #3b6fe066,inset 0 1px 0 #ffffff55!important}
+.gp2 .gi .gs.hit{animation:gshit2 .5s ease}
+@keyframes gshit2{0%{background:linear-gradient(135deg,#ff2b45,#d9001f);box-shadow:0 0 0 4px #ff2b4555,0 4px 18px #ff2b4599;transform:scale(.92)}100%{}}
+
+.gp2 .gi .gs{position:relative;overflow:hidden}
+.gp2 .gi .gs.hit::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#ff2b45,#d9001f);animation:gsred .55s ease forwards;pointer-events:none}
+.gp2 .gi .gs>*{position:relative;z-index:1}
+@keyframes gsred{0%,45%{opacity:1}100%{opacity:0}}
 </style>
 <script>
 {
@@ -2990,7 +3001,7 @@ function pkEnd(){const k=L.pk;clearInterval(k.t);k.sec=0;$("#pkt").textContent="
  const tA=k.team&&k.team.length==3?`${esc(L.me?ME.name:L.host)} & ${esc(k.team[0])}`:esc(L.me?ME.name:L.host),tB=k.team&&k.team.length==3?`${esc(k.team[1])} & ${esc(k.team[2])}`:esc(k.opp[0]);lc(res[0]=="w"?`🏆 ${tA} fitoi PK-në ${k.a}–${k.b}! Faleminderit për dhuratat`:res[0]=="l"?`${tB} fitoi PK-në ${k.b}–${k.a}. Herën tjetër!`:`Barazim ${k.a}–${k.b}!`,"sys");
  k.e=setTimeout(()=>{if(!L||L.pk!==k)return;$("#pk")?.remove();$(".lroom")?.classList.remove("pkon");L.pk=null;},6000)}
 S.freq=S.freq||[];
-function giftItem(x,i,on){return `<div class="gi${on?" on":""}${x[4]?" mv":""}" data-gpick="${i}">${x[4]?'<span class="nw">I RI</span>':""}<img decoding="async" loading="lazy" src="${x[3]}" alt="" decoding="async"><span class="gn">${x[1]}</span><span class="gc">${coinI(12)}${x[2]}</span><button class="gs" data-gsend><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 10.8 13.2"/><path d="M21.5 2.5 14.6 21.5l-3.8-8.3-8.3-3.8z"/></svg>Dërgo</button></div>`}
+function giftItem(x,i,on){return `<div class="gi${on?" on":""}${x[4]?" mv":""}" data-gpick="${i}">${x[4]?'<span class="nw">I RI</span>':""}<img decoding="async" loading="lazy" src="${x[3]}" alt="" decoding="async"><span class="gn">${x[1]}</span><span class="gc">${coinI(12)}${x[2]}</span><button class="gs" data-gsend><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 10.8 13.2"/><path d="M21.5 2.5 14.6 21.5l-3.8-8.3-8.3-3.8z"/></svg><span>Dërgo</span></button></div>`}
 const kfmtC=n=>n>=1e4?(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(n);
 function gpSwipe(p){if(!p)return;let y0=null,dy=0;const sc=p.querySelector(".gsc");
  const st=e=>{const t=e.touches?e.touches[0]:e;if(sc&&sc.contains(e.target)&&sc.scrollTop>0)return;y0=t.clientY;dy=0;p.style.transition="none"};
