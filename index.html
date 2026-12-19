@@ -2000,6 +2000,10 @@ img{image-rendering:auto}
 .wgrid button:nth-child(4){--c1:#a98bff;--c2:#7b5cf0}
 .wgrid button:nth-child(5){--c1:#ff7aa2;--c2:#e8436e}
 .wgrid button:nth-child(6){--c1:#4fd1e0;--c2:#1a9fb3}
+
+/* ikona xhami 3D te menyja */
+.dpanel .di .ti.glti{width:44px!important;height:44px!important;padding:0!important;border-radius:13px!important;overflow:hidden;background:#141a26!important;box-shadow:0 4px 12px #0e14262e,inset 0 0 0 1px #ffffff22!important;flex:none}
+.dpanel .di .ti.glti img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <script>
 {
@@ -3526,9 +3530,10 @@ function assistView(){
 function openDrawer(){
  $("#actb")?.remove();
  const G={wallet:["#f59e0b","#ea580c"],invite:["#22c55e","#0d9488"],clock2:["#3b82f6","#6366f1"],clock:["#06b6d4","#3b82f6"],igSave:["#eab308","#f97316"],qr:["#64748b","#334155"],studio:["#5f8096","#7393a8"],vid:["#ef4444","#364d5d"],fire:["#f97316","#ef4444"],book:["#5f8096","#6366f1"],shield:["#10b981","#059669"],lock:["#0ea5e9","#2563eb"],gear:["#64748b","#475569"],help:["#14b8a6","#0891b2"]};
- const row=(i,l,a,extra="")=>`<button class="di" ${a}><span class="ti">${ic(i)}</span><span class="sp">${l}</span>${extra}<span class="chev">›</span></button>`;
+ const GL={wallet:"wallet",bag:"market",invite:"invite",clock2:"hourglass",clock:"clock",igSave:"saved",qr:"qr",studio:"activity",fire:"trophy"};
+ const row=(i,l,a,extra="")=>`<button class="di" ${a}>${GL[i]?`<span class="ti glti"><img src="img/gl/${GL[i]}.webp" alt=""></span>`:`<span class="ti">${ic(i)}</span>`}<span class="sp">${l}</span>${extra}<span class="chev">›</span></button>`;
  $("#ovl").innerHTML=`<div class="drawer" data-dclose><div class="dpanel" role="menu">
- <button class="di aibig" data-dgo=assist><span class="ti" style="background:linear-gradient(135deg,#5f8096,#fe2c55)">🤖</span><span class="sp"><b>Asistenti Rodoc</b><small>Pyet çdo gjë, raporto probleme, rregullo defekte</small></span><span class="chev">›</span></button><hr>
+ <button class="di aibig" data-dgo=assist><span class="ti glti"><img src="img/gl/robot.webp" alt=""></span><span class="sp"><b>Asistenti Rodoc</b><small>Pyet çdo gjë, raporto probleme, rregullo defekte</small></span><span class="chev">›</span></button><hr>
  <button class="di" data-nprof><span class="ti" style="background:#0e1417;padding:0;overflow:hidden">${av("nova",32,0)}</span><span class="sp"><span class="nowrap">Profili zyrtar Rodoc ${VB("Rodoc")}</span></span><span class="chev">›</span></button><hr>
  <h4>Burimet</h4>${row("wallet","Portofoli","data-dgo=wallet",`<em style="display:flex;gap:4px;align-items:center">${coinI(16)} ${S.coins}</em>`)}${row("bag","Rodoc Market","data-dgo=shop")}${row("invite","Fto miqtë","data-dgo=invite")}${row("clock2","Koha në ekran","data-dgo=time")}<hr>
  <h4>Mjetet personale</h4>${row("clock","Qendra e aktivitetit","data-dgo=notif")}${row("igSave","Të ruajturat","data-dgo=saved",`<em>${S.saved.size}</em>`)}${row("qr","Kodi im QR","data-dgo=qr")}<hr>
