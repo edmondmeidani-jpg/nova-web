@@ -1,6 +1,6 @@
 {
- "name": "NOVA",
- "short_name": "NOVA",
+ "name": "Rodoc",
+ "short_name": "Rodoc",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

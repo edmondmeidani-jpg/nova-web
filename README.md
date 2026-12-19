@@ -1,6 +1,6 @@
-# NOVA (web)
+# Rodoc (web)
 
-Versioni web i NOVA-s për testim në Android dhe iPhone:
+Versioni web i Rodoc-s për testim në Android dhe iPhone:
 
 **https://edmondmeidani-jpg.github.io/nova-web/**
 
