@@ -1860,6 +1860,23 @@ body.hl .ppan .padd::before,body.hl .pav .padd::before{width:11px!important;heig
 /* + i profilit si te shembulli: rreth i bardhë, plus i zi */
 body.hl .ppan .padd,body.hl .pav .padd{width:30px!important;height:30px!important;right:-3px!important;bottom:-3px!important;background:#fff!important;border:0!important;box-shadow:0 0 0 3px #1f1c1a,0 2px 8px #0003!important}
 body.hl .ppan .padd::before,body.hl .pav .padd::before{width:14px!important;height:14px!important;background:linear-gradient(#111,#111) center/100% 2.6px no-repeat,linear-gradient(#111,#111) center/2.6px 100% no-repeat!important;border-radius:2px}
+
+/* stories: pa kornizë të brendshme */
+body.hl .stories .ring .av{padding:0!important;background:none!important;box-shadow:none!important;overflow:hidden}
+/* LIVE: foto lëviz */
+@keyframes lvbreath{0%,100%{transform:scale(1)}50%{transform:scale(.93)}}
+@keyframes lvglow{0%,100%{box-shadow:0 0 10px #fe2c5566}50%{box-shadow:0 0 20px #fe2c55aa}}
+body.hl .stories .ring.live{animation:lvglow 1.6s ease-in-out infinite}
+body.hl .stories .ring.live .av{animation:lvbreath 1.6s ease-in-out infinite;transform-origin:50% 50%}
+/* plusi xhami (story + profil) */
+body.hl .stories .st>.add,body.hl .ppan .padd,body.hl .pav .padd{width:34px!important;height:34px!important;border:2.5px solid transparent!important;border-radius:50%!important;
+ background:radial-gradient(circle at 35% 28%,#ffffff 0%,#f1eff8 38%,#d6d5e6 100%) padding-box,conic-gradient(from 210deg,#b9a3ff,#86a9ff,#ffffff 30%,#e8a8ff 55%,#9f8bff 75%,#ffffff 88%,#b9a3ff) border-box!important;
+ box-shadow:0 4px 14px #6a5cc04d,inset 0 2px 3px #fff,inset 0 -3px 6px #a7a3c866!important;display:grid!important;place-items:center;font-size:0!important;z-index:3}
+body.hl .stories .st>.add{top:auto!important;bottom:22px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+body.hl .ppan .padd,body.hl .pav .padd{right:-6px!important;bottom:-6px!important}
+body.hl .stories .st>.add::before,body.hl .ppan .padd::before,body.hl .pav .padd::before{content:""!important;width:15px!important;height:15px!important;border-radius:2px;
+ background:linear-gradient(#fff,#fff) center/100% 4px no-repeat,linear-gradient(#fff,#fff) center/4px 100% no-repeat!important;
+ filter:drop-shadow(0 1.2px 1px #6f6a92a6) drop-shadow(0 0 .5px #8c88ad)}
 </style>
 <script>
 {
