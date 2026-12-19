@@ -1847,7 +1847,7 @@ function face(seed,long){if(seed==="nova")return NOVA_AV;const s=SKIN[seed%5],h=
  <path d="M32 44 Q32 24 50 24 Q68 24 68 44 Q60 32 50 33 Q40 32 32 44Z" fill="${h}"/>
  <circle cx="43" cy="47" r="1.8" fill="#2a1a12"/><circle cx="57" cy="47" r="1.8" fill="#2a1a12"/>
  <path d="M44 56 Q50 60 56 56" stroke="#9a4b3a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
-const NOVA_AV=`<svg viewBox="0 0 64 64"><defs><linearGradient id="nvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1417"/><stop offset="1" stop-color="#2c3e4b"/></linearGradient><linearGradient id="nvt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#b3c8d5"/><stop offset="1" stop-color="#5f8096"/></linearGradient></defs><rect width="64" height="64" fill="url(#nvg)"/><path d="M18 46V18h5l18 19V18h5v28h-5L23 27v19z" fill="url(#nvt)"/></svg>`;
+const NOVA_AV=`<img src="img/rodoc-av.png" alt="Rodoc" style="width:100%;height:100%;object-fit:cover;display:block;background:#000">`;
 const av=(seed,size,long)=>`<div class="av${seed==="nova"?" nvav":""}" style="width:${size}px;height:${size}px">${seed==="nova"&&!window.__myPhoto?NOVA_AV:(seed===12||seed==="nova")&&window.__myPhoto?`<img src="${window.__myPhoto}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:face(seed,long)}</div>`;
 
 // drawn scenes for posts and covers
