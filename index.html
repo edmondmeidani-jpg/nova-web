@@ -3243,6 +3243,21 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-incno],[da
  if(d.incmsg){closeOv();openChat(d.incmsg);return}
  if(d.incok){closeOv();openCall(d.incok,1)}},true);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cflip]");if(!b)return;e.stopPropagation();const sm=$(".call .small");if(!sm)return;const back=!sm.classList.contains("back");sm.animate([{transform:"rotateY(0)"},{transform:"rotateY(90deg)"},{transform:"rotateY(0)"}],{duration:420,easing:"ease-in-out"});setTimeout(()=>sm.classList.toggle("back",back),210);b.classList.toggle("on",back);toast(back?"Kamera e pasme":"Kamera e përparme")},true);
+
+/* rrëshqit majtas/djathtas: Market / Profili */
+(function(){let sx=0,sy=0,st=0,ok=false;
+ const hscroll=el=>{for(let e=el;e&&e!==document.body;e=e.parentElement){if(e.scrollWidth>e.clientWidth+4){const o=getComputedStyle(e).overflowX;if(o=="auto"||o=="scroll")return true}}return false};
+ document.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();
+  const ov=document.getElementById("ovl");ok=e.touches.length==1&&!(ov&&ov.children.length)&&!document.querySelector(".csfull,.sheet,.lroom,.call")&&!e.target.closest("input,textarea,[contenteditable],.sk,video")&&!hscroll(e.target)},{passive:true});
+ document.addEventListener("touchend",e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy,dt=Date.now()-st;
+  if(Math.abs(dx)<90||Math.abs(dy)>Math.abs(dx)*.55||dt>700)return;
+  let to=null,dir=dx>0?1:-1;
+  if(dx>0)to=S.tab=="me"?"home":(S.tab=="shop"?null:"shop");else to=S.tab=="shop"?"home":(S.tab=="me"?null:"me");
+  if(!to)return;$("#actb")?.remove();
+  if(to=="shop")dgo("shop");else{S.tab=to;render()}
+  const a=document.getElementById("app");if(a&&a.animate)a.animate([{transform:`translateX(${dir*-38}%)`,opacity:.4},{transform:"none",opacity:1}],{duration:280,easing:"cubic-bezier(.2,.8,.2,1)"});
+  if(navigator.vibrate)try{navigator.vibrate(5)}catch(err){}},{passive:true});
+})();
 /* foto e personit gjatë thirrjes */
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-csnap],[data-csview]");if(!b)return;e.stopPropagation();
  if(b.dataset.csview!==undefined){const u=b.dataset.u;const o=document.createElement("div");o.className="csfull";o.innerHTML=`<img src="${u}" alt=""><div class="csact"><a download="Rodoc-thirrje.jpg" href="${u}">Ruaj</a><button data-csx>Mbyll</button></div>`;o.addEventListener("click",ev=>{if(ev.target.closest("[data-csx]")||ev.target==o)o.remove()});document.body.appendChild(o);return}
