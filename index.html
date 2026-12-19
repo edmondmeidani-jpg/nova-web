@@ -3535,7 +3535,7 @@ function openDrawer(){
  const row=(i,l,a,extra="")=>`<button class="di" ${a}>${GL[i]?`<span class="ti glti"><img src="img/gl/${GL[i]}.webp" alt=""></span>`:`<span class="ti">${ic(i)}</span>`}<span class="sp">${l}</span>${extra}<span class="chev">›</span></button>`;
  $("#ovl").innerHTML=`<div class="drawer" data-dclose><div class="dpanel" role="menu">
  <button class="di aibig" data-dgo=assist><span class="ti glti"><img src="img/gl/robot.webp" alt=""></span><span class="sp"><b>Asistenti Rodoc</b><small>Pyet çdo gjë, raporto probleme, rregullo defekte</small></span><span class="chev">›</span></button><hr>
- <button class="di" data-nprof><span class="ti" style="background:#0e1417;padding:0;overflow:hidden">${av("nova",32,0)}</span><span class="sp"><span class="nowrap">Profili zyrtar Rodoc ${VB("Rodoc")}</span></span><span class="chev">›</span></button><hr>
+ <button class="di" data-nprof><span class="ti glti"><img src="img/gl/rodoc.webp" alt=""></span><span class="sp"><span class="nowrap">Profili zyrtar Rodoc ${VB("Rodoc")}</span></span><span class="chev">›</span></button><hr>
  <h4>Burimet</h4>${row("wallet","Portofoli","data-dgo=wallet",`<em style="display:flex;gap:4px;align-items:center">${coinI(16)} ${S.coins}</em>`)}${row("bag","Rodoc Market","data-dgo=shop")}${row("invite","Fto miqtë","data-dgo=invite")}${row("clock2","Koha në ekran","data-dgo=time")}<hr>
  <h4>Mjetet personale</h4>${row("clock","Qendra e aktivitetit","data-dgo=notif")}${row("igSave","Të ruajturat","data-dgo=saved",`<em>${S.saved.size}</em>`)}${row("qr","Kodi im QR","data-dgo=qr")}<hr>
  <h4>Mjetet e krijuesit</h4>${row("studio","Rodoc Studio","data-dgo=studio")}${row("vid","Shko LIVE","data-dgo=live")}${row("fire","Promovo","data-dgo=promo")}<hr>
