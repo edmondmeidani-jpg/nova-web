@@ -1901,6 +1901,20 @@ body.hl .ctop .cav .av{border:0!important}body.hl .ctop .cav{background:none!imp
 .csfull img{max-width:100%;max-height:75vh;border-radius:16px}
 .csact{display:flex;gap:12px}.csact a,.csact button{padding:11px 26px;border-radius:99px;font-weight:700;font-size:15px;color:#fff;background:#ffffff26;text-decoration:none}
 .csact a{background:linear-gradient(135deg,#6f87a8,#4f6a86)}
+
+/* LIVE likes si TikTok */
+.lh{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;animation:lhgo 1.3s cubic-bezier(.2,.8,.3,1) forwards;filter:drop-shadow(0 4px 8px #0005)}
+.lh svg{width:100%;height:100%}
+@keyframes lhgo{0%{transform:translate(0,0) rotate(var(--r)) scale(0);opacity:0}12%{transform:translate(0,0) rotate(var(--r)) scale(1.3);opacity:1}24%{transform:translate(0,-6px) rotate(var(--r)) scale(1)}100%{transform:translate(var(--dx),-190px) rotate(calc(var(--r) * -1)) scale(.55);opacity:0}}
+.lcombo{position:absolute;transform:translateX(-50%);font:900 26px/1 Inter,system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 #ff2d55,0 4px 12px #0008;pointer-events:none;font-style:italic}
+.lcombo.go{animation:lcb .9s ease-out forwards}
+@keyframes lcb{0%{transform:translateX(-50%) scale(.4);opacity:0}20%{transform:translateX(-50%) scale(1.25);opacity:1}100%{transform:translate(-50%,-40px) scale(1);opacity:0}}
+#llk.bump{display:inline-block;animation:lkb .3s ease-out}
+@keyframes lkb{50%{transform:scale(1.3)}}
+/* like te videot e profilit */
+[data-pflike].pop svg{animation:pflp .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pflp{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
+.pfv.paused::after{content:"";position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:#0006 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='white'/%3E%3C/svg%3E") center/40px no-repeat;pointer-events:none;z-index:3}
 </style>
 <script>
 {
@@ -2597,6 +2611,13 @@ function tapHeart(x,y){const z=window.__thz||$("#thz");if(!z)return;const c=THC[
  z.appendChild(h);setTimeout(()=>h.remove(),1150);
  for(let k=0;k<6;k++){const s=document.createElement("i");s.className="tsp";const a=k/6*Math.PI*2+Math.random()*.5,r=40+Math.random()*25;s.style.left=x+"px";s.style.top=y+"px";s.style.background=c[k%2];s.style.setProperty("--x",Math.cos(a)*r+"px");s.style.setProperty("--y",Math.sin(a)*r+"px");z.appendChild(s);setTimeout(()=>s.remove(),650)}
  if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}}
+function liveHeart(x,y){const z=$("#thz");if(!z)return;const C=[["#ff2d55","#ff7aa2"],["#ff4d6d","#ffb3c6"],["#ff3b30","#ff8a80"],["#e63bff","#ff8af0"]],c=C[Math.random()*C.length|0],id="lh"+Math.random().toString(36).slice(2,7);
+ const h=document.createElement("div");h.className="lh";h.style.left=x+"px";h.style.top=y+"px";h.style.setProperty("--r",(Math.random()*36-18)+"deg");h.style.setProperty("--dx",(Math.random()*80-40)+"px");
+ h.innerHTML=`<svg viewBox="0 0 24 24"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient></defs><path d="M12 21.2S2.5 15.3 2.5 8.9A5 5 0 0 1 12 6.4a5 5 0 0 1 9.5 2.5c0 6.4-9.5 12.3-9.5 12.3z" fill="url(#${id})"/><ellipse cx="7.6" cy="8.6" rx="2" ry="1.3" fill="#fff" opacity=".6" transform="rotate(-35 7.6 8.6)"/></svg>`;
+ z.appendChild(h);setTimeout(()=>h.remove(),1300);
+ const now=Date.now();liveHeart.n=(now-(liveHeart.t||0)<700)?(liveHeart.n||0)+1:1;liveHeart.t=now;
+ if(liveHeart.n>1){let cb=z.querySelector(".lcombo");if(!cb){cb=document.createElement("div");cb.className="lcombo";z.appendChild(cb)}cb.style.left=x+"px";cb.style.top=(y-70)+"px";cb.textContent="+"+liveHeart.n;cb.classList.remove("go");void cb.offsetWidth;cb.classList.add("go");clearTimeout(liveHeart.c);liveHeart.c=setTimeout(()=>cb.remove(),900)}
+ if(navigator.vibrate)try{navigator.vibrate(6)}catch(e){}}
 function addLikes(n){L0.likes+=n;const e=$("#llk");if(e)e.textContent=kfmt(L0.likes)}
 function heart(){const h=$("#hearts");if(!h)return;const i=document.createElement("i");i.textContent=["💜","💖","💗","🤍"][Math.random()*4|0];i.style.setProperty("--x",(Math.random()*60-30)+"px");h.appendChild(i);setTimeout(()=>i.remove(),2000)}
 const VCHK=`<svg class="vchk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#20d5ec"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -4057,12 +4078,14 @@ document.addEventListener("click",e=>{
  if(d.nfol!=null){S.nf=!S.nf;b.classList.toggle("done",!!S.nf);b.textContent=S.nf?"Po ndjek ✓":"Ndiq";if(S.nf)toast("Po ndjek Rodoc-un");return}
  if(d.pfull!=null){const r=b.closest("#ovl")||document;S.pfl=[...new Set([...r.querySelectorAll("[data-pfull]")].map(x=>+x.dataset.pfull))].filter(i=>allPosts().some(q=>q.id==i));pfull(+d.pfull);return}
  if(d.pff!=null){S.fol=S.fol||new Set();const n=d.pff,i=b.querySelector("i"),v3=b.classList.contains("v3f");if(S.fol.has(n)){S.fol.delete(n);b.classList.remove("done");i.className="";i.textContent=v3?tr("Ndiq"):"+"}else{S.fol.add(n);b.classList.add("done");i.className=v3?"":"done";i.textContent=v3?tr("✓ Po ndjek"):"✓";toast("Po ndjek "+n)}return}
- if(d.pftap!=null){pfLike(d.pftap,e.clientX,e.clientY);return}
+ if(d.pftap!=null){const now=Date.now(),X=e.clientX,Y=e.clientY,sec=b;clearTimeout(window.__pft);
+  if(window.__pfl&&now-window.__pfl.t<320&&window.__pfl.id==d.pftap){window.__pfl={t:now,id:d.pftap};pfLike(d.pftap,X,Y);const lb=document.querySelector(`[data-pflike="${d.pftap}"]`);if(lb){lb.classList.remove("pop");void lb.offsetWidth;lb.classList.add("pop")}return}
+  window.__pfl={t:now,id:d.pftap};window.__pft=setTimeout(()=>{const v=sec.querySelector("video");if(!v)return;if(v.paused){v.play().catch(()=>{});sec.classList.remove("paused")}else{v.pause();sec.classList.add("paused")}},330);return}
  if(d.asq!=null){asSend(d.asq);return}
  if(d.glay!=null){if(!L.me)return;L.layout=d.glay;document.querySelectorAll("[data-glay]").forEach(x=>x.classList.toggle("on",x==b));gridLayout();return}
  if(d.gkick!=null){const w=document.querySelector(`#gwin [data-gname="${d.gkick}"]`);w&&w.remove();gridLayout();return}
  if(d.lemo!=null){const i=$("#lin");i.value+=["😍","🔥","👏","😂","💜","🙏"][Math.random()*6|0];i.focus();return}
- if(d.ltap!=null){const r=$(".lroom").getBoundingClientRect();tapHeart(e.clientX-r.left,e.clientY-r.top);heart();addLikes(1);if(L&&L.me)L.hearts++;return}
+ if(d.ltap!=null){const r=$(".lroom").getBoundingClientRect();liveHeart(e.clientX-r.left,e.clientY-r.top);const lk=$("#llk");if(lk){lk.classList.remove("bump");void lk.offsetWidth;lk.classList.add("bump")}heart();addLikes(1);if(L&&L.me)L.hearts++;return}
  if(d.lheart!=null){heart();heart();return}
  if(d.lgifts!=null){giftPanel();return}
  if(d.gpick){L.pick=+d.gpick;document.querySelectorAll("[data-gpick]").forEach(x=>x.classList.toggle("on",x==b));return}
