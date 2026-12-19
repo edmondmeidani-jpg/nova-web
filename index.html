@@ -2255,6 +2255,12 @@ body.hl .stories .ring.live .av{box-shadow:0 0 0 2px #f3f0eb!important}
 .gp2 .gi.hit::before{animation:gired2 .8s ease}
 .gp2 .gi.on:active::before{opacity:1}
 @keyframes gired2{0%,55%{opacity:1}100%{opacity:0}}
+
+/* plusi i ndjekjes te profilet e të tjerëve; pika jeshile lart djathtas */
+.npa .ondot{top:4px;bottom:auto;right:4px}
+.npa .uplus{position:absolute;right:-6px;bottom:-6px;width:30px;height:30px;border-radius:50%;border:0;background:url(img/plus3d.png) center/100% 100% no-repeat;box-shadow:0 0 0 2px #f3f0eb,0 3px 8px #0004;z-index:3;transition:transform .2s,opacity .3s}
+.npa .uplus.done{background:#22c55e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.npa .uplus:active{transform:scale(.88)}
 </style>
 <script>
 {
@@ -4575,7 +4581,7 @@ function userProfile(n){if(n=="Rodoc"){novaProfile();return}const pe=P(n);if(!pe
  const fol=(S.fol||new Set()).has(n),blk=S.blocked.has(n),ps=POSTS.filter(p=>p.who==n),h=[...n].reduce((a,c)=>a+c.charCodeAt(0)*7,0);
  const fmt=x=>x>=1000?(x/1000).toFixed(1).replace(".0","").replace(".",",")+" K":String(x),scs=["sunset","night","city","lake"];
  const grid=ps.map(p=>`<div class="npt" data-pfull="${p.id}">${p.photo?`<img decoding="async" loading="lazy" src="${p.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:p.img?scene(p.img,p.id):`<p class="uptx">${esc(p.txt)}</p>`}</div>`).join("")+[0,1,2,3].map(i=>`<div class="npt">${scene(scs[(h+i)%4],900+h%50+i)}</div>`).join("");
- sub(`${esc(n.toLowerCase())}<button class="ib upmore" data-umenu="${esc(n)}" aria-label="Më shumë">⋯</button>`,`<div class="npf"><div class="npc${CVR[n]?" hasimg":""}" style="${CVR[n]?`background-image:linear-gradient(180deg,#0000 55%,#0006),url(${CVR[n]})`:""}"></div><div class="npa">${stRing(n,av(pe[1],96,pe[2]))}${isOnline(n)?`<i class="ondot" title="Online"></i>`:""}</div>
+ sub(`${esc(n.toLowerCase())}<button class="ib upmore" data-umenu="${esc(n)}" aria-label="Më shumë">⋯</button>`,`<div class="npf"><div class="npc${CVR[n]?" hasimg":""}" style="${CVR[n]?`background-image:linear-gradient(180deg,#0000 55%,#0006),url(${CVR[n]})`:""}"></div><div class="npa">${stRing(n,av(pe[1],96,pe[2]))}${isOnline(n)?`<i class="ondot" title="Online"></i>`:""}${!blk?`<button class="uplus ${fol?"done":""}" data-phf="${esc(n)}" aria-label="Ndiq"></button>`:""}</div>
  <h2 class="npn notr">${esc(n)}</h2><div class="npu">@${esc(n.toLowerCase())} · ${["Tiranë","Prishtinë","Zürich","Paris","Milano","Durrës","Shkodër","Vlorë"][h%8]}</div>
  <div class="nps"><div><b class="notr">${fmt(h%9000+600+(fol?1:0))}</b><small>Ndjekës</small></div><div><b class="notr">${h%300+40}</b><small>Ndjek</small></div><div><b class="notr">${fmt(h*13%90000+2000)}</b><small>Pëlqime</small></div></div>
  <p class="npb">${["Jeta është më e bukur me njerëzit e duhur 💜","Udhëtime, muzikë dhe kafe ☕","LIVE çdo të premte në 21:00 🎤","Fotografi 📷 · Natyrë 🌿","Sport, miq dhe humor 😄"][h%5]}</p>
@@ -4745,7 +4751,7 @@ document.addEventListener("click",e=>{
  if(d.cmlk!=null){const k=d.cmlk;CML.has(k)?CML.delete(k):CML.add(k);saveCm();const on=CML.has(k),sp=b.querySelector("span"),pa=b.querySelector("path");b.classList.toggle("on",on);sp.textContent=(+sp.textContent)+(on?1:-1);pa.setAttribute("fill",on?"#fe2c55":"none");pa.setAttribute("stroke",on?"#fe2c55":"#fff9");return}
  if(d.cmrep!=null){const i=$("#cmi");if(i){i.value="@"+d.cmrep+" ";i.focus()}return}
  if(d.cmemo!=null){const i=$("#cmi");if(i){i.value+=d.cmemo;i.focus()}return}
- if(d.phf!=null){S.fol=S.fol||new Set();const n=d.phf;if(S.fol.has(n)){S.fol.delete(n)}else{S.fol.add(n);toast("Po ndjek "+n)}try{localStorage.setItem("nova-fol",JSON.stringify([...S.fol]))}catch(e){}document.querySelectorAll(`[data-phf="${CSS.escape(n)}"]`).forEach(x=>{x.classList.toggle("done",S.fol.has(n));x.textContent=S.fol.has(n)?"Po ndjek":"Ndiq"});return}
+ if(d.phf!=null){S.fol=S.fol||new Set();const n=d.phf;if(S.fol.has(n)){S.fol.delete(n)}else{S.fol.add(n);toast("Po ndjek "+n)}try{localStorage.setItem("nova-fol",JSON.stringify([...S.fol]))}catch(e){}document.querySelectorAll(`[data-phf="${CSS.escape(n)}"]`).forEach(x=>{x.classList.toggle("done",S.fol.has(n));if(!x.classList.contains("uplus"))x.textContent=S.fol.has(n)?"Po ndjek":"Ndiq"});return}
  if(d.ntf!=null){S.ntf=d.ntf;openNotif();return}
  if(d.emofx!=null){emoFx(d.emofx,b);return}
  if(d.pushgo!=null){let a=null;try{a=JSON.parse(d.pushgo)}catch(e){}pushGo(a);return}
