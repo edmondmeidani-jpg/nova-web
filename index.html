@@ -2229,6 +2229,9 @@ body.hl .stories .ring.live .av{box-shadow:0 0 0 2px #f3f0eb!important}
 .ondot{position:absolute;right:4px;bottom:4px;width:20px;height:20px;border-radius:50%;background:#22c55e;border:3px solid #f3f0eb;box-shadow:0 2px 6px #0003;z-index:3}
 .ondot.sm{width:12px;height:12px;border-width:2px;right:-1px;bottom:-1px}
 .cav{position:relative;display:inline-block}
+
+.ctxlist{max-height:52vh;overflow-y:auto;display:flex!important;flex-wrap:wrap;gap:8px;padding:4px 14px 8px}
+.ctxlist button{flex:none}
 </style>
 <script>
 {
@@ -2556,7 +2559,7 @@ function chatTr(t,key){if(!MTR[t])return aiChatTr(t,key);const d=MTR[t],to=S.set
  return {t:d[to],note:`<button class="ctr" data-ctr="${key}">🌐 ${sq?"Përkthyer nga "+LNM[d.from]+" · Shiko origjinalin":"Translated from "+LE[d.from]+" · See original"}</button>`}}
 /* ===== Përkthimi me AI në chat (çdo mesazh, çdo gjuhë) ===== */
 try{S.aitr=JSON.parse(localStorage.getItem("nova-aitr")||"{}")}catch(e){S.aitr={}}
-const LEN={Shqip:"Albanian",English:"English",Français:"French",Italiano:"Italian",Deutsch:"German",Español:"Spanish"};
+const LEN={Shqip:"Albanian",English:"English",Français:"French",Italiano:"Italian",Deutsch:"German",Español:"Spanish",Português:"Portuguese",Nederlands:"Dutch",Polski:"Polish",Română:"Romanian",Ελληνικά:"Greek",Türkçe:"Turkish",Svenska:"Swedish",Norsk:"Norwegian",Dansk:"Danish",Suomi:"Finnish",Íslenska:"Icelandic",Čeština:"Czech",Slovenčina:"Slovak",Magyar:"Hungarian",Български:"Bulgarian",Hrvatski:"Croatian",Srpski:"Serbian",Bosanski:"Bosnian",Crnogorski:"Montenegrin",Slovenščina:"Slovenian",Македонски:"Macedonian",Українська:"Ukrainian",Русский:"Russian",Lietuvių:"Lithuanian",Latviešu:"Latvian",Eesti:"Estonian",Gaeilge:"Irish",Malti:"Maltese",Lëtzebuergesch:"Luxembourgish",Català:"Catalan",العربية:"Arabic",हिन्दी:"Hindi",中文:"Chinese",日本語:"Japanese",한국어:"Korean"};
 async function getSample(){if(AS.sample===undefined)AS.sample=await Promise.race([window.claude?.use?window.claude.use("sample").catch(()=>null):Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),8000))]);return AS.sample}
 const aiKey=(t,to)=>to+"|"+t;
 async function aiTranslate(t,to,force){const k=aiKey(t,to);if(!force&&S.aitr[k]!=null)return S.aitr[k];const sm=await getSample();if(!sm){const er=new Error("off");er.code="off";throw er}
@@ -2577,7 +2580,7 @@ function aiQ(t,to){const k=aiKey(t,to);if(aiChatTr.busy.has(k)||S.aitr[k]!=null)
 async function aiPump(){aiRun=true;while(aiQueue.length){const [t,to]=aiQueue.shift();try{await aiTranslate(t,to)}catch(e){if(e&&(e.code=="off"||e.code=="not_granted")){aiChatTr.off=true;aiQueue.length=0;aiChatTr.busy.clear()}}
  aiChatTr.busy.delete(aiKey(t,to));const n=$("#send")?.dataset.n;if(n)chatRefresh(n)}aiRun=false}
 function ctxSheet(){const sq=S.set.lang=="Shqip";$("#ctxs")?.remove();
- document.body.insertAdjacentHTML("beforeend",`<div class="mksh" id="ctxs" data-ctxx><div class="mkshb"><div class="grab"></div><h3>${sq?"Përkthe mesazhin tim në…":"Translate my message into…"}</h3><p style="padding:0 14px 8px;color:var(--dim);font-size:13.5px">${sq?"Shkruaj në gjuhën tënde, Rodoc e përkthen para se ta dërgosh.":"Write in your language, Rodoc translates it before you send."}</p><div class="mkfo">${Object.keys(LEN).map(l=>`<button data-ctxl="${l}">${l}</button>`).join('')}</div><div style="height:10px"></div></div></div>`)}
+ document.body.insertAdjacentHTML("beforeend",`<div class="mksh" id="ctxs" data-ctxx><div class="mkshb"><div class="grab"></div><h3>${sq?"Përkthe mesazhin tim në…":"Translate my message into…"}</h3><p style="padding:0 14px 8px;color:var(--dim);font-size:13.5px">${sq?"Shkruaj në gjuhën tënde, Rodoc e përkthen para se ta dërgosh.":"Write in your language, Rodoc translates it before you send."}</p><div class="mkfo ctxlist">${Object.keys(LEN).map(l=>`<button data-ctxl="${l}">${l}</button>`).join('')}</div><div style="height:10px"></div></div></div>`)}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-aitr],[data-ctx],[data-ctxl],[data-ctxx]");if(!b)return;const d=b.dataset;
  if(d.ctxx!=null){if(e.target==b)b.remove();return}
  if(d.aitr!=null){const t=decodeURIComponent(d.aitr),to=S.set.trLang||"English";if(aiChatTr.off){toast("Përkthimi me AI s'është i disponueshëm këtu · në aplikacionin e vërtetë punon gjithmonë");return}b.textContent="🌐 …";aiQ(t,to);return}
@@ -3913,7 +3916,7 @@ function openSettings(){
  <button class="row" data-ai>${TI("bot","#5f8096","#7393a8")}<span>Rodoc AI asistent<br><small>Pyete për çdo gjë në aplikacion</small></span><span class="sp"></span>›</button>
  <h3>Përkthimi automatik</h3>
  <button class="row" data-swb="tr">${TI("transl","#f59e0b","#ef4444")}<span>Përkthe automatikisht<br><small>Postimet, komentet dhe mesazhet në gjuhën tënde</small></span><span class="sp"></span>${sw("tr",st.tr)}</button>
- <div class="row">${TI("globe","#14b8a6","#0891b2")}<span>Përkthe në</span><span class="sp"></span>${sel("trLang",LANGS,st.trLang)}</div>
+ <div class="row">${TI("globe","#14b8a6","#0891b2")}<span>Përkthe në</span><span class="sp"></span>${sel("trLang",Object.keys(LEN),st.trLang)}</div>
  <h3>Portofoli</h3>
  <button class="row" data-dgo="wallet">${TI("coin","#f59e0b","#ea580c")}<span>Monedhat<br><small style="display:inline-flex;gap:4px;align-items:center">${coinI(14)} ${S.coins} = <b style="color:#fde68a">${lek(S.coins)}</b></small></span><span class="sp"></span>›</button>
  <button class="row" data-swb="autoLek">${TI("coin","#22c55e","#0d9488")}<span>Konverto automatikisht në Lekë<br><small>Fitimet nga dhuratat kthehen vetë në Lekë</small></span><span class="sp"></span>${sw("autoLek",st.autoLek)}</button>
