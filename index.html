@@ -1961,6 +1961,13 @@ body.hl article.igpost{margin-left:3px!important;margin-right:3px!important}
 .pcov{overflow:hidden}
 /* kopertinat e të tjerëve më të larta */
 .npf .npc{height:210px!important}
+
+/* plusi i profilit pak më lart */
+body.hl .ppan .padd,body.hl .pav .padd{bottom:6px!important;right:-7px!important}
+/* LIVE si kartë postimi */
+body.hl .lvp{margin:6px 3px 16px!important;width:auto!important;border-radius:30px!important;padding:0;border:1.5px solid transparent;background:linear-gradient(#000,#000) padding-box,var(--rim) border-box!important;box-shadow:0 10px 28px #5a504026;isolation:isolate}
+body.hl .lvp>.lvm,body.hl .lvp>.lvsh{border-radius:28px;overflow:hidden}
+body.hl .lvp .lvtap{border-radius:0}
 </style>
 <script>
 {
@@ -2266,8 +2273,9 @@ function meViewOld(){
 
 function render(keep){document.body.classList.add("hl");
  if(render.last&&render.last!=S.tab&&!navBack.busy){navBack.tabs.push(render.last);if(navBack.tabs.length>20)navBack.tabs.shift()}render.last=S.tab;
- nav();const v=$("#view"),y=v.scrollTop;
+ nav();const v=$("#view"),y=v.scrollTop,hx=[...v.querySelectorAll(".srow,.stories,.chips")].map(e=>e.scrollLeft);
  v.innerHTML=({home:homeView,vid:vidView,com:comView,shop:shopView,msg:msgView,me:meView})[S.tab]();
+ try{const hs=[...v.querySelectorAll(".srow,.stories,.chips")];if(S.tab==render.lastHx&&hx.length==hs.length)hs.forEach((e,k)=>{if(hx[k])e.scrollLeft=hx[k]})}catch(e){}render.lastHx=S.tab;
  v.style.overflowY=S.tab=="vid"?"hidden":"";
  v.scrollTop=keep?y:0;
  $("#right").innerHTML=`<div class="box"><h3>Njih njerëz</h3>${SUGG.slice(0,4).map(([n,s,l,t],i)=>`<div class="li">${av(s,40,l)}<div class="grow"><b>${esc(n)}</b><small>${t}</small></div><button class="fol ${S.follow.has(i)?"done":""}" data-fol="${i}">${S.follow.has(i)?"Ndjek ✓":"Ndiq"}</button></div>`).join('')}</div>
