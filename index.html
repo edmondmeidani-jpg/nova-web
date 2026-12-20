@@ -3211,7 +3211,7 @@ function setupLive(){ closeOv(); const cats=["Bisedë","Muzikë","Lojëra","Gati
  <form id="lsetup" class="lsf"><div class="lstop"><button type="button" class="ib lsx" data-close aria-label="${tr("Mbyll")}">✕</button></div>
  <div class="lscard">${av(ME.seed,56,1)}<div class="lsct"><input id="ltitle" maxlength="40" placeholder="${tr("Shto një titull për LIVE-in…")}" autocomplete="off"><small>${esc(ME.name)}</small></div></div>
  <div class="lstools"><button type="button" data-camflip><span>⟲</span><small>${tr("Ndërro")}</small></button></div>
- <div class="lsbot"><div class="lscats">${cats.map((c,k)=>`<button type="button" class="${k?"":"on"}" data-lcat="${c}">${tr(c)}</button>`).join("")}</div><input type="hidden" id="lcat" value="Bisedë">
+ <div class="lsbot"><input type="hidden" id="lcat" value="Bisedë">
  <label class="lschk"><input type="checkbox" id="lrules" ${S.rulesOk?"checked":""}><span>${tr("Jam 18+ dhe pranoj")} <button type="button" class="link" data-rules>${tr("rregullat e LIVE-it")}</button></span></label><input type="checkbox" id="lage" checked hidden>
  <button class="lsgo" id="gobtn" ${S.rulesOk?"":"disabled"}>${tr("Shko LIVE")}</button></div></form></div>`;
  camGet(CAM.face).then(()=>camShow($("#lprev"))).catch(()=>toast(tr("Lejo kamerën te cilësimet e telefonit për Rodoc")));
