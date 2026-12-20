@@ -2304,6 +2304,20 @@ body.hl .npf .npa.online .av,body .npa.online .av{box-shadow:0 0 0 3px #22c55e,0
 #ovl>.dim .menu *{color:#1f2937}
 
 .lroom .big video{display:block;background:#000}.camflip{position:absolute;right:14px;top:50%;width:46px;height:46px;border-radius:50%;background:#0007;color:#fff;font-size:24px;border:1px solid #fff5;z-index:3}
+
+video.camv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block}
+.lsu{background:#000;color:#fff}.lsbg{position:absolute;inset:0;overflow:hidden}.lsbg>img{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.lsshade{position:absolute;inset:0;background:linear-gradient(#0008,#0000 30%,#0000 55%,#000c);pointer-events:none}
+.lsf{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+.lstop{display:flex;justify-content:flex-end}.lsx{color:#fff!important;font-size:22px;background:#0005!important;border-radius:50%;width:42px;height:42px}
+.lscard{margin-top:10px;display:flex;gap:12px;align-items:center;background:#0009;border-radius:16px;padding:10px 12px;width:calc(100% - 70px)}
+.lsct{flex:1;min-width:0}.lsct input{width:100%;background:none;border:0;color:#fff;font-size:17px;font-weight:700;outline:none;padding:4px 0}.lsct input::placeholder{color:#fffa}.lsct small{color:#fffb;font-size:13px}
+.lstools{position:absolute;right:12px;top:calc(70px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:16px}
+.lstools button{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;background:none}.lstools span{width:44px;height:44px;border-radius:50%;background:#0006;display:grid;place-items:center;font-size:22px}.lstools small{font-size:12px;text-shadow:0 1px 2px #000}
+.lsbot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.lscats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.lscats button{flex:none;padding:8px 14px;border-radius:999px;background:#ffffff26;color:#fff;font-size:14px;font-weight:600}.lscats button.on{background:#fff;color:#111}
+.lschk{display:flex;gap:10px;align-items:center;font-size:14px;color:#fff}.lschk input{width:20px;height:20px;accent-color:#ef4444;flex:none}.lschk .link{color:#fff;font-weight:700}
+.lsgo{width:100%;min-height:54px;border-radius:14px;background:#ef4444!important;color:#fff!important;font-size:18px;font-weight:800;border:0}.lsgo:disabled{opacity:.45}
 </style>
 <script>
 {
@@ -2994,7 +3008,7 @@ S.coins=S.coins??500;S.rulesOk=S.rulesOk??false;S.reported=S.reported||0;
 try{const o=JSON.parse(localStorage.getItem("nova-live")||"null");if(o){S.coins=o.c;S.rulesOk=o.r}}catch(e){}
 const saveL=()=>{try{localStorage.setItem("nova-live",JSON.stringify({c:S.coins,r:S.rulesOk}))}catch(e){}};
 let L=null;
-function stopLive(){if(L){try{L.cam&&L.cam.getTracks().forEach(t=>t.stop())}catch(e){}clearInterval(L.t);clearInterval(L.ct);clearInterval(L.gt);clearTimeout(L.is);clearTimeout(L.it);if(L.pk){clearInterval(L.pk.t);clearTimeout(L.pk.e)}clearTimeout(L.pks)}L=null}
+function stopLive(){if(!CAM.keep&&((L&&L.me)||$("#lprev")))camStop();if(L){clearInterval(L.t);clearInterval(L.ct);clearInterval(L.gt);clearTimeout(L.is);clearTimeout(L.it);if(L.pk){clearInterval(L.pk.t);clearTimeout(L.pk.e)}clearTimeout(L.pks)}L=null}
 function lc(html,cls=""){const b=$("#lcm");if(!b)return;if(L&&L.ban&&cls!="sys"){const mm=/^<b>(.*?)<\/b>/.exec(html);if(mm&&L.ban.has(mm[1]))return}const d=document.createElement("div");const m=/^<b>(.*?)<\/b>([\s\S]*)$/.exec(html);
  if(m&&cls!="sys"){const n=m[1],pp=PEOPLE.find(p=>p[0]==n),isMe=n==ME.name,host=L&&(L.host==n||(L.me&&isMe));
   d.className="lc "+cls;if(!isMe)d.dataset.lcu=n;d.innerHTML=`${isMe?av(ME.seed,34,1):pp?av(pp[1],34,pp[2]):av(5,34,0)}<div><div class="lcn">${n}${host?'<span class="hb">Host</span>':L&&L.mods&&L.mods.has(n)?'<span class="hb mod">Mod</span>':""}</div><div class="lct">${m[2]}</div></div>`}
@@ -3192,22 +3206,30 @@ function sendGift(){
  S.freq=[L.pick,...S.freq.filter(i=>i!=L.pick)].slice(0,4);
  if(!giftBanner(ME.name,ME.seed,1,x))lc(`<b>${ME.name}</b>dërgoi ${x[1]} 🎁`,"gift");
 }
-function setupLive(){
- closeOv();
- $("#ovl").innerHTML=`<div class="ov"><div class="top"><button class="ib" data-close aria-label="Mbrapa">${ic("back")}</button><h2>Shko LIVE</h2></div>
- <form class="setup" id="lsetup"><div class="prev">${face(ME.seed,1)}<span class="ltag" style="position:absolute;left:12px;top:12px">PARAPAMJE</span></div>
- <label for="ltitle">Titulli i LIVE-it</label><input type="text" id="ltitle" maxlength="40" placeholder="P.sh. Bisedë e lirë me ju 💜" required>
- <label for="lcat">Kategoria</label><select id="lcat"><option>Bisedë</option><option>Muzikë</option><option>Lojëra</option><option>Gatim</option><option>Udhëtim</option><option>Mësim</option></select>
- <label class="chk"><input type="checkbox" id="lage" ${S.rulesOk?"checked":""}><span>Konfirmoj që jam <b>18 vjeç ose më shumë</b>.</span></label>
- <label class="chk"><input type="checkbox" id="lrules" ${S.rulesOk?"checked":""}><span>Kam lexuar dhe pranoj <button type="button" class="link" data-rules>rregullat e LIVE-it</button>.</span></label>
- <button class="golive" id="gobtn" ${S.rulesOk?"":"disabled"}>● Fillo LIVE</button></form></div>`;
+function setupLive(){ closeOv(); const cats=["Bisedë","Muzikë","Lojëra","Gatim","Udhëtim","Mësim"];
+ $("#ovl").innerHTML=`<div class="ov lsu"><div id="lprev" class="lsbg">${face(ME.seed,1)}</div><div class="lsshade"></div>
+ <form id="lsetup" class="lsf"><div class="lstop"><button type="button" class="ib lsx" data-close aria-label="${tr("Mbyll")}">✕</button></div>
+ <div class="lscard">${av(ME.seed,56,1)}<div class="lsct"><input id="ltitle" maxlength="40" placeholder="${tr("Shto një titull për LIVE-in…")}" autocomplete="off"><small>${esc(ME.name)}</small></div></div>
+ <div class="lstools"><button type="button" data-camflip><span>⟲</span><small>${tr("Ndërro")}</small></button></div>
+ <div class="lsbot"><div class="lscats">${cats.map((c,k)=>`<button type="button" class="${k?"":"on"}" data-lcat="${c}">${tr(c)}</button>`).join("")}</div><input type="hidden" id="lcat" value="Bisedë">
+ <label class="lschk"><input type="checkbox" id="lrules" ${S.rulesOk?"checked":""}><span>${tr("Jam 18+ dhe pranoj")} <button type="button" class="link" data-rules>${tr("rregullat e LIVE-it")}</button></span></label><input type="checkbox" id="lage" checked hidden>
+ <button class="lsgo" id="gobtn" ${S.rulesOk?"":"disabled"}>${tr("Shko LIVE")}</button></div></form></div>`;
+ camGet(CAM.face).then(()=>camShow($("#lprev"))).catch(()=>toast(tr("Lejo kamerën te cilësimet e telefonit për Rodoc")));
 }
-function myCam(face){const l=L;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(tr("Kamera nuk është e disponueshme këtu"));return}
- try{l.cam&&l.cam.getTracks().forEach(t=>t.stop())}catch(e){}
- l.face=face||l.face||"user";
- navigator.mediaDevices.getUserMedia({video:{facingMode:l.face,width:{ideal:1280},height:{ideal:720}},audio:true}).catch(()=>navigator.mediaDevices.getUserMedia({video:{facingMode:l.face}})).then(st=>{if(L!==l){st.getTracks().forEach(t=>t.stop());return}l.cam=st;const big=$(".lroom .big");if(!big)return;big.innerHTML=`<video autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;${l.face=="user"?"transform:scaleX(-1)":""}"></video><button class="camflip" data-camflip aria-label="${tr("Ndërro kamerën")}">⟲</button>`;const v=big.querySelector("video");v.srcObject=st;v.play().catch(()=>{})}).catch(e=>toast(tr("Lejo kamerën te cilësimet e telefonit për Rodoc")))}
+const CAM={st:null,face:"user"};const POSTER="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+function camStop(){try{CAM.st&&CAM.st.getTracks().forEach(t=>t.stop())}catch(e){}CAM.st=null}
+async function camGet(face){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("nocam");
+ const old=CAM.st;let aud=old&&old.getAudioTracks().find(t=>t.readyState=="live");try{old&&old.getVideoTracks().forEach(t=>t.stop())}catch(e){}
+ const vc=f=>({facingMode:f,width:{ideal:1280},height:{ideal:720}});let v;
+ try{v=await navigator.mediaDevices.getUserMedia({video:face=="environment"?vc({exact:"environment"}):vc("user"),audio:!aud})}catch(e){v=await navigator.mediaDevices.getUserMedia({video:{facingMode:face},audio:false})}
+ const st=new MediaStream([...v.getVideoTracks(),...(aud?[aud]:v.getAudioTracks())]);CAM.st=st;CAM.face=face;return st}
+function camShow(box){if(!box||!CAM.st)return;let v=box.querySelector("video.camv");if(!v){[...box.children].forEach(c=>{if(!c.matches("button,.camui"))c.remove()});box.insertAdjacentHTML("afterbegin",`<video class="camv" autoplay playsinline muted poster="${POSTER}"></video>`);v=box.querySelector("video.camv")}
+ v.style.transform=CAM.face=="user"?"scaleX(-1)":"none";if(v.srcObject!==CAM.st)v.srcObject=CAM.st;v.play().catch(()=>{})}
+async function camFlip(){const box=$(".lroom .big")||$("#lprev");try{await camGet(CAM.face=="user"?"environment":"user");camShow(box)}catch(e){toast(tr("Kamera tjetër nuk u hap"))}}
+function myCam(){const box=()=>$(".lroom .big");const go=()=>{const b=box();camShow(b);if(b&&!b.querySelector("[data-camflip]"))b.insertAdjacentHTML("beforeend",`<button class="camflip" data-camflip aria-label="${tr("Ndërro kamerën")}">⟲</button>`)};
+ if(CAM.st&&CAM.st.getVideoTracks().some(t=>t.readyState=="live"))go();else camGet(CAM.face).then(go).catch(()=>toast(tr("Lejo kamerën te cilësimet e telefonit për Rodoc")))}
 function startLive(title){
- closeOv();
+ CAM.keep=1;closeOv();CAM.keep=0;
  preloadGiftVideos();setTimeout(gridLayout,60);L0={likes:0,shares:0};$("#ovl").innerHTML=liveScreen(ME.name,ME.seed,1,title,0,true);
  L={me:1,v:0,sec:0,hearts:0,gifts:0,peak:0};setTimeout(schedInvites,50);myCam();
  lc("Je LIVE! Shikuesit po hyjnë… Ki kujdes të mos tregosh adresën ose të dhëna personale.","sys");
@@ -4863,7 +4885,7 @@ document.addEventListener("click",e=>{
 function closeOv(){stopLive();stopMusic();$("#ovl").innerHTML="";clearInterval(openCall.t);clearTimeout(openCall.c);try{if(!$("#inc"))SND.stopRing()}catch(e){}clearTimeout(openStory.t)}
 
 document.addEventListener("click",e=>{
- const b=e.target.closest("[data-actgo],[data-svclose2],[data-svtab],[data-svhl],[data-svdel],[data-svboost],[data-nemo],[data-sact],[data-svclose],[data-cmclose],[data-cmlk],[data-cmrep],[data-cmemo],[data-phf],[data-ntf],[data-emofx],[data-pushgo],[data-admrm],[data-admadd],[data-admend],[data-lcdel],[data-lcban],[data-gxx],[data-txst],[data-txps],[data-txdel],[data-pkok],[data-pkno],[data-lcu],[data-lcinv],[data-lcat],[data-lcfol],[data-lcrep],[data-lcx],[data-lshto],[data-gt],[data-pinp],[data-ctr],[data-hidebal],[data-recharge],[data-rclose2],[data-pack],[data-buy],[data-wtx],[data-wg],[data-withdraw],[data-kyc],[data-paym],[data-wdo],[data-chatpic],[data-emo],[data-stk],[data-msopen],[data-msclose],[data-mtab],[data-msearch],[data-mreg],[data-mpick],[data-mfav],[data-mfoot],[data-npm],[data-logout],[data-prov],[data-via],[data-amode],[data-amode2],[data-aback],[data-abday],[data-aipick],[data-aiedit],[data-etab],[data-eai],[data-aif2],[data-crop],[data-trk],[data-prev],[data-efx],[data-epsave],[data-music],[data-aif],[data-aix],[data-aisave],[data-trshow],[data-aicap],[data-ai],[data-publish],[data-legal],[data-lpclose],[data-delacc],[data-editp],[data-sharep],[data-copy],[data-sendp],[data-rmphoto],[data-mypost],[data-drawer],[data-dgo],[data-dclose],[data-repost],[data-file],[data-mystory],[data-open],[data-vl],[data-vs],[data-vf],[data-sc],[data-item],[data-fav],[data-act2],[data-sw],[data-swb],[data-openmod],[data-camflip],[data-rmod],[data-modclose],[data-mod],[data-watch],[data-golist],[data-lend],[data-lfol],[data-lheart],[data-lgifts],[data-lrose],[data-lpk],[data-ginv],[data-greq],[data-gkick],[data-glay],[data-asq],[data-pflike],[data-pfull],[data-nprof],[data-acct],[data-gmic],[data-gtile],[data-gma],[data-acsw],[data-acclose],[data-nfol],[data-pff],[data-pftap],[data-invok],[data-invno],[data-lshare],[data-lshdo],[data-lteam],[data-lguest],[data-lemo],[data-ltap],[data-gpick],[data-gsend],[data-rules],[data-rclose],[data-lreport],[data-rep],[data-lmod],[data-fol],[data-tab],[data-plus],[data-like],[data-save],[data-cmt],[data-toast],[data-cf],[data-join],[data-pt],[data-chat],[data-call],[data-endcall],[data-tg],[data-story],[data-addstory],[data-act],[data-close]");
+ const b=e.target.closest("[data-actgo],[data-svclose2],[data-svtab],[data-svhl],[data-svdel],[data-svboost],[data-nemo],[data-sact],[data-svclose],[data-cmclose],[data-cmlk],[data-cmrep],[data-cmemo],[data-phf],[data-ntf],[data-emofx],[data-pushgo],[data-admrm],[data-admadd],[data-admend],[data-lcdel],[data-lcban],[data-gxx],[data-txst],[data-txps],[data-txdel],[data-pkok],[data-pkno],[data-lcu],[data-lcinv],[data-lcat],[data-lcfol],[data-lcrep],[data-lcx],[data-lshto],[data-gt],[data-pinp],[data-ctr],[data-hidebal],[data-recharge],[data-rclose2],[data-pack],[data-buy],[data-wtx],[data-wg],[data-withdraw],[data-kyc],[data-paym],[data-wdo],[data-chatpic],[data-emo],[data-stk],[data-msopen],[data-msclose],[data-mtab],[data-msearch],[data-mreg],[data-mpick],[data-mfav],[data-mfoot],[data-npm],[data-logout],[data-prov],[data-via],[data-amode],[data-amode2],[data-aback],[data-abday],[data-aipick],[data-aiedit],[data-etab],[data-eai],[data-aif2],[data-crop],[data-trk],[data-prev],[data-efx],[data-epsave],[data-music],[data-aif],[data-aix],[data-aisave],[data-trshow],[data-aicap],[data-ai],[data-publish],[data-legal],[data-lpclose],[data-delacc],[data-editp],[data-sharep],[data-copy],[data-sendp],[data-rmphoto],[data-mypost],[data-drawer],[data-dgo],[data-dclose],[data-repost],[data-file],[data-mystory],[data-open],[data-vl],[data-vs],[data-vf],[data-sc],[data-item],[data-fav],[data-act2],[data-sw],[data-swb],[data-openmod],[data-camflip],[data-lcat],[data-rmod],[data-modclose],[data-mod],[data-watch],[data-golist],[data-lend],[data-lfol],[data-lheart],[data-lgifts],[data-lrose],[data-lpk],[data-ginv],[data-greq],[data-gkick],[data-glay],[data-asq],[data-pflike],[data-pfull],[data-nprof],[data-acct],[data-gmic],[data-gtile],[data-gma],[data-acsw],[data-acclose],[data-nfol],[data-pff],[data-pftap],[data-invok],[data-invno],[data-lshare],[data-lshdo],[data-lteam],[data-lguest],[data-lemo],[data-ltap],[data-gpick],[data-gsend],[data-rules],[data-rclose],[data-lreport],[data-rep],[data-lmod],[data-fol],[data-tab],[data-plus],[data-like],[data-save],[data-cmt],[data-toast],[data-cf],[data-join],[data-pt],[data-chat],[data-call],[data-endcall],[data-tg],[data-story],[data-addstory],[data-act],[data-close]");
  if(!b)return;const d=b.dataset;
  if(d.close!=null&&e.target.closest(".menu,.shsheet"))return;
  if(d.gt){S.gt=d.gt;render(true);return}
@@ -4951,7 +4973,7 @@ document.addEventListener("click",e=>{
  if(d.fav!=null){const k=isNaN(+d.fav)?d.fav:+d.fav;S.fav.has(k)?S.fav.delete(k):(S.fav.add(k),toast("U shtua te të preferuarat"));render(true);return}
  if(d.act2=="sell"){sellView();return}
  if(d.swb){const k=d.swb;S.set[k]=!S.set[k];saveSet();if(k=="pnot"&&S.set.pnot)askPush();const x=b.querySelector(".sw");x.classList.toggle("on",S.set[k]);x.setAttribute("aria-checked",S.set[k]);return}
- if(d.camflip!=null){if(L&&L.me)myCam(L.face=="user"?"environment":"user");return} if(d.openmod!=null){openMod();if(window.RB&&RB.on)RB.modLoad();return} if(d.rmod){const[a,b2,c]=d.rmod.split(":");RB.modAct(a,b2,c);return}
+ if(d.camflip!=null){camFlip();return} if(d.lcat){document.querySelectorAll("[data-lcat]").forEach(x=>x.classList.toggle("on",x===b));$("#lcat").value=d.lcat;return} if(d.openmod!=null){openMod();if(window.RB&&RB.on)RB.modLoad();return} if(d.rmod){const[a,b2,c]=d.rmod.split(":");RB.modAct(a,b2,c);return}
  if(d.modclose!=null){$("#modov")?.remove();return}
  if(d.mod){const[i,a]=d.mod.split(":");S.reports.splice(+i,1);toast(a=="del"?"U fshi dhe përdoruesi u njoftua":a=="warn"?"Përdoruesi u paralajmërua":"U lejua");$("#modl").innerHTML=modList();return}
  if(d.watch){watchLive(+d.watch);return}
@@ -5059,7 +5081,7 @@ document.addEventListener("click",e=>{
   else toast(a.slice(2))}
  else if(d.close!=null){closeOv();render(true)}
 });
-document.addEventListener("change",e=>{if(e.target.id=="lage"||e.target.id=="lrules"){const ok=$("#lage").checked&&$("#lrules").checked;$("#gobtn").disabled=!ok}});
+document.addEventListener("change",e=>{if(e.target.id=="lage"||e.target.id=="lrules"){const ok=$("#lrules").checked;$("#gobtn").disabled=!ok}});
 document.addEventListener("input",e=>{const t=e.target.dataset||{};
  if(t.wamt!=null){$("#wamt").textContent=e.target.value;return}
  if(e.target.id=="stext"){const has=!!e.target.value.trim();$("#cic").hidden=has;$("#sendt").classList.toggle("on",has);if($("#ctxb"))$("#ctxb").hidden=!has;return}
@@ -5126,6 +5148,10 @@ if(vv){const fit=()=>{const h=Math.min(vv.height,window.innerHeight||1e9,documen
 }
 
 
+
+(function(){let m=null,y0=0,dy=0;document.addEventListener("touchstart",e=>{const mm=e.target.closest&&e.target.closest("#ovl>.dim>.menu");if(!mm||mm.scrollTop>0){m=null;return}m=mm;y0=e.touches[0].clientY;dy=0;m.style.transition="none"},{passive:true});
+document.addEventListener("touchmove",e=>{if(!m)return;dy=Math.max(0,e.touches[0].clientY-y0);m.style.transform=`translateY(${dy}px)`},{passive:true});
+document.addEventListener("touchend",()=>{if(!m)return;const el=m;m=null;el.style.transition="transform .22s ease";if(dy>70){el.style.transform="translateY(110%)";setTimeout(()=>{const d=el.parentNode;d&&d.remove()},220)}else el.style.transform="none"},{passive:true})})();
 </script>
 </body>
 </html>
