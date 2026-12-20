@@ -2298,6 +2298,10 @@ body.hl .npf .npa.online .av,body .npa.online .av{box-shadow:0 0 0 3px #22c55e,0
 
 .au .or{display:none}.au [data-prov]~.or{display:flex}
 .au [data-via="phone"].off{display:none!important}
+
+#ovl>.dim{z-index:60;background:#0008!important}
+#ovl>.dim .menu{background:#f4f1ec!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1!important;padding-bottom:calc(18px + env(safe-area-inset-bottom));max-height:80vh;overflow-y:auto;box-shadow:0 -10px 40px #0005}
+#ovl>.dim .menu *{color:#1f2937}
 </style>
 <script>
 {
@@ -5026,7 +5030,7 @@ document.addEventListener("click",e=>{
  if(d.lmod!=null){toast("Moderimi: fshi, hesht ose blloko shikues");return}
  if(d.fol){const i=+d.fol;S.follow.has(i)?S.follow.delete(i):(S.follow.add(i),toast("Po ndjek "+SUGG[i][0]));{const nm=SUGG[i][0];if(window.RB&&RB.isReal(nm)){S.fol=S.fol||new Set();S.follow.has(i)?S.fol.add(nm):S.fol.delete(nm);RB.folSync(nm)}}render(true);return}
  if(d.tab){closeOv();S.tab=d.tab;render()}
- else if(d.plus!=null)pickFile("post");
+ else if(d.plus!=null)openMenu();
  else if(d.like){const i=+d.like;S.liked.has(i)?S.liked.delete(i):S.liked.add(i);render(true);const lk=S.liked.has(i),pp=allPosts().find(q=>q.id==i);document.querySelectorAll(`#ovl [data-like="${i}"]`).forEach(x=>{x.classList.toggle("on",lk);x.innerHTML=ic(lk?"igHeartF":"igHeart")+((pp?pp.l:0)+(lk?1:0)).toLocaleString("fr")})}
  else if(d.save){const i=+d.save;S.saved.has(i)?S.saved.delete(i):(S.saved.add(i),toast("U ruajt"));render(true);const sv=S.saved.has(i);document.querySelectorAll(`#ovl .igpost [data-save="${i}"]`).forEach(x=>{x.classList.toggle("on",sv);x.innerHTML=ic(sv?"igSaveF":"igSave")})}
  else if(d.cmt!=null)cmSheet(d.cmt||"x");
