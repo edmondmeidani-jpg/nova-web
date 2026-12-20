@@ -2302,6 +2302,8 @@ body.hl .npf .npa.online .av,body .npa.online .av{box-shadow:0 0 0 3px #22c55e,0
 #ovl>.dim{z-index:60;background:#0008!important}
 #ovl>.dim .menu{background:#f4f1ec!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1!important;padding-bottom:calc(18px + env(safe-area-inset-bottom));max-height:80vh;overflow-y:auto;box-shadow:0 -10px 40px #0005}
 #ovl>.dim .menu *{color:#1f2937}
+
+.lroom .big video{display:block;background:#000}.camflip{position:absolute;right:14px;top:50%;width:46px;height:46px;border-radius:50%;background:#0007;color:#fff;font-size:24px;border:1px solid #fff5;z-index:3}
 </style>
 <script>
 {
@@ -2992,7 +2994,7 @@ S.coins=S.coins??500;S.rulesOk=S.rulesOk??false;S.reported=S.reported||0;
 try{const o=JSON.parse(localStorage.getItem("nova-live")||"null");if(o){S.coins=o.c;S.rulesOk=o.r}}catch(e){}
 const saveL=()=>{try{localStorage.setItem("nova-live",JSON.stringify({c:S.coins,r:S.rulesOk}))}catch(e){}};
 let L=null;
-function stopLive(){if(L){clearInterval(L.t);clearInterval(L.ct);clearInterval(L.gt);clearTimeout(L.is);clearTimeout(L.it);if(L.pk){clearInterval(L.pk.t);clearTimeout(L.pk.e)}clearTimeout(L.pks)}L=null}
+function stopLive(){if(L){try{L.cam&&L.cam.getTracks().forEach(t=>t.stop())}catch(e){}clearInterval(L.t);clearInterval(L.ct);clearInterval(L.gt);clearTimeout(L.is);clearTimeout(L.it);if(L.pk){clearInterval(L.pk.t);clearTimeout(L.pk.e)}clearTimeout(L.pks)}L=null}
 function lc(html,cls=""){const b=$("#lcm");if(!b)return;if(L&&L.ban&&cls!="sys"){const mm=/^<b>(.*?)<\/b>/.exec(html);if(mm&&L.ban.has(mm[1]))return}const d=document.createElement("div");const m=/^<b>(.*?)<\/b>([\s\S]*)$/.exec(html);
  if(m&&cls!="sys"){const n=m[1],pp=PEOPLE.find(p=>p[0]==n),isMe=n==ME.name,host=L&&(L.host==n||(L.me&&isMe));
   d.className="lc "+cls;if(!isMe)d.dataset.lcu=n;d.innerHTML=`${isMe?av(ME.seed,34,1):pp?av(pp[1],34,pp[2]):av(5,34,0)}<div><div class="lcn">${n}${host?'<span class="hb">Host</span>':L&&L.mods&&L.mods.has(n)?'<span class="hb mod">Mod</span>':""}</div><div class="lct">${m[2]}</div></div>`}
@@ -3200,10 +3202,14 @@ function setupLive(){
  <label class="chk"><input type="checkbox" id="lrules" ${S.rulesOk?"checked":""}><span>Kam lexuar dhe pranoj <button type="button" class="link" data-rules>rregullat e LIVE-it</button>.</span></label>
  <button class="golive" id="gobtn" ${S.rulesOk?"":"disabled"}>● Fillo LIVE</button></form></div>`;
 }
+function myCam(face){const l=L;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(tr("Kamera nuk është e disponueshme këtu"));return}
+ try{l.cam&&l.cam.getTracks().forEach(t=>t.stop())}catch(e){}
+ l.face=face||l.face||"user";
+ navigator.mediaDevices.getUserMedia({video:{facingMode:l.face,width:{ideal:1280},height:{ideal:720}},audio:true}).catch(()=>navigator.mediaDevices.getUserMedia({video:{facingMode:l.face}})).then(st=>{if(L!==l){st.getTracks().forEach(t=>t.stop());return}l.cam=st;const big=$(".lroom .big");if(!big)return;big.innerHTML=`<video autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;${l.face=="user"?"transform:scaleX(-1)":""}"></video><button class="camflip" data-camflip aria-label="${tr("Ndërro kamerën")}">⟲</button>`;const v=big.querySelector("video");v.srcObject=st;v.play().catch(()=>{})}).catch(e=>toast(tr("Lejo kamerën te cilësimet e telefonit për Rodoc")))}
 function startLive(title){
  closeOv();
  preloadGiftVideos();setTimeout(gridLayout,60);L0={likes:0,shares:0};$("#ovl").innerHTML=liveScreen(ME.name,ME.seed,1,title,0,true);
- L={me:1,v:0,sec:0,hearts:0,gifts:0,peak:0};setTimeout(schedInvites,50);
+ L={me:1,v:0,sec:0,hearts:0,gifts:0,peak:0};setTimeout(schedInvites,50);myCam();
  lc("Je LIVE! Shikuesit po hyjnë… Ki kujdes të mos tregosh adresën ose të dhëna personale.","sys");
  L.ct=setInterval(()=>{L.sec++;const e=$("#ltime");if(e)e.textContent=`${String(L.sec/60|0).padStart(2,"0")}:${String(L.sec%60).padStart(2,"0")}`},1000);
  L.t=setInterval(()=>{L.v=Math.max(0,L.v+Math.round(Math.random()*9-2));L.peak=Math.max(L.peak,L.v);const e=$("#lv");if(e)e.textContent=L.v;
@@ -3929,7 +3935,7 @@ function giftFly(tile,x){const sb=tile.querySelector(".gs");if(sb){sb.classList.
   setTimeout(()=>{watchLive(n);const r2=room();if(r2){r2.style.transition="none";r2.style.transform="none"}setTimeout(()=>{p&&p.remove();busy=false},60)},290);
   if(navigator.vibrate)try{navigator.vibrate(6)}catch(e){}};
  window.liveNext=go;
- document.addEventListener("touchstart",e=>{const r=e.target.closest&&e.target.closest(".lroom");on=!!r&&!busy&&e.touches.length==1&&!$("#gp")&&!e.target.closest("input,textarea,.sheet,#sxs,.lbar");if(on){y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;lock=null}},{passive:true});
+ document.addEventListener("touchstart",e=>{const r=e.target.closest&&e.target.closest(".lroom");on=!!r&&!!L&&!!L.host&&!L.me&&!busy&&e.touches.length==1&&!$("#gp")&&!e.target.closest("input,textarea,.sheet,#sxs,.lbar");if(on){y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;lock=null}},{passive:true});
  document.addEventListener("touchmove",e=>{if(!on)return;const t=e.touches[0],ddy=t.clientY-y0,ddx=t.clientX-x0;if(lock==null&&(Math.abs(ddy)>10||Math.abs(ddx)>10))lock=Math.abs(ddy)>Math.abs(ddx)?"v":"h";if(lock!="v")return;
   dy=ddy;const r=room();if(!r)return;r.style.transition="none";r.style.transform=`translateY(${dy}px)`;const d=dy<0?1:-1;
   if(!peek||peek.dataset.d!=d){peek&&peek.remove();peek=mkPeek(d);if(peek)peek.dataset.d=d}
@@ -4857,7 +4863,7 @@ document.addEventListener("click",e=>{
 function closeOv(){stopLive();stopMusic();$("#ovl").innerHTML="";clearInterval(openCall.t);clearTimeout(openCall.c);try{if(!$("#inc"))SND.stopRing()}catch(e){}clearTimeout(openStory.t)}
 
 document.addEventListener("click",e=>{
- const b=e.target.closest("[data-actgo],[data-svclose2],[data-svtab],[data-svhl],[data-svdel],[data-svboost],[data-nemo],[data-sact],[data-svclose],[data-cmclose],[data-cmlk],[data-cmrep],[data-cmemo],[data-phf],[data-ntf],[data-emofx],[data-pushgo],[data-admrm],[data-admadd],[data-admend],[data-lcdel],[data-lcban],[data-gxx],[data-txst],[data-txps],[data-txdel],[data-pkok],[data-pkno],[data-lcu],[data-lcinv],[data-lcat],[data-lcfol],[data-lcrep],[data-lcx],[data-lshto],[data-gt],[data-pinp],[data-ctr],[data-hidebal],[data-recharge],[data-rclose2],[data-pack],[data-buy],[data-wtx],[data-wg],[data-withdraw],[data-kyc],[data-paym],[data-wdo],[data-chatpic],[data-emo],[data-stk],[data-msopen],[data-msclose],[data-mtab],[data-msearch],[data-mreg],[data-mpick],[data-mfav],[data-mfoot],[data-npm],[data-logout],[data-prov],[data-via],[data-amode],[data-amode2],[data-aback],[data-abday],[data-aipick],[data-aiedit],[data-etab],[data-eai],[data-aif2],[data-crop],[data-trk],[data-prev],[data-efx],[data-epsave],[data-music],[data-aif],[data-aix],[data-aisave],[data-trshow],[data-aicap],[data-ai],[data-publish],[data-legal],[data-lpclose],[data-delacc],[data-editp],[data-sharep],[data-copy],[data-sendp],[data-rmphoto],[data-mypost],[data-drawer],[data-dgo],[data-dclose],[data-repost],[data-file],[data-mystory],[data-open],[data-vl],[data-vs],[data-vf],[data-sc],[data-item],[data-fav],[data-act2],[data-sw],[data-swb],[data-openmod],[data-rmod],[data-modclose],[data-mod],[data-watch],[data-golist],[data-lend],[data-lfol],[data-lheart],[data-lgifts],[data-lrose],[data-lpk],[data-ginv],[data-greq],[data-gkick],[data-glay],[data-asq],[data-pflike],[data-pfull],[data-nprof],[data-acct],[data-gmic],[data-gtile],[data-gma],[data-acsw],[data-acclose],[data-nfol],[data-pff],[data-pftap],[data-invok],[data-invno],[data-lshare],[data-lshdo],[data-lteam],[data-lguest],[data-lemo],[data-ltap],[data-gpick],[data-gsend],[data-rules],[data-rclose],[data-lreport],[data-rep],[data-lmod],[data-fol],[data-tab],[data-plus],[data-like],[data-save],[data-cmt],[data-toast],[data-cf],[data-join],[data-pt],[data-chat],[data-call],[data-endcall],[data-tg],[data-story],[data-addstory],[data-act],[data-close]");
+ const b=e.target.closest("[data-actgo],[data-svclose2],[data-svtab],[data-svhl],[data-svdel],[data-svboost],[data-nemo],[data-sact],[data-svclose],[data-cmclose],[data-cmlk],[data-cmrep],[data-cmemo],[data-phf],[data-ntf],[data-emofx],[data-pushgo],[data-admrm],[data-admadd],[data-admend],[data-lcdel],[data-lcban],[data-gxx],[data-txst],[data-txps],[data-txdel],[data-pkok],[data-pkno],[data-lcu],[data-lcinv],[data-lcat],[data-lcfol],[data-lcrep],[data-lcx],[data-lshto],[data-gt],[data-pinp],[data-ctr],[data-hidebal],[data-recharge],[data-rclose2],[data-pack],[data-buy],[data-wtx],[data-wg],[data-withdraw],[data-kyc],[data-paym],[data-wdo],[data-chatpic],[data-emo],[data-stk],[data-msopen],[data-msclose],[data-mtab],[data-msearch],[data-mreg],[data-mpick],[data-mfav],[data-mfoot],[data-npm],[data-logout],[data-prov],[data-via],[data-amode],[data-amode2],[data-aback],[data-abday],[data-aipick],[data-aiedit],[data-etab],[data-eai],[data-aif2],[data-crop],[data-trk],[data-prev],[data-efx],[data-epsave],[data-music],[data-aif],[data-aix],[data-aisave],[data-trshow],[data-aicap],[data-ai],[data-publish],[data-legal],[data-lpclose],[data-delacc],[data-editp],[data-sharep],[data-copy],[data-sendp],[data-rmphoto],[data-mypost],[data-drawer],[data-dgo],[data-dclose],[data-repost],[data-file],[data-mystory],[data-open],[data-vl],[data-vs],[data-vf],[data-sc],[data-item],[data-fav],[data-act2],[data-sw],[data-swb],[data-openmod],[data-camflip],[data-rmod],[data-modclose],[data-mod],[data-watch],[data-golist],[data-lend],[data-lfol],[data-lheart],[data-lgifts],[data-lrose],[data-lpk],[data-ginv],[data-greq],[data-gkick],[data-glay],[data-asq],[data-pflike],[data-pfull],[data-nprof],[data-acct],[data-gmic],[data-gtile],[data-gma],[data-acsw],[data-acclose],[data-nfol],[data-pff],[data-pftap],[data-invok],[data-invno],[data-lshare],[data-lshdo],[data-lteam],[data-lguest],[data-lemo],[data-ltap],[data-gpick],[data-gsend],[data-rules],[data-rclose],[data-lreport],[data-rep],[data-lmod],[data-fol],[data-tab],[data-plus],[data-like],[data-save],[data-cmt],[data-toast],[data-cf],[data-join],[data-pt],[data-chat],[data-call],[data-endcall],[data-tg],[data-story],[data-addstory],[data-act],[data-close]");
  if(!b)return;const d=b.dataset;
  if(d.close!=null&&e.target.closest(".menu,.shsheet"))return;
  if(d.gt){S.gt=d.gt;render(true);return}
@@ -4945,7 +4951,7 @@ document.addEventListener("click",e=>{
  if(d.fav!=null){const k=isNaN(+d.fav)?d.fav:+d.fav;S.fav.has(k)?S.fav.delete(k):(S.fav.add(k),toast("U shtua te të preferuarat"));render(true);return}
  if(d.act2=="sell"){sellView();return}
  if(d.swb){const k=d.swb;S.set[k]=!S.set[k];saveSet();if(k=="pnot"&&S.set.pnot)askPush();const x=b.querySelector(".sw");x.classList.toggle("on",S.set[k]);x.setAttribute("aria-checked",S.set[k]);return}
- if(d.openmod!=null){openMod();if(window.RB&&RB.on)RB.modLoad();return} if(d.rmod){const[a,b2,c]=d.rmod.split(":");RB.modAct(a,b2,c);return}
+ if(d.camflip!=null){if(L&&L.me)myCam(L.face=="user"?"environment":"user");return} if(d.openmod!=null){openMod();if(window.RB&&RB.on)RB.modLoad();return} if(d.rmod){const[a,b2,c]=d.rmod.split(":");RB.modAct(a,b2,c);return}
  if(d.modclose!=null){$("#modov")?.remove();return}
  if(d.mod){const[i,a]=d.mod.split(":");S.reports.splice(+i,1);toast(a=="del"?"U fshi dhe përdoruesi u njoftua":a=="warn"?"Përdoruesi u paralajmërua":"U lejua");$("#modl").innerHTML=modList();return}
  if(d.watch){watchLive(+d.watch);return}
