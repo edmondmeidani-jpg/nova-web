@@ -2278,6 +2278,14 @@ body.hl .npf .npa.online .av,body .npa.online .av{box-shadow:0 0 0 3px #22c55e,0
 .mksh .mkshb{max-height:80vh;overflow-y:auto}
 .mksh .grab{width:44px!important;height:5px!important;border-radius:3px;background:#0003;margin:10px auto 6px!important;padding:8px 0;background-clip:content-box;cursor:grab}
 .ctxlist{max-height:46vh!important}
+
+/* Kërko: pill i vogël si te TikTok, jo kuti */
+.gw.greqt,.greqt{width:auto!important;height:32px!important;min-width:0;padding:0 14px 0 10px!important;border-radius:99px!important;display:inline-flex!important;flex-direction:row!important;align-items:center;gap:6px!important;background:#00000059!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #ffffff2e!important;box-shadow:none!important;align-self:flex-end}
+.greqt b{font-size:18px!important;font-weight:500}
+.greqt span{font-size:13px!important;font-weight:700}
+
+#gwin{overflow:visible!important}
+#gwin .greqt{white-space:nowrap;position:relative;margin-left:0!important;left:calc(100% - var(--rqw,100px));--rqw:100px;width:100px!important;justify-content:center;transform:translateX(20px)}
 </style>
 <script>
 {
@@ -3121,7 +3129,7 @@ function pkCard(kind){const room=$(".lroom");if(!room||!L)return;$("#lpkc")?.rem
 function schedInvites(){if(!L)return;clearTimeout(L.is);L.is=setTimeout(()=>{if(!L)return;
  if(pkElig()&&!$("#lpkc")&&Math.random()<.6){pkCard("in");schedInvites();return}
  if(L.me){if(guestCount()<8&&!L.pk){const c=PEOPLE.filter(p=>!document.querySelector(`#gwin [data-gname="${p[0]}"]`));if(c.length)invCard("req",c[Math.random()*c.length|0])}}
- else if(!document.querySelector(`#gwin [data-gname="${ME.name}"]`)&&!L.pk&&guestCount()<8){const h=LIVES.find(x=>x[0]==L.host);invCard("inv",h)}
+
  schedInvites()},L.me?18000:22000)}
 
 function gMenu(n){const t=document.querySelector(`#gwin [data-gname="${n}"]`);if(!t)return;$("#acs")?.remove();L.mods=L.mods||new Set();
