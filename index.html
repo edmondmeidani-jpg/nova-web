@@ -4476,6 +4476,7 @@ window.RB=(()=>{
  /* njerëzit e vërtetë brenda listave të aplikacionit */
  const taken=n=>n=="Rodoc"||PEOPLE.some(x=>x[0]==n)||SUGG.some(x=>x[0]==n);
  R.addUser=p=>{if(!p||!ses||p.id==ses.uid)return null;let u=R.BYID[p.id];
+  if(!u&&p.verified&&p.username=="rodoc"){u={id:p.id,n:"Rodoc"};R.BYID[p.id]=u;R.RU["Rodoc"]=u}
   if(!u){let n=(p.name||"").trim()||("@"+(p.username||"rodoc"+p.id.slice(0,4)));if(taken(n))n=n+" ·"+p.id.slice(0,3);
    u={id:p.id,n};R.BYID[p.id]=u;R.RU[n]=u;PEOPLE.push([n,"u:"+p.id,0])}
   u.p=p;return u.n};
