@@ -2268,6 +2268,12 @@ body.hl .stories .ring.live .av{box-shadow:0 0 0 2px #f3f0eb!important}
 .cav.online .av{box-shadow:0 0 0 2px #22c55e,0 0 10px #22c55e66!important}
 
 body.hl .npf .npa.online .av,body .npa.online .av{box-shadow:0 0 0 3px #22c55e,0 0 18px #22c55e66!important}
+
+.lpeek{position:fixed;inset:0;z-index:79;background:#000;overflow:hidden;pointer-events:none}
+.lpbg{position:absolute;inset:0}.lpbg>*,.lpbg img{width:100%!important;height:100%!important;object-fit:cover}
+.lpn{position:absolute;left:16px;top:calc(18px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center;color:#fff;font-weight:700;font-size:17px;text-shadow:0 1px 6px #0009}
+.lpn span{background:#fe2c55;padding:2px 8px;border-radius:6px;font-size:12px}
+.lroom{will-change:transform;touch-action:pan-x}
 </style>
 <script>
 {
@@ -3884,16 +3890,26 @@ function giftFly(tile,x){const sb=tile.querySelector(".gs");if(sb){sb.classList.
  for(let i=0;i<7;i++){const sp=document.createElement("i");sp.className="gspk";sp.style.left=r.left+r.width/2+"px";sp.style.top=r.top+"px";sp.style.setProperty("--x",(Math.random()*80-40)+"px");sp.style.setProperty("--y",-(40+Math.random()*90)+"px");sp.style.animationDelay=i*40+"ms";document.body.appendChild(sp);setTimeout(()=>sp.remove(),900)}
  if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}}
 
-/* LIVE: rrëshqit lart/poshtë për LIVE-in tjetër */
-(function(){let y0=0,x0=0,ok=false;
- const go=d=>{if(!L||!L.host||L.me)return;const i=LIVES.findIndex(l=>l[0]==L.host);if(i<0)return;const n=(i+d+LIVES.length)%LIVES.length;
-  const r=$(".lroom");if(r){r.style.transition="transform .22s ease,opacity .22s";r.style.transform=`translateY(${d>0?-40:40}%)`;r.style.opacity=".2"}
-  setTimeout(()=>{watchLive(n);const r2=$(".lroom");if(r2&&r2.animate)r2.animate([{transform:`translateY(${d>0?40:-40}%)`,opacity:.2},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})},200);
+/* LIVE: rrëshqit lart/poshtë për LIVE-in tjetër (ndjek gishtin si TikTok) */
+(function(){let y0=0,x0=0,dy=0,on=false,lock=null,busy=false,peek=null;const H=()=>innerHeight;
+ const room=()=>$(".lroom");
+ const nextIdx=d=>{const i=LIVES.findIndex(l=>l[0]==(L&&L.host));return i<0?-1:(i+d+LIVES.length)%LIVES.length};
+ const mkPeek=d=>{const n=nextIdx(d);if(n<0)return null;const [h,sd]=LIVES[n];const el=document.createElement("div");el.className="lpeek";
+  el.innerHTML=`<div class="lpbg">${face(sd,1)}</div><div class="lpn"><b>${esc(h)}</b><span>LIVE</span></div>`;el.style.transform=`translateY(${d>0?100:-100}%)`;document.body.appendChild(el);return el};
+ const go=(d,fromDrag)=>{if(busy||!L||!L.host||L.me)return;const n=nextIdx(d);if(n<0)return;busy=true;const r=room(),p=peek||mkPeek(d);peek=null;
+  const e="transform .28s cubic-bezier(.2,.8,.2,1)";if(r){r.style.transition=e;r.style.transform=`translateY(${d>0?-100:100}%)`}if(p){p.style.transition=e;requestAnimationFrame(()=>p.style.transform="translateY(0)")}
+  setTimeout(()=>{watchLive(n);const r2=room();if(r2){r2.style.transition="none";r2.style.transform="none"}setTimeout(()=>{p&&p.remove();busy=false},60)},290);
   if(navigator.vibrate)try{navigator.vibrate(6)}catch(e){}};
  window.liveNext=go;
- document.addEventListener("touchstart",e=>{const r=e.target.closest&&e.target.closest(".lroom");ok=!!r&&e.touches.length==1&&!$("#gp")&&!e.target.closest("input,textarea,.lcm,.lbar,.sheet,#sxs,button");if(ok){y0=e.touches[0].clientY;x0=e.touches[0].clientX}},{passive:true});
- document.addEventListener("touchend",e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dy=t.clientY-y0,dx=t.clientX-x0;if(Math.abs(dy)>80&&Math.abs(dy)>Math.abs(dx)*1.4)go(dy<0?1:-1)},{passive:true});
- let wt=0;document.addEventListener("wheel",e=>{if(!$(".lroom")||$("#gp"))return;const n=Date.now();if(n-wt<700||Math.abs(e.deltaY)<30)return;wt=n;go(e.deltaY>0?1:-1)},{passive:true});
+ document.addEventListener("touchstart",e=>{const r=e.target.closest&&e.target.closest(".lroom");on=!!r&&!busy&&e.touches.length==1&&!$("#gp")&&!e.target.closest("input,textarea,.sheet,#sxs,.lbar");if(on){y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;lock=null}},{passive:true});
+ document.addEventListener("touchmove",e=>{if(!on)return;const t=e.touches[0],ddy=t.clientY-y0,ddx=t.clientX-x0;if(lock==null&&(Math.abs(ddy)>10||Math.abs(ddx)>10))lock=Math.abs(ddy)>Math.abs(ddx)?"v":"h";if(lock!="v")return;
+  dy=ddy;const r=room();if(!r)return;r.style.transition="none";r.style.transform=`translateY(${dy}px)`;const d=dy<0?1:-1;
+  if(!peek||peek.dataset.d!=d){peek&&peek.remove();peek=mkPeek(d);if(peek)peek.dataset.d=d}
+  if(peek){peek.style.transition="none";peek.style.transform=`translateY(${(d>0?H():-H())+dy}px)`}},{passive:true});
+ document.addEventListener("touchend",()=>{if(!on)return;on=false;if(lock!="v")return;const r=room();
+  if(Math.abs(dy)>H()*.18)go(dy<0?1:-1,1);
+  else{const e="transform .22s ease";if(r){r.style.transition=e;r.style.transform="none"}if(peek){const p=peek;p.style.transition=e;p.style.transform=`translateY(${p.dataset.d>0?100:-100}%)`;setTimeout(()=>p.remove(),240);peek=null}}},{passive:true});
+ let wt=0;document.addEventListener("wheel",e=>{if(!room()||$("#gp"))return;const n=Date.now();if(n-wt<700||Math.abs(e.deltaY)<30)return;wt=n;go(e.deltaY>0?1:-1)},{passive:true});
 })();
 /* foto e personit gjatë thirrjes */
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-csnap],[data-csview]");if(!b)return;e.stopPropagation();
