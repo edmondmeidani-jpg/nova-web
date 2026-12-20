@@ -2392,6 +2392,8 @@ img.camimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;dis
 .sdo .sdtools i svg{width:21px;height:21px}
 .sdo.tlon .sdtools{bottom:auto}
 .sdframe video#sdv{background:#000}
+.sdo .sdpanel{z-index:30}
+.sdo:has(#sdpanel:not([hidden])) .sdtools,.sdo:has(#sdpanel:not([hidden])) .sdbot{visibility:hidden}
 </style>
 <script>
 {
