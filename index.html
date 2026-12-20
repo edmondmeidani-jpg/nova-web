@@ -4585,9 +4585,10 @@ window.RB=(()=>{
    u={id:p.id,n};R.BYID[p.id]=u;R.RU[n]=u;PEOPLE.push([n,"u:"+p.id,0])}
   u.p=p;return u.n};
  R.isReal=n=>!!R.RU[n];
+ R.defAv=(key,name)=>{const P=[["#9db4c4","#5f8096"],["#a9c1b5","#5f8a78"],["#c9b9a4","#8c7a63"],["#a8b3c9","#5d6b8c"],["#b7c4cc","#6b7f8c"],["#c4b5a8","#86735f"]],h=[...String(key)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%P.length,G=P[h],gid="dg"+h,ini=esc(((name||"").trim().split(/\s+/).map(w=>w[0]||"").join("").slice(0,2)||"?").toUpperCase());
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${G[0]}"/><stop offset="1" stop-color="${G[1]}"/></linearGradient><radialGradient id="${gid}h" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#${gid})"/><rect width="100" height="100" fill="url(#${gid}h)"/><circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><text x="50" y="50" dy=".35em" text-anchor="middle" font-family="inherit" font-weight="700" font-size="${ini.length>1?28:34}" letter-spacing="1" fill="#fff" style="text-shadow:0 1px 2px #0003">${ini}</text></svg>`};
  R.face=(id,sm)=>{const u=R.BYID[id],p=u&&u.p;if(p&&p.avatar_url)return `<img decoding="async" loading="lazy" src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`;
-  const n=(u&&u.n||"?").trim(),hue=[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%4,G=[["#3b82f6","#1d4ed8"],["#8b5cf6","#6d28d9"],["#0ea5e9","#0369a1"],["#22c55e","#15803d"]][hue];
-  return `<div style="width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,${G[0]},${G[1]});color:#fff;font-weight:800;font-size:${sm?"0.9em":"2.4em"};font-family:inherit">${esc((n[0]||"?").toUpperCase())}</div>`};
+  return R.defAv(id,u&&u.n)};
 
  const ago=ts=>{const d=(Date.now()-new Date(ts))/1000;return d<60?"tani":d<3600?Math.floor(d/60)+" min më parë":d<86400?Math.floor(d/3600)+" orë më parë":Math.floor(d/86400)+" ditë më parë"};
  const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
@@ -4653,7 +4654,7 @@ window.RB=(()=>{
   }catch(e){console.warn("Rodoc server:",e);R.quiet=0}
   clearInterval(R.ti);R.ti=setInterval(()=>{if(document.hidden)return;R.pollMsgs().catch(()=>{})},4000);
   clearInterval(R.tp);R.tp=setInterval(()=>{if(document.hidden)return;R.loadPosts().then(ch=>{if(ch&&S.tab=="home"&&!$("#ovl")?.children.length){const v=$("#view"),y=v?v.scrollTop:0;render(true);if(v)v.scrollTop=y}}).catch(()=>{})},30000)};
- R.meFace=()=>{const n=(ME.name||"?").trim();return `<div style="width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#6d28d9);color:#fff;font-weight:800;font-size:1.1em">${esc((n[0]||"?").toUpperCase())}</div>`};
+ R.meFace=()=>R.defAv(ses?ses.uid:"me",ME.name);
  R.counts=async n=>{const u=R.RU[n];if(!u||!R.on)return;try{const a=await R.get("follows","following=eq."+u.id+"&select=follower"),b=await R.get("follows","follower=eq."+u.id+"&select=following");u.fr=a.length;u.fg=b.length;
   document.querySelectorAll('[data-rbc="fr"]').forEach(x=>x.textContent=u.fr);document.querySelectorAll('[data-rbc="fg"]').forEach(x=>x.textContent=u.fg)}catch(e){}};
  /* hyrja me Google/Facebook dhe me numër telefoni */
