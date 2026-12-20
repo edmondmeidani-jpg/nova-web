@@ -1,12 +1,23 @@
-<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shkarko Rodoc</title><meta property="og:title" content="Rodoc"><meta property="og:description" content="Shkarko aplikacionin Rodoc për Android dhe iPhone">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download Rodoc</title><meta property="og:title" content="Rodoc"><meta property="og:description" content="Download Rodoc for Android and iPhone">
+<meta property="og:image" content="img/rodoc-icon.webp">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 30% 10%,#1e3a8a,#0b1020 60%);color:#fff;font:16px system-ui,sans-serif}
-.c{width:min(92vw,380px);text-align:center;padding:28px 22px;border-radius:28px;background:#ffffff14;border:1px solid #ffffff26;backdrop-filter:blur(14px)}
-img{width:96px;height:96px}h1{margin:8px 0 4px;font-size:30px}p{color:#cbd5e1;margin:0 0 22px}
+*{box-sizing:border-box}.c{position:relative;width:min(92vw,380px);text-align:center;padding:30px 22px 24px;border-radius:28px;background:#ffffff14;border:1px solid #ffffff26;backdrop-filter:blur(14px)}
+.ic{width:112px;height:112px;border-radius:25px;display:block;margin:0 auto;box-shadow:0 10px 30px #0008,0 0 0 1px #ffffff1f}
+h1{margin:14px 0 4px;font-size:30px}p{color:#cbd5e1;margin:0 0 22px}
 a.b{display:block;margin:12px 0;padding:15px;border-radius:18px;text-decoration:none;color:#fff;font-weight:700;font-size:17px}
 .an{background:linear-gradient(135deg,#22c55e,#16a34a)}.io{background:linear-gradient(135deg,#3b82f6,#6366f1)}
-small{display:block;color:#94a3b8;font-size:13px;line-height:1.5;margin-top:14px;text-align:left}</style></head>
-<body><div class="c"><img src="img/gl/rodoc.webp" alt=""><h1>Rodoc</h1><p>Versioni i testimit</p>
-<a class="b an" href="Rodoc.apk" download>⬇ Shkarko për Android</a>
-<a class="b io" href="./">📱 Hape për iPhone / Web</a>
-<small><b>Android:</b> pas shkarkimit hape Rodoc.apk dhe lejo “Instalo nga burime të panjohura”.<br><b>iPhone:</b> hape në Safari → Shpërndaj (□↑) → “Shto në ekranin bazë”.</small></div></body></html>
+small{display:block;color:#94a3b8;font-size:13px;line-height:1.5;margin-top:14px;text-align:left}
+.lg{position:absolute;top:14px;right:14px;display:flex;gap:4px}.lg button{background:#ffffff1a;border:1px solid #ffffff26;color:#cbd5e1;border-radius:999px;padding:5px 10px;font:600 12px system-ui}.lg button.on{background:#fff;color:#0b1020}</style></head>
+<body><div class="c"><div class="lg"><button data-l="en">EN</button><button data-l="sq">SQ</button></div>
+<img class="ic" src="img/rodoc-icon.webp" alt="Rodoc"><h1>Rodoc</h1><p data-t="sub"></p>
+<a class="b an" href="Rodoc.apk" download data-t="an"></a>
+<a class="b io" href="./" data-t="io"></a>
+<small data-t="help"></small></div>
+<script>
+const T={en:{sub:"Test version",an:"⬇ Download for Android",io:"📱 Open on iPhone / Web",help:"<b>Android:</b> after downloading, open Rodoc.apk and allow “Install unknown apps”.<br><b>iPhone:</b> open in Safari → Share (□↑) → “Add to Home Screen”."},
+sq:{sub:"Versioni i testimit",an:"⬇ Shkarko për Android",io:"📱 Hape për iPhone / Web",help:"<b>Android:</b> pas shkarkimit hape Rodoc.apk dhe lejo “Instalo nga burime të panjohura”.<br><b>iPhone:</b> hape në Safari → Shpërndaj (□↑) → “Shto në ekranin bazë”."}};
+function set(l){document.documentElement.lang=l;document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=T[l][e.dataset.t]);document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l==l));document.title=l=="sq"?"Shkarko Rodoc":"Download Rodoc";try{localStorage.setItem("rodoc-dl-lang",l)}catch(e){}}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>set(b.dataset.l));
+let l="en";try{l=localStorage.getItem("rodoc-dl-lang")||"en"}catch(e){}set(l);
+</script></body></html>
