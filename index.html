@@ -2854,9 +2854,9 @@ document.addEventListener("change",async e=>{
  if(e.target.id=="fPost"||e.target.id=="fStory"){const f=e.target.files&&e.target.files[0];if(!f)return;const story=e.target.id=="fStory";
   if(f.type.startsWith("video/")){const url=URL.createObjectURL(f);let dur=0;try{dur=await vidLen(url)}catch(err){}
    const max=story?180:300;if(dur>max+0.5){URL.revokeObjectURL(url);toast(story?"Story mund të jetë deri në 3 minuta":"Video mund të jetë deri në 5 minuta");return}
-   if(story){S.myStory={vid:url,dur,at:Date.now()};render(true);vidThumb(url).then(t=>{if(S.myStory&&S.myStory.vid==url){S.myStory.th=t;render(true)}}).catch(()=>{})}else studio({video:url,dur});return}
+   studio({video:url,dur,dest:story?"story":null});return}
   if(!f.type.startsWith("image/")){toast("Zgjidh një foto ose video");return}
-  try{const d=await shrink(f,3840);if(story){S.myStory={img:d,at:Date.now()};saveM();render(true)}else newPost({photo:d})}catch(err){toast("Kjo foto nuk u hap")}return}
+  try{const d=await shrink(f,3840);studio({photo:d,dur:10,dest:story?"story":null})}catch(err){toast("Kjo foto nuk u hap")}return}
  if(e.target.id=="fPostOld"){const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=await shrink(f,3840);const t=($("#ctext")?.value||"").trim();S.mine.unshift({id:1000+Date.now()%1e6,mine:1,t:"tani",txt:t,photo:d,l:0,c:0,s:0});window.RB&&RB.pub(S.mine[0]);save();render();toast("U publikua 💜 — e sheh edhe te profili")}catch(err){toast("Kjo foto nuk u hap")}return}
  if(e.target.id!="fCover")return;const f=e.target.files&&e.target.files[0];if(!f)return;
  try{const d=await shrink(f,e.target.id=="fCover"?1200:1080);
@@ -3936,12 +3936,12 @@ function sdTool(k){SD.tool=k;
  if(k=="fil0")return sdPanel(`<div class="sdph"><b>Filtra</b><button data-sdok>Gati</button></div><div class="sdfil">${AIF.map(([f,e,l])=>`<button data-sdf="${f}" class="${SD.f==f?"on":""}"><i>${e}</i><span>${l}</span></button>`).join("")}</div>`)}
 function sdNext(where){stopMusic();const v=$("#sdv");if(SD.m.video)v.pause();SD.voiceEl&&SD.voiceEl.pause();const F=AIF.find(x=>x[0]==SD.f);
  const m={...SD.m,filter:(SD.cf&&SD.cf!="none")?sdFiltStr():F?fstr(F[3]):(SD.m.filter||""),fx:SD.fx&&SD.fx!="none"?SD.fx:"",music:SD.music,vol:SD.vol,vvol:SD.vv,studio:{texts:SD.texts,stk:SD.stk,voice:SD.voice}};SD=null;
- if(where=="story"){S.myStory=m.video?{vid:m.video,dur:m.dur,at:Date.now(),filter:m.filter,studio:m.studio}:{img:m.photo,at:Date.now(),studio:m.studio};try{saveM()}catch(e){}closeOv();S.tab="home";render(true);toast("Story u shtua 💜");return}
+ if(where=="story"){S.myStory=m.video?{vid:m.video,dur:m.dur,at:Date.now(),filter:m.filter,studio:m.studio}:{img:m.photo,at:Date.now(),studio:m.studio};try{saveM()}catch(e){}closeOv();S.tab="home";render(true);toast("Story u shtua 💜");if(m.video){const u=m.video;vidThumb(u).then(t=>{if(S.myStory&&S.myStory.vid==u){S.myStory.th=t;render(true)}}).catch(()=>{})}return}
  newPost(m)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-npstudio]");if(!b)return;e.stopPropagation();const m=newPost.m;if(m)studio(m)},true);
 document.addEventListener("click",e=>{if(!SD)return;const b=e.target.closest&&e.target.closest("[data-sdx],[data-sdnext],[data-sdplay],[data-sdun],[data-sdre],[data-sdtool],[data-sdok],[data-tx15],[data-sddel],[data-sdedit],[data-sdstk],[data-sdf],[data-sdrec],[data-sdvdel],[data-sdpub]");if(!b)return;e.stopPropagation();const d=b.dataset;
  if(d.sdx!=null){stopMusic();SD.voiceEl&&SD.voiceEl.pause();SD=null;closeOv();return}
- if(d.sdnext!=null){sdCommitText();sdPanel(`<div class="sdph"><b>Ku do ta publikosh?</b></div><div class="sdwhere"><button data-sdpub="post"><i>▦</i><b>Postim</b><small>Në profil dhe në faqen kryesore · deri në 5 min</small></button><button data-sdpub="story"><i>◐</i><b>Story</b><small>Zhduket pas 24 orësh · deri në 3 min</small></button></div>`);return}
+ if(d.sdnext!=null){sdCommitText();if(SD.m.dest){if(SD.m.dest=="story"&&SD.dur>180.5){toast("Story mund të jetë deri në 3 minuta");return}sdNext(SD.m.dest);return}sdPanel(`<div class="sdph"><b>Ku do ta publikosh?</b></div><div class="sdwhere"><button data-sdpub="post"><i>▦</i><b>Postim</b><small>Në profil dhe në faqen kryesore · deri në 5 min</small></button><button data-sdpub="story"><i>◐</i><b>Story</b><small>Zhduket pas 24 orësh · deri në 3 min</small></button></div>`);return}
  if(d.sdpub){sdCommitText();if(d.sdpub=="story"&&SD.dur>180.5){toast("Story mund të jetë deri në 3 minuta");return}sdNext(d.sdpub);return}
  if(d.sdplay!=null)return sdPlay();
  if(d.sdun!=null){if(!SD.undo.length)return;SD.redo.push(sdSnap());sdLoad(SD.undo.pop());sdBtns();return}
