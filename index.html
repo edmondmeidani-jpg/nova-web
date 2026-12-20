@@ -2441,6 +2441,7 @@ img.camimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;dis
 #sdin .sdstrip,#sdin.csel .sdstrip{border:0!important;box-shadow:none!important}
 .sdsel{border-top-width:0!important;border-bottom-width:0!important;box-shadow:none!important}
 .mkcarw{margin:8px 14px;padding:12px;border-radius:12px;background:#f59e0b1f;border:1px solid #f59e0b55;font-size:13.5px;line-height:1.45}
+.mkcimg{width:100%;height:100%;object-fit:contain;display:block}.mkcc button>span{background:none!important;box-shadow:none!important;border:0!important;padding:2px!important}.mkci{display:inline-grid;place-items:center;width:34px;height:34px}
 </style>
 <script>
 {
@@ -3505,7 +3506,7 @@ function sellView(){
 /* ===== Rodoc Market (marketplace i stilit "second-hand") ===== */
 const MKC=["Makina","Femra","Meshkuj","Artikuj krijuesish","Fëmijë","Shtëpi","Elektronikë","Libra e media","Hobi e koleksione","Sport"];
 const MKSV={"Makina":"<path d=\"M3 15.5V12l2.2-4.6A2 2 0 0 1 7 6.3h10a2 2 0 0 1 1.8 1.1L21 12v3.5a1 1 0 0 1-1 1h-1.5\"/><path d=\"M5.5 16.5H3.9M15.5 16.5h-7\"/><circle cx=\"7\" cy=\"16.5\" r=\"2\"/><circle cx=\"17\" cy=\"16.5\" r=\"2\"/><path d=\"M4 12h16M9.5 6.5 9 12M14.5 6.5l.5 5.5\"/>","Femra": "<path d=\"M9.2 2.8 10 6.4 8.4 9.6 5 20.5h14L15.6 9.6 14 6.4l.8-3.6\"/><path d=\"M8.4 9.6h7.2M10 6.4h4\"/>", "Meshkuj": "<path d=\"M8.5 3 12 5.5 15.5 3l4.5 3-2 4h-2.2V21H8.2V10H6L4 6z\"/><path d=\"M12 5.5V21\"/><path d=\"m10.6 8 1.4 1.2L13.4 8\"/>", "Artikuj krijuesish": "<path d=\"M6.5 4h11L21 9.2 12 20.5 3 9.2z\"/><path d=\"M3 9.2h18M9.5 4 12 20.5 14.5 4\"/>", "Fëmijë": "<circle cx=\"12\" cy=\"13.5\" r=\"6.5\"/><circle cx=\"6.6\" cy=\"7\" r=\"2.3\"/><circle cx=\"17.4\" cy=\"7\" r=\"2.3\"/><circle cx=\"12\" cy=\"15.6\" r=\"2.1\"/><path d=\"M9.6 12h.01M14.4 12h.01\" stroke-width=\"2.4\"/>", "Shtëpi": "<path d=\"m3 11 9-7.5 9 7.5\"/><path d=\"M5.5 9.5V20h13V9.5\"/><path d=\"M10 20v-5.5h4V20\"/>", "Elektronikë": "<rect x=\"6.5\" y=\"2.5\" width=\"11\" height=\"19\" rx=\"2.6\"/><path d=\"M10.5 18.2h3\"/>", "Libra e media": "<path d=\"M4 19.5V5a2 2 0 0 1 2-2h13v14.5H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13\"/><path d=\"M8.5 7h6.5M8.5 10.5h4\"/>", "Hobi e koleksione": "<path d=\"M12 3a9 9 0 1 0 0 18c1.3 0 2-.9 2-1.9 0-1.4-1.3-1.9-.6-3 .7-1 2.2-.6 3.4-.6A4.2 4.2 0 0 0 21 11.3C21 6.6 17 3 12 3z\"/><path d=\"M7.5 11h.01M10 7.3h.01M14.6 7.3h.01\" stroke-width=\"2.6\"/>", "Sport": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m12 7.6 3.3 2.4-1.3 3.9h-4L8.7 10z\"/><path d=\"M12 7.6V3.2M15.3 10l4.3-1.4M14 13.9l2.6 3.6M10 13.9l-2.6 3.6M8.7 10 4.4 8.6\"/>"};
-const mkSvg=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${MKSV[c]||""}</svg>`;
+const MKIMG={"Femra":"women","Meshkuj":"men","Artikuj krijuesish":"designer","Fëmijë":"kids","Shtëpi":"home","Elektronikë":"electronics","Libra e media":"books","Hobi e koleksione":"hobby","Sport":"sport","Makina":"cars"};const mkSvg=c=>MKIMG[c]?`<img class="mkcimg" src="img/mkcat/${MKIMG[c]}.webp" alt="" decoding="async">`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${MKSV[c]||""}</svg>`;
 const MKCI={"Makina":"🚗","Femra":"👗","Meshkuj":"👔","Artikuj krijuesish":"💎","Fëmijë":"🧸","Shtëpi":"🏠","Elektronikë":"📱","Libra e media":"📚","Hobi e koleksione":"🎸","Sport":"⚽"};
 const MKCOND=["E re me etiketë","E re pa etiketë","Shumë e mirë","E mirë","E kënaqshme"];
 /* [art, titulli, kategoria, çmimi, pëlqime, madhësia, gjendja(index), marka, qyteti, përshkrimi, ngjyra] */
@@ -3576,7 +3577,7 @@ function mkCard(x){const f=S.fav.has(x.id),n=(x.lk||0)+(f?1:0);
 function shopView(){
  const all=mkAll(),t=S.mkt,q=S.mkq;let body="";
  if(t=="browse"){
-  body=`<h3 class="mkh3">Kategoritë</h3><div class="mkcl">${MKC.map(c=>`<button data-mkcat="${c}"><span class="mkci">${MKCI[c]}</span><span class="grow">${c}</span><small class="notr">${all.filter(x=>x.c==c).length}</small><span class="chev">›</span></button>`).join('')}</div>`;
+  body=`<h3 class="mkh3">Kategoritë</h3><div class="mkcl">${MKC.map(c=>`<button data-mkcat="${c}"><span class="mkci">${MKIMG[c]?`<img class="mkcimg" src="img/mkcat/${MKIMG[c]}.webp" alt="">`:MKCI[c]}</span><span class="grow">${c}</span><small class="notr">${all.filter(x=>x.c==c).length}</small><span class="chev">›</span></button>`).join('')}</div>`;
  }else if(t=="me"){
   const mine=all.filter(x=>x.mine),fav=all.filter(x=>S.fav.has(x.id)),list=S.mkme=="fav"?fav:mine;
   body=`<div class="mkme">${av(ME.seed,64,1)}<div class="grow"><b>${esc(ME.name)}</b><small>★★★★★ <span>Ende pa vlerësime</span></small><small>📍 Paris</small></div></div>
