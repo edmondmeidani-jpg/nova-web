@@ -2261,6 +2261,13 @@ body.hl .stories .ring.live .av{box-shadow:0 0 0 2px #f3f0eb!important}
 .npa .uplus{position:absolute;right:-6px;bottom:-6px;width:30px;height:30px;border-radius:50%;border:0;background:url(img/plus3d.png) center/100% 100% no-repeat;box-shadow:0 0 0 2px #f3f0eb,0 3px 8px #0004;z-index:3;transition:transform .2s,opacity .3s}
 .npa .uplus.done{background:#22c55e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 .npa .uplus:active{transform:scale(.88)}
+
+/* online: korniza jeshile, pa pikë, pa plus mbi foto */
+.npa .uplus,.ondot{display:none!important}
+.npa.online .av{box-shadow:0 0 0 3px #22c55e,0 0 18px #22c55e66!important}
+.cav.online .av{box-shadow:0 0 0 2px #22c55e,0 0 10px #22c55e66!important}
+
+body.hl .npf .npa.online .av,body .npa.online .av{box-shadow:0 0 0 3px #22c55e,0 0 18px #22c55e66!important}
 </style>
 <script>
 {
@@ -2468,7 +2475,7 @@ function pfLike(id,x,y){const i=+id;const was=S.liked.has(i);if(!was){S.liked.ad
  if(x!=null){const sec=document.querySelector(`.pfv[data-pftap="${id}"]`)||$(".pfv");const r=sec.getBoundingClientRect();window.__thz=sec.querySelector(".thz");tapHeart(x-r.left,y-r.top);window.__thz=null}}
 
 function novaProfile(){S.nf=S.nf||0;const ps=[["night",50],["city",51],["sunset",52],["lake",53],["night",54],["sunset",55]],caps=["Mirë se erdhe në Rodoc 💙","LIVE me PK ⚡","Dhuratat e reja 🎁","Asistenti Rodoc 🤖","Rregullat e komunitetit 📘","Përditësim i ri ✨"];
- sub(`rodoc${VB("Rodoc")}`,`<div class="npf"><div class="npc"></div><div class="npa">${av("nova",96,0)}</div>
+ sub(`rodoc${VB("Rodoc")}`,`<div class="npf"><div class="npc"></div><div class="npa ${isOnline(n)?"online":""}">${av("nova",96,0)}</div>
  <h2 class="npn">Rodoc${VB("Rodoc")}</h2><div class="npu">@rodoc · <i class="offl">Llogari zyrtare</i></div>
  <div class="nps"><div><b>2,4 M</b><small>Ndjekës</small></div><div><b>12</b><small>Ndjek</small></div><div><b>18,6 M</b><small>Pëlqime</small></div></div>
  <p class="npb">Llogaria zyrtare e Rodoc-ut 💙 Lajme, përditësime dhe këshilla. Nuk të kërkojmë kurrë fjalëkalim ose kod.</p>
@@ -2688,7 +2695,7 @@ function chatBody(n){const pe=P(n),c=CHATS.find(c=>c[0]==n),L=[{w:"t",t:n=="Rodo
 function openChat(n){
  S.read=S.read||{};if(!S.read[n]){S.read[n]=1;const c=CHATS.find(c=>c[0]==n);S.unread=Math.max(0,S.unread-(c?c[3]:0))}
  const pe=P(n);
- $("#ovl").innerHTML=`<div class="ov chat"><div class="ctop"><button class="ib" data-close aria-label="Mbrapa">${ic("back")}</button><span class="cav" ${n=="Rodoc"?"data-nprof":""}>${av(pe[1],40,pe[2])}${n!="Rodoc"&&isOnline(n)?`<i class="ondot sm"></i>`:""}</span><div class="cn"><b>${n.toLowerCase()}${VB(n)}</b><small>${n=="Rodoc"?"Llogari zyrtare · Rodoc":"Aktiv tani"}</small></div><span class="sp"></span><button class="ib" data-call="${n}" aria-label="Thirrje">${ic("phone")}</button><button class="ib" data-call="${n}" aria-label="Video thirrje">${ic("vid")}</button><button class="ib cmore" data-chbg="${esc(n)}" aria-label="Më shumë"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button></div>
+ $("#ovl").innerHTML=`<div class="ov chat"><div class="ctop"><button class="ib" data-close aria-label="Mbrapa">${ic("back")}</button><span class="cav ${n!="Rodoc"&&isOnline(n)?"online":""}" ${n=="Rodoc"?"data-nprof":""}>${av(pe[1],40,pe[2])}</span><div class="cn"><b>${n.toLowerCase()}${VB(n)}</b><small>${n=="Rodoc"?"Llogari zyrtare · Rodoc":"Aktiv tani"}</small></div><span class="sp"></span><button class="ib" data-call="${n}" aria-label="Thirrje">${ic("phone")}</button><button class="ib" data-call="${n}" aria-label="Video thirrje">${ic("vid")}</button><button class="ib cmore" data-chbg="${esc(n)}" aria-label="Më shumë"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button></div>
  <div class="bubbles2" id="bub">${chatBody(n)}</div>
  <div class="emo" id="emo" hidden><div class="emh">✨ Rodoc 3D</div><div class="emg">${E3.map(x=>`<button data-stk="e:${x[0]}" aria-label="${x[0]}">${e3svg(x[0],40)}</button>`).join('')}</div>${Object.entries(EMO_ALL).map(([c,l])=>`<div class="emh">${c}</div><div class="emg u">${l.split(" ").map(x=>`<button data-stk="${x}">${x}</button>`).join("")}</div>`).join("")}</div>
  <form class="send2" id="send" data-n="${n}"><button type="button" class="cam" data-chatpic aria-label="Kamera">${ic("camera")}</button><input id="stext" placeholder="Mesazhi juaj…" autocomplete="off"><span class="cic" id="cic"><button type="button" data-toast="Mbaj shtypur për mesazh zanor" aria-label="Mesazh zanor">${ic("mic")}</button><button type="button" data-chatpic aria-label="Foto">${ic("img")}</button><button type="button" data-emo aria-label="Ngjitëse">${ic("smiley")}</button><button type="button" data-toast="Më shumë: vendndodhja, dokumente, sondazhe" aria-label="Më shumë">${ic("plusc")}</button></span><button type="button" class="ctxb" id="ctxb" data-ctx aria-label="Përkthe mesazhin" hidden>🌐</button><button class="sendt" id="sendt" aria-label="Dërgo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 10.8 13.2"/><path d="M21.5 2.5 14.6 21.5l-3.8-8.3-8.3-3.8z"/></svg></button></form></div>`;
@@ -4581,7 +4588,7 @@ function userProfile(n){if(n=="Rodoc"){novaProfile();return}const pe=P(n);if(!pe
  const fol=(S.fol||new Set()).has(n),blk=S.blocked.has(n),ps=POSTS.filter(p=>p.who==n),h=[...n].reduce((a,c)=>a+c.charCodeAt(0)*7,0);
  const fmt=x=>x>=1000?(x/1000).toFixed(1).replace(".0","").replace(".",",")+" K":String(x),scs=["sunset","night","city","lake"];
  const grid=ps.map(p=>`<div class="npt" data-pfull="${p.id}">${p.photo?`<img decoding="async" loading="lazy" src="${p.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:p.img?scene(p.img,p.id):`<p class="uptx">${esc(p.txt)}</p>`}</div>`).join("")+[0,1,2,3].map(i=>`<div class="npt">${scene(scs[(h+i)%4],900+h%50+i)}</div>`).join("");
- sub(`${esc(n.toLowerCase())}<button class="ib upmore" data-umenu="${esc(n)}" aria-label="Më shumë">⋯</button>`,`<div class="npf"><div class="npc${CVR[n]?" hasimg":""}" style="${CVR[n]?`background-image:linear-gradient(180deg,#0000 55%,#0006),url(${CVR[n]})`:""}"></div><div class="npa">${stRing(n,av(pe[1],96,pe[2]))}${isOnline(n)?`<i class="ondot" title="Online"></i>`:""}${!blk?`<button class="uplus ${fol?"done":""}" data-phf="${esc(n)}" aria-label="Ndiq"></button>`:""}</div>
+ sub(`${esc(n.toLowerCase())}<button class="ib upmore" data-umenu="${esc(n)}" aria-label="Më shumë">⋯</button>`,`<div class="npf"><div class="npc${CVR[n]?" hasimg":""}" style="${CVR[n]?`background-image:linear-gradient(180deg,#0000 55%,#0006),url(${CVR[n]})`:""}"></div><div class="npa ${isOnline(n)?"online":""}">${stRing(n,av(pe[1],96,pe[2]))}${!blk?`<button class="uplus ${fol?"done":""}" data-phf="${esc(n)}" aria-label="Ndiq"></button>`:""}</div>
  <h2 class="npn notr">${esc(n)}</h2><div class="npu">@${esc(n.toLowerCase())} · ${["Tiranë","Prishtinë","Zürich","Paris","Milano","Durrës","Shkodër","Vlorë"][h%8]}</div>
  <div class="nps"><div><b class="notr">${fmt(h%9000+600+(fol?1:0))}</b><small>Ndjekës</small></div><div><b class="notr">${h%300+40}</b><small>Ndjek</small></div><div><b class="notr">${fmt(h*13%90000+2000)}</b><small>Pëlqime</small></div></div>
  <p class="npb">${["Jeta është më e bukur me njerëzit e duhur 💜","Udhëtime, muzikë dhe kafe ☕","LIVE çdo të premte në 21:00 🎤","Fotografi 📷 · Natyrë 🌿","Sport, miq dhe humor 😄"][h%5]}</p>
