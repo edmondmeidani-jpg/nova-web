@@ -3859,7 +3859,7 @@ function coverEditor(src){const A={z:1,x:50,y:50,...(src==S.cover&&S.coverAdj||{
 (function(){const C=window.Capacitor,App=C&&C.Plugins&&C.Plugins.App;if(!App||!App.addListener)return;let t0=0;
  App.addListener("backButton",()=>{if(typeof sdBack=="function"&&sdBack())return;const ed=document.querySelector(".cved,.csfull");if(ed){ed.remove();return}
   const sh=document.querySelector(".sheet,.sxsh,#sx");const ov=document.getElementById("ovl");
-  if(ov&&ov.children.length){try{closeOv()}catch(e){ov.innerHTML=""}return}
+  try{if(navBack())return}catch(e){if(ov&&ov.children.length){ov.innerHTML="";return}}
   if(S.tab!="home"){S.tab="home";render();return}
   const n=Date.now();if(n-t0<2000){App.exitApp();return}t0=n;toast("Shtyp përsëri “mbrapa” për të dalë")})})();
 document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("[data-gomsg]"))return;e.stopPropagation();closeOv();S.tab="msg";render()},true);
@@ -4966,10 +4966,12 @@ function gridList(){const g=S.gt||"grid",all=[...myPosts(),...POSTS];
 
 
 try{if(window.Capacitor&&(Capacitor.getPlatform?Capacitor.getPlatform():"")=="android")document.documentElement.classList.add("andr")}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".dpanel button");if(b)S.fromDr=1;else if(e.target.closest&&e.target.closest("[data-dclose]"))S.fromDr=0},true);
+function drBack(){if(!S.fromDr)return false;const o=$("#ovl");if(o&&o.querySelector(".drawer")){S.fromDr=0;return false}S.fromDr=0;if(o&&o.children.length){closeOv()}else if(S.tab=="shop"){navBack.busy=true;let t=navBack.tabs.pop();while(t&&t==S.tab)t=navBack.tabs.pop();S.tab=t||"home";navBack.busy=false}render(true);openDrawer();return true}
 function navBack(){ if(typeof sdBack=="function"&&sdBack())return true;
  for(const sel of ["#ctxs","#sxs","#mksheet","#cms","#acs","#svs","#rsheet","#msheet","#lpkc","#linv","#gp",".ov.lp","#modov","#rulesov","#upc_x"]){const el=document.querySelector(sel);if(el){const c=el.querySelector("[data-svclose2],[data-lpclose],[data-modclose]");if(c&&sel!="#gp")c.click();else el.remove();return true}}
- const o=$("#ovl");if(o&&o.children.length){if(o.querySelector(".lroom")&&typeof L!="undefined"&&L&&L.me){endMyLive();return true}closeOv();render(true);return true}
- if(S.tab!="home"){navBack.busy=true;let t=navBack.tabs.pop();while(t&&t==S.tab)t=navBack.tabs.pop();S.tab=t||"home";render();navBack.busy=false;return true}
+ const o=$("#ovl");if(o&&o.children.length){if(o.querySelector(".lroom")&&typeof L!="undefined"&&L&&L.me){endMyLive();return true}if(drBack())return true;S.fromDr=0;closeOv();render(true);return true}
+ if(drBack())return true;if(S.tab!="home"){navBack.busy=true;let t=navBack.tabs.pop();while(t&&t==S.tab)t=navBack.tabs.pop();S.tab=t||"home";render();navBack.busy=false;return true}
  return false}
 navBack.tabs=[];
 try{history.replaceState({nova:0},"");history.pushState({nova:1},"")}catch(e){}
@@ -5316,7 +5318,7 @@ document.addEventListener("click",e=>{
   else if(a=="addstory")pickFile("story");
   else if(a=="newpost"){pickFile("post")}
   else if(a=="giftcat"){giftCatalog()} else if(a=="game"){ttt()} else if(a=="callmenu"){S.tab="msg";render();toast(tr("Zgjidh një bisedë dhe shtyp 📹"))} else if(a=="t:Grupi u krijua"){S.tab="com";render()} else toast(a.slice(2))}
- else if(d.close!=null){closeOv();render(true)}
+ else if(d.close!=null){if(drBack())return;closeOv();render(true)}
 });
 document.addEventListener("change",e=>{if(e.target.id=="lscm"){S.lset.cm=e.target.checked;saveL();return} if(e.target.id=="lswords"){S.lset.words=e.target.value;saveL();return} if(e.target.id=="lage"||e.target.id=="lrules"){const ok=$("#lrules").checked;$("#gobtn").disabled=!ok}});
 document.addEventListener("input",e=>{const t=e.target.dataset||{};
