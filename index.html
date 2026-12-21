@@ -2540,6 +2540,8 @@ img.camimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;dis
 .musadd label{display:grid;gap:6px;margin:0 0 12px;font-size:13px;font-weight:700;color:#ffffffb3}.musadd input,.musadd select{min-height:44px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff0f;color:#fff;padding:0 12px;font-size:15px}.musadd input[type=file]{padding:10px}.musadd h3{margin:6px 0 4px;color:#fff}
 .musadd select option{color:#000}.musadd select{color:#fff}
 body.hl .cmt{padding:2px 0;border:0;border-radius:0;background:none!important;box-shadow:none}
+.sxic.img{width:40px;height:40px;flex:none;display:grid;place-items:center}.sxic.img img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 6px #0002)}
+.sxic{width:40px;flex:none}
 </style>
 <script>
 {
@@ -5278,7 +5280,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-chmore],[d
 try{const mc=JSON.parse(localStorage.getItem("rodoc-coms")||"[]");if(mc.length){S.myComs=mc;COMS.push(...mc)}}catch(e){}
 
 function sxSheet(h){$("#sxs")?.remove();document.body.insertAdjacentHTML("beforeend",`<div class="mksh sxs" id="sxs" data-sxx><div class="mkshb"><div class="grab"></div>${h}</div></div>`)}
-const sxIt=(a,icn,l,red)=>`<button class="sxi${red?" red":""}" ${a}><span class="sxic">${icn}</span><span class="grow">${l}</span></button>`;
+const SXIMG={"➕":"follow","👤":"profile","📤":"share","🔗":"link","🙈":"nope","⚠️":"report","⛔":"block"};
+const sxIt=(a,icn,l,red)=>`<button class="sxi${red?" red":""}" ${a}><span class="sxic${SXIMG[icn]?" img":""}">${SXIMG[icn]?`<img src="img/act/${SXIMG[icn]}.webp" alt="">`:icn}</span><span class="grow">${l}</span></button>`;
 const allPosts=()=>[...S.mine,...(window.RB&&RB.on?[]:MYSAMPLE),...POSTS,...NOVAX];
 const tagify=h=>h.replace(/(^|[^&\p{L}\p{N}_])#([\p{L}_][\p{L}\p{N}_]{1,29})/gu,'$1<button class="htag" data-htag="$2">#$2</button>');
 function postMenu(id){const p=allPosts().find(q=>q.id==id);if(!p)return;const who=p.mine?ME.name:p.who,fol=(S.fol||new Set()).has(who);
