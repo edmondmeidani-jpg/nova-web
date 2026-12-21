@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Rodoc</title>
-<link rel="icon" href="img/nova-icon.png?v=2"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/nova-icon.png?v=3"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2641,7 +2641,7 @@ function face(seed,long){if(seed==="me")return window.__myPhoto?`<img decoding="
  <path d="M32 44 Q32 24 50 24 Q68 24 68 44 Q60 32 50 33 Q40 32 32 44Z" fill="${h}"/>
  <circle cx="43" cy="47" r="1.8" fill="#2a1a12"/><circle cx="57" cy="47" r="1.8" fill="#2a1a12"/>
  <path d="M44 56 Q50 60 56 56" stroke="#9a4b3a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
-const NOVA_AV=`<img decoding="async" loading="lazy" src="img/rodoc-av.png?v=2" alt="Rodoc" style="width:100%;height:100%;object-fit:cover;display:block;background:#000">`;
+const NOVA_AV=`<img decoding="async" loading="lazy" src="img/rodoc-av.png?v=3" alt="Rodoc" style="width:100%;height:100%;object-fit:cover;display:block;background:#000">`;
 const av=(seed,size,long)=>`<div class="av${seed==="nova"?" nvav":""}" style="width:${size}px;height:${size}px">${seed==="me"&&!window.__myPhoto?RB.meFace():seed==="nova"&&!window.__myPhoto?NOVA_AV:(seed===12||seed==="me"||seed==="nova"&&!RB.on)&&window.__myPhoto?`<img decoding="async" loading="lazy" src="${window.__myPhoto}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:(face.sm=1,face.r=face(seed,long),face.sm=0,face.r)}</div>`;
 
 // drawn scenes for posts and covers
@@ -3558,10 +3558,10 @@ function camPaint(){if(!L||!L.me)return;const pk=$("#pka"),pkc=pk&&(pk.classList
   if(!el){t.insertAdjacentHTML("afterbegin",want=="camv"?`<video class="camv" autoplay playsinline muted poster="${POSTER}"></video>`:`<img class="camimg" alt="">`);el=t.firstElementChild}
   [...t.children].forEach(c=>{if(c!==el&&!c.matches("span,button,.pkn,canvas"))c.style.display="none"});t.classList.add("hascam");
   if(want=="camv"){setTimeout(camFx,0);if(CAM.st&&el.srcObject!==CAM.st)el.srcObject=CAM.st;el.style.transform=CAM.face=="user"?"scaleX(-1)":"none";el.play().catch(()=>{})}
-  else el.src=CAM.img||window.__myPhoto||"img/rodoc-av.png?v=2"})}
+  else el.src=CAM.img||window.__myPhoto||"img/rodoc-av.png?v=3"})}
 function camMode(m,img){CAM.mode=m;if(img)CAM.img=img;try{localStorage.setItem("rodoc-livemode",JSON.stringify({m,img:m=="photo"?CAM.img:null}))}catch(e){}
  if(m=="cam"){camGet(CAM.face).then(()=>{$("#lprev")&&camShow($("#lprev"));camPaint()}).catch(()=>toast(tr("Lejo kamerën te cilësimet e telefonit për Rodoc")))}
- else{try{CAM.st&&CAM.st.getVideoTracks().forEach(t=>t.stop())}catch(e){}const pv=$("#lprev");if(pv){pv.innerHTML=`<img class="camimg" src="${CAM.img||window.__myPhoto||"img/rodoc-av.png?v=2"}" alt="">`}camPaint();
+ else{try{CAM.st&&CAM.st.getVideoTracks().forEach(t=>t.stop())}catch(e){}const pv=$("#lprev");if(pv){pv.innerHTML=`<img class="camimg" src="${CAM.img||window.__myPhoto||"img/rodoc-av.png?v=3"}" alt="">`}camPaint();
   if(L&&L.me&&!(CAM.st&&CAM.st.getAudioTracks().some(t=>t.readyState=="live"))&&navigator.mediaDevices)navigator.mediaDevices.getUserMedia({audio:true}).then(a=>{CAM.st=a}).catch(()=>{})}
  $("#gp")?.remove()}
 function viewSheet(){$("#gp")?.remove();const ok=CAM.mode;$(".lroom,#ovl .lsu")?.insertAdjacentHTML("beforeend",`<div class="gp lvs" id="gp"><div class="grab"></div><h3>${tr("Çfarë shohin shikuesit")}</h3>
@@ -3955,10 +3955,10 @@ function pushN(k,who,title,body,act,thumb){
  try{const cat={live:"live",msg:"msg",like:"soc",post:"soc"}[k];if(cat)mailQ(cat,String(title||"Rodoc"),String(body||""))}catch(e){}
  const on=S.set.pnot!==false&&({live:S.set.live,post:S.set.npost,msg:S.set.nmsg,like:S.set.nlike}[k]!==false);if(!on)return;try{SND.ntf(k)}catch(e){}
  S.nlist.unshift({k,who,title,body,act,t:Date.now()});if(k=="like"){const t=String(body);t.includes("koment")?S.act.cmt++:t.includes("ndjek")?S.act.fol++:S.act.like++;clearTimeout(actBubble.n);actBubble.n=setTimeout(actBubble,5600)}S.nlist=S.nlist.slice(0,30);S.notifSeen=0;try{render(true)}catch(e){}
- try{if(document.hidden&&"Notification" in window&&Notification.permission=="granted"){const n=new Notification(title,{body,icon:"img/nova-icon.png?v=2",badge:"img/nova-icon.png?v=2",tag:k+who});n.onclick=()=>{window.focus();pushGo(act);n.close()}}}catch(e){}
+ try{if(document.hidden&&"Notification" in window&&Notification.permission=="granted"){const n=new Notification(title,{body,icon:"img/nova-icon.png?v=3",badge:"img/nova-icon.png?v=3",tag:k+who});n.onclick=()=>{window.focus();pushGo(act);n.close()}}}catch(e){}
  if(document.querySelector(".lroom.typing"))return;
  $("#pushn")?.remove();const p=P(who)||LIVES.find(x=>x[0]==who)||[who,3,0];
- document.body.insertAdjacentHTML("beforeend",`<div class="pushn" id="pushn" data-pushgo='${JSON.stringify(act).replace(/'/g,"&#39;")}'><div class="pnb"><span class="pnic"><img decoding="async" loading="lazy" src="img/nova-icon.png?v=2" alt=""></span><div class="pnt"><div class="pntl"><b>${esc(title)}</b><i>tani</i></div><span>${esc(body)}</span></div><div class="pna">${thumb||av(p[1],50,p[2])}${k=="live"?'<em>LIVE</em>':""}</div><span class="pnchev">⌄</span></div></div>`);
+ document.body.insertAdjacentHTML("beforeend",`<div class="pushn" id="pushn" data-pushgo='${JSON.stringify(act).replace(/'/g,"&#39;")}'><div class="pnb"><span class="pnic"><img decoding="async" loading="lazy" src="img/nova-icon.png?v=3" alt=""></span><div class="pnt"><div class="pntl"><b>${esc(title)}</b><i>tani</i></div><span>${esc(body)}</span></div><div class="pna">${thumb||av(p[1],50,p[2])}${k=="live"?'<em>LIVE</em>':""}</div><span class="pnchev">⌄</span></div></div>`);
  const el=$("#pushn");let y0=null;el.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});el.addEventListener("touchmove",e=>{if(y0!=null&&e.touches[0].clientY-y0<-25){el.classList.add("out");setTimeout(()=>el.remove(),250);y0=null}},{passive:true});
  clearTimeout(pushN.t);pushN.t=setTimeout(()=>{const e=$("#pushn");if(e){e.classList.add("out");setTimeout(()=>e.remove(),250)}},5200)}
 function pushGo(a){if(!a)return;$("#pushn")?.remove();try{if(a.live!=null){stopLive();watchLive(a.live)}else if(a.post!=null){stopLive();pfull(a.post)}else if(a.story!=null){stopLive();closeOv();openStory(a.story)}else if(a.chat){stopLive();closeOv();openChat(a.chat)}else{stopLive();openNotif()}}catch(e){}}
@@ -3992,7 +3992,7 @@ const SND={ok(){try{if(document.hidden)return false;if(!audio())return false;AC.
 document.addEventListener("visibilitychange",()=>{try{if(document.hidden){SND.stopRing();AC&&AC.state=="running"&&AC.suspend();document.querySelectorAll("video").forEach(v=>{if(!v.paused){v.pause();v.dataset.bgp=1}})}else{AC&&AC.state=="suspended"&&AC.resume();document.querySelectorAll("video[data-bgp]").forEach(v=>{delete v.dataset.bgp;v.play().catch(()=>{})})}}catch(e){}});
 document.addEventListener("pointerdown",function un(){SND.ok();document.removeEventListener("pointerdown",un)},{passive:true});
 function incomingCall(n){if(document.hidden||$("#inc")||$("#ovl .call")||document.querySelector(".lroom"))return;const pe=P(n)||[n,3,0];
- document.body.insertAdjacentHTML("beforeend",`<div id="inc" class="inc"><div class="incbg">${face(pe[1],pe[2])}</div><div class="inctop"><span class="incl"><img decoding="async" loading="lazy" src="img/nova-icon.png?v=2" alt=""><span>Rodoc · Video thirrje</span></span>
+ document.body.insertAdjacentHTML("beforeend",`<div id="inc" class="inc"><div class="incbg">${face(pe[1],pe[2])}</div><div class="inctop"><span class="incl"><img decoding="async" loading="lazy" src="img/nova-icon.png?v=3" alt=""><span>Rodoc · Video thirrje</span></span>
  <div class="incav">${av(pe[1],110,pe[2])}</div><h2>${esc(n)}</h2><p>po të thërret…</p></div>
  <div class="incb"><div><button class="incno" data-incno aria-label="Refuzo">${ic("end",30)}</button><small>Refuzo</small></div><div><button class="incmsg" data-incmsg="${esc(n)}" aria-label="Mesazh">${ic("msg",26)}</button><small>Mesazh</small></div><div><button class="incok" data-incok="${esc(n)}" aria-label="Prano">${ic("vid",30)}</button><small>Prano</small></div></div></div>`);
  SND.ring();clearTimeout(incomingCall.t);incomingCall.t=setTimeout(()=>{if(!$("#inc"))return;$("#inc").remove();SND.stopRing();pushN("msg",n,"Thirrje e humbur 📞",`${n} të thirri me video`,{chat:n})},28000)}
@@ -4869,7 +4869,7 @@ function openDrawer(){
  const row=(i,l,a,extra="")=>`<button class="di" ${a}>${GL[i]?`<span class="ti glti"><img src="img/gl/${GL[i]}.webp" alt=""></span>`:`<span class="ti">${ic(i)}</span>`}<span class="sp">${l}</span>${extra}<span class="chev">›</span></button>`;
  $("#ovl").innerHTML=`<div class="drawer" data-dclose><div class="dpanel" role="menu">
  <button class="di aibig" data-dgo=assist><span class="ti glti"><img src="img/gl/robot.webp" alt=""></span><span class="sp"><b>Asistenti Rodoc</b><small>Pyet çdo gjë, raporto probleme, rregullo defekte</small></span><span class="chev">›</span></button><hr>
- <button class="di" data-nprof><span class="ti glti"><img src="img/gl/rodoc.webp?v=2" alt=""></span><span class="sp"><span class="nowrap">Profili zyrtar Rodoc ${VB("Rodoc")}</span></span><span class="chev">›</span></button><hr>
+ <button class="di" data-nprof><span class="ti glti"><img src="img/gl/rodoc.webp?v=3" alt=""></span><span class="sp"><span class="nowrap">Profili zyrtar Rodoc ${VB("Rodoc")}</span></span><span class="chev">›</span></button><hr>
  <h4>Burimet</h4>${row("wallet","Portofoli","data-dgo=wallet",`<em style="display:flex;gap:4px;align-items:center">${coinI(16)} ${S.coins}</em>`)}${row("bag","Rodoc Market","data-dgo=shop")}${row("invite","Fto miqtë","data-dgo=invite")}${row("clock2","Koha në ekran","data-dgo=time")}<hr>
  <h4>Mjetet personale</h4>${row("clock","Qendra e aktivitetit","data-dgo=notif")}${row("igSave","Të ruajturat","data-dgo=saved",`<em>${S.saved.size}</em>`)}${row("qr","Kodi im QR","data-dgo=qr")}<hr>
  <h4>Mjetet e krijuesit</h4>${row("studio","Rodoc Studio","data-dgo=studio")}${row("vid","Shko LIVE","data-dgo=live")}${row("fire","Promovo","data-dgo=promo")}<hr>
