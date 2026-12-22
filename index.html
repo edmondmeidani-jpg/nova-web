@@ -2646,6 +2646,13 @@ html body .sugg .fol.fol.fol.fol{padding:7px 16px!important;font-size:14px!impor
 .actb3 i svg{width:25px;height:25px;filter:drop-shadow(0 1.5px 1.5px #0000001f)}
 .actb3 b{font-weight:300!important;font-size:19px;color:#1d1b20;letter-spacing:.2px}
 .actb3 em{top:-11px!important;right:32px!important;width:20px!important;height:20px!important;border-radius:5px 0 0 0!important;background:#f1f0f6ee!important;border:0!important;border-left:1.5px solid #ffffffcc!important;border-top:1.5px solid #ffffffcc!important;box-shadow:none!important;clip-path:polygon(0 0,100% 0,0 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+.actb.actb3{padding:4px;border-radius:22px;right:-4px;top:calc(100% + 10px);border-width:1px;box-shadow:0 0 0 .5px #d8cff455,0 0 8px #c8b8f644,0 6px 16px #2a223a1f}
+.actb3 .acin{gap:12px;padding:5px 11px;border-radius:18px}
+.actb3 .acin>span{gap:4px}
+.actb3 i svg{width:16px;height:16px;filter:drop-shadow(0 1px 1px #0000001a)}
+.actb3 b{font-size:13.5px;font-weight:400!important}
+.actb3 em{top:-7px!important;right:15px!important;width:12px!important;height:12px!important;border-radius:3px 0 0 0!important;border-left-width:1px!important;border-top-width:1px!important}
 </style>
 <script>
 {
@@ -3985,7 +3992,7 @@ function askPush(){try{if("Notification" in window&&Notification.permission=="de
 function pushN(k,who,title,body,act,thumb){
  try{const cat={live:"live",msg:"msg",like:"soc",post:"soc"}[k];if(cat)mailQ(cat,String(title||"Rodoc"),String(body||""))}catch(e){}
  const on=S.set.pnot!==false&&({live:S.set.live,post:S.set.npost,msg:S.set.nmsg,like:S.set.nlike}[k]!==false);if(!on)return;try{SND.ntf(k)}catch(e){}
- S.nlist.unshift({k,who,title,body,act,t:Date.now()});if(k=="like"){const t=String(body);t.includes("koment")?S.act.cmt++:t.includes("ndjek")?S.act.fol++:S.act.like++;S.notifSeen=0;$("#actb")?.remove();clearTimeout(actBubble.n);actBubble.n=setTimeout(actBubble,5600)}S.nlist=S.nlist.slice(0,30);S.notifSeen=0;try{render(true)}catch(e){}
+ S.nlist.unshift({k,who,title,body,act,t:Date.now()});if(k=="like"){const t=String(body);t.includes("koment")?S.act.cmt++:t.includes("ndjek")?S.act.fol++:S.act.like++;S.notifSeen=0;actBubble.shown=0;$("#actb")?.remove();clearTimeout(actBubble.n);actBubble.n=setTimeout(actBubble,5600)}S.nlist=S.nlist.slice(0,30);S.notifSeen=0;try{render(true)}catch(e){}
  try{if(document.hidden&&"Notification" in window&&Notification.permission=="granted"){const n=new Notification(title,{body,icon:"img/nova-icon.png?v=3",badge:"img/nova-icon.png?v=3",tag:k+who});n.onclick=()=>{window.focus();pushGo(act);n.close()}}}catch(e){}
  if(document.querySelector(".lroom.typing"))return;
  $("#pushn")?.remove();const p=P(who)||LIVES.find(x=>x[0]==who)||[who,3,0];
@@ -4769,12 +4776,12 @@ function cmSend(){const sh=$(".cmsh"),i=$("#cmi");if(!sh||!i)return;const v=i.va
 function ntType(t){t=String(t);return /pëlqeu|liked|❤️/.test(t)?"like":/koment|comment/.test(t)?"cmt":/ndjek|follow/.test(t)?"fol":/LIVE/.test(t)?"live":"other"}
 /* ===== activity bubble over the inbox (TikTok-like), shows ~4 s ===== */
 S.act=S.act||{cmt:1,at:1,like:2,fol:1};
-function actBubble(){const a0=S.act;if(S.notifSeen||!(a0.cmt+a0.at+a0.like+a0.fol)){$("#actb")?.remove();return}if(!S.authed||S.tab!="home"||$("#ovl")?.children.length||document.querySelector(".lroom")||$("#ovl .ov,#ovl .story,#ovl .pfv"))return;const nb=[...document.querySelectorAll('[data-open="notif"]')].find(x=>x.offsetParent);if(!nb)return;
+function actBubble(){if(actBubble.shown&&!$("#actb"))return;const a0=S.act;if(S.notifSeen||!(a0.cmt+a0.at+a0.like+a0.fol)){$("#actb")?.remove();return}if(!S.authed||S.tab!="home"||$("#ovl")?.children.length||document.querySelector(".lroom")||$("#ovl .ov,#ovl .story,#ovl .pfv"))return;const nb=[...document.querySelectorAll('[data-open="notif"]')].find(x=>x.offsetParent);if(!nb)return;
  $("#actb")?.remove();const a=S.act;
  const it=(icon,n)=>n?`<span><i>${icon}</i><b>${n>999?(n/1000).toFixed(1).replace(".0","")+"K":n}</b></span>`:"";
  const html=`<span class="actb actb3" id="actb" data-actgo><em></em><span class="acin">${it('<svg viewBox="0 0 24 24"><defs><linearGradient id="agc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b06a"/><stop offset="1" stop-color="#ef8a3c"/></linearGradient></defs><path d="M12 3c-5.2 0-9 3.4-9 7.7 0 2.4 1.2 4.5 3.2 5.9-.2 1.5-1 2.9-2.2 3.9 2.2.1 4.2-.7 5.7-2 .7.1 1.5.2 2.3.2 5.2 0 9-3.4 9-7.9S17.2 3 12 3Z" fill="url(#agc)"/><ellipse cx="9" cy="7.6" rx="3.4" ry="1.6" fill="#fff" opacity=".28"/></svg>',a.cmt)}${it('<svg viewBox="0 0 24 24"><defs><linearGradient id="aga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9c58e"/><stop offset="1" stop-color="#ee9645"/></linearGradient></defs><circle cx="12" cy="12" r="3.6" fill="none" stroke="url(#aga)" stroke-width="2.4"/><path d="M15.6 9.2v4.1c0 1.6 1 2.6 2.3 2.6 1.6 0 2.6-1.6 2.6-3.9A8.5 8.5 0 1 0 16 19.6" fill="none" stroke="url(#aga)" stroke-width="2.4" stroke-linecap="round"/></svg>',a.at)}${it('<svg viewBox="0 0 24 24"><defs><linearGradient id="agh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f9a"/><stop offset="1" stop-color="#f2566a"/></linearGradient></defs><path d="M12 21s-8.6-5.2-8.6-11.4A4.8 4.8 0 0 1 12 6.9a4.8 4.8 0 0 1 8.6 2.7C20.6 15.8 12 21 12 21z" fill="url(#agh)"/><ellipse cx="7.6" cy="8.6" rx="2" ry="1.2" fill="#fff" opacity=".35" transform="rotate(-30 7.6 8.6)"/></svg>',a.like)}${it('<svg viewBox="0 0 24 24"><defs><linearGradient id="agp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ad8e4"/><stop offset="1" stop-color="#36b4c8"/></linearGradient></defs><circle cx="12" cy="7" r="4.1" fill="url(#agp)"/><path d="M3.8 21.5c0-4.7 3.7-7.6 8.2-7.6s8.2 2.9 8.2 7.6z" fill="url(#agp)"/></svg>',a.fol)}</span></span>`;
- nb.style.position="relative";nb.insertAdjacentHTML("beforeend",html)}
-setTimeout(actBubble,1200);setInterval(()=>{if(!document.getElementById("actb")&&!document.hidden)actBubble()},1500);
+ nb.style.position="relative";nb.insertAdjacentHTML("beforeend",html);actBubble.shown=1;clearTimeout(actBubble.t);actBubble.t=setTimeout(()=>{const e=$("#actb");if(e){e.classList.add("out");setTimeout(()=>e.remove(),300)}},5000)}
+setTimeout(actBubble,1200);
 
 function openNotif(){
  S.notifSeen=1;S.act={cmt:0,at:0,like:0,fol:0};$("#actb")?.remove();const NF=S.ntf||"all",okT=t=>NF=="all"||ntType(t)==NF;
