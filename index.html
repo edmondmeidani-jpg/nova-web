@@ -2970,7 +2970,7 @@ function meView(){
   <div class="pst"><b>${RB.on?[...(S.fol||[])].filter(n=>RB.isReal(n)).length:12}</b><span>Ndjek</span></div></div>
  <h2 class="phandle">@${esc(ME.user)}${RB.on&&!(RB.me&&RB.me.verified)?"":VB("Rodoc")}</h2><div class="pname">${esc(ME.name)} · ${RB.on&&!(RB.me&&RB.me.verified)?"":`<i class="offl">Llogari zyrtare</i> · `}<span>${mp.length} postime</span></div>
  <p class="pbio">${esc(ME.bio)}</p>${ME.link?`<a class="plink" href="${esc(ME.link.startsWith("http")?ME.link:"https://"+ME.link)}" target="_blank" rel="noopener">🔗 ${esc(ME.link)}</a>`:""}
- <div class="pbtn"><button class="p1" data-editp>Ndrysho profilin</button><button class="p2" data-sharep>Shpërndaje</button><button class="p3 pmsg" data-gomsg aria-label="Mesazhet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-5 0-9 3.4-9 7.6 0 2.2 1.1 4.2 2.9 5.6L5.3 20.5l4-1.9c.9.2 1.8.3 2.7.3 5 0 9-3.4 9-7.6S17 3.5 12 3.5z"/></svg>${S.unread?`<i class="pmb">${S.unread}</i>`:""}</button></div>
+ <div class="pbtn"><button class="p1" data-editp>Ndrysho profilin</button><button class="p2" data-sharep>Shpërndaje</button></div>
  <div class="ttabs">${[["grid","gridI","Postimet"],["priv","lock","Private"],["rep","igRepost","Ripostimet"],["sav","igSave","Të ruajturat"],["lik","igHeart","Të pëlqyerat"]].map(([k,i,l])=>`<button data-gt="${k}" class="${(S.gt||"grid")==k?"on":""}" aria-label="${l}">${ic(i,26)}</button>`).join('')}</div>
  <div class="pgal2">${gridList()}</div></div></div>`;
 }
