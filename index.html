@@ -2621,6 +2621,7 @@ html body .svfb.svfb.svfb.svfb:not(.msg),html body .fol.fol.fol.fol:not(.done),h
 .v3f:not(.done) i{font-style:normal}
 html body .phf.phf.phf.phf{padding:5px 12px!important;font-size:13px!important;min-height:0!important;line-height:1.2!important;gap:4px!important;border-radius:10px!important}
 html body .sugg .fol.fol.fol.fol{padding:7px 16px!important;font-size:14px!important;border-radius:12px!important}
+.mkform{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 </style>
 <script>
 {
@@ -3876,7 +3877,7 @@ function sellView(){
  <label for="scd">Gjendja</label><select id="scd">${MKCOND.map((c,i)=>`<option value="${i}">${c}</option>`).join('')}</select>
  <label for="sp">Çmimi (€)</label><input id="sp" type="number" min="1" max="999999" step="0.5" required inputmode="decimal" placeholder="0,00 €">
  <div class="mkcalc" id="mkcalc"><div><span>Çmimi yt</span><b class="notr" id="mkc1">0,00 €</b></div><div><span>Komisioni i Rodoc-ut</span><b class="notr" id="mkc2">− 0,00 € (${mkPct(S.mkcfg.com)})</b></div><div class="tot"><span>Do të marrësh</span><b class="notr" id="mkc3">0,00 €</b></div></div><p class="mknote" data-t0="">Blerësi paguan veç Mbrojtjen e blerësit (<span class="notr">${mkE(S.mkcfg.fix)} + ${mkPct(S.mkcfg.bp)}</span>).</p>
- <button class="mkbtn">Publiko</button></form></div>`;
+ <button class="mkbtn">Publiko</button></form></div>`;setTimeout(()=>{const c=$("#scat");if(c)c.dispatchEvent(new Event("change",{bubbles:true}))},0);
 }
 function mkFilter(){const q=(S.mkq||"").toLowerCase().trim(),g=$("#mkg");if(!g)return;let n=0;g.querySelectorAll(".mkc").forEach(c=>{const ok=!q||c.dataset.s.includes(q);c.style.display=ok?"":"none";if(ok)n++});const e=$("#mknone");if(e)e.style.display=n?"none":"block"}
 document.addEventListener("input",e=>{if(e.target.id=="sp"&&$("#mkc1")){const v=+e.target.value||0,c=mkCom(v);$("#mkc1").textContent=mkE(v);$("#mkc2").textContent="− "+mkE(c)+" ("+mkPct(S.mkcfg.com)+")";$("#mkc3").textContent=mkE(r2(v-c));return}if(e.target.id=="shopq"){S.mkq=e.target.value;if(S.mkt!="home"){S.mkt="home";S.mkcat="";render();const i=$("#shopq");i&&(i.focus(),i.setSelectionRange(i.value.length,i.value.length))}mkFilter()}});
@@ -5715,8 +5716,8 @@ document.addEventListener("click",e=>{
  if(d.file){pickFile(d.file);return}
  if(d.mystory!=null){openMyStory();return}
  if(d.open){const o=d.open;if(o=="com"){closeOv();S.tab="com";render()}else if(o=="search")openSearch();else if(o=="notif"){openNotif();render(true)}else if(o=="settings")openSettings();return}
- if(d.vl){const i=+d.vl;S.vl.has(i)?S.vl.delete(i):S.vl.add(i);render(true);return}
- if(d.vs){const i=+d.vs;S.vs.has(i)?S.vs.delete(i):(S.vs.add(i),toast("U ruajt"));render(true);return}
+ if(d.vl){const i=+d.vl;S.vl.has(i)?S.vl.delete(i):S.vl.add(i);try{save()}catch(_){}const on=S.vl.has(i);document.querySelectorAll(`[data-vl="${i}"]`).forEach(x=>{x.classList.toggle("on",on);const sp=x.querySelector("span");if(sp){const n=VIDS[i].lk+(on?1:0);sp.textContent=n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"K":n}});if(on&&navigator.vibrate)navigator.vibrate(8);return}
+ if(d.vs){const i=+d.vs;S.vs.has(i)?S.vs.delete(i):(S.vs.add(i),toast("U ruajt"));try{save()}catch(_){}const on=S.vs.has(i);document.querySelectorAll(`[data-vs="${i}"]`).forEach(x=>{x.classList.toggle("on",on);const sp=x.querySelector("span");if(sp)sp.textContent=VIDS[i].v+(on?1:0)});return}
  if(d.vf){const i=+d.vf;S.vf.has(i)?S.vf.delete(i):(S.vf.add(i),toast("Po ndjek "+VIDS[i].who));render(true);return}
  if(d.sc){S.shopCat=d.sc;render(true);return}
  if(d.item!=null){itemView(d.item);return}
