@@ -2632,6 +2632,14 @@ html body .sugg .fol.fol.fol.fol{padding:7px 16px!important;font-size:14px!impor
 .mkform label.mkboost{display:flex!important;flex-direction:row!important;align-items:center!important}.mkform .mkboost input{width:24px!important;height:24px!important;min-height:0!important;padding:0!important;margin:0!important}
 .mkcalc[hidden]{display:none!important}
 .mkcalc div[hidden]{display:none!important}
+
+.actb.actb3{gap:0;padding:7px;border-radius:30px;top:calc(100% + 14px);right:-22px;color:#2b2620;background:linear-gradient(135deg,#f3eefb,#e9eef9 55%,#efe8f8)!important;border:1.5px solid #ffffff;box-shadow:0 0 0 1.5px #c9bdf0aa,0 0 18px #b9a6f066,0 12px 28px #3a30442a;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.actb3 .acin{display:flex;align-items:center;gap:20px;padding:8px 18px;border-radius:24px;background:linear-gradient(180deg,#e6e3ea,#dcd9e1);box-shadow:inset 0 1px 2px #0000000f,inset 0 -1px 0 #ffffffaa}
+.actb3 .acin>span{display:flex;align-items:center;gap:7px}
+.actb3 i{width:auto;height:auto;background:none!important;box-shadow:none!important;display:grid;place-items:center}
+.actb3 i svg{width:23px;height:23px}
+.actb3 b{font-weight:500!important;font-size:17px;color:#2b2620}
+.actb3 em{position:absolute;top:-9px;right:34px;width:18px;height:18px;transform:rotate(45deg);border-radius:4px 0 0 0;background:#f1eefa!important;border-left:1.5px solid #fff;border-top:1.5px solid #fff;box-shadow:-1.5px -1.5px 0 0 #c9bdf0aa}
 </style>
 <script>
 {
@@ -4757,8 +4765,8 @@ function ntType(t){t=String(t);return /pëlqeu|liked|❤️/.test(t)?"like":/kom
 S.act=S.act||{cmt:1,at:1,like:2,fol:1};
 function actBubble(){const a0=S.act;if(S.notifSeen||!(a0.cmt+a0.at+a0.like+a0.fol)){$("#actb")?.remove();return}if(!S.authed||S.tab!="home"||$("#ovl")?.children.length||document.querySelector(".lroom")||$("#ovl .ov,#ovl .story,#ovl .pfv"))return;const nb=[...document.querySelectorAll('[data-open="notif"]')].find(x=>x.offsetParent);if(!nb)return;
  $("#actb")?.remove();const a=S.act;
- const it=(c,icon,n)=>n?`<span><i style="background:${c}">${icon}</i><b>${n>999?(n/1000).toFixed(1).replace(".0","")+"K":n}</b></span>`:"";
- const html=`<span class="actb actb2" id="actb" data-actgo>${it("linear-gradient(135deg,#5aa0ff,#3b6fe0)",'<svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.3 3 11.3c0 2 1 3.8 2.7 5.1V20l3.6-2c.9.2 1.8.3 2.7.3 5 0 9-3.3 9-7.3S17 4 12 4Z" fill="#fff"/></svg>',a.cmt)}${it("linear-gradient(135deg,#a98bff,#7b5cf0)",'<svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Inter,sans-serif">@</text></svg>',a.at)}${it("linear-gradient(135deg,#ff7aa2,#f0436e)",'<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.1 4.1 0 0 1 12 7.6 4.1 4.1 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="#fff"/></svg>',a.like)}${it("linear-gradient(135deg,#3fd19a,#14a874)",'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="#fff"/><path d="M5 20c0-3.9 3.1-6.2 7-6.2s7 2.3 7 6.2z" fill="#fff"/></svg>',a.fol)}<em></em></span>`;
+ const it=(c,icon,n)=>n?`<span><i style="color:${c}">${icon}</i><b>${n>999?(n/1000).toFixed(1).replace(".0","")+"K":n}</b></span>`:"";
+ const html=`<span class="actb actb3" id="actb" data-actgo><em></em><span class="acin">${it("#f07b2c",'<svg viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.4-9 7.6 0 2.2 1.1 4.1 2.9 5.5-.2 1.4-.9 2.7-2 3.6 2 .1 3.9-.6 5.3-1.8.9.2 1.8.3 2.8.3 5 0 9-3.4 9-7.6s-4-7.6-9-7.6Z" fill="currentColor"/></svg>',a.cmt)}${it("#f08a2c",'<svg viewBox="0 0 24 24"><text x="12" y="18" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor" font-family="Inter,Arial,sans-serif">@</text></svg>',a.at)}${it("#f0405a",'<svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.5 2.7C20.5 15.8 12 21 12 21z" fill="currentColor"/></svg>',a.like)}${it("#25b3c8",'<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.2" fill="currentColor"/><path d="M4 21c0-4.5 3.6-7.3 8-7.3s8 2.8 8 7.3z" fill="currentColor"/></svg>',a.fol)}</span></span>`;
  nb.style.position="relative";nb.insertAdjacentHTML("beforeend",html)}
 setTimeout(actBubble,1200);setInterval(()=>{if(!document.getElementById("actb")&&!document.hidden)actBubble()},1500);
 
