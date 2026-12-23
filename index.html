@@ -5260,7 +5260,8 @@ function orbSet(st,o={}){const e=$("#asorb");if(!e)return;e.className="orb "+st;
  const c=$("#ascard");if(c){if(st=="ambient_match"&&o.card){c.innerHTML=`<span class="acsrc">${o.card.ico} ${esc(o.card.src)}</span><p>${esc(o.card.txt)}</p><div><button data-ascgo="${o.card.go}">${tr("Shko aty")}</button><button data-ascundo>${tr("Zhbëje")}</button></div>`;c.hidden=false}else c.hidden=true}}
 function asAfter(q,ans){if(!$("#asorb"))return;
  if(/raport/i.test(q)){orbSet("ambient_match",{card:{ico:"📋",src:tr("Gjetur te Raportet e mia"),txt:tr("Ke raportuar një problem të ngjashëm më parë. Mund ta shohësh dhe të shtosh detaje."),go:"reports"}});return}
- const lg=asLang(ans);if(S.asTts&&window.speechSynthesis&&ans&&ans!="…"){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(ans.replace(/[*_#`]/g,"").slice(0,600));u.lang=(ORBPAL[lg]||ORBPAL.en)[4];u.onend=()=>{if(AS.orb=="speaking")orbSet("idle")};orbSet("speaking",{lang:lg});speechSynthesis.speak(u);return}catch(e){}}
+ const lg=asLang(ans);if(S.asTts&&ans&&ans!="…"&&!asAfter.noSrv&&window.RB&&RB.fnBlob){orbSet("thinking");RB.fnBlob("rodoc-tts",{text:ans,lang:(ORBPAL[lg]||ORBPAL.en)[4]}).then(b=>{const a=new Audio(URL.createObjectURL(b));asAfter.au=a;a.onended=()=>{if(AS.orb=="speaking")orbSet("idle")};orbSet("speaking",{lang:lg});return a.play()}).catch(()=>{asAfter.noSrv=1;asAfter(q,ans)});return}
+ if(S.asTts&&window.speechSynthesis&&ans&&ans!="…"){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(ans.replace(/[*_#`]/g,"").slice(0,600));u.lang=(ORBPAL[lg]||ORBPAL.en)[4];u.onend=()=>{if(AS.orb=="speaking")orbSet("idle")};orbSet("speaking",{lang:lg});speechSynthesis.speak(u);return}catch(e){}}
  orbSet("speaking",{lang:lg});setTimeout(()=>{if(AS.orb=="speaking")orbSet("idle")},1600)}
 async function asListen(){if(AS.lis){asStopListen();return}
  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(tr("Lejo mikrofonin për t'i folur asistentit"));return}
@@ -5271,7 +5272,7 @@ async function asListen(){if(AS.lis){asStopListen();return}
   AS.lis.quiet=a<.04?AS.lis.quiet+1:0;if(Date.now()-AS.lis.t0>15000||(!AS.lis.r&&AS.lis.quiet>150&&Date.now()-AS.lis.t0>3000)){asStopListen();return}requestAnimationFrame(loop)};loop()}
 function asStopListen(){const L=AS.lis;if(!L)return;AS.lis=null;try{L.r&&L.r.stop()}catch(e){}L.st.getTracks().forEach(t=>t.stop());try{L.ac.close()}catch(e){}$("[data-asmic]")?.classList.remove("on");if(AS.orb=="listening")orbSet("idle");if(!L.r)toast(tr("Shkruaj pyetjen, njohja e zërit s'është e disponueshme këtu"))}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-asmic],[data-asorb],[data-astts],[data-ascgo],[data-ascundo]");if(!b)return;e.stopPropagation();e.preventDefault();const d=b.dataset;
- if(d.asmic!=null||d.asorb!=null){if(AS.orb=="speaking"){try{speechSynthesis.cancel()}catch(_){}orbSet("idle");return}asListen();return}
+ if(d.asmic!=null||d.asorb!=null){if(AS.orb=="speaking"){try{speechSynthesis.cancel()}catch(_){}try{asAfter.au&&asAfter.au.pause()}catch(_){}orbSet("idle");return}asListen();return}
  if(d.astts!=null){S.asTts=!S.asTts;b.classList.toggle("on",S.asTts);b.textContent=S.asTts?"🔊":"🔈";if(!S.asTts)try{speechSynthesis.cancel()}catch(_){}toast(S.asTts?tr("Asistenti do të flasë me zë"):tr("Asistenti nuk do të flasë"));return}
  if(d.ascgo){orbSet("idle");asSend("📋 Raportet e mia");return}
  if(d.ascundo!=null){orbSet("idle");toast(tr("U zhbë"));return}
@@ -5709,6 +5710,7 @@ window.RB=(()=>{
   const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
   if(!r.ok)throw Object.assign(new Error((j&&(j.message||j.msg||j.error))||("HTTP "+r.status)),{status:r.status,j});return j};
  R.get=(t,q)=>R.f("/rest/v1/"+t+"?"+q);
+ R.fnBlob=async(name,body)=>{const t=await tok();const r=await fetch(SB+"/functions/v1/"+name,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+(t||KEY),"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("HTTP "+r.status);return r.blob()};
  R.ins=(t,b)=>R.f("/rest/v1/"+t,{m:"POST",body:b,h:{Prefer:"return=representation"}});
  R.upd=(t,q,b)=>R.f("/rest/v1/"+t+"?"+q,{m:"PATCH",body:b,h:{Prefer:"return=representation"}});
  R.del=(t,q)=>R.f("/rest/v1/"+t+"?"+q,{m:"DELETE"});
