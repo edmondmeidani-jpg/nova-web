@@ -2706,6 +2706,8 @@ body.hl #mksheet p{color:#6f685e!important}
 .fsnd svg{width:18px;height:18px}
 .pimg .mus~.fsnd,.pimg:has(.mus) .fsnd{bottom:52px}
 .igpost .pimg.vplaying::after{display:none}
+.igpost .pimg .mus{display:none!important}
+.igpost .pimg .fsnd,.igpost .pimg:has(.mus) .fsnd{bottom:72px;right:14px}
 </style>
 <script>
 {
@@ -2827,10 +2829,10 @@ try{if(/^nova$/i.test(ME.name))ME.name="Rodoc";if(/^nova$/i.test(ME.user))ME.use
 const saveMe=()=>{try{window.RB&&RB.meSync()}catch(e){}try{localStorage.setItem(AK("nova-me"),JSON.stringify({me:{name:ME.name,user:ME.user,bio:ME.bio,from:ME.from,live:ME.live,job:ME.job,link:ME.link},photo:window.__myPhoto}))}catch(e){toast("Foto është e madhe për t'u ruajtur, por shfaqet tani")}};
 
 const POSTS=[
- {id:50,who:"Rodoc",t:"Sot",txt:"Mirë se erdhe në Rodoc 💙 Rrjeti social ku flet gjuhën tënde. Provo LIVE-in me PK, dhuratat e reja dhe Asistentin Rodoc 🤖",img:"night",l:12840,c:932,s:410},
- {id:1,who:"Era",t:"2 min më parë",txt:"Jeta është më e bukur kur ke njerëzit e duhur pranë 💜 #miqësi #perëndim",img:"sunset",photo:"img/ph/friends.webp",l:248,c:36,s:12},
- {id:2,who:"Albi",t:"12 min më parë",txt:"Credo ancora nelle cose belle… ✨",img:"night",photo:"img/ph/hike.webp",l:131,c:14,s:3},
- {id:3,noDl:1,who:"Klea",t:"1 orë më parë",txt:"Soirée en ville. Qui sort ce soir ?",img:"city",photo:"img/ph/dinner.webp",l:402,c:58,s:21},
+ {id:50,music:"golden",who:"Rodoc",t:"Sot",txt:"Mirë se erdhe në Rodoc 💙 Rrjeti social ku flet gjuhën tënde. Provo LIVE-in me PK, dhuratat e reja dhe Asistentin Rodoc 🤖",img:"night",l:12840,c:932,s:410},
+ {id:1,music:"lofi",who:"Era",t:"2 min më parë",txt:"Jeta është më e bukur kur ke njerëzit e duhur pranë 💜 #miqësi #perëndim",img:"sunset",photo:"img/ph/friends.webp",l:248,c:36,s:12},
+ {id:2,music:"neon",who:"Albi",t:"12 min më parë",txt:"Credo ancora nelle cose belle… ✨",img:"night",photo:"img/ph/hike.webp",l:131,c:14,s:3},
+ {id:3,music:"rhythms",noDl:1,who:"Klea",t:"1 orë më parë",txt:"Soirée en ville. Qui sort ce soir ?",img:"city",photo:"img/ph/dinner.webp",l:402,c:58,s:21},
  {id:4,who:"Dardan",t:"3 orë më parë",txt:"Sot fillova një kurs fotografie 📷 Qyteti im i gurtë është plot drita",img:"night",photo:"img/ph/camera.webp",l:87,c:22,s:1},
  {id:5,who:"Arta",t:"4 orë më parë",txt:"Kafja e mëngjesit në qytetin tim ☕️☀️",img:"sunset",photo:"img/ph/cafe.webp",l:356,c:41,s:6},
  {id:6,who:"Lea",t:"5 orë më parë",txt:"Muzikë, zjarr dhe deti 🌅🎸 #verë",img:"sunset",photo:"img/ph/beach.webp",l:512,c:63,s:19},
@@ -2929,7 +2931,7 @@ function postHtml(p){
  if(!p.mine&&S.blocked&&S.blocked.has(p.who))return "";
  if(!p.mine&&S.hidden&&S.hidden.has(p.id))return `<div class="phid"><span>Postimi u fsheh. Do të shohësh më pak si ky.</span><button data-punhide="${p.id}">Zhbëj</button></div>`;
  const pe=p.mine?[ME.name,ME.seed,ME.long]:P(p.who),lk=S.liked.has(p.id),sv=S.saved.has(p.id),rp=S.rep&&S.rep.has(p.id);
- const md=!!(p.video||p.photo||p.img);return `<article class="igpost ${md?"m4":""}">${md?'<div class="pmw">':""}<div class="ph" ${pe[0]=="Rodoc"?"data-nprof":""}>${stRing(pe[0],av(pe[1],46,pe[2]))}<div class="sp" ${!p.mine&&pe[0]!="Rodoc"?`data-uprof="${esc(pe[0])}"`:""}><b>${esc(pe[0].toLowerCase())}${VB(pe[0])}</b><small>${pe[0]=="Rodoc"?"Llogari zyrtare":p.img&&!p.mine?"♪ Tingull origjinal":""}</small></div>${!p.mine&&pe[0]!="Rodoc"?`<button class="phf ${(S.fol||new Set()).has(pe[0])?"done":""}" data-phf="${esc(pe[0])}">${(S.fol||new Set()).has(pe[0])?"Po ndjek":"Ndiq"}</button>`:""}<button class="ib" data-pmenu="${p.id}" aria-label="Më shumë">⋯</button></div>
+ const md=!!(p.video||p.photo||p.img);return `<article class="igpost ${md?"m4":""}">${md?'<div class="pmw">':""}<div class="ph" ${pe[0]=="Rodoc"?"data-nprof":""}>${stRing(pe[0],av(pe[1],46,pe[2]))}<div class="sp" ${!p.mine&&pe[0]!="Rodoc"?`data-uprof="${esc(pe[0])}"`:""}><b>${esc(pe[0].toLowerCase())}${VB(pe[0])}</b><small>${pe[0]=="Rodoc"?"Llogari zyrtare":(ed(p).music!=null&&trk(ed(p).music))?`<span class="notr">♪ ${esc(trk(ed(p).music).n)}</span>`:p.video&&!p.mine?"♪ Tingull origjinal":""}</small></div>${!p.mine&&pe[0]!="Rodoc"?`<button class="phf ${(S.fol||new Set()).has(pe[0])?"done":""}" data-phf="${esc(pe[0])}">${(S.fol||new Set()).has(pe[0])?"Po ndjek":"Ndiq"}</button>`:""}<button class="ib" data-pmenu="${p.id}" aria-label="Më shumë">⋯</button></div>
  ${(p.video||p.photo||p.img)?mediaBox(p).replace('<div class="pimg"',`<div class="pimg" data-pfull="${p.id}"`):`<p class="ptext">${tagify(esc(p.txt))}</p>`}
  <div class="ia"><button data-like="${p.id}" class="lk ${lk?"on":""}" aria-label="Pëlqej">${ic(lk?"igHeartF":"igHeart")}${md?kf(p.l+(lk?1:0)):(p.l+(lk?1:0)).toLocaleString("fr")}</button><button data-cmt="${p.id}" aria-label="Komento">${ic("igCmt")}${p.c}</button><button data-repost="${p.id}" class="${rp?"on":""}" aria-label="Ripostoje">${ic("igRepost")}${p.s+(rp?1:0)}</button><button data-shp="post:${p.id}" aria-label="Dërgo">${ic("igSend")}${Math.round(p.l*1.7)}</button><span class="sp"></span><button data-save="${p.id}" class="sv ${sv?"on":""}" aria-label="Ruaj">${ic(sv?"igSaveF":"igSave")}</button></div>${md?"</div>":""}
  ${(p.img||p.photo||p.video)&&p.txt?(c=>`<div class="cap"><b>${esc(pe[0].toLowerCase())}</b>${tagify(esc(c.txt+((p.txt||"").match(/#[\p{L}_][\p{L}\p{N}_]*/gu)||[]).filter(t=>!c.txt.includes(t)).map(t=>" "+t).join("")))}</div>${c.note}`)(capText(p)):""}<div class="when">${esc(p.t)}</div></article>`;
@@ -5108,7 +5110,7 @@ async function aiBake(){
 /* ===== AI editing of published posts: clean, filters, crop/trim, music, effects ===== */
 S.edits=(()=>{try{return JSON.parse(localStorage.getItem("nova-edits")||"{}")}catch(e){return {}}})();
 const saveE=()=>{try{localStorage.setItem("nova-edits",JSON.stringify(S.edits))}catch(e){}};
-const ed=p=>S.edits[p.id]||{};
+const ed=p=>S.edits[p.id]||(p.music?{music:p.music,vol:.55}:{});
 /* ===== Rodoc Music: full songs made by Rodoc (drums, bass, chords, melody), chosen by language ===== */
 const CH={maj:[0,4,7,12],min:[0,3,7,12],"7":[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],sus:[0,5,7,12]};
 const TRACKS=[
@@ -5167,18 +5169,21 @@ const txo=e=>(e&&e.text&&e.text.t?`<span class="ptx st-${e.text.st||"clean"} ps-
 const CROPS=[["auto","Origjinal"],["4/5","4:5"],["1/1","1:1"],["9/16","9:16"],["16/9","16:9"]];
 const FSND_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg>',FSND_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 S.fsnd=0;
-const FIO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting&&en.intersectionRatio>=.6){if(v.dataset.a&&v.currentTime<+v.dataset.a)v.currentTime=+v.dataset.a;v.muted=!S.fsnd;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});v.dataset.vis=1}else{v.pause();v.dataset.vis=""}}),{threshold:[0,.6,1]}):null;
-function feedVids(){if(!FIO)return;document.querySelectorAll(".pimg video:not([data-fio])").forEach(v=>{if(v.closest("#ovl"))return;v.dataset.fio=1;const pb=v.closest(".pimg");v.addEventListener("playing",()=>pb&&pb.classList.add("vplaying"));v.addEventListener("pause",()=>pb&&pb.classList.remove("vplaying"));v.addEventListener("timeupdate",()=>{if(v.dataset.b&&v.currentTime>=+v.dataset.b)v.currentTime=+(v.dataset.a||0)});FIO.observe(v)})}
+const fmPlay=pb=>{const m=pb.dataset.fm;if(!m||!S.fsnd)return;if(!(MUS&&MUS.id==m)){playTrack(m,+pb.dataset.fv||.6,pb.querySelector(".mus"));S.fmEl=pb}};
+const fmStop=pb=>{const m=pb&&pb.dataset.fm;if(m&&MUS&&MUS.id==m&&S.fmEl==pb){stopMusic();S.fmEl=null}};
+const FIO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(en=>{const pb=en.target,v=pb.querySelector("video");if(en.isIntersecting&&en.intersectionRatio>=.6){pb.dataset.vis=1;if(v){if(v.dataset.a&&v.currentTime<+v.dataset.a)v.currentTime=+v.dataset.a;v.muted=!S.fsnd||!!pb.dataset.fm&&v.dataset.vv=="0";v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}fmPlay(pb)}else{pb.dataset.vis="";if(v)v.pause();fmStop(pb)}}),{threshold:[0,.6,1]}):null;
+function feedVids(){if(!FIO)return;document.querySelectorAll(".pimg:not([data-fio])").forEach(pb=>{if(pb.closest("#ovl"))return;const v=pb.querySelector("video");if(!v&&!pb.dataset.fm)return;pb.dataset.fio=1;if(v){v.addEventListener("playing",()=>pb.classList.add("vplaying"));v.addEventListener("pause",()=>pb.classList.remove("vplaying"));v.addEventListener("timeupdate",()=>{if(v.dataset.b&&v.currentTime>=+v.dataset.b)v.currentTime=+(v.dataset.a||0)})}FIO.observe(pb)})}
 setInterval(feedVids,700);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)document.querySelectorAll(".pimg video[data-fio]").forEach(v=>v.pause());else document.querySelectorAll('.pimg video[data-vis="1"]').forEach(v=>v.play().catch(()=>{}))});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)document.querySelectorAll(".pimg[data-fio] video").forEach(v=>v.pause());else document.querySelectorAll('.pimg[data-vis="1"] video').forEach(v=>v.play().catch(()=>{}))});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fsnd]");if(!b)return;e.stopPropagation();e.preventDefault();S.fsnd=S.fsnd?0:1;
  document.querySelectorAll(".fsnd").forEach(x=>{x.classList.toggle("on",!!S.fsnd);x.innerHTML=S.fsnd?FSND_ON:FSND_OFF});
- const mine=b.closest(".pimg")?.querySelector("video");document.querySelectorAll(".pimg video[data-fio]").forEach(v=>{v.muted=!S.fsnd||v!==mine&&v.dataset.vis!="1"});
- if(mine){mine.muted=!S.fsnd;if(mine.paused)mine.play().catch(()=>{})}},true);
+ const mine=b.closest(".pimg");document.querySelectorAll(".pimg[data-fio]").forEach(pb=>{const v=pb.querySelector("video");if(v)v.muted=!S.fsnd||pb!==mine&&pb.dataset.vis!="1"});
+ if(S.fsnd){if(mine){const v=mine.querySelector("video");if(v){v.muted=false;if(v.paused)v.play().catch(()=>{})}fmPlay(mine)}}else{if(S.fmEl){fmStop(S.fmEl)}}},true);
 function mediaBox(p){const e=ed(p),tr=e.trim;
  const inner=p.video?`<video src="${p.video}" muted playsinline loop preload="metadata" ${e.music!=null&&e.vvol!=null?`data-vv="${e.vvol}"`:""} ${tr?`data-a="${tr[0]}" data-b="${tr[1]}"`:""}></video>`:p.photo?`<img decoding="async" loading="lazy" src="${p.photo}" alt="" loading="lazy" decoding="async">`:scene(p.img,p.id);
  const nat=(!e.crop||e.crop=="auto")&&(p.video||p.photo);
- return `<div class="pimg${nat?" nat":""}" style="${nat?"":`aspect-ratio:${e.crop||"4/5"}`}"><div class="tw" style="filter:${e.filter||p.filter||"none"}">${inner}</div>${e.fx?`<span class="fxo fx-${e.fx}"></span>`:""}${txo(e)}${p.video?`<button class="fsnd${S.fsnd?" on":""}" data-fsnd aria-label="Zëri">${S.fsnd?FSND_ON:FSND_OFF}</button>`:""}${e.music!=null&&trk(e.music)?`<button class="mus" data-music="${trk(e.music).id}" data-vol="${e.vol??.6}">${ic("musicnotes",16)} <b>${trk(e.music).n}</b><span class="mgn">• ${trk(e.music).g}</span></button>`:""}</div>`}
+ const hm=e.music!=null&&trk(e.music);
+ return `<div class="pimg${nat?" nat":""}"${hm?` data-fm="${trk(e.music).id}" data-fv="${e.vol??.6}"`:""} style="${nat?"":`aspect-ratio:${e.crop||"4/5"}`}"><div class="tw" style="filter:${e.filter||p.filter||"none"}">${inner}</div>${e.fx?`<span class="fxo fx-${e.fx}"></span>`:""}${txo(e)}${p.video||hm?`<button class="fsnd${S.fsnd?" on":""}" data-fsnd aria-label="Zëri">${S.fsnd?FSND_ON:FSND_OFF}</button>`:""}${e.music!=null&&trk(e.music)?`<button class="mus" data-music="${trk(e.music).id}" data-vol="${e.vol??.6}">${ic("musicnotes",16)} <b>${trk(e.music).n}</b><span class="mgn">• ${trk(e.music).g}</span></button>`:""}</div>`}
 function aiPick(){const mp=myPosts();sub("Rregullo me AI",`<p class="demo" style="text-align:left;padding:12px 16px 4px">Zgjidh postimin që do të rregullosh:</p><div class="gq" style="padding:6px 12px 20px">${mp.map(p=>tile(p).replace('data-mypost=','data-aiedit=')).join('')}</div>`)}
 /* playful 3D-style icons (drawn by Rodoc, in the spirit of the example) */
 function i3d(k,sz=48){
