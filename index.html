@@ -5223,7 +5223,7 @@ function asRender(){const b=$("#asb");if(!b)return;b.innerHTML="";for(const m of
 async function asSend(q){q=(q||"").trim();if(!q||AS.busy)return;if(!aiConsent(()=>asSend(q)))return;AS.msgs.push({role:"user",content:q});AS.msgs.push({role:"assistant",content:"…"});asRender();AS.busy=true;orbSet("thinking");
  const last=AS.msgs[AS.msgs.length-1];
  try{if(AS.sample===undefined)AS.sample=await Promise.race([window.claude?.use?window.claude.use("sample"):Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),8000))]);
-  if(!AS.sample){last.content=asOffline(q)}
+  if(!AS.sample){let ok=0;if(window.RB&&RB.fnJson&&!asSend.noSrv){try{const hist=AS.msgs.slice(0,-1).slice(-14).map(m=>({role:m.role,content:m.content}));const j=await RB.fnJson("rodoc-tts",{mode:"chat",system:AS_SYS(),messages:hist});last.content=j.text;ok=1}catch(e){asSend.noSrv=1}}if(!ok)last.content=asOffline(q)}
   else{let hist=AS.msgs.slice(0,-1).slice(-12).map(m=>({role:m.role,content:m.content}));while(hist.length&&hist[0].role!="user")hist.shift();
    hist[0]={role:"user",content:AS_SYS()+"\n\n---\nMesazhi i përdoruesit:\n"+hist[0].content};
    const r=await AS.sample(hist,{cache:false,modelTier:"default",tools:AS_TOOLS(),onText:({text})=>{last.content=text||"…";asRender()}});last.content=r.text||last.content}}
@@ -5710,6 +5710,7 @@ window.RB=(()=>{
   const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
   if(!r.ok)throw Object.assign(new Error((j&&(j.message||j.msg||j.error))||("HTTP "+r.status)),{status:r.status,j});return j};
  R.get=(t,q)=>R.f("/rest/v1/"+t+"?"+q);
+ R.fnJson=async(name,body)=>{const r=await fetch(SB+"/functions/v1/"+name,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>null);if(!r.ok||!j||!j.text)throw new Error("HTTP "+r.status);return j};
  R.fnBlob=async(name,body)=>{const r=await fetch(SB+"/functions/v1/"+name,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("HTTP "+r.status);return r.blob()};
  R.ins=(t,b)=>R.f("/rest/v1/"+t,{m:"POST",body:b,h:{Prefer:"return=representation"}});
  R.upd=(t,q,b)=>R.f("/rest/v1/"+t+"?"+q,{m:"PATCH",body:b,h:{Prefer:"return=representation"}});

@@ -9,7 +9,25 @@ const cors = {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
-    const { text, lang } = await req.json();
+    const body = await req.json();
+    const { text, lang } = body;
+    if (body.mode === "chat") {
+      const key0 = Deno.env.get("GEMINI_API_KEY");
+      if (!key0) return new Response(JSON.stringify({ error: "missing key" }), { status: 500, headers: { ...cors, "Content-Type": "application/json" } });
+      const msgs = Array.isArray(body.messages) ? body.messages.slice(-14) : [];
+      const contents = msgs.filter((m) => m && m.content).map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: String(m.content).slice(0, 4000) }] }));
+      while (contents.length && contents[0].role !== "user") contents.shift();
+      if (!contents.length) return new Response(JSON.stringify({ text: "" }), { headers: { ...cors, "Content-Type": "application/json" } });
+      const cm = Deno.env.get("CHAT_MODEL") || "gemini-2.5-flash";
+      const rr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${cm}:generateContent`, {
+        method: "POST",
+        headers: { "x-goog-api-key": key0, "Content-Type": "application/json" },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: String(body.system || "").slice(0, 12000) }] }, contents, generationConfig: { temperature: 0.6, maxOutputTokens: 600 } }),
+      });
+      const jj = await rr.json();
+      const out = (jj?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
+      return new Response(JSON.stringify(out ? { text: out } : { error: JSON.stringify(jj).slice(0, 300) }), { status: out ? 200 : 502, headers: { ...cors, "Content-Type": "application/json" } });
+    }
     const t = String(text || "").replace(/[*_#`]/g, "").slice(0, 700).trim();
     if (!t) return new Response("empty", { status: 400, headers: cors });
     const key = Deno.env.get("GEMINI_API_KEY");
