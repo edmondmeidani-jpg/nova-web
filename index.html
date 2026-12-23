@@ -5710,7 +5710,7 @@ window.RB=(()=>{
   const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
   if(!r.ok)throw Object.assign(new Error((j&&(j.message||j.msg||j.error))||("HTTP "+r.status)),{status:r.status,j});return j};
  R.get=(t,q)=>R.f("/rest/v1/"+t+"?"+q);
- R.fnBlob=async(name,body)=>{const t=await tok();const r=await fetch(SB+"/functions/v1/"+name,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+(t||KEY),"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("HTTP "+r.status);return r.blob()};
+ R.fnBlob=async(name,body)=>{const r=await fetch(SB+"/functions/v1/"+name,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("HTTP "+r.status);return r.blob()};
  R.ins=(t,b)=>R.f("/rest/v1/"+t,{m:"POST",body:b,h:{Prefer:"return=representation"}});
  R.upd=(t,q,b)=>R.f("/rest/v1/"+t+"?"+q,{m:"PATCH",body:b,h:{Prefer:"return=representation"}});
  R.del=(t,q)=>R.f("/rest/v1/"+t+"?"+q,{m:"DELETE"});
