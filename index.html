@@ -2711,10 +2711,13 @@ body.hl #mksheet p{color:#6f685e!important}
 .igpost .pimg .fsnd,.fsnd{width:40px;height:40px;background:#ffffff38!important;border:1px solid #ffffffa6!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 14px #0003;color:#fff}
 .fsnd svg{width:20px;height:20px}
 
-.bvid.scr{mix-blend-mode:screen;contain:none!important;background:transparent}
+.bvid.scr{contain:none!important;background:transparent}
 .bvid.scr video{object-fit:contain!important;width:150%!important;margin-left:-25%;-webkit-mask-image:none!important;mask-image:none!important}
 .bvid.scr.on,.bvid.scr.on:not(.wide){opacity:1!important}
 .lroom:has(.bvid.scr.on) .lcm{opacity:1!important}
+
+.bvid.scr video{position:absolute!important;opacity:0!important;width:2px!important;height:2px!important;left:0;top:0;margin:0!important}
+.bvid.scr canvas{position:absolute;left:50%;top:50%;width:150%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 0 10px #ffffff40)}
 </style>
 <script>
 {
@@ -3385,6 +3388,12 @@ function bigFx(kind,who,name){const room=$(".lroom");if(!room)return;
  if(kind.startsWith("v:")){const k=kind.slice(2),d=document.createElement("div");d.className="bvid"+(["koi1","koi2","crown2"].includes(k)?" scr":"");
   const v=document.createElement("video");v.src=`gifts/${k}.mp4`;v.style.objectPosition="50% "+({lion:"32%",whale:"30%",phoenix:"30%",wolf:"45%",pegasus:"40%",kiss:"35%",lovesky:"62%"}[k]||"50%");if(k=="knight"){v.style.objectPosition="50% 50%"}if(k=="car"){v.style.objectPosition="38% 50%"}v.muted=!!GA[k];v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";v.disablePictureInPicture=true;v.controls=false;
   v.poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";d.appendChild(v);room.appendChild(d);let snd=null;
+  if(d.classList.contains("scr")){const cv=document.createElement("canvas");d.appendChild(cv);const g=cv.getContext("2d",{willReadFrequently:true});
+   const lo=k=="koi1"?6:10,hi=k=="koi1"?42:52,sc=255/(hi-lo);
+   const draw=()=>{if(d.ended||!d.isConnected)return;if(v.readyState>=2&&v.videoWidth){const W=Math.min(540,v.videoWidth),H=Math.round(W*v.videoHeight/v.videoWidth);if(cv.width!=W){cv.width=W;cv.height=H}
+     g.drawImage(v,0,0,W,H);const im=g.getImageData(0,0,W,H),p=im.data;for(let i=0;i<p.length;i+=4){const r=p[i],gg=p[i+1],b=p[i+2],m=r>gg?(r>b?r:b):(gg>b?gg:b);let a=(m-lo)*sc;if(a<=0){p[i+3]=0;continue}if(a>=255){p[i+3]=255;continue}const f=255/a;p[i]=Math.min(255,r*f);p[i+1]=Math.min(255,gg*f);p[i+2]=Math.min(255,b*f);p[i+3]=a}g.putImageData(im,0,0)}
+     (v.requestVideoFrameCallback?v.requestVideoFrameCallback(draw):requestAnimationFrame(draw))};
+   v.requestVideoFrameCallback?v.requestVideoFrameCallback(draw):requestAnimationFrame(draw)}
   const end=()=>{if(d.ended)return;d.ended=1;try{snd&&snd.stop()}catch(e){}d.classList.remove("on");setTimeout(()=>d.remove(),450)};
   v.addEventListener("loadedmetadata",()=>{if(v.videoWidth>v.videoHeight)d.classList.add("wide")},{once:true});v.addEventListener("playing",()=>{d.classList.add("on");if(v.muted)snd=giftSound(k,v.currentTime)},{once:true});
   v.play().catch(()=>{v.muted=true;v.play().catch(end)});v.onended=end;v.onerror=end;setTimeout(end,k=="knight"?21500:11000);return}
