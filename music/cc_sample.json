@@ -1,0 +1,57 @@
+{
+ "upload_id": 7595,
+ "upload_name": "Tanto Ruido (Bossa Nova Remix)",
+ "upload_extra": {
+  "usertags": "bossa_nova,female_vocals,guitar,latin,samba,silvia,vocals",
+  "ccud": "media,remix,bpm_090_095,trackback,in_video",
+  "systags": "attribution,audio,mp3,44k,stereo,CBR",
+  "relative_dir": "content/Klaus_Neumaier",
+  "featuring": "SilviaO,Neumaier, Klaus",
+  "bpm": 90,
+  "nsfw": false,
+  "num_reviews": 1,
+  "collab": null
+ },
+ "user_name": "Klaus_Neumaier",
+ "upload_tags": "media,remix,bpm_090_095,trackback,in_video,bossa_nova,female_vocals,guitar,latin,samba,silvia,vocals,attribution,audio,mp3,44k,stereo,CBR",
+ "upload_num_scores": 7,
+ "file_page_url": "https://ccmixter.org/files/Klaus_Neumaier/7595",
+ "user_real_name": "Klaus_N",
+ "artist_page_url": "https://ccmixter.org/people/Klaus_Neumaier",
+ "license_logo_url": "https://ccmixter.org/ccskins/shared/images/lics/small-by.png",
+ "license_url": "http://creativecommons.org/licenses/by/2.5/",
+ "license_name": "Attribution",
+ "upload_date_format": "Sun, Oct 22, 2006 @ 3:17 AM",
+ "files": [
+  {
+   "file_id": 7047,
+   "file_upload": 7595,
+   "file_name": "Klaus_Neumaier_-_Tanto_Ruido_(Bossa_Nova_Remix).mp3",
+   "file_nicname": "mp3",
+   "file_format_info": {
+    "media-type": "audio",
+    "format-name": "audio-mp3-mp3",
+    "default-ext": "mp3",
+    "mime_type": "audio/mpeg",
+    "sr": "44k",
+    "ch": "stereo",
+    "ps": "3:56",
+    "br": "CBR"
+   },
+   "file_extra": {
+    "sha1": "GA2YRYKHUB4V43HTTZDMY5IBHU6VIKW3",
+    "remote_url": "http://ccmixtermedia.org/userfiles/Klaus_Neumaier_-_Tanto_Ruido_(Bossa_Nova_Remix).mp3",
+    "remote_file_name": "Klaus_Neumaier_-_Tanto_Ruido_(Bossa_Nova_Remix).mp3"
+   },
+   "file_filesize": " (3.60MB)",
+   "file_order": 0,
+   "file_is_remote": 0,
+   "file_num_download": 0,
+   "download_url": "https://ccmixter.org/content/Klaus_Neumaier/Klaus_Neumaier_-_Tanto_Ruido_(Bossa_Nova_Remix).mp3",
+   "local_path": "/var/www/ccmixter/content/Klaus_Neumaier/Klaus_Neumaier_-_Tanto_Ruido_(Bossa_Nova_Remix).mp3",
+   "file_rawsize": 3780067
+  }
+ ],
+ "upload_description_plain": "This is a bossa nova version of Sylvia's Tanta . There is a lot o houmour in this remix !",
+ "upload_description_html": "This is a bossa nova version of Sylvia&#8217;s Tanta . There is a lot o houmour in this remix !"
+}
