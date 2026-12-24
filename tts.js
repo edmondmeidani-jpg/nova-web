@@ -12,7 +12,7 @@ const picked = { chat: null, tts: null };
 // Liston modelet që lejon çelësi dhe zgjedh më të riun që përshtatet
 async function listModels(key) {
   try {
-    const r = await fetch(`${G}?pageSize=200`, { headers: { "x-goog-api-key": key } });
+    const r = await fetch(`${G}?pageSize=200`, { headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(8000) });
     const j = await r.json();
     return (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name.replace(/^models\//, ""));
   } catch (_) { return []; }
@@ -28,18 +28,20 @@ async function callGemini(key, kind, payload) {
   const first = kind === "tts"
     ? [Deno.env.get("TTS_MODEL"), picked.tts, "gemini-flash-tts-latest", "gemini-2.5-flash-preview-tts"]
     : [Deno.env.get("CHAT_MODEL"), picked.chat, "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
-  const tried = new Set(); const queue = first.filter(Boolean); let last = null, listed = false;
+  const t0 = Date.now(); const tried = new Set(); const queue = first.filter(Boolean); let last = null, listed = false;
   while (queue.length || !listed) {
     if (!queue.length) { listed = true; const b = best(await listModels(key), kind); if (b) queue.push(b); continue; }
     const m = queue.shift(); if (tried.has(m)) continue; tried.add(m);
-    const r = await fetch(`${G}/${m}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    const j = await r.json().catch(() => ({}));
+    let r, j;
+    try { r = await fetch(`${G}/${m}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000) }); j = await r.json().catch(() => ({})); }
+    catch (e) { last = { error: { message: m + ": " + String(e) } }; continue; }
+    console.log("gemini", kind, m, r.status, (j?.error?.message || "").slice(0, 160));
     if (r.ok && j?.candidates?.length) { picked[kind] = m; return { j, m }; }
     last = j;
     const msg = j?.error?.message || "";
     const sug = msg.match(/use (?:model )?models\/([\w.\-]+)/i);
     if (sug && !tried.has(sug[1]) && (kind !== "tts" || /tts/.test(sug[1]))) queue.unshift(sug[1]);
-    if (tried.size > 8) break;
+    if (tried.size > 5 || Date.now() - t0 > 60000) break;
   }
   return { j: last, m: null };
 }
