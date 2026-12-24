@@ -3191,6 +3191,7 @@ html body .asw:has(.orb.listening) .asc{display:flex}
 /* Asistenti vetëm me shkrim */
 html body .asf .asmic,html body .asf .astts,.asw .askb,.asw .asrec{display:none!important}
 .asw .gball{pointer-events:none}
+.di.ddel .sp{color:#e05252}
 </style>
 <script>
 {
@@ -5714,7 +5715,7 @@ function openDrawer(){
  <h4>Mjetet personale</h4>${row("clock","Qendra e aktivitetit","data-dgo=notif")}${row("igSave","Të ruajturat","data-dgo=saved",`<em>${S.saved.size}</em>`)}${row("qr","Kodi im QR","data-dgo=qr")}<hr>
  <h4>Mjetet e krijuesit</h4>${row("studio","Rodoc Studio","data-dgo=studio")}${row("vid","Shko LIVE","data-dgo=live")}${row("fire","Promovo","data-dgo=promo")}<hr>
  <h4>Siguria dhe ligji</h4>${row("book","Rregullat e komunitetit","data-rules")}${row("lock","Privatësia dhe ligji","data-dgo=legal")}${row("shield","Paneli i moderimit","data-openmod")}${row("help","Ndihma dhe kontakti","data-dgo=help")}<hr>
- ${row("gear","Cilësimet dhe privatësia","data-dgo=settings")}</div></div>`;
+ ${row("gear","Cilësimet dhe privatësia","data-dgo=settings")}<hr><button class="di" data-logout><span class="ti glti"><img src="img/gl/logout.webp" alt=""></span><span class="sp">${tr("Dil")}</span><span class="chev">›</span></button><button class="di ddel" data-legal="delete"><span class="ti glti"><img src="img/gl/delete.webp" alt=""></span><span class="sp">${tr("Fshi llogarinë")}</span><span class="chev">›</span></button></div></div>`;
 }
 const LEGAL=[
  ["terms","Kushtet e përdorimit","Marrëveshja mes teje dhe Rodoc-ut",`<p>Duke përdorur Rodoc-un pranon këto kushte. I shkruajmë thjesht që të kuptohen.</p>
