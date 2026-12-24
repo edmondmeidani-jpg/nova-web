@@ -3181,6 +3181,10 @@ html body .asw.voice .ashd .asst{font-size:17px!important}
 html body .asw.voice .ashd:has(.orb.thinking) .gball,html body .asw.voice .gball.gshake{animation:gshake3 .5s ease-in-out infinite!important}
 html body .asw.voice .ashd:has(.orb.listening) .gball{animation:gbob3 1.2s ease-in-out infinite!important}
 .asw.voice #asb{display:none!important}
+/* pa shiritin poshtë: topi tregon që po dëgjon */
+html body .asw .asrec{display:none!important}
+html body .asw:has(.orb.listening) .asc{display:flex}
+.ashd:has(.orb.listening) .gglobe{opacity:.9}
 </style>
 <script>
 {
@@ -5491,7 +5495,7 @@ function asOffline(q){q=q.toLowerCase();
  for(const [r,a] of R)if(r.test(q))return a;return"Tani jam pa lidhje me AI-në, por mund të të ndihmoj me LIVE, monedhat, zërin dhe raportimet. Provo t'i shkruash me fjalë të thjeshta."}
 function gGlobe(){const c=$(".gglobe");if(!c)return;const x=c.getContext("2d"),N=160,R=80,img=x.createImageData(N,N),D=img.data;const hd=c.closest(".ashd");
  const hex=v=>{v=(v||"#7cc8ff").trim();if(v.length==4)v="#"+[...v.slice(1)].map(h=>h+h).join("");const n=parseInt(v.slice(1,7),16);return [n>>16&255,n>>8&255,n&255]};
- const run=t=>{if(!c.isConnected)return;const on=hd&&hd.querySelector(".orb.speaking");if(!on){x.clearRect(0,0,N,N);c._raf=requestAnimationFrame(run);return}
+ const run=t=>{if(!c.isConnected)return;const on=hd&&hd.querySelector(".orb.speaking,.orb.listening");if(!on){x.clearRect(0,0,N,N);c._raf=requestAnimationFrame(run);return}
   const cs=getComputedStyle(hd),P=[hex(cs.getPropertyValue("--c1")),hex(cs.getPropertyValue("--c2")),hex(cs.getPropertyValue("--c3"))],rot=t/1000*1.4;
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=(j*N+i)*4,u=(i-R+.5)/R,v=(j-R+.5)/R,r2=u*u+v*v;if(r2>=1){D[k+3]=0;continue}
    const z=Math.sqrt(1-r2),lon=Math.atan2(u,z)+rot,lat=Math.asin(v);const s=(lon/(Math.PI/3))%3,b=((s%3)+3)%3,ii=Math.floor(b),f=b-ii;
@@ -5555,7 +5559,7 @@ async function asListen(){if(AS.lis){asStopListen();return}
  if(NSR){try{const av=await NSR.available().catch(()=>({available:true}));if(av&&av.available===false){toast(tr("Njohja e zërit nuk është e disponueshme në këtë telefon"));return}
   const pr=await NSR.requestPermissions().catch(()=>null);if(pr&&pr.speechRecognition&&pr.speechRecognition!=="granted"){toast(tr("Lejo mikrofonin për t'i folur asistentit"));return}
   const lang={Shqip:"sq-AL",English:"en-GB",Français:"fr-FR",Italiano:"it-IT",Deutsch:"de-DE",Español:"es-ES"}[S.set.lang]||"sq-AL";let txt="",done=false;
-  AS.lis={nat:NSR,t0:Date.now()};orbSet("listening");{const t2=$("#asrt");if(t2)t2.textContent=tr("Po të dëgjoj…")}$("[data-asmic]")?.classList.add("on");
+  AS.lis={nat:NSR,t0:Date.now()};orbSet("listening");asFlag(asUserLang());{const t2=$("#asrt");if(t2)t2.textContent=tr("Po të dëgjoj…")}$("[data-asmic]")?.classList.add("on");
   try{await NSR.removeAllListeners()}catch(_){}
   const fin=()=>{if(done)return;done=true;AS.lis=null;$("[data-asmic]")?.classList.remove("on");try{NSR.stop()}catch(_){}if(txt.trim()){const i=$("#asi");if(i)i.value="";asSend(txt.trim(),true)}else{orbSet("idle")}};
   NSR.addListener("partialResults",d=>{const m=d&&d.matches&&d.matches[0];if(m){txt=m;const i=$("#asi");if(i)i.value=m;const t2=$("#asrt");if(t2)t2.textContent=m}});
@@ -5565,11 +5569,13 @@ async function asListen(){if(AS.lis){asStopListen();return}
  }catch(e){AS.lis=null;$("[data-asmic]")?.classList.remove("on");orbSet("idle");toast(tr("Nuk të dëgjova. Provo përsëri."))}return}
  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(tr("Lejo mikrofonin për t'i folur asistentit"));return}
  const ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
- AS.lis={st,ac,quiet:0,t0:Date.now()};orbSet("listening");{const t2=$("#asrt");if(t2)t2.textContent=tr("Po të dëgjoj…")}$("[data-asmic]")?.classList.add("on");
+ AS.lis={st,ac,quiet:0,t0:Date.now()};orbSet("listening");asFlag(asUserLang());{const t2=$("#asrt");if(t2)t2.textContent=tr("Po të dëgjoj…")}$("[data-asmic]")?.classList.add("on");
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){try{const r=new SR();r.lang={Shqip:"sq-AL",English:"en-GB",Français:"fr-FR",Italiano:"it-IT",Deutsch:"de-DE",Español:"es-ES"}[S.set.lang]||"sq-AL";r.interimResults=true;r.onresult=ev=>{const t=[...ev.results].map(x=>x[0].transcript).join(" ");const i=$("#asi");if(i)i.value=t;const t2=$("#asrt");if(t2)t2.textContent=t;if(ev.results[ev.results.length-1].isFinal){asStopListen();asSend(t,true);const i2=$("#asi");if(i2)i2.value=""}};r.onerror=()=>{};r.start();AS.lis.r=r}catch(e){}}
  const loop=()=>{if(!AS.lis)return;an.getByteTimeDomainData(buf);let sm=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;sm+=v*v}const rms=Math.sqrt(sm/buf.length),a=Math.min(1,rms*6);const e=$("#asorb");if(e)e.style.setProperty("--a",a.toFixed(3));
   AS.lis.quiet=a<.04?AS.lis.quiet+1:0;if(Date.now()-AS.lis.t0>15000||(!AS.lis.r&&AS.lis.quiet>150&&Date.now()-AS.lis.t0>3000)){asStopListen();return}requestAnimationFrame(loop)};loop()}
 
+function asFlag(lg){const hd=$(".ashd");const p=ORBPAL[lg]||ORBPAL.sq;if(hd){hd.style.setProperty("--c1",p[0]);hd.style.setProperty("--c2",p[1]);hd.style.setProperty("--c3",p[2])}}
+function asUserLang(){let l="";try{l=localStorage.getItem("nova-ulang")||""}catch(_){}if(!l)l={Shqip:"sq",English:"en",Français:"fr",Italiano:"it",Deutsch:"de",Español:"es"}[S.set.lang]||"sq";return l}
 async function asRec(){const NSR=window.Capacitor?.Plugins?.SpeechRecognition;try{if(NSR&&window.Capacitor.isNativePlatform())await NSR.requestPermissions().catch(()=>null)}catch(_){}
  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){asListen.noRec=1;return false}
  const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||"";
@@ -5577,7 +5583,7 @@ async function asRec(){const NSR=window.Capacitor?.Plugins?.SpeechRecognition;tr
  const ch=[],ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
  let spoke=0,quiet=0,ended=false;const t0=Date.now();
  const end=(cancel)=>{if(ended)return;ended=true;try{mr.state!="inactive"&&mr.stop()}catch(_){}AS.lis&&(AS.lis._c=cancel)};
- AS.lis={rec:1,end};orbSet("listening");{const t2=$("#asrt");if(t2)t2.textContent=tr("Po të dëgjoj…")}$("[data-asmic]")?.classList.add("on");
+ AS.lis={rec:1,end};orbSet("listening");asFlag(asUserLang());{const t2=$("#asrt");if(t2)t2.textContent=tr("Po të dëgjoj…")}$("[data-asmic]")?.classList.add("on");
  mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
  mr.onstop=async()=>{const cancel=AS.lis&&AS.lis._c;AS.lis=null;st.getTracks().forEach(t=>t.stop());try{ac.close()}catch(_){}$("[data-asmic]")?.classList.remove("on");
   if(cancel||!spoke||!ch.length){orbSet("idle");if(!spoke)toast(tr("Nuk të dëgjova. Provo përsëri."));return}
@@ -5592,7 +5598,7 @@ async function asSendAudio(b64,mime){if(AS.busy)return;AS.lastVoice=true;const u
  try{const hist=AS.msgs.slice(0,-2).slice(-12).map(m=>({role:m.role,content:m.content}));let pm="gemini-3.5-flash-lite";try{pm=localStorage.getItem("nova-aimodel2")||pm}catch(_){}
   const j=await RB.fnJson("rodoc-tts",{mode:"chat",system:AS_SYS(),messages:hist,audio:{data:b64,mime},model:pm});try{if(j.model)localStorage.setItem("nova-aimodel2",j.model)}catch(_){}
   let t=String(j.text);const you=t.match(/\[\[you:([\s\S]*?)\]\]/);if(you){um.content="🎤 "+you[1].trim();t=t.replace(you[0],"")}else um.content="🎤 "+tr("Mesazh me zë");
-  const mm=t.match(/\[\[lang:([a-zA-Z-]{2,8})\]\]/);AS.aiLang=mm?mm[1].toLowerCase():"";last.content=t.replace(/\s*\[\[lang:[^\]]*\]\]\s*/g,"").trim();
+  const mm=t.match(/\[\[lang:([a-zA-Z-]{2,8})\]\]/);AS.aiLang=mm?mm[1].toLowerCase():"";if(AS.aiLang){const ul=ORBPAL[AS.aiLang]?AS.aiLang:AS.aiLang.split("-")[0];if(ORBPAL[ul])try{localStorage.setItem("nova-ulang",ul)}catch(_){}}last.content=t.replace(/\s*\[\[lang:[^\]]*\]\]\s*/g,"").trim();
  }catch(e){last.content=asOffline("")+"\n\n⚠️ AI: "+String(e&&e.message||e).slice(0,180);um.content="🎤 "+tr("Mesazh me zë")}
  AS.busy=false;asRender();asAfter(um.content,last.content)}
 function asStopListen(){const L=AS.lis;if(!L)return;if(L.rec){L.end&&L.end();return}if(L.nat){L.fin&&L.fin();return}AS.lis=null;try{L.r&&L.r.stop()}catch(e){}L.st.getTracks().forEach(t=>t.stop());try{L.ac.close()}catch(e){}$("[data-asmic]")?.classList.remove("on");if(AS.orb=="listening")orbSet("idle");if(!L.r)toast(tr("Shkruaj pyetjen, njohja e zërit s'është e disponueshme këtu"))}
