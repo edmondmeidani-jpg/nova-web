@@ -4602,7 +4602,7 @@ const SND={ok(){try{if(document.hidden)return false;if(!audio())return false;AC.
  chime(seq,step,vol,len){if(!this.ok())return;const t0=AC.currentTime+.03;seq.forEach((m,i)=>{if(m==null)return;Array.isArray(m)?m.forEach(x=>this.kal(t0+i*step,x,vol*.7,len||1.2)):this.kal(t0+i*step,m,vol,len||1.2)})},
  tone(name){({Rodoc:()=>this.chime([79,83,86,[83,91]],.11,.2,1.4),Valë:()=>this.chime([74,78,81,86],.13,.18,1.5),Klasike:()=>this.chime([84,[76,79,84]],.16,.2,1.6),Marimba:()=>this.chime([72,76,79],.1,.22,.7),Kristal:()=>this.notes([88,95],"bell",.09,.22),Pika:()=>{this.sweep(520,1250,.09,.35);setTimeout(()=>this.sweep(700,1500,.07,.25),110)},Zile:()=>this.notes([84,88,91],"bell",.08,.2),Flluskë:()=>{this.sweep(300,900,.06,.4);setTimeout(()=>this.sweep(450,1200,.06,.3),90)}}[name]||(()=>{}))()},
  inc(){if(S.set.sndMsg===false)return;this.tone(S.set.mtone||"Rodoc");this.vib([20,40,20])},
- sent(){if(S.set.sndMsg===false||!this.ok())return;this.chime([88,93],.07,.1,.5)},
+ sent(){if(S.set.sndMsg===false||!this.ok())return;this.chime([86],.0,.035,.35)},
  ntf(k){if(document.querySelector(".lroom"))return;if(k=="msg"){if(S.set.sndMsg!==false)this.tone(S.set.mtone||"Rodoc");this.vib([30,60,30]);return}
   if(S.set.sndNtf===false)return;({live:()=>this.notes([76,79,83,88],"keys",.09,.2),like:()=>this.notes([79,84],"pluck",.08,.25),post:()=>this.notes([81,86,93],"pluck",.07,.2)}[k]||(()=>this.notes([84,91],"bell",.08,.18)))();this.vib(35)},
  ringOnce(name){({Rodoc:()=>this.notes([72,76,79,84,null,79,84,88],"bell",.15,.22),Valë:()=>this.notes([67,71,74,79,83,79,74,71],"keys",.14,.24),Marimba:()=>this.notes([79,null,79,83,86,null,83,79],"mando",.13,.2),
