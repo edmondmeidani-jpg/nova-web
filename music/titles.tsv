@@ -2,7 +2,7 @@ Carefree	pop	Gëzim
 Monkeys Spinning Monkeys	pop	Gëzim
 Sneaky Snitch	comedy	Lojë
 Fluffing a Duck	comedy	Lojë
-Wallpaper	chill	Qetësi
+Wallpaper	lofi	Qetësi
 Local Forecast - Elevator	jazz	Qetësi
 Cipher	electronic	Mister
 Investigations	cinematic	Mister
@@ -18,8 +18,8 @@ Run Amok	comedy	Energji
 Overcast	chill	Trishtim
 Sovereign Quarter	cinematic	Epike
 Impact Moderato	cinematic	Epike
-Night on the Docks - Sax	jazz	Romancë
-Easy Lemon	chill	Qetësi
+Night on the Docks - Sax	rnb	Romancë
+Easy Lemon	lofi	Qetësi
 Wholesome	pop	Gëzim
 Inspired	cinematic	Frymëzim
 Happy Alley	pop	Gëzim
@@ -27,7 +27,7 @@ Breaktime	hiphop	Energji
 Itty Bitty 8 Bit	electronic	Lojë
 Bossa Antigua	latin	Romancë
 Fretless	ambient	Qetësi
-Lobby Time	jazz	Qetësi
+Lobby Time	lofi	Qetësi
 Daily Beetle	pop	Gëzim
 Dreamy Flashback	ambient	Romancë
 Heartwarming	acoustic	Romancë
@@ -39,12 +39,12 @@ Cumbia No Frills Faster	latin	Energji
 Arroz Con Pollo	latin	Gëzim
 Spazzmatica Polka	comedy	Lojë
 Rollin at 5	jazz	Qetësi
-Airport Lounge	chill	Qetësi
+Airport Lounge	lofi	Qetësi
 Pamgaea	cinematic	Aventurë
 Five Armies	cinematic	Epike
 Crusade	cinematic	Epike
 Dark Fog	ambient	Mister
-Cold Funk	funk	Energji
+Cold Funk	hiphop	Energji
 Bit Shift	electronic	Energji
 Cheery Monday	pop	Gëzim
 Clean Soul	rnb	Romancë
@@ -165,7 +165,7 @@ Danse Morialta	classical	Romancë
 Deep Haze	ambient	Mister
 Deliberate Thought	ambient	Qetësi
 Desert Caravan	world	Aventurë
-Dirt Rhodes	funk	Energji
+Dirt Rhodes	hiphop	Energji
 District Four	electronic	Energji
 Divider	electronic	Mister
 Dreams Become Real	ambient	Frymëzim
@@ -206,13 +206,13 @@ Industrial Cinematic	cinematic	Epike
 Inner Light	ambient	Frymëzim
 Intractable	cinematic	Epike
 Itty Bitty	comedy	Lojë
-Jazz Brunch	jazz	Qetësi
+Jazz Brunch	lofi	Qetësi
 Jerry Five	rock	Energji
 Journey to Ascend	cinematic	Frymëzim
 Kawai Kitsune	world	Gëzim
 Kool Kats	jazz	Gëzim
 Lightless Dawn	ambient	Trishtim
-Limit 70	jazz	Qetësi
+Limit 70	lofi	Qetësi
 Lord of the Land	cinematic	Epike
 Loopster	electronic	Gëzim
 Lost Frontier	cinematic	Aventurë
@@ -251,7 +251,7 @@ Salty Ditty	folk	Gëzim
 Satiate	ambient	Qetësi
 Severe Tire Damage	rock	Energji
 Shiny Tech	electronic	Gëzim
-Show Your Moves	funk	Energji
+Show Your Moves	hiphop	Energji
 Silver Flame	cinematic	Epike
 Sky Toon	comedy	Lojë
 Smoking Gun	jazz	Mister
@@ -262,7 +262,7 @@ Stormfront	cinematic	Mister
 Strength of the Titans	cinematic	Epike
 Sunshine	pop	Gëzim
 Surf Shimmy	rock	Gëzim
-Sweeter Vermouth	jazz	Romancë
+Sweeter Vermouth	rnb	Romancë
 Take a Chance	pop	Gëzim
 Tango Habanero	latin	Romancë
 Teddy Bear Waltz	comedy	Lojë
@@ -277,7 +277,7 @@ Ultralounge	lofi	Qetësi
 Upbeat Forever	pop	Energji
 Vadodara	world	Gëzim
 Vivacity	pop	Energji
-Wah Game Loop	funk	Energji
+Wah Game Loop	hiphop	Energji
 Walking Along	acoustic	Gëzim
 Warm Vacuum Tube	lofi	Qetësi
 Wepa	latin	Energji
@@ -307,7 +307,7 @@ Beach Party	reggae	Gëzim
 Bet On It	jazz	Energji
 Beyond the Walls	cinematic	Epike
 Big Car Theft	rock	Energji
-Blue Sizzle	jazz	Romancë
+Blue Sizzle	rnb	Romancë
 Blues Sting	jazz	Mister
 Bollywood Groove	world	Gëzim
 Bonnie Ends	folk	Trishtim
@@ -424,7 +424,7 @@ Second Coming	cinematic	Epike
 Serenity	ambient	Qetësi
 Shamanistic	world	Mister
 Ska Bumbles	reggae	Gëzim
-Slow Burn	jazz	Romancë
+Slow Burn	rnb	Romancë
 Soul Groove	rnb	Gëzim
 Southern Gothic	folk	Mister
 Spy Glass	jazz	Mister
@@ -446,3 +446,57 @@ Western Streets	folk	Aventurë
 Wild Pogo	rock	Energji
 Winter Chimes	holiday	Qetësi
 Zigzag	electronic	Energji
+Brain Dance	hiphop	Energji
+Bump	hiphop	Energji
+Burnt Spirit	hiphop	Mister
+Chase Pulse	hiphop	Energji
+Crunk Knight	hiphop	Energji
+Dirty Squeak	hiphop	Energji
+Dub Eastern	reggae	Qetësi
+Dubakupado	reggae	Energji
+Easy Going	lofi	Qetësi
+Electric Mirrors	lofi	Qetësi
+Funkeriffic	funk	Energji
+Funky Element	funk	Energji
+Gangsta Groove	hiphop	Energji
+Ghetto Blaster	hiphop	Energji
+Gorilla Bop	hiphop	Gëzim
+Groovy Hip Hop	hiphop	Energji
+Hit the Streets	hiphop	Energji
+Hustle Grind	hiphop	Energji
+In Your Arms	rnb	Romancë
+Jah Jah Dub	reggae	Qetësi
+Jazzy Groove	lofi	Qetësi
+Lo Fi Loop	lofi	Qetësi
+Lounge Drum and Bass	lofi	Qetësi
+Mellow Dreams	lofi	Qetësi
+Midnight Drive	rnb	Romancë
+Nostalgic Piano	lofi	Trishtim
+Off to Osaka	lofi	Gëzim
+One Drop Reggae	reggae	Gëzim
+Outta Line	hiphop	Energji
+Rasta Breeze	reggae	Gëzim
+Reggae Fun	reggae	Gëzim
+Rhythm and Blues	rnb	Gëzim
+Rolling Hills	lofi	Qetësi
+Salsa Con Amor	latin	Romancë
+Samba de Janeiro	latin	Energji
+Sexy Saxophone	rnb	Romancë
+Silky Smooth	rnb	Romancë
+Ska Ballistic	reggae	Energji
+Slow Jam	rnb	Romancë
+Smooth Groove	rnb	Romancë
+Soul Train	rnb	Gëzim
+Street Beat	hiphop	Energji
+Strut	funk	Gëzim
+Sunny Day Reggae	reggae	Gëzim
+Tropical Sunrise	reggae	Gëzim
+Urban Beat	hiphop	Energji
+Velvet Lounge	rnb	Romancë
+Bachata Amor	latin	Romancë
+Cha Cha Charming	latin	Gëzim
+Flamenco Fire	latin	Energji
+Merengue Party	latin	Energji
+Reggaeton Vibes	latin	Energji
+Tango Nuevo	latin	Romancë
+Bossa Nova Beach	latin	Qetësi
