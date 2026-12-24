@@ -41,7 +41,7 @@
 },
 {
 "t": "Wallpaper",
-"g": "chill",
+"g": "lofi",
 "m": "Qetësi",
 "f": "music/wallpaper.mp3",
 "d": 90,
@@ -201,7 +201,7 @@
 },
 {
 "t": "Night on the Docks - Sax",
-"g": "jazz",
+"g": "rnb",
 "m": "Romancë",
 "f": "music/night-on-the-docks-sax.mp3",
 "d": 90,
@@ -211,7 +211,7 @@
 },
 {
 "t": "Easy Lemon",
-"g": "chill",
+"g": "lofi",
 "m": "Qetësi",
 "f": "music/easy-lemon.mp3",
 "d": 90,
@@ -291,7 +291,7 @@
 },
 {
 "t": "Lobby Time",
-"g": "jazz",
+"g": "lofi",
 "m": "Qetësi",
 "f": "music/lobby-time.mp3",
 "d": 90,
@@ -401,7 +401,7 @@
 },
 {
 "t": "Airport Lounge",
-"g": "chill",
+"g": "lofi",
 "m": "Qetësi",
 "f": "music/airport-lounge.mp3",
 "d": 90,
@@ -451,7 +451,7 @@
 },
 {
 "t": "Cold Funk",
-"g": "funk",
+"g": "hiphop",
 "m": "Energji",
 "f": "music/cold-funk.mp3",
 "d": 90,
@@ -1571,7 +1571,7 @@
 },
 {
 "t": "Dirt Rhodes",
-"g": "funk",
+"g": "hiphop",
 "m": "Energji",
 "f": "music/dirt-rhodes.mp3",
 "d": 90,
@@ -1901,7 +1901,7 @@
 },
 {
 "t": "Jazz Brunch",
-"g": "jazz",
+"g": "lofi",
 "m": "Qetësi",
 "f": "music/jazz-brunch.mp3",
 "d": 90,
@@ -1951,7 +1951,7 @@
 },
 {
 "t": "Limit 70",
-"g": "jazz",
+"g": "lofi",
 "m": "Qetësi",
 "f": "music/limit-70.mp3",
 "d": 90,
@@ -2251,7 +2251,7 @@
 },
 {
 "t": "Show Your Moves",
-"g": "funk",
+"g": "hiphop",
 "m": "Energji",
 "f": "music/show-your-moves.mp3",
 "d": 90,
@@ -2341,7 +2341,7 @@
 },
 {
 "t": "Sweeter Vermouth",
-"g": "jazz",
+"g": "rnb",
 "m": "Romancë",
 "f": "music/sweeter-vermouth.mp3",
 "d": 25,
@@ -2461,7 +2461,7 @@
 },
 {
 "t": "Wah Game Loop",
-"g": "funk",
+"g": "hiphop",
 "m": "Energji",
 "f": "music/wah-game-loop.mp3",
 "d": 80,
@@ -2681,7 +2681,7 @@
 },
 {
 "t": "Blue Sizzle",
-"g": "jazz",
+"g": "rnb",
 "m": "Romancë",
 "f": "music/blue-sizzle.mp3",
 "d": 90,
@@ -3311,7 +3311,7 @@
 },
 {
 "t": "Slow Burn",
-"g": "jazz",
+"g": "rnb",
 "m": "Romancë",
 "f": "music/slow-burn.mp3",
 "d": 90,
@@ -3407,6 +3407,106 @@
 "d": 90,
 "a": "Kevin MacLeod",
 "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Winter%20Chimes.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Brain Dance",
+"g": "hiphop",
+"m": "Energji",
+"f": "music/brain-dance.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Brain%20Dance.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Burnt Spirit",
+"g": "hiphop",
+"m": "Mister",
+"f": "music/burnt-spirit.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Burnt%20Spirit.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Chase Pulse",
+"g": "hiphop",
+"m": "Energji",
+"f": "music/chase-pulse.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chase%20Pulse.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Crunk Knight",
+"g": "hiphop",
+"m": "Energji",
+"f": "music/crunk-knight.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Crunk%20Knight.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Dub Eastern",
+"g": "reggae",
+"m": "Qetësi",
+"f": "music/dub-eastern.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dub%20Eastern.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Dubakupado",
+"g": "reggae",
+"m": "Energji",
+"f": "music/dubakupado.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dubakupado.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Hit the Streets",
+"g": "hiphop",
+"m": "Energji",
+"f": "music/hit-the-streets.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hit%20the%20Streets.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "In Your Arms",
+"g": "rnb",
+"m": "Romancë",
+"f": "music/in-your-arms.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/In%20Your%20Arms.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Off to Osaka",
+"g": "lofi",
+"m": "Gëzim",
+"f": "music/off-to-osaka.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Off%20to%20Osaka.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Slow Jam",
+"g": "rnb",
+"m": "Romancë",
+"f": "music/slow-jam.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Slow%20Jam.mp3",
 "lic": "CC BY 4.0"
 }
 ]
