@@ -72,22 +72,27 @@ Deno.serve(async (req) => {
     if (!t) return new Response("empty", { status: 400, headers: cors });
     const voice = Deno.env.get("TTS_VOICE") || "Algieba";
     const { j } = await callGemini(key, "tts", {
-      contents: [{ parts: [{ text: `Say in a warm, calm, friendly voice${body.lang ? ` (language: ${body.lang})` : ""}: ${t}` }] }],
+      contents: [{ parts: [{ text: t }] }],
       generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
     }, body.model);
-    const b64 = j?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
+    const part = j?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
+    const b64 = part?.data;
     if (!b64) return new Response(JSON.stringify(j).slice(0, 500), { status: 502, headers: cors });
-    const pcm = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-    // zbut fillimin dhe fundin (pa kërcitje)
-    { const n = pcm.length >> 1, f = Math.min(1200, n >> 2), v = new DataView(pcm.buffer);
+    const mt = String(part.mimeType || "audio/L16;rate=24000").toLowerCase();
+    console.log("tts mime", mt);
+    const raw = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    // nëse vjen gati (wav/mp3/ogg), dërgoje siç është
+    if (/wav|mpeg|mp3|ogg|webm|aac|mp4/.test(mt)) return new Response(raw, { headers: { ...cors, "Content-Type": mt.split(";")[0] } });
+    const rate = parseInt((mt.match(/rate=(\d+)/) || [])[1] || "24000", 10);
+    const pcm = raw;
+    { const n = pcm.length >> 1, f = Math.min(Math.round(rate * 0.05), n >> 2), v = new DataView(pcm.buffer);
       for (let i = 0; i < f; i++) { const g = i / f; v.setInt16(i * 2, v.getInt16(i * 2, true) * g, true); const k = (n - 1 - i) * 2; v.setInt16(k, v.getInt16(k, true) * g, true); } }
-    // PCM 24 kHz, 16-bit, mono → WAV
     const wav = new Uint8Array(44 + pcm.length);
     const dv = new DataView(wav.buffer);
     const w = (o, s) => { for (let i = 0; i < s.length; i++) wav[o + i] = s.charCodeAt(i); };
     w(0, "RIFF"); dv.setUint32(4, 36 + pcm.length, true); w(8, "WAVE"); w(12, "fmt ");
     dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
-    dv.setUint32(24, 24000, true); dv.setUint32(28, 48000, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+    dv.setUint32(24, rate, true); dv.setUint32(28, rate * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
     w(36, "data"); dv.setUint32(40, pcm.length, true); wav.set(pcm, 44);
     return new Response(wav, { headers: { ...cors, "Content-Type": "audio/wav" } });
   } catch (e) {
