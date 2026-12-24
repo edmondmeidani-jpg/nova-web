@@ -1,0 +1,83 @@
+name: Muzika me vokal (ccMixter, CC BY)
+on:
+  workflow_dispatch: {}
+  push:
+    paths: [music/cc_genres.tsv, .github/workflows/cc.yml]
+permissions:
+  contents: write
+concurrency: { group: music-push, cancel-in-progress: false }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Merr këngët
+        run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.parse,json,os,re,subprocess,time
+          PER=40;os.makedirs("music/cc",exist_ok=True)
+          UA={"User-Agent":"RodocApp/1.0 (+https://edmondmeidani-jpg.github.io/nova-web/)"}
+          def q(**p):
+              p.update(f="json",lic="by")
+              u="https://ccmixter.org/api/query?"+urllib.parse.urlencode(p,safe="+")
+              for i in range(3):
+                  try: return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read().decode("utf-8","replace"))
+                  except Exception as e: print("query err",u,e);time.sleep(3)
+              return []
+          old={}
+          try:
+              for x in json.load(open("music/cc.json",encoding="utf-8")): old[x["id"]]=x
+          except Exception: pass
+          BAD={"acappella","a_cappella","sample","samples","loops","loop","instrumental","stems"}
+          out=[];seen=set();sample_saved=False
+          for line in open("music/cc_genres.tsv",encoding="utf-8"):
+              line=line.strip()
+              if not line: continue
+              g,tag=line.split("\t");n=0
+              for voc in ["female_vocals","male_vocals","vocals"]:
+                  if n>=PER: break
+                  items=q(tags=tag+"+"+voc,type="all",sort="score",ord="DESC",limit=150)
+                  if not sample_saved and items:
+                      json.dump(items[0],open("music/cc_sample.json","w"),indent=1);sample_saved=True
+                  for it in items:
+                      if n>=PER: break
+                      uid=str(it.get("upload_id") or it.get("id") or "")
+                      if not uid or uid in seen: continue
+                      tags=set(re.split(r"[,\s]+",str(it.get("upload_tags","")).lower()))
+                      if tags&BAD: continue
+                      ln=str(it.get("license_name",""))+" "+str(it.get("license_url",""))
+                      if re.search(r"\bnc\b|noncommercial|non-commercial|-nd|noderiv|sampling",ln,re.I): continue
+                      fn=f"music/cc/{uid}.mp3"
+                      try:
+                          if not os.path.exists(fn):
+                              url=None
+                              for f in it.get("files") or []:
+                                  du=f.get("download_url") or ""
+                                  if du.lower().endswith(".mp3"): url=du;break
+                              if not url: continue
+                              d=urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=90).read()
+                              if len(d)<200000: continue
+                              open("/tmp/a.mp3","wb").write(d)
+                              full=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0","/tmp/a.mp3"],capture_output=True,text=True).stdout or 0)
+                              if full<60: continue
+                              ss="25" if full>110 else "0"
+                              subprocess.run(["ffmpeg","-v","error","-y","-ss",ss,"-i","/tmp/a.mp3","-t","60","-af","afade=t=in:d=1,afade=t=out:st=57:d=3","-ac","2","-b:a","64k",fn],check=True)
+                          seen.add(uid);n+=1
+                          out.append({"id":uid,"t":it.get("upload_name") or "Pa titull","g":g,"f":fn,"d":60,
+                            "a":it.get("user_real_name") or it.get("user_name") or "ccMixter",
+                            "u":it.get("user_name",""),"src":it.get("file_page_url") or f"https://ccmixter.org/files/{it.get('user_name','')}/{uid}",
+                            "lic":it.get("license_name") or "CC BY","licu":it.get("license_url") or "https://creativecommons.org/licenses/by/3.0/","voc":voc})
+                          print("OK",g,uid,out[-1]["t"])
+                      except Exception as e: print("SKIP",uid,e)
+              print("==",g,n)
+          if out: json.dump(out,open("music/cc.json","w",encoding="utf-8"),ensure_ascii=False,indent=0)
+          print(len(out),"këngë me vokal")
+          PY
+      - name: Ruaj
+        run: |
+          git config user.name "Rodoc Bot"; git config user.email "nova-bot@users.noreply.github.com"
+          git add music && git commit -qm "Muzika me vokal nga ccMixter (CC BY)" || { echo "asgjë e re"; exit 0; }
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
