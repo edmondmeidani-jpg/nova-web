@@ -1,1 +1,492 @@
-[]
+[
+{
+"t": "Carefree",
+"g": "pop",
+"m": "Gëzim",
+"f": "music/carefree.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Monkeys Spinning Monkeys",
+"g": "pop",
+"m": "Gëzim",
+"f": "music/monkeys-spinning-monkeys.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Sneaky Snitch",
+"g": "comedy",
+"m": "Lojë",
+"f": "music/sneaky-snitch.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Fluffing a Duck",
+"g": "comedy",
+"m": "Lojë",
+"f": "music/fluffing-a-duck.mp3",
+"d": 67,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Wallpaper",
+"g": "chill",
+"m": "Qetësi",
+"f": "music/wallpaper.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wallpaper.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Local Forecast - Elevator",
+"g": "jazz",
+"m": "Qetësi",
+"f": "music/local-forecast-elevator.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast%20-%20Elevator.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Cipher",
+"g": "electronic",
+"m": "Mister",
+"f": "music/cipher.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Investigations",
+"g": "cinematic",
+"m": "Mister",
+"f": "music/investigations.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Life of Riley",
+"g": "pop",
+"m": "Gëzim",
+"f": "music/life-of-riley.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Life%20of%20Riley.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Pixel Peeker Polka - faster",
+"g": "electronic",
+"m": "Lojë",
+"f": "music/pixel-peeker-polka-faster.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pixel%20Peeker%20Polka%20-%20faster.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Scheming Weasel faster",
+"g": "comedy",
+"m": "Lojë",
+"f": "music/scheming-weasel-faster.mp3",
+"d": 89,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Scheming%20Weasel%20faster.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Merry Go",
+"g": "pop",
+"m": "Gëzim",
+"f": "music/merry-go.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Merry%20Go.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Hyperfun",
+"g": "electronic",
+"m": "Energji",
+"f": "music/hyperfun.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hyperfun.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Funky Chunk",
+"g": "funk",
+"m": "Energji",
+"f": "music/funky-chunk.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funky%20Chunk.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Thatched Villagers",
+"g": "folk",
+"m": "Aventurë",
+"f": "music/thatched-villagers.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Thatched%20Villagers.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Volatile Reaction",
+"g": "rock",
+"m": "Energji",
+"f": "music/volatile-reaction.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Volatile%20Reaction.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Run Amok",
+"g": "comedy",
+"m": "Energji",
+"f": "music/run-amok.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Run%20Amok.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Overcast",
+"g": "chill",
+"m": "Trishtim",
+"f": "music/overcast.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Overcast.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Sovereign Quarter",
+"g": "cinematic",
+"m": "Epike",
+"f": "music/sovereign-quarter.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sovereign%20Quarter.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Impact Moderato",
+"g": "cinematic",
+"m": "Epike",
+"f": "music/impact-moderato.mp3",
+"d": 76,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Impact%20Moderato.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Night on the Docks - Sax",
+"g": "jazz",
+"m": "Romancë",
+"f": "music/night-on-the-docks-sax.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20on%20the%20Docks%20-%20Sax.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Easy Lemon",
+"g": "chill",
+"m": "Qetësi",
+"f": "music/easy-lemon.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Easy%20Lemon.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Wholesome",
+"g": "pop",
+"m": "Gëzim",
+"f": "music/wholesome.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Inspired",
+"g": "cinematic",
+"m": "Frymëzim",
+"f": "music/inspired.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inspired.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Happy Alley",
+"g": "pop",
+"m": "Gëzim",
+"f": "music/happy-alley.mp3",
+"d": 80,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Happy%20Alley.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Breaktime",
+"g": "hiphop",
+"m": "Energji",
+"f": "music/breaktime.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Breaktime.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Itty Bitty 8 Bit",
+"g": "electronic",
+"m": "Lojë",
+"f": "music/itty-bitty-8-bit.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Itty%20Bitty%208%20Bit.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Bossa Antigua",
+"g": "latin",
+"m": "Romancë",
+"f": "music/bossa-antigua.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bossa%20Antigua.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Fretless",
+"g": "ambient",
+"m": "Qetësi",
+"f": "music/fretless.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fretless.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Lobby Time",
+"g": "jazz",
+"m": "Qetësi",
+"f": "music/lobby-time.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lobby%20Time.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Daily Beetle",
+"g": "pop",
+"m": "Gëzim",
+"f": "music/daily-beetle.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Daily%20Beetle.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Dreamy Flashback",
+"g": "ambient",
+"m": "Romancë",
+"f": "music/dreamy-flashback.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreamy%20Flashback.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Heartwarming",
+"g": "acoustic",
+"m": "Romancë",
+"f": "music/heartwarming.mp3",
+"d": 72,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Feelin Good",
+"g": "funk",
+"m": "Gëzim",
+"f": "music/feelin-good.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Feelin%20Good.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Funkorama",
+"g": "funk",
+"m": "Energji",
+"f": "music/funkorama.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funkorama.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Hot Swing",
+"g": "jazz",
+"m": "Gëzim",
+"f": "music/hot-swing.mp3",
+"d": 50,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hot%20Swing.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Gymnopedie No 1",
+"g": "classical",
+"m": "Qetësi",
+"f": "music/gymnopedie-no-1.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Arroz Con Pollo",
+"g": "latin",
+"m": "Gëzim",
+"f": "music/arroz-con-pollo.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Arroz%20Con%20Pollo.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Spazzmatica Polka",
+"g": "comedy",
+"m": "Lojë",
+"f": "music/spazzmatica-polka.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Spazzmatica%20Polka.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Rollin at 5",
+"g": "jazz",
+"m": "Qetësi",
+"f": "music/rollin-at-5.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Rollin%20at%205.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Airport Lounge",
+"g": "chill",
+"m": "Qetësi",
+"f": "music/airport-lounge.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Airport%20Lounge.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Pamgaea",
+"g": "cinematic",
+"m": "Aventurë",
+"f": "music/pamgaea.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pamgaea.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Five Armies",
+"g": "cinematic",
+"m": "Epike",
+"f": "music/five-armies.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Five%20Armies.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Crusade",
+"g": "cinematic",
+"m": "Epike",
+"f": "music/crusade.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Crusade.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Dark Fog",
+"g": "ambient",
+"m": "Mister",
+"f": "music/dark-fog.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dark%20Fog.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Cold Funk",
+"g": "funk",
+"m": "Energji",
+"f": "music/cold-funk.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cold%20Funk.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Bit Shift",
+"g": "electronic",
+"m": "Energji",
+"f": "music/bit-shift.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bit%20Shift.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Cheery Monday",
+"g": "pop",
+"m": "Gëzim",
+"f": "music/cheery-monday.mp3",
+"d": 80,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cheery%20Monday.mp3",
+"lic": "CC BY 4.0"
+},
+{
+"t": "Clean Soul",
+"g": "rnb",
+"m": "Romancë",
+"f": "music/clean-soul.mp3",
+"d": 90,
+"a": "Kevin MacLeod",
+"src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clean%20Soul.mp3",
+"lic": "CC BY 4.0"
+}
+]
