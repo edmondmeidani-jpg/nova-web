@@ -3009,6 +3009,51 @@ html body .hometop .lbtn::before{flex:none!important;min-width:8px!important;wid
 html body .ppan .pst b{font-size:27px!important;font-weight:800!important}
 html body .ppan .pst span{font-size:15px!important}
 html body.hl .ppan .pav .padd.padd,html body .ppan .pav .padd.padd{background:linear-gradient(#2d3555,#2d3555) center/10px 1.8px no-repeat,linear-gradient(#2d3555,#2d3555) center/1.8px 10px no-repeat,radial-gradient(circle at 38% 28%,#ffffffcc,#eef1f899 50%,#d5dcea66 90%)!important;-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);box-shadow:0 0 0 1px #ffffffcc,0 0 0 2px #c9bff266,inset 0 1px 2px #fff,0 3px 8px #1e283a33!important}
+
+/* v5: nav i njëjtë kudo, plusa të sheshtë, orb kristal */
+html body.hl #nav#nav,html body #nav#nav,html body.hl main#view:has(> .hometop) ~ #nav#nav{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;margin:0!important;background:linear-gradient(180deg,#f4f5f8d9,#e6e9efcc)!important;-webkit-backdrop-filter:blur(22px) saturate(1.4)!important;backdrop-filter:blur(22px) saturate(1.4)!important;border:1px solid #ffffffcc!important;box-shadow:inset 0 1px 0 #fff,0 10px 28px #1e283a33!important}
+html body.hl main#view:has(> .hometop) ~ #nav#nav button,html body #nav#nav button{color:#2f3547!important}
+html body.hl main#view:has(> .hometop) ~ #nav#nav button svg{stroke:currentColor}
+html body.hl #app,html body #app{background:linear-gradient(180deg,#e9e7e3 0%,#dcd8d1 45%,#cfc9bf 100%)!important}
+html body.hl #app:has(> main#view > .hometop),html body #app:has(> main#view > .hometop){background:#25324b!important}
+html body main#view{padding-bottom:96px!important;flex:1 1 auto!important;height:100%!important}
+/* plusa të sheshtë */
+html body.hl .ppan .pav .padd.padd,html body.hl .stories .st>.add.add,html body .ppan .pav .padd.padd,html body .stories .st>.add.add,html body.hl #view:has(> .hometop) .stories .st>.add.add{background:linear-gradient(#2f3547,#2f3547) center/10px 1.8px no-repeat,linear-gradient(#2f3547,#2f3547) center/1.8px 10px no-repeat,#f7f8fbe6!important;box-shadow:0 0 0 1px #ffffff,0 2px 6px #1e283a33!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #nav .plus,html body.hl main#view:has(> .hometop) ~ #nav#nav .plus{background:#2f3547!important;box-shadow:0 4px 12px #2f354755!important;color:#fff!important}
+html body #nav .plus *,html body.hl main#view:has(> .hometop) ~ #nav#nav .plus *{color:#fff!important;stroke:#fff!important}
+html body #nav .plus .pl{background:none!important}
+/* orb kristal në faqen kryesore */
+.aiorb{position:relative;flex:none;margin-left:16px;width:36px;height:36px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;filter:drop-shadow(0 3px 8px #0f172a40)}
+.aiorb .orb{pointer-events:none}
+@keyframes aifloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+html body #nav#nav .plus.plus,html body.hl #nav#nav .plus.plus{background:#2f3547!important;box-shadow:0 4px 12px #2f354755!important;border:0!important;color:#fff!important}
+html body #nav#nav .plus.plus *{color:#fff!important;stroke:#fff!important}
+html body .hometop.hometop .ib{margin-left:2px!important}
+html body .hometop.hometop .lbtn{margin-left:6px!important}
+.npf .npc{display:none!important}
+.npf .npa{margin-top:22px!important}
+html body.hl .hometop.hometop h1,html body .hometop.hometop h1{font-size:26px!important;letter-spacing:-.4px!important}
+html body.hl .hometop.hometop,html body .hometop.hometop{padding:8px 8px 8px 16px!important;gap:6px!important}
+html body.hl .hometop.hometop .ib,html body .hometop.hometop .ib{width:40px!important;height:40px!important;margin-left:0!important}
+html body .hometop.hometop .ib svg{width:21px!important;height:21px!important}
+html body .hometop.hometop .lbtn{margin-left:0!important;padding:6px 10px!important;font-size:13px!important}
+html body .hometop .aiorb{margin-left:2px!important;width:34px!important;height:34px!important}
+html body .hometop .aiorb .orb{--s:34px!important}
+/* v6: pa sfond te avatari i postimit, plusa krejt të sheshtë */
+html body.hl .igpost .ph .av.av,html body .igpost .ph .av.av{padding:0!important;background:none!important;box-shadow:none!important;border:0!important}
+html body.hl .igpost .ph .av img{border-radius:14px!important}
+html body.hl .ppan .pav .padd.padd,html body.hl .stories .st>.add.add,html body .ppan .pav .padd.padd,html body .stories .st>.add.add,html body.hl #view:has(> .hometop) .stories .st>.add.add{background:linear-gradient(#2f3547,#2f3547) center/10px 2px no-repeat,linear-gradient(#2f3547,#2f3547) center/2px 10px no-repeat,#ffffff!important;box-shadow:none!important;border:0!important;filter:none!important}
+html body #nav#nav .plus.plus,html body.hl #nav#nav .plus.plus{width:52px!important;height:38px!important;border-radius:13px!important;background:#2f3547!important;box-shadow:none!important;border:0!important;filter:none!important;font-size:24px!important;font-weight:400}
+/* v7: ikonat poshtë si ikona e mesazheve */
+html body #nav#nav button.on::after,html body.hl #nav#nav button.on::after{display:none!important;content:none!important}
+html body #nav#nav button svg,html body.hl #nav#nav button svg{fill:none!important}
+html body #nav#nav button svg path,html body.hl #nav#nav button svg path{fill:currentColor}
+html body #nav#nav button,html body.hl #nav#nav button{color:#5b6274!important}
+html body #nav#nav button.on,html body.hl #nav#nav button.on{color:#1f2433!important}
+html body #nav#nav .plus.plus,html body.hl #nav#nav .plus.plus{width:30px!important;height:30px!important;border-radius:9px!important;background:transparent!important;border:2px solid currentColor!important;color:#5b6274!important;font-size:22px!important;font-weight:300!important;line-height:1!important;display:grid!important;place-items:center!important;box-shadow:none!important}
+html body #nav#nav .plus.plus *{color:#5b6274!important}
+html body.hl main#view:has(> .hometop) ~ #nav#nav .plus.plus,html body #nav#nav .plus.plus{background:transparent!important;border:2px solid #5b6274!important;color:#5b6274!important;box-shadow:none!important;transform:translateY(-8px)}
+html body.hl main#view:has(> .hometop) ~ #nav#nav .plus.plus *{color:#5b6274!important}
 </style>
 <script>
 {
@@ -3162,7 +3207,7 @@ const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clea
 function nav(){
  const it=[["home","Shtëpia","home"],["vid","Video","play"],["com","Komunitete","com"],["plus","",""],["msg","Mesazhe","igSend"],["me","Profili","me"]];
  $("#nav").innerHTML=`<div class="navlogo"><b>Rodoc</b><small>Lidhu · Ndaj · Përkasu</small></div>`+it.map(([k,l,i])=>k=="plus"?`<button data-plus aria-label="Krijo"><span class="plus">+<span class="pl"> Krijo</span></span></button>`:
-  `<button data-tab="${k}" class="${S.tab==k||(k=="me"&&S.tab=="shop")?"on":""}" aria-label="${l}">${k=="me"?`<span class="meav ${S.myStory?"has":""}">${av(ME.seed,26,1)}</span>`:ic(S.tab==k?i+"F":i)}${l}${k=="msg"&&S.unread?`<span class="badge">${S.unread}</span>`:""}</button>`).join('');
+  `<button data-tab="${k}" class="${S.tab==k||(k=="me"&&S.tab=="shop")?"on":""}" aria-label="${l}">${k=="me"?`<span class="meav ${S.myStory?"has":""}">${av(ME.seed,26,1)}</span>`:ic(i)}${l}${k=="msg"&&S.unread?`<span class="badge">${S.unread}</span>`:""}</button>`).join('');
 }
 
 
@@ -3253,7 +3298,7 @@ function livePrev(i){const lv=LIVES[i];if(!lv)return"";const [n,s,l,t,v]=lv,fo=(
  <div class="lvtap"><span class="eq"><i></i><i></i><i></i></span>Prek për të parë LIVE-in</div>
  <div class="lvb"><div class="lvtg"><span class="lvtag">LIVE tani</span>${fo?`<span class="lvfo">Ndjek</span>`:""}</div><b>${esc(n)}${VB(n)}</b><small>${esc(t)} · 👁 ${kfmt(v)}</small></div></article>`}
 function homeView(){document.body.classList.add("hl");
- return `<div class="top hometop"><h1>Rodoc</h1><span class="sp"></span><button class="lbtn" data-golist aria-label="LIVE tani">LIVE</button><button class="ib" data-open="com" aria-label="Komunitete" style="display:var(--mcom,grid)">${ic("com")}</button><button class="ib" data-open="search" aria-label="Kërko">${ic("search")}</button><button class="ib" data-open="notif" aria-label="Njoftime">${ic("bell")}</button></div>
+ return `<div class="top hometop"><h1>Rodoc</h1><button class="aiorb" data-dgo="assist" aria-label="${tr("Asistenti Rodoc")}">${orbHtml("ambient_match",36).replace('id="asorb" data-asorb ','')}</button><span class="sp"></span><button class="lbtn" data-golist aria-label="LIVE tani">LIVE</button><button class="ib" data-open="com" aria-label="Komunitete" style="display:var(--mcom,grid)">${ic("com")}</button><button class="ib" data-open="search" aria-label="Kërko">${ic("search")}</button><button class="ib" data-open="notif" aria-label="Njoftime">${ic("bell")}</button></div>
  <div class="stories"><div class="st" style="position:relative">${S.myStory?`<button data-mystory class="ring rgb" style="display:block;width:66px;height:66px">${S.myStory.vid?(S.myStory.th?`<img src="${S.myStory.th}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--bg)">`:`<video src="${S.myStory.vid}#t=0.1" poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--bg);background:#222"></video>`):`<img decoding="async" loading="lazy" src="${S.myStory.img}" alt="Story jote" style="border:3px solid var(--bg)">`}</button>`:`<button data-addstory class="ring seen" style="display:block;width:66px;height:66px">${av(ME.seed,0,1).replace('width:0px;height:0px','')}</button>`}<button class="add" data-addstory aria-label="Shto story" style="position:absolute;right:0;top:46px">+</button>${S.myStory?"Story jote":"Shto Story"}</div>
  ${LIVES.map(([n,s,l],i)=>`<button class="st" data-watch="${i}"><div class="ring live">${av(s,0,l).replace('width:0px;height:0px','')}<span class="lt">LIVE</span></div>${n}</button>`).join('')}
  ${PEOPLE.slice(0,7).map(([n,s,l],i)=>`<button class="st" data-story="${i}"><div class="ring ${S.seen.has(i)?"seen":""}">${av(s,0,l).replace('width:0px;height:0px','')}</div>${n}</button>`).join('')}</div>
@@ -5352,7 +5397,7 @@ function asLang(t){t=(t||"").toLowerCase();if(!t.trim())return S.set.lang=="Shqi
  return best||(S.set.lang=="Shqip"?"sq":"en")}
 function orbHtml(st,sz){return `<div class="orb ${st}" id="asorb" data-asorb style="--s:${sz||120}px"><i class="rg r1"></i><i class="rg r2"></i><div class="core"><i class="wv w1"></i><i class="wv w2"></i><i class="thr"></i><i class="prz"></i><i class="hl"></i></div><i class="flare"></i><b class="odot" hidden></b></div>`}
 const ORBTXT={idle:"Gati të të ndihmoj",listening:"Po të dëgjoj…",thinking:"Po mendoj…",speaking:"Po flas…",ambient_match:"Gjeta diçka të lidhur",compact:"Modaliteti i qetë"};
-function orbSet(st,o={}){const e=$("#asorb");if(!e)return;e.className="orb "+st;AS.orb=st;const t=$("#asst");if(t)t.textContent=tr(ORBTXT[st]||"");
+function orbSet(st,o={}){const e=$("#asorb");if(!e)return;e.className="orb "+st+(st=="idle"?" ambient_match":"");AS.orb=st;const t=$("#asst");if(t)t.textContent=tr(ORBTXT[st]||"");
  const dt=e.querySelector(".odot");if(dt){dt.hidden=st!="compact"||!o.n;dt.textContent=o.n||""}
  if(st=="speaking"){const p=ORBPAL[o.lang]||ORBPAL.sq;e.style.setProperty("--c1",p[0]);e.style.setProperty("--c2",p[1]);e.style.setProperty("--c3",p[2]);if(t)t.textContent=tr("Po flas")+" · "+p[3]}
  const c=$("#ascard");if(c){if(st=="ambient_match"&&o.card){c.innerHTML=`<span class="acsrc">${o.card.ico} ${esc(o.card.src)}</span><p>${esc(o.card.txt)}</p><div><button data-ascgo="${o.card.go}">${tr("Shko aty")}</button><button data-ascundo>${tr("Zhbëje")}</button></div>`;c.hidden=false}else c.hidden=true}}
@@ -5377,7 +5422,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 },true);
 
 function assistView(){
- sub("Asistenti Rodoc",`<div class="asw"><div class="ashd">${orbHtml("idle",120)}<p class="asst" id="asst">${tr("Gati të të ndihmoj")}</p><div class="ascard" id="ascard" hidden></div></div><div class="asb" id="asb"></div>
+ sub("Asistenti Rodoc",`<div class="asw"><div class="ashd">${orbHtml("idle ambient_match",120)}<p class="asst" id="asst">${tr("Gati të të ndihmoj")}</p><div class="ascard" id="ascard" hidden></div></div><div class="asb" id="asb"></div>
  <div class="asc">${["🛠 Raporto një defekt","🎙 Dhuratat s'kanë zë","⚔️ Si nis PK?","🪙 Si rimbush monedha?","📋 Raportet e mia","🔍 Kontrollo aplikacionin"].map(t=>`<button data-asq="${t}">${t}</button>`).join("")}</div>
  <form class="asf" id="asf"><button type="button" class="asmic" data-asmic aria-label="${tr("Fol")}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="asi" placeholder="Shkruaj pyetjen tënde…" autocomplete="off"><button type="button" class="astts ${S.asTts?"on":""}" data-astts aria-label="${tr("Lexo me zë")}">${S.asTts?"🔊":"🔈"}</button><button type="submit" aria-label="Dërgo">${ic("sendF")}</button></form></div>`);setTimeout(()=>orbSet("idle"),0);
  if(!AS.msgs.length)AS.msgs.push({role:"assistant",content:tr("Përshëndetje! Jam Asistenti Rodoc 🤖. Të ndihmoj me çdo gjë në aplikacion: si përdoret, raportime, defekte, monedha, LIVE dhe PK. Çfarë të duhet?")});
