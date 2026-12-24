@@ -3244,6 +3244,7 @@ html body .msd.mdark .mcards button::before{content:"";position:absolute;right:-
 html body .msd.mdark .mcards button::after{content:"";position:absolute;right:16px;bottom:-26px;width:52px;height:52px;border-radius:50%;background:#ffffff12}
 html body .msd.mdark .mcards button small{position:relative;color:#ffffffbf!important;font-size:12px}
 html body .sndgo{background:linear-gradient(135deg,#22c7e0,#3b82f6)!important;box-shadow:0 8px 24px #22c7e055!important;color:#04222a!important}
+.mdark .mgrab{width:44px;height:5px;border-radius:3px;background:#555;margin:10px auto 0}
 </style>
 <script>
 {
@@ -6294,7 +6295,7 @@ S.favMus=S.favMus||new Set();S.recentMus=S.recentMus||[];
 let MS=null;
 function musicSheet(cur,onPick){MS={tab:"pop",region:REG[S.set.lang]?"loc":"all",q:"",cur,onPick,vol:false};
  document.querySelector("#msheet")?.remove();
- $("#ovl").insertAdjacentHTML("beforeend",`<div class="msd mdark" id="msheet" data-msclose><div class="ms" role="dialog" aria-label="Muzika">
+ $("#ovl").insertAdjacentHTML("beforeend",`<div class="msd mdark" id="msheet" data-msclose><div class="ms" role="dialog" aria-label="Muzika"><div class="mgrab"></div>
  <div class="mtop2"><button class="mx" data-msx aria-label="${tr("Mbyll")}">✕</button><button class="mtt on">${tr("Të gjitha")}</button><button class="mtt" data-toast="${tr("Të gjitha këngët e Rodoc kanë licencë të lirë: mund t'i përdorësh edhe për biznes, duke përmendur autorin.")}">${tr("Përdorim komercial")} ⓘ</button></div>
  <div class="msq2"><span>${ic("search")}</span><input id="msqi" placeholder="${tr("Kërko këngë ose artistë")}" autocomplete="off"></div>
  <div class="mbody" id="mbody"></div>
@@ -6376,6 +6377,10 @@ function msList(){const B=$("#mbody");if(!B)return;
  ${MS.tab=="you"?`<button class="mrow2 up" data-file="music"><span class="cv2">📱</span><span class="mt"><b>${tr("Shto nga telefoni")}</b><small>MP3, M4A, WAV…</small></span></button>`:""}
  ${L.length?L.map((t,i)=>{const m=tmeta(t),sel=MS.cur==t.id,pl=MUS&&MUS.id==t.id;return `<div class="mrow2 ${sel?"sel":""}"><button class="mpick" data-mpick="${t.id}"><span class="cv2">${cover(t)}<em>${pl?"❚❚":"▶"}</em></span><span class="mt"><b>${esc(t.n)}</b><small><span class="notr">${m.dur?m.dur+" · ":""}${esc(m.a)}</span></small></span></button><button class="mfav2 ${S.favMus.has(t.id)?"on":""}" data-mfav="${t.id}" aria-label="Ruaj">${ic(S.favMus.has(t.id)?"igSaveF":"igSave")}</button><button class="muse" data-muse="${t.id}" aria-label="${tr("Përdor")}">+</button>${sel?`<div class="mwave2">${Array.from({length:56},(_,q)=>`<i style="height:${18+Math.abs(Math.sin(q*1.3+hsh(t.id)))*70+(q%4)*3}%"></i>`).join("")}</div>`:""}</div>`}).join(''):`<p class="demo" style="padding:30px">${MS.tab=="fav"?"Shtyp 🔖 te një këngë për ta ruajtur këtu.":MS.tab=="rec"?"Këngët që dëgjon dalin këtu.":MS.cat&&MS.cat!="all"?tr("Këngët e këtij zhanri po shtohen së shpejti 🎶"):"S'u gjet asnjë"}</p>`}
  <p class="demo" style="padding:10px 4px 16px">${tr("Muzikë origjinale e Rodoc dhe këngë me licencë të lirë (p.sh. CC BY 4.0). Autori del gjithmonë te kënga.")}</p>`}
+document.addEventListener("touchstart",e=>{const h=e.target.closest&&e.target.closest(".mdark .mgrab,.mdark .mtop2,.mdark .msq2,.mdark .mitabs");const ms=e.target.closest&&e.target.closest(".mdark .ms");if(!ms)return;const bd=ms.querySelector("#mbody");if(!h&&bd&&bd.scrollTop>0)return;const y0=e.touches[0].clientY;let dy=0,act=false;
+ const mv=ev=>{dy=ev.touches[0].clientY-y0;if(!act&&dy>8&&(h||!bd||bd.scrollTop<=0))act=true;if(act){ms.style.transition="none";ms.style.transform=`translateY(${Math.max(0,dy)}px)`;if(ev.cancelable)ev.preventDefault()}};
+ const up=()=>{document.removeEventListener("touchmove",mv);document.removeEventListener("touchend",up);if(!act)return;ms.style.transition="transform .22s ease";if(dy>110){ms.style.transform="translateY(100%)";setTimeout(msClose,200)}else ms.style.transform=""};
+ document.addEventListener("touchmove",mv,{passive:false});document.addEventListener("touchend",up)},{passive:true});
 function msClose(){const m=MS;document.querySelector("#msheet")?.remove();stopMusic();if(m&&m.onPick)m.onPick(m.cur,m.v,{start:m.start||0,len:m.len||15,vv:m.vv??0});MS=null}
 
 /* ===== wallet like TikTok: balance, coins, recharge, withdraw, transactions ===== */
