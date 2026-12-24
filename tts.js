@@ -58,7 +58,7 @@ Deno.serve(async (req) => {
       const msgs = Array.isArray(body.messages) ? body.messages.slice(-14) : [];
       const contents = msgs.filter((m) => m && m.content).map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: String(m.content).slice(0, 4000) }] }));
       if (body.audio && body.audio.data) {
-        contents.push({ role: "user", parts: [{ inlineData: { mimeType: String(body.audio.mime || "audio/webm").split(";")[0], data: String(body.audio.data) } }, { text: "(Mesazh me zë. Kupto gjuhën që flet dhe përgjigju në atë gjuhë. Fillo përgjigjen me [[you:...]] me fjalët e tij të shkruara saktë.)" }] });
+        contents.push({ role: "user", parts: [{ inlineData: { mimeType: String(body.audio.mime || "audio/webm").split(";")[0], data: String(body.audio.data) } }, { text: "(Mesazh me zë. Kupto gjuhën që flet dhe përgjigju në atë gjuhë, SHKURT: 1–2 fjali të thjeshta, si në bisedë me zë, pa lista dhe pa emoji. Fillo përgjigjen me [[you:...]] me fjalët e tij të shkruara saktë.)" }] });
       }
       while (contents.length && contents[0].role !== "user") contents.shift();
       if (!contents.length) return json({ text: "" });
@@ -78,6 +78,9 @@ Deno.serve(async (req) => {
     const b64 = j?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
     if (!b64) return new Response(JSON.stringify(j).slice(0, 500), { status: 502, headers: cors });
     const pcm = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    // zbut fillimin dhe fundin (pa kërcitje)
+    { const n = pcm.length >> 1, f = Math.min(1200, n >> 2), v = new DataView(pcm.buffer);
+      for (let i = 0; i < f; i++) { const g = i / f; v.setInt16(i * 2, v.getInt16(i * 2, true) * g, true); const k = (n - 1 - i) * 2; v.setInt16(k, v.getInt16(k, true) * g, true); } }
     // PCM 24 kHz, 16-bit, mono → WAV
     const wav = new Uint8Array(44 + pcm.length);
     const dv = new DataView(wav.buffer);
