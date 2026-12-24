@@ -3115,6 +3115,13 @@ html body .asf button[type=submit]{width:52px!important;height:52px!important}
 html body .asf .astts.on{box-shadow:0 0 0 2px #9fb0ff,0 4px 12px #6d7cff33!important}
 html body .asf .astts svg{width:28px!important;height:28px!important}
 html body .asf button[type=submit] svg{width:27px!important;height:27px!important;margin:2px 2px 0 0}
+/* Asistenti: kur shkruan ose ka bisedë, sfera bëhet e vogël */
+.asw .ashd{transition:min-height .3s,height .3s,margin .3s}
+.asw:has(#asi:focus) .ashd.ashd,.asw.aschat .ashd.ashd{min-height:0!important;height:78px;margin-top:6px!important;padding:0 14px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important}
+.asw:has(#asi:focus) .ashero,.asw.aschat .ashero{width:210px;left:58px;top:50%;transform:translate(-50%,-50%)!important;animation:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 22%,transparent 36%);mask-image:radial-gradient(circle at 50% 50%,#000 22%,transparent 36%)}
+.asw:has(#asi:focus) .ashd .orb,.asw.aschat .ashd .orb{left:58px;top:50%;--s:52px!important}
+.asw:has(#asi:focus) .ashd .asst,.asw.aschat .ashd .asst{margin-left:104px;font-size:15px}
+.asw:has(#asi:focus) .asc{display:none}
 </style>
 <script>
 {
@@ -5423,7 +5430,7 @@ const AS_TOOLS=()=>[
 function asOffline(q){q=q.toLowerCase();
  const R=[[/live|pk|lojë|loje|game/,"Për LIVE: shtyp butonin LIVE lart. PK nis vetëm kur janë 2 persona në LIVE (fto dikë me 👥, pastaj shtyp PK · Fillo)."],[/monedh|coin|rimbush|recharge|tërheq|withdraw|para/,"Monedhat N i rimbush te Portofoli (☰ → Portofoli → Rimbush). Tani janë monedha prove; pagesat e vërteta vijnë me Google Play/App Store."],[/zë|zer|sound|audio/,"Nëse dhuratat s'kanë zë: prek ekranin një herë në LIVE dhe ngri zërin e medias me butonat anësorë."],[/raport|problem|defekt|bug|abuz/,"Mund ta raportosh te ☰ → Rregullat / Raporto. Kur asistenti AI është i lidhur, unë e krijoj biletën vetë."]];
  for(const [r,a] of R)if(r.test(q))return a;return"Tani jam pa lidhje me AI-në, por mund të të ndihmoj me LIVE, monedhat, zërin dhe raportimet. Provo t'i shkruash me fjalë të thjeshta."}
-function asRender(){const b=$("#asb");if(!b)return;b.innerHTML="";for(const m of AS.msgs){const d=document.createElement("div");d.className="asm "+(m.role=="user"?"me":"bot");d.textContent=m.content||"…";b.appendChild(d)}b.scrollTop=b.scrollHeight}
+function asRender(){const b=$("#asb");if(!b)return;b.closest(".asw")?.classList.toggle("aschat",AS.msgs.filter(m=>m.role=="user").length>0);b.innerHTML="";for(const m of AS.msgs){const d=document.createElement("div");d.className="asm "+(m.role=="user"?"me":"bot");d.textContent=m.content||"…";b.appendChild(d)}b.scrollTop=b.scrollHeight}
 async function asSend(q){q=(q||"").trim();if(!q||AS.busy)return;if(!aiConsent(()=>asSend(q)))return;AS.msgs.push({role:"user",content:q});AS.msgs.push({role:"assistant",content:"…"});asRender();AS.busy=true;orbSet("thinking");
  const last=AS.msgs[AS.msgs.length-1];
  try{if(AS.sample===undefined)AS.sample=await Promise.race([window.claude?.use?window.claude.use("sample"):Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),8000))]);
