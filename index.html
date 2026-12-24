@@ -3147,6 +3147,15 @@ html body .ashd .asst{color:#2c3348!important;text-shadow:none!important}
 .asw:has(#asi:focus) .ashd.ashd{background:#eceae6!important;height:84px}
 .asw:has(#asi:focus) .gball{width:96px;left:52px;top:4px}
 .gglobe{position:absolute;z-index:3;left:18.6%;top:10.6%;width:62.8%;height:auto;aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:.9;mix-blend-mode:multiply}
+/* Asistenti: top i vogël djathtas, mesazhet duken */
+html body .asw .ashd.ashd,html body .asw.aschat .ashd.ashd,html body .asw:has(#asi:focus) .ashd.ashd{min-height:0!important;height:76px!important;margin:4px 12px 2px!important;padding:0 14px!important;border-radius:20px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;background:linear-gradient(180deg,#f6f5f2,#ebe9e5)!important;border:1px solid #ffffffcc!important;box-shadow:0 4px 14px #1e283a12!important;overflow:visible}
+html body .asw .gball,html body .asw.aschat .gball,html body .asw:has(#asi:focus) .gball{width:86px!important;left:auto!important;right:8px;top:-2px!important;transform:none;animation:none}
+html body .asw .ashd .asst{margin:0!important;font-size:15px!important;color:#2c3348!important}
+@keyframes gshake2{0%,100%{transform:none}10%{transform:translateX(-3px) rotate(-2deg)}20%{transform:translateX(3px) rotate(2deg)}30%{transform:translateX(-3px) rotate(-1.5deg)}40%{transform:translateX(3px) rotate(1.5deg)}50%{transform:translateX(-2px)}60%{transform:translateX(2px)}70%{transform:translateX(-1px)}}
+@keyframes gbob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+html body .asw .ashd:has(.orb.thinking) .gball,html body .asw .gball.gshake{animation:gshake2 .5s ease-in-out infinite!important}
+html body .asw .gball.gshake{animation-iteration-count:3!important}
+html body .asw .ashd:has(.orb.listening) .gball{animation:gbob2 1.2s ease-in-out infinite!important}
 </style>
 <script>
 {
@@ -5469,7 +5478,7 @@ function asRender(){const b=$("#asb");if(!b)return;b.closest(".asw")?.classList.
 async function asSend(q){q=(q||"").trim();if(!q||AS.busy)return;if(!aiConsent(()=>asSend(q)))return;AS.msgs.push({role:"user",content:q});AS.msgs.push({role:"assistant",content:"…"});asRender();AS.busy=true;orbSet("thinking");
  const last=AS.msgs[AS.msgs.length-1];
  try{if(AS.sample===undefined)AS.sample=await Promise.race([window.claude?.use?window.claude.use("sample"):Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),8000))]);
-  if(!AS.sample){let ok=0;if(window.RB&&RB.fnJson&&!asSend.noSrv){try{const hist=AS.msgs.slice(0,-1).slice(-14).map(m=>({role:m.role,content:m.content}));let pm="";try{pm=localStorage.getItem("nova-aimodel")||""}catch(_){}const j=await RB.fnJson("rodoc-tts",{mode:"chat",system:AS_SYS(),messages:hist,model:pm||undefined});{const mm=String(j.text).match(/\[\[lang:([a-zA-Z-]{2,8})\]\]/);AS.aiLang=mm?mm[1].toLowerCase():"";last.content=String(j.text).replace(/\s*\[\[lang:[^\]]*\]\]\s*/g,"").trim()}ok=1;try{if(j.model)localStorage.setItem("nova-aimodel",j.model)}catch(_){}}catch(e){asSend.err=String(e&&e.message||e).slice(0,180)}}if(!ok)last.content=asOffline(q)+(asSend.err?"\n\n⚠️ AI: "+asSend.err:"")}
+  if(!AS.sample){let ok=0;if(window.RB&&RB.fnJson&&!asSend.noSrv){try{const hist=AS.msgs.slice(0,-1).slice(-14).map(m=>({role:m.role,content:m.content}));let pm="gemini-3.5-flash-lite";try{pm=localStorage.getItem("nova-aimodel2")||pm}catch(_){}const j=await RB.fnJson("rodoc-tts",{mode:"chat",system:AS_SYS(),messages:hist,model:pm||undefined});{const mm=String(j.text).match(/\[\[lang:([a-zA-Z-]{2,8})\]\]/);AS.aiLang=mm?mm[1].toLowerCase():"";last.content=String(j.text).replace(/\s*\[\[lang:[^\]]*\]\]\s*/g,"").trim()}ok=1;try{if(j.model)localStorage.setItem("nova-aimodel2",j.model)}catch(_){}}catch(e){asSend.err=String(e&&e.message||e).slice(0,180)}}if(!ok)last.content=asOffline(q)+(asSend.err?"\n\n⚠️ AI: "+asSend.err:"")}
   else{let hist=AS.msgs.slice(0,-1).slice(-12).map(m=>({role:m.role,content:m.content}));while(hist.length&&hist[0].role!="user")hist.shift();
    hist[0]={role:"user",content:AS_SYS()+"\n\n---\nMesazhi i përdoruesit:\n"+hist[0].content};
    const r=await AS.sample(hist,{cache:false,modelTier:"default",tools:AS_TOOLS(),onText:({text})=>{last.content=text||"…";asRender()}});last.content=r.text||last.content}}
