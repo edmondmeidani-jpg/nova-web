@@ -57,10 +57,14 @@ Deno.serve(async (req) => {
     if (body.mode === "chat") {
       const msgs = Array.isArray(body.messages) ? body.messages.slice(-14) : [];
       const contents = msgs.filter((m) => m && m.content).map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: String(m.content).slice(0, 4000) }] }));
+      if (body.audio && body.audio.data) {
+        contents.push({ role: "user", parts: [{ inlineData: { mimeType: String(body.audio.mime || "audio/webm").split(";")[0], data: String(body.audio.data) } }, { text: "(Mesazh me zë. Kupto gjuhën që flet dhe përgjigju në atë gjuhë. Fillo përgjigjen me [[you:...]] me fjalët e tij të shkruara saktë.)" }] });
+      }
       while (contents.length && contents[0].role !== "user") contents.shift();
       if (!contents.length) return json({ text: "" });
-      const { j, m } = await callGemini(key, "chat", { systemInstruction: { parts: [{ text: String(body.system || "").slice(0, 12000) }] }, contents, generationConfig: { temperature: 0.6, maxOutputTokens: 450, thinkingConfig: { thinkingLevel: "low" } } }, body.model);
+      const tc = Date.now(); const { j, m } = await callGemini(key, "chat", { systemInstruction: { parts: [{ text: String(body.system || "").slice(0, 12000) }] }, contents, generationConfig: { temperature: 0.6, maxOutputTokens: 450, thinkingConfig: { thinkingLevel: "low" } } }, body.model);
       const out = (j?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
+      console.log("chat done", m, Date.now() - tc, "ms");
       return out ? json({ text: out, model: m }) : json({ error: (j?.error?.message || JSON.stringify(j)).slice(0, 400) }, 502);
     }
 
