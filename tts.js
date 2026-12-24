@@ -27,13 +27,13 @@ function best(list, kind) {
 async function callGemini(key, kind, payload, pref) {
   const first = kind === "tts"
     ? [Deno.env.get("TTS_MODEL"), pref, picked.tts, "gemini-flash-tts-latest", "gemini-2.5-flash-preview-tts"]
-    : [Deno.env.get("CHAT_MODEL"), pref, picked.chat, "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+    : [Deno.env.get("CHAT_MODEL"), pref, picked.chat, "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-flash-latest"];
   const t0 = Date.now(); const tried = new Set(); const queue = first.filter(Boolean); let last = null, listed = false;
   while (queue.length || !listed) {
     if (!queue.length) { listed = true; const b = best(await listModels(key), kind); if (b) queue.push(b); continue; }
     const m = queue.shift(); if (tried.has(m)) continue; tried.add(m);
     let r, j;
-    try { r = await fetch(`${G}/${m}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000) }); j = await r.json().catch(() => ({})); }
+    try { r = await fetch(`${G}/${m}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: AbortSignal.timeout(14000) }); j = await r.json().catch(() => ({})); }
     catch (e) { last = { error: { message: m + ": " + String(e) } }; continue; }
     console.log("gemini", kind, m, r.status, (j?.error?.message || "").slice(0, 160));
     if (r.status === 400 && payload.generationConfig?.thinkingConfig && /thinking/i.test(j?.error?.message || "")) { delete payload.generationConfig.thinkingConfig; tried.delete(m); queue.unshift(m); continue; }
@@ -42,7 +42,7 @@ async function callGemini(key, kind, payload, pref) {
     const msg = j?.error?.message || "";
     const sug = msg.match(/use (?:model )?models\/([\w.\-]+)/i);
     if (sug && !tried.has(sug[1]) && (kind !== "tts" || /tts/.test(sug[1]))) queue.unshift(sug[1]);
-    if (tried.size > 5 || Date.now() - t0 > 60000) break;
+    if (tried.size > 6 || Date.now() - t0 > 40000) break;
   }
   return { j: last, m: null };
 }
@@ -59,7 +59,7 @@ Deno.serve(async (req) => {
       const contents = msgs.filter((m) => m && m.content).map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: String(m.content).slice(0, 4000) }] }));
       while (contents.length && contents[0].role !== "user") contents.shift();
       if (!contents.length) return json({ text: "" });
-      const { j, m } = await callGemini(key, "chat", { systemInstruction: { parts: [{ text: String(body.system || "").slice(0, 12000) }] }, contents, generationConfig: { temperature: 0.6, maxOutputTokens: 700, thinkingConfig: { thinkingLevel: "low" } } }, body.model);
+      const { j, m } = await callGemini(key, "chat", { systemInstruction: { parts: [{ text: String(body.system || "").slice(0, 12000) }] }, contents, generationConfig: { temperature: 0.6, maxOutputTokens: 450, thinkingConfig: { thinkingLevel: "low" } } }, body.model);
       const out = (j?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
       return out ? json({ text: out, model: m }) : json({ error: (j?.error?.message || JSON.stringify(j)).slice(0, 400) }, 502);
     }
