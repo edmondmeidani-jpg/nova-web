@@ -6405,7 +6405,7 @@ window.RB=(()=>{
  const toBlob=async u=>(await fetch(u)).blob();
  const extOf=b=>({"audio/mpeg":"mp3","audio/mp3":"mp3","audio/mp4":"m4a","audio/x-m4a":"m4a","audio/aac":"aac","audio/wav":"wav","audio/x-wav":"wav","audio/ogg":"ogg","image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov"})[b.type]||(b.type.startsWith("video")?"mp4":"jpg");
  R.upload=async blob=>{if(blob&&blob.size>50*1024*1024)throw new Error(tr("Skedari është mbi 50 MB. Shkurto videon ose zgjidh cilësi më të ulët."));const p=ses.uid+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,7)+"."+extOf(blob);
-  await R.f("/storage/v1/object/media/"+p,{m:"POST",body:blob,h:{"Content-Type":blob.type||"application/octet-stream","x-upsert":"true"}});return SB+"/storage/v1/object/public/media/"+p};
+  await R.f("/storage/v1/object/media/"+p,{m:"POST",body:blob,h:{"Content-Type":blob.type||"application/octet-stream"}});return SB+"/storage/v1/object/public/media/"+p};
  R.signOut=async()=>{try{await R.f("/auth/v1/logout",{m:"POST"})}catch(e){}store(null);R.on=false;clearInterval(R.ti);clearInterval(R.tp)};
  R.errMsg=e=>{const m=String(e&&e.message||e||"");
   if(/fetch|network|load failed/i.test(m))return tr("S’ka lidhje me serverin. Kontrollo internetin.");
