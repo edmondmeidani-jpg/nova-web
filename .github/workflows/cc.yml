@@ -37,10 +37,13 @@ jobs:
           for line in open("music/cc_genres.tsv",encoding="utf-8"):
               line=line.strip()
               if not line: continue
-              g,tag=line.split("\t");n=0
+              g,tag=line.split("\t")
+              for x in old.values():
+                  if x["g"]==g and x["id"] not in seen and os.path.exists(x["f"]): out.append(x);seen.add(x["id"])
+              n=sum(1 for x in out if x["g"]==g)
               for voc in ["female_vocals","male_vocals","vocals"]:
                   if n>=PER: break
-                  items=q(tags=tag+"+"+voc,type="all",sort="score",ord="DESC",limit=60)
+                  items=q(tags=tag+"+"+voc,type="all",limit=40)
                   if not sample_saved and items:
                       json.dump(items[0],open("music/cc_sample.json","w"),indent=1);sample_saved=True
                   for it in items:
