@@ -3382,6 +3382,15 @@ html body.hl .ppan .pav.has.has,html body .ppan .pav.has.has{box-shadow:0 0 0 3p
 /* story: videoja deri lart, pa shirit */
 .story video.stfit.fill,.rst video.stfit.fill{object-fit:cover!important}
 .story .stbk{display:none}
+
+/* story rings v3: story = vivid rainbow; seen = thin grey; LIVE = moving red/pink; my story = thin rainbow */
+html body #view .stories .ring:not(.live):not(.seen):not(.mys):not(.upl){padding:4px!important;background:conic-gradient(from var(--rga,0deg),#ff3b30,#ff9500,#ffcc00,#30d158,#0a84ff,#5e5ce6,#bf5af2,#ff3b30)!important;animation:rgspin 3.5s linear infinite!important;filter:saturate(1.4) brightness(1.1)!important;box-shadow:0 0 0 1px #fffc,0 0 16px #bf5af299,0 0 26px #0a84ff66!important;opacity:1!important}
+html body #view .stories .ring.seen{padding:2px!important;background:#ffffffb0!important;animation:none!important;box-shadow:none!important;filter:none!important}
+html body #view .stories .ring.seen,html body #view .stories .ring.seen>*,html body #view .stories .ring.seen img{opacity:1!important;filter:none!important}
+html body.hl #view:has(> .hometop) .stories .ring.live,html body #view .stories .ring.live{padding:4px!important;background:conic-gradient(from var(--rga,0deg),#ff2d55,#ff6a00,#ff2d55,#ff4fd8,#ff2d55)!important;animation:rgspin 1.6s linear infinite,lvglow 1.4s ease-in-out infinite!important;filter:saturate(1.3) brightness(1.12)!important}
+@keyframes lvglow{0%,100%{box-shadow:0 0 0 1px #fffc,0 0 12px #ff2d5588}50%{box-shadow:0 0 0 1px #fff,0 0 24px #ff2d55dd,0 0 38px #ff4fd899}}
+html body #view:has(> .hometop) .stories .st:first-child .ring.mys,html body #view .stories .st .ring.mys,html body .stories .st .ring.mys{padding:2.5px!important;background:conic-gradient(from var(--rga,0deg),#ff3b30,#ff9500,#ffcc00,#30d158,#0a84ff,#5e5ce6,#bf5af2,#ff3b30)!important;animation:rgspin 4s linear infinite!important;box-shadow:0 0 10px #5e5ce655!important;border:0!important;filter:none!important}
+html body #view .stories .st .ring.mys>*,html body .stories .st .ring.mys>*{border:2px solid #e9edf3!important}
 </style>
 <script>
 {
