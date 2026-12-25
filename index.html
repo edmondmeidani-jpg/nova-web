@@ -3822,9 +3822,13 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   $(".call").insertAdjacentHTML("beforeend",`<div class="cinvs" id="cinvs"><div class="cinvb"><div class="cinvh"><b>${tr("Shto në thirrje")}</b><button data-cinvx>✕</button></div>${L.map(p=>{const inC=(openCall.add||[]).some(x=>x[0]==p[0]);return `<div class="cinvr"><span class="cinva">${face(p[1],p[2])}</span><b>${esc(p[0])}</b><button data-cinv="${esc(p[0])}" ${inC?"disabled":""}>${inC?tr("U ftua"):tr("Fto")}</button></div>`}).join("")}</div></div>`)}
 },true);
 /* my own photos: story + profile background */
+const IDB=(()=>{let db;const op=()=>db||(db=new Promise((ok,no)=>{try{const r=indexedDB.open("rodoc-media",1);r.onupgradeneeded=()=>r.result.createObjectStore("m");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+ const tx=(m,f)=>op().then(d=>new Promise((ok,no)=>{const t=d.transaction("m",m),q=f(t.objectStore("m"));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}));
+ return {put:(k,v)=>tx("readwrite",s=>s.put(v,k)),get:k=>tx("readonly",s=>s.get(k)),del:k=>tx("readwrite",s=>s.delete(k))}})();
 try{const m=JSON.parse(localStorage.getItem(AK("nova-media"))||"null");if(m){S.cover=m.cover||null;S.coverAdj=m.coverAdj||null;S.myStory=m.story||null}}catch(e){}
-if(S.myStory&&Date.now()-S.myStory.at>864e5)S.myStory=null;
-const saveM=()=>{try{localStorage.setItem(AK("nova-media"),JSON.stringify({cover:S.cover,coverAdj:S.coverAdj||null,story:S.myStory&&S.myStory.vid?null:S.myStory}))}catch(e){toast("Foto është shumë e madhe për t'u ruajtur, por shfaqet tani")}};
+if(S.myStory&&Date.now()-S.myStory.at>864e5){S.myStory=null;try{IDB.del("story")}catch(_){}}
+if(S.myStory&&S.myStory.vid&&!/^(https?|data):/.test(S.myStory.vid)){const st0=S.myStory;st0.vid="";IDB.get("story").then(b=>{if(b&&S.myStory===st0){st0.vid=URL.createObjectURL(b);try{render(true)}catch(_){}}else if(S.myStory===st0){S.myStory=null;try{render(true)}catch(_){}}}).catch(()=>{if(S.myStory===st0)S.myStory=null})}
+const saveM=()=>{try{localStorage.setItem(AK("nova-media"),JSON.stringify({cover:S.cover,coverAdj:S.coverAdj||null,story:S.myStory&&S.myStory.vid?{...S.myStory,vid:"idb:story"}:S.myStory}))}catch(e){toast("Foto është shumë e madhe për t'u ruajtur, por shfaqet tani")}};
 const SUPW=(()=>{try{return document.createElement("canvas").toDataURL("image/webp").startsWith("data:image/webp")}catch(e){return false}})();
 function shrink(file,max){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);{const g2=c.getContext("2d");g2.imageSmoothingEnabled=true;g2.imageSmoothingQuality="high";g2.drawImage(im,0,0,c.width,c.height)}URL.revokeObjectURL(u);ok(SUPW?c.toDataURL("image/webp",max>=2000?.92:.86):c.toDataURL("image/jpeg",max>=2000?.92:.85))};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
 function pickFile(kind){const f=document.getElementById({cover:"fCover",post:"fPost",avatar:"fAvatar",aied:"fAied",music:"fMusic",chatpic:"fChatpic",livepic:"fLivepic"}[kind]||"fStory");f.value="";f.click()}
@@ -4816,7 +4820,7 @@ function coverEditor(src){const A={z:1,x:50,y:50,...(src==S.cover&&S.coverAdj||{
  const end=e=>{P.delete(e.pointerId);d0=0;if(P.size==1){const v=[...P.values()][0];last={x:v.x,y:v.y}}};fr.addEventListener("pointerup",end);fr.addEventListener("pointercancel",end);
  fr.addEventListener("wheel",e=>{e.preventDefault();A.z-=e.deltaY*.002;up()},{passive:false});
  o.addEventListener("click",e=>{if(e.target.closest("[data-cvx]")){o.remove();return}
-  if(e.target.closest("[data-cvok]")){S.cover=src;S.coverAdj={...A};saveM();o.remove();render(true);toast("Sfondi u ndryshua")}})}
+  if(e.target.closest("[data-cvok]")){S.cover=src;S.coverAdj={...A};saveM();try{window.RB&&RB.coverSync&&RB.coverSync()}catch(_){}o.remove();render(true);toast("Sfondi u ndryshua")}})}
 /* butoni mbrapa i telefonit: dy herë për të dalë */
 (function(){const C=window.Capacitor,App=C&&C.Plugins&&C.Plugins.App;if(!App||!App.addListener)return;let t0=0;
  App.addListener("backButton",()=>{if(typeof sdBack=="function"&&sdBack())return;const ed=document.querySelector(".cved,.csfull");if(ed){ed.remove();return}
@@ -5433,7 +5437,7 @@ async function sdNext(where){let bg=false;const ta=SD.ta||0,tb=SD.tb==null?SD.du
  try{return sdNext0(where)}finally{if(bg)sdBgEnd()}}
 function sdNext0(where){stopMusic();const v=$("#sdv");if(SD.m.video)v.pause();SD.voiceEl&&SD.voiceEl.pause();const F=AIF.find(x=>x[0]==SD.f);
  const m={...SD.m,filter:(SD.cf&&SD.cf!="none")?sdFiltStr():F?fstr(F[3]):(SD.m.filter||""),fx:SD.fx&&SD.fx!="none"?SD.fx:"",music:SD.music,vol:SD.vol,vvol:SD.vv,studio:{texts:SD.texts,stk:SD.stk,voice:SD.voice}};SD=null;
- if(where=="story"){S.myStory=m.video?{vid:m.video,dur:m.dur,at:Date.now(),filter:m.filter,studio:m.studio}:{img:m.photo,at:Date.now(),studio:m.studio};try{saveM()}catch(e){}closeOv();S.tab="home";render(true);toast("Story u shtua 💜");if(m.video){const u=m.video;vidThumb(u).then(t=>{if(S.myStory&&S.myStory.vid==u){S.myStory.th=t;render(true)}}).catch(()=>{})}return}
+ if(where=="story"){S.myStory=m.video?{vid:m.video,dur:m.dur,at:Date.now(),filter:m.filter,studio:m.studio}:{img:m.photo,at:Date.now(),studio:m.studio};try{saveM()}catch(e){}if(m.video)fetch(m.video).then(r=>r.blob()).then(b=>IDB.put("story",b)).catch(()=>{});closeOv();S.tab="home";render(true);toast("Story u shtua 💜");if(m.video){const u=m.video;vidThumb(u).then(t=>{if(S.myStory&&S.myStory.vid==u){S.myStory.th=t;render(true)}}).catch(()=>{})}return}
  newPost(m)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-npstudio]");if(!b)return;e.stopPropagation();const m=newPost.m;if(m)studio(m)},true);
 document.addEventListener("click",e=>{if(!SD)return;const b=e.target.closest&&e.target.closest("[data-sdx],[data-sdcut],[data-clip],[data-clrate],[data-sdnext],[data-sdplay],[data-sdun],[data-sdre],[data-sdtool],[data-sdok],[data-tx15],[data-sddel],[data-sdedit],[data-sdstk],[data-sdf],[data-sdrec],[data-sdvdel],[data-sdpub],[data-sdqgo],[data-sdqno]");if(!b)return;e.stopPropagation();const d=b.dataset;
@@ -6321,10 +6325,12 @@ window.RB=(()=>{
   for(const r of rows){if(r.author==ses.uid){if(!S.mine.some(p=>p.rid==r.id)){S.mine.push({...R.toPost(r),mine:1});ch=true}continue}
    if(!R.BYID[r.author]||POSTS.some(p=>p.rid==r.id))continue;nw.push(R.toPost(r))}
   if(nw.length){POSTS.splice(POSTS[0]&&POSTS[0].who=="Rodoc"?1:0,0,...nw);ch=true}return ch};
- R.pub=async p=>{if(!R.on||!p||p.rid)return;try{const media=p.video||p.photo;let url=null,type=null;
+ R.pub=async p=>{if(!R.on||!p||p.rid||p.pubing)return;p.pubing=1;try{const media=p.video||p.photo;let url=null,type=null;if(media&&/^blob:/.test(media)){try{const bb=await (await fetch(media)).blob();IDB.put("p"+p.id,bb).catch(()=>{})}catch(_){}}
    if(media){url=/^(data|blob):/.test(media)?await R.upload(await toBlob(media)):media;type=p.video?"video":"photo"}
    const r=(await R.ins("posts",{author:ses.uid,caption:p.txt||"",media_url:url,media_type:type,music_id:p.music||null,no_download:!!p.noDl}))[0];
-   p.rid=r.id;if(url&&!p.video)p.photo=url;if(url&&p.video)p.video=url;save()}catch(e){toast(tr("Postimi u ruajt vetëm në telefon: ")+R.errMsg(e))}};
+   p.rid=r.id;if(url&&!p.video)p.photo=url;if(url&&p.video)p.video=url;p.pubing=0;save();IDB.del("p"+p.id).catch(()=>{})}catch(e){p.pubing=0;p.tries=(p.tries||0)+1;if(p.tries<4){setTimeout(()=>R.pub(p),15000*p.tries)}else toast(tr("Postimi u ruajt vetëm në telefon: ")+R.errMsg(e))}};
+ R.pubRetry=async()=>{for(const p of (S.mine||[]).filter(x=>!x.rid)){p.tries=0;p.pubing=0;if(p.video&&/^blob:/.test(p.video)){try{const b=await IDB.get("p"+p.id);if(b)p.video=URL.createObjectURL(b);else continue}catch(_){continue}}R.pub(p)}};
+ R.coverSync=async()=>{if(!R.on||!S.cover||!/^(data|blob):/.test(S.cover)||R.cvBusy)return;R.cvBusy=1;try{const u=await R.upload(await toBlob(S.cover));await R.upd("profiles","id=eq."+ses.uid,{cover_url:u});S.cover=u;saveM()}catch(e){}R.cvBusy=0};
  R.delPost=id=>{const p=S.mine.find(x=>x.id==id);if(R.on&&p&&p.rid)R.del("posts","id=eq."+p.rid).catch(()=>{})};
 
  R.folSync=n=>{const u=R.RU[n];if(!u||!R.on)return;(S.fol&&S.fol.has(n)?R.ins("follows",{follower:ses.uid,following:u.id}):R.del("follows","follower=eq."+ses.uid+"&following=eq."+u.id)).catch(()=>{})};
@@ -6371,7 +6377,7 @@ window.RB=(()=>{
  R.boot=async()=>{if(!ses)return;R.on=true;setTimeout(()=>R.pushReg(),2500);
   try{const me=(await R.get("profiles","id=eq."+ses.uid+"&select=*"))[0];
    if(me){R.me=me;R.quiet=1;ME.name=me.name||ME.name;ME.user=me.username||((me.name||"user").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"").slice(0,16)||"user")+me.id.slice(0,4);ME.bio=me.bio||"";if(ME.from=="Korça"&&ME.live=="Paris"){ME.from="";ME.live="";ME.job=""}const lp0=window.__myPhoto;window.__myPhoto=me.avatar_url||(lp0&&/^data:/.test(lp0)?lp0:null);R.phRetry=!me.avatar_url&&!!window.__myPhoto;ME.uid=me.id;ME.seed="me";
-    if(me.birthday){const d=me.birthday.split("-");S.set.bd=[+d[2],+d[1],+d[0]];saveSet()}if(me.ai_ok)S.set.aiOk=true;saveMe();R.quiet=0;if(R.phRetry){R.phRetry=0;setTimeout(()=>R.meSync(),1500)}if(!me.username){R.meSync()}}
+    if(me.birthday){const d=me.birthday.split("-");S.set.bd=[+d[2],+d[1],+d[0]];saveSet()}if(me.ai_ok)S.set.aiOk=true;saveMe();R.quiet=0;if(R.phRetry){R.phRetry=0;setTimeout(()=>R.meSync(),1500)}if(me.cover_url&&(!S.cover||!/^(data|blob):/.test(S.cover))){S.cover=me.cover_url;saveM()}setTimeout(()=>{R.coverSync();R.pubRetry()},3000);if(!me.username){R.meSync()}}
    R.get("moderators","user_id=eq."+ses.uid+"&select=user_id").then(a=>{R.isMod=a.length>0}).catch(()=>{});setTimeout(()=>{try{musLoad()}catch(e){}},0);
    CHATS.forEach(c=>{c[3]=0});S.unread=0;
    R.get("follows","following=eq."+ses.uid+"&select=follower").then(a=>{R.myFr=a.length;R.fans=new Set(a.map(x=>x.follower));try{render(true)}catch(_){}}).catch(()=>{});
