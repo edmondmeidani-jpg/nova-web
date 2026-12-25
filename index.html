@@ -6451,7 +6451,7 @@ window.RB=(()=>{
  R.coverSync=async()=>{if(!R.on||!S.cover||!/^(data|blob):/.test(S.cover)||R.cvBusy)return;R.cvBusy=1;try{const u=await R.upload(await toBlob(S.cover));await R.upd("profiles","id=eq."+ses.uid,{cover_url:u});S.cover=u;saveM()}catch(e){}R.cvBusy=0};
  R.delPost=id=>{const p=S.mine.find(x=>x.id==id);if(R.on&&p&&p.rid)R.del("posts","id=eq."+p.rid).catch(()=>{})};
 
- R.folSync=n=>{const u=R.RU[n];if(!u||!R.on)return;(S.fol&&S.fol.has(n)?R.ins("follows",{follower:ses.uid,following:u.id}):R.del("follows","follower=eq."+ses.uid+"&following=eq."+u.id)).catch(()=>{})};
+ R.folSync=n=>{const u=R.RU[n];if(!u||!R.on)return;(S.fol&&S.fol.has(n)?R.ins("follows",{follower:ses.uid,following:u.id}).then(x=>{setTimeout(()=>R.push(u.id,"follow"),400);return x}):R.del("follows","follower=eq."+ses.uid+"&following=eq."+u.id)).catch(()=>{})};
  R.blkSync=n=>{const u=R.RU[n];if(!u||!R.on)return;(S.blocked.has(n)?R.ins("blocks",{blocker:ses.uid,blocked:u.id}):R.del("blocks","blocker=eq."+ses.uid+"&blocked=eq."+u.id)).catch(()=>{})};
  R.report=(key,reason)=>{if(!R.on)return;const [k,v]=String(key).split(":");let type="post",id=v;
   if(k=="user"){type="profile";id=(R.RU[v]||{}).id||v}else if(k=="post"){const p=allPosts().find(x=>x.id==v);id=p&&p.rid?String(p.rid):v}else if(k=="live")type="live";else if(k=="msg"||k=="chat")type="message";
@@ -6485,12 +6485,12 @@ window.RB=(()=>{
   try{let up=0;if(ph&&/^(data|blob):/.test(ph)){if(R.lastPh!==ph){b.avatar_url=await R.upload(await toBlob(ph));R.lastPh=ph;up=1;window.__myPhoto=b.avatar_url;try{localStorage.setItem(AK("nova-me"),JSON.stringify({me:{name:ME.name,user:ME.user,bio:ME.bio,from:ME.from,live:ME.live,job:ME.job,link:ME.link},photo:b.avatar_url}))}catch(_){}}}else b.avatar_url=ph||null;
    await R.upd("profiles","id=eq."+ses.uid,b);if(up){toast("✓ "+tr("Fotoja e profilit u ruajt"));IDB.del("avatar").catch(()=>{})}}catch(e){R.lastPh=null;toast(e.j&&e.j.code=="23505"?tr("Ky emër përdoruesi është i zënë"):tr("Profili nuk u ruajt në server: ")+R.errMsg(e))}},700)};
 
- R.push=async to=>{try{const at=await tok();if(at)await R.fnCall("rodoc-tts",{mode:"push",to,at})}catch(_){}};
+ R.push=async(to,kind)=>{try{const at=await tok();if(at)await R.fnCall("rodoc-tts",{mode:"push",to,at,kind:kind||"msg"})}catch(_){}};
  R.pushReg=async()=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform()||R.pushOK)return;const PN=C.Plugins&&C.Plugins.PushNotifications;if(!PN)return;R.pushOK=1;
-  try{await PN.createChannel({id:"rodoc_msg",name:"Mesazhet",description:"Mesazhet e reja në Rodoc",importance:5,visibility:1,sound:"default",vibration:true})}catch(_){}
+  try{await PN.createChannel({id:"rodoc_msg",name:"Mesazhet",description:"Mesazhet e reja në Rodoc",importance:5,visibility:1,sound:"default",vibration:true})}catch(_){}try{await PN.createChannel({id:"rodoc_act",name:"Aktiviteti",description:"Ndjekës të rinj dhe aktivitet në Rodoc",importance:4,visibility:1,sound:"default",vibration:true})}catch(_){}
   await PN.addListener("registration",t=>{R.rpc("save_push_token",{t:t.value,p:"android"}).catch(()=>{})});
   await PN.addListener("registrationError",e=>{console.log("push err",e)});
-  await PN.addListener("pushNotificationActionPerformed",a=>{const f=a&&a.notification&&a.notification.data&&a.notification.data.from;if(f)setTimeout(()=>{try{openChat(f)}catch(_){}},600)});
+  await PN.addListener("pushNotificationActionPerformed",a=>{const dd=a&&a.notification&&a.notification.data||{},f=dd.from;if(f)setTimeout(()=>{try{if(dd.kind=="follow"){const u=Object.keys(R.RU||{}).find(k=>R.RU[k]&&R.RU[k].name==f);u?userProfile(u):(document.querySelector('[data-open="notif"]')||{click(){}}).click()}else openChat(f)}catch(_){}},600)});
   let st=await PN.checkPermissions();if(st.receive==="prompt"||st.receive==="prompt-with-rationale")st=await PN.requestPermissions();if(st.receive!=="granted")return;await PN.register()}catch(e){console.log("pushReg",e)}};
  R.boot=async()=>{if(!ses)return;R.on=true;setTimeout(()=>R.pushReg(),2500);
   try{const me=(await R.get("profiles","id=eq."+ses.uid+"&select=*"))[0];

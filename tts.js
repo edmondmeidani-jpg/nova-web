@@ -74,16 +74,23 @@ async function sendPush(body) {
   const raw = Deno.env.get("FCM_SA"); if (!raw) return json({ error: "FCM_SA mungon" }, 500);
   if (!body.at || !body.to) return json({ error: "bad request" }, 400);
   const sa = JSON.parse(raw);
-  const r = await rpc("push_targets", { to_uid: body.to }, body.at);
+  const kind = body.kind === "follow" ? "follow" : "msg";
+  let r = await rpc("push_targets2", { to_uid: body.to, kind }, body.at);
+  if (!r.ok && kind === "msg") r = await rpc("push_targets", { to_uid: body.to }, body.at);
   if (!r.ok) return json({ error: "targets " + r.status + " " + (await r.text()).slice(0, 200) }, 502);
   const rows = await r.json(); if (!rows.length) return json({ text: "ok", sent: 0 });
   const gt = await googleToken(sa); let sent = 0;
   for (const row of rows.slice(0, 10)) {
-    const txt = preview(row.body).slice(0, 140);
+    const who = String(row.sender_name || "Rodoc");
+    const title = kind === "follow" ? "Rodoc" : who;
+    const txt = kind === "follow" ? who + " started following you" : preview(row.body).slice(0, 140);
+    const an = { channel_id: kind === "follow" ? "rodoc_act" : "rodoc_msg", tag: kind + "_" + who, icon: "ic_stat_rodoc", color: "#5e5ce6",
+      default_sound: true, default_vibrate_timings: true, notification_priority: "PRIORITY_HIGH", visibility: "PUBLIC" };
+    if (row.sender_avatar && /^https:\/\//.test(row.sender_avatar)) an.image = row.sender_avatar;
     const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST", headers: { Authorization: "Bearer " + gt, "Content-Type": "application/json" },
-      body: JSON.stringify({ message: { token: row.token, notification: { title: row.sender_name, body: txt }, data: { kind: "msg", from: String(row.sender_name) }, android: { priority: "HIGH", notification: { sound: "default", channel_id: "rodoc_msg", tag: "msg_" + row.sender_name } } } }) });
+      body: JSON.stringify({ message: { token: row.token, notification: { title, body: txt }, data: { kind, from: who }, android: { priority: "HIGH", notification: an } } }) });
     if (res.ok) sent++;
-    else { const e = await res.text(); if (/UNREGISTERED|INVALID_ARGUMENT|NOT_FOUND/.test(e)) await rpc("drop_push_token", { t: row.token }, body.at).catch(() => {}); }
+    else { const e = await res.text(); if (/UNREGISTERED|NOT_FOUND/.test(e)) await rpc("drop_push_token", { t: row.token }, body.at).catch(() => {}); }
   }
   return json({ text: "ok", sent });
 }
