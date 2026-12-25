@@ -4842,7 +4842,11 @@ const SND={ok(){try{if(document.hidden)return false;if(!audio())return false;AC.
  stopRing(){clearInterval(SND._r);SND._r=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}},
  conn(){this.stopRing();this.notes([76,83],"keys",.09,.18)},
  end(){this.stopRing();this.notes([79,76,72],"keys",.11,.18);this.vib(60)}};
-document.addEventListener("visibilitychange",()=>{try{if(document.hidden){SND.stopRing();AC&&AC.state=="running"&&AC.suspend();document.querySelectorAll("video").forEach(v=>{if(!v.paused){v.pause();v.dataset.bgp=1}})}else{AC&&AC.state=="suspended"&&AC.resume();document.querySelectorAll("video[data-bgp]").forEach(v=>{delete v.dataset.bgp;v.play().catch(()=>{})})}}catch(e){}});
+/* ndjek modalitetin e telefonit: 2 = zile, 1 = dridhje, 0 = heshtje */
+SND.rm=2;SND.rmUp=async()=>{try{const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.Ringer;if(P&&P.mode){const r=await P.mode();if(r&&r.mode!=null)SND.rm=+r.mode}}catch(e){}};SND.rmUp();setInterval(SND.rmUp,4000);
+(()=>{const v0=SND.vib.bind(SND);SND.vib=p=>{if(SND.rm===0)return;v0(p)};
+ ["inc","ntf","ringOnce","tone","sent","conn","end"].forEach(k=>{const f=SND[k];SND[k]=function(){if(SND.rm!==2){if(SND.rm===1&&(k=="inc"||(k=="ntf"&&!document.querySelector(".lroom"))))SND.vib(k=="inc"?[20,40,20]:[30,60,30]);return}return f.apply(SND,arguments)}})})();
+document.addEventListener("visibilitychange",()=>{try{SND.rmUp();if(document.hidden){SND.stopRing();AC&&AC.state=="running"&&AC.suspend();document.querySelectorAll("video").forEach(v=>{if(!v.paused){v.pause();v.dataset.bgp=1}})}else{AC&&AC.state=="suspended"&&AC.resume();document.querySelectorAll("video[data-bgp]").forEach(v=>{delete v.dataset.bgp;v.play().catch(()=>{})})}}catch(e){}});
 document.addEventListener("pointerdown",function un(){SND.ok();document.removeEventListener("pointerdown",un)},{passive:true});
 function incomingCall(n){if(document.hidden||$("#inc")||$("#ovl .call")||document.querySelector(".lroom"))return;const pe=P(n)||[n,3,0];
  document.body.insertAdjacentHTML("beforeend",`<div id="inc" class="inc"><div class="incbg">${face(pe[1],pe[2])}</div><div class="inctop"><span class="incl"><img decoding="async" loading="lazy" src="img/nova-icon.png?v=3" alt=""><span>Rodoc · Video thirrje</span></span>
