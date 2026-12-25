@@ -95,11 +95,74 @@ async function sendPush(body) {
   return json({ text: "ok", sent });
 }
 
+/* ===== LIVE (LiveKit) ===== */
+const LK_URL = "wss://rodoc-5da8wwe0.livekit.cloud";
+const LK_HTTP = LK_URL.replace("wss://", "https://");
+let lkPair = null;
+const hmac = async (secret, data) => { const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); return new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(data))); };
+async function lkJwt(key, secret, claims) {
+  const now = Math.floor(Date.now() / 1000);
+  const u = b64uS(JSON.stringify({ alg: "HS256", typ: "JWT" })) + "." + b64uS(JSON.stringify({ iss: key, nbf: now - 10, exp: now + 6 * 3600, ...claims }));
+  return u + "." + b64u(await hmac(secret, u));
+}
+function lkCandidates() {
+  const all = (Deno.env.get("LIVEKIT_API_KEY") || "") + "\n" + (Deno.env.get("LIVEKIT_API_SECRET") || "") + "\n" + (Deno.env.get("LIVEKIT_URL") || "");
+  const keys = new Set(), secs = new Set();
+  const mk = /LIVEKIT_API_KEY\s*=\s*([A-Za-z0-9]+)/.exec(all); if (mk) keys.add(mk[1]);
+  const ms = /LIVEKIT_API_SECRET\s*=\s*([A-Za-z0-9]+)/.exec(all); if (ms) secs.add(ms[1]);
+  for (const t of all.match(/[A-Za-z0-9]+/g) || []) { if (/^API[A-Za-z0-9]{6,20}$/.test(t)) keys.add(t); else if (t.length >= 30) secs.add(t); }
+  keys.add("APIAjiSzX2WLEtr");
+  return { keys: [...keys], secs: [...secs] };
+}
+async function lkPairGet() {
+  if (lkPair) return lkPair;
+  const { keys, secs } = lkCandidates();
+  for (const k of keys) for (const s of secs) {
+    const t = await lkJwt(k, s, { sub: "rodoc-check", video: { roomList: true } });
+    const r = await fetch(LK_HTTP + "/twirp/livekit.RoomService/ListRooms", { method: "POST", headers: { Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: "{}" });
+    if (r.ok) { lkPair = { k, s }; return lkPair; }
+  }
+  throw new Error("LiveKit keys do not match (keys " + keys.length + ", secrets " + secs.length + ")");
+}
+async function whoAmI(at) {
+  const r = await fetch(SB_URL + "/auth/v1/user", { headers: { apikey: SB_PUB, Authorization: "Bearer " + at } });
+  if (!r.ok) throw new Error("not signed in"); return await r.json();
+}
+async function lkToken(body) {
+  if (!body.at || !body.room) return json({ error: "bad request" }, 400);
+  const u = await whoAmI(body.at);
+  const room = String(body.room).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+  const host = room === "live_" + u.id;
+  const { k, s } = await lkPairGet();
+  const token = await lkJwt(k, s, { sub: u.id + (host ? "" : "_" + Math.random().toString(36).slice(2, 7)), name: String(body.name || "").slice(0, 40),
+    video: { room, roomJoin: true, canPublish: host, canSubscribe: true, canPublishData: true } });
+  return json({ text: "ok", token, url: LK_URL, host });
+}
+async function liveNotify(body) {
+  const raw = Deno.env.get("FCM_SA"); if (!raw || !body.at) return json({ text: "ok", sent: 0 });
+  const sa = JSON.parse(raw);
+  const r = await rpc("live_targets", {}, body.at);
+  if (!r.ok) return json({ error: "live_targets " + r.status + " " + (await r.text()).slice(0, 200) }, 502);
+  const rows = await r.json(); if (!rows.length) return json({ text: "ok", sent: 0 });
+  const gt = await googleToken(sa); let sent = 0;
+  for (const row of rows.slice(0, 500)) {
+    const who = String(row.host_name || "Rodoc");
+    const an = { channel_id: "rodoc_act", tag: "live_" + row.room, icon: "ic_stat_rodoc", color: "#ff2d55", default_sound: true, default_vibrate_timings: true, notification_priority: "PRIORITY_HIGH", visibility: "PUBLIC" };
+    if (row.host_avatar && /^https:\/\//.test(row.host_avatar)) an.image = row.host_avatar;
+    const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST", headers: { Authorization: "Bearer " + gt, "Content-Type": "application/json" },
+      body: JSON.stringify({ message: { token: row.token, notification: { title: "🔴 " + who + " is LIVE", body: String(row.title || "Join now!").slice(0, 100) }, data: { kind: "live", room: String(row.room), from: who }, android: { priority: "HIGH", notification: an } } }) });
+    if (res.ok) sent++;
+  }
+  return json({ text: "ok", sent });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
     const body = await req.json();
     if (body.mode === "push") return await sendPush(body);
+    if (body.mode === "lk") return await lkToken(body);
+    if (body.mode === "golive") return await liveNotify(body);
     const key = Deno.env.get("GEMINI_API_KEY");
     if (!key) return json({ error: "missing key" }, 500);
 
