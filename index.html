@@ -6266,7 +6266,7 @@ window.RB=(()=>{
  R.sendMsg=(n,m)=>{(S.msgs[n]=S.msgs[n]||[]).push({w:"me",...m});save();chatRefresh(n);try{SND.sent()}catch(e){}
   const u=R.RU[n];chatRow(n,m.img?"📷":m.st||m.t||"",new Date());
   (async()=>{try{let mm={...m};if(mm.img&&/^(data|blob):/.test(mm.img))mm.img=await R.upload(await toBlob(mm.img));
-    const body=mm.t&&!mm.st&&!mm.img&&mm.t[0]!="{"?mm.t:JSON.stringify(mm);await R.ins("messages",{sender:ses.uid,receiver:u.id,body})}
+    const body=mm.t&&!mm.st&&!mm.img&&mm.t[0]!="{"?mm.t:JSON.stringify(mm);await R.ins("messages",{sender:ses.uid,receiver:u.id,body});R.push(u.id)}
    catch(e){toast(tr("Mesazhi nuk u dërgua: ")+R.errMsg(e))}})()};
  R.seen=new Set();R.pollMsgs=async first=>{if(R.polling)return;R.polling=1;try{await R._poll(first)}finally{R.polling=0}};
  R._poll=async first=>{const rows=await R.get("messages","select=*&or=(sender.eq."+ses.uid+",receiver.eq."+ses.uid+")&id=gt."+R.lastMsg+"&order=id.asc&limit=500");
@@ -6287,7 +6287,14 @@ window.RB=(()=>{
   try{if(ph&&/^(data|blob):/.test(ph)){if(R.lastPh!==ph){R.lastPh=ph;b.avatar_url=await R.upload(await toBlob(ph))}}else b.avatar_url=ph||null;
    await R.upd("profiles","id=eq."+ses.uid,b)}catch(e){toast(e.j&&e.j.code=="23505"?tr("Ky emër përdoruesi është i zënë"):tr("Profili nuk u ruajt në server: ")+R.errMsg(e))}},700)};
 
- R.boot=async()=>{if(!ses)return;R.on=true;
+ R.push=async to=>{try{const at=await tok();if(at)await R.fnCall("rodoc-tts",{mode:"push",to,at})}catch(_){}};
+ R.pushReg=async()=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform()||R.pushOK)return;const PN=C.Plugins&&C.Plugins.PushNotifications;if(!PN)return;R.pushOK=1;
+  try{await PN.createChannel({id:"rodoc_msg",name:"Mesazhet",description:"Mesazhet e reja në Rodoc",importance:5,visibility:1,sound:"default",vibration:true})}catch(_){}
+  await PN.addListener("registration",t=>{R.rpc("save_push_token",{t:t.value,p:"android"}).catch(()=>{})});
+  await PN.addListener("registrationError",e=>{console.log("push err",e)});
+  await PN.addListener("pushNotificationActionPerformed",a=>{const f=a&&a.notification&&a.notification.data&&a.notification.data.from;if(f)setTimeout(()=>{try{openChat(f)}catch(_){}},600)});
+  let st=await PN.checkPermissions();if(st.receive==="prompt"||st.receive==="prompt-with-rationale")st=await PN.requestPermissions();if(st.receive!=="granted")return;await PN.register()}catch(e){console.log("pushReg",e)}};
+ R.boot=async()=>{if(!ses)return;R.on=true;setTimeout(()=>R.pushReg(),2500);
   try{const me=(await R.get("profiles","id=eq."+ses.uid+"&select=*"))[0];
    if(me){R.me=me;R.quiet=1;ME.name=me.name||ME.name;ME.user=me.username||((me.name||"user").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"").slice(0,16)||"user")+me.id.slice(0,4);ME.bio=me.bio||"";if(ME.from=="Korça"&&ME.live=="Paris"){ME.from="";ME.live="";ME.job=""}window.__myPhoto=me.avatar_url||null;ME.uid=me.id;ME.seed="me";
     if(me.birthday){const d=me.birthday.split("-");S.set.bd=[+d[2],+d[1],+d[0]];saveSet()}if(me.ai_ok)S.set.aiOk=true;saveMe();R.quiet=0;if(!me.username){R.meSync()}}

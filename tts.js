@@ -47,10 +47,52 @@ async function callGemini(key, kind, payload, pref) {
   return { j: last, m: null };
 }
 
+/* ---- Njoftimet push (FCM v1) ---- */
+const SB_URL = Deno.env.get("SUPABASE_URL") || "https://ufyutlhqopvzbeewmfkq.supabase.co";
+const SB_PUB = "sb_publishable_ATMsdiJGdR0lyFEpNZ2IPg_SBOKrdXs";
+let gTok = null, gExp = 0;
+const b64u = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64uS = (s) => b64u(new TextEncoder().encode(s));
+async function googleToken(sa) {
+  if (gTok && Date.now() < gExp - 60000) return gTok;
+  const now = Math.floor(Date.now() / 1000);
+  const unsigned = b64uS(JSON.stringify({ alg: "RS256", typ: "JWT" })) + "." + b64uS(JSON.stringify({ iss: sa.client_email, scope: "https://www.googleapis.com/auth/firebase.messaging", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }));
+  const pem = sa.private_key.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
+  const k = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", k, new TextEncoder().encode(unsigned));
+  const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=" + unsigned + "." + b64u(sig) });
+  const j = await r.json(); if (!j.access_token) throw new Error("google token: " + JSON.stringify(j).slice(0, 200));
+  gTok = j.access_token; gExp = Date.now() + (j.expires_in || 3600) * 1000; return gTok;
+}
+const rpc = (fn, args, at) => fetch(SB_URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: SB_PUB, Authorization: "Bearer " + at, "Content-Type": "application/json" }, body: JSON.stringify(args) });
+function preview(body) {
+  try { const m = JSON.parse(body); if (m.img) return "📷 Foto"; if (m.video) return "🎬 Video"; if (m.st) return m.st; if (m.t) return String(m.t); } catch (_) {}
+  return String(body || "");
+}
+async function sendPush(body) {
+  const raw = Deno.env.get("FCM_SA"); if (!raw) return json({ error: "FCM_SA mungon" }, 500);
+  if (!body.at || !body.to) return json({ error: "bad request" }, 400);
+  const sa = JSON.parse(raw);
+  const r = await rpc("push_targets", { to_uid: body.to }, body.at);
+  if (!r.ok) return json({ error: "targets " + r.status + " " + (await r.text()).slice(0, 200) }, 502);
+  const rows = await r.json(); if (!rows.length) return json({ text: "ok", sent: 0 });
+  const gt = await googleToken(sa); let sent = 0;
+  for (const row of rows.slice(0, 10)) {
+    const txt = preview(row.body).slice(0, 140);
+    const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST", headers: { Authorization: "Bearer " + gt, "Content-Type": "application/json" },
+      body: JSON.stringify({ message: { token: row.token, notification: { title: row.sender_name, body: txt }, data: { kind: "msg", from: String(row.sender_name) }, android: { priority: "HIGH", notification: { sound: "default", channel_id: "rodoc_msg", tag: "msg_" + row.sender_name } } } }) });
+    if (res.ok) sent++;
+    else { const e = await res.text(); if (/UNREGISTERED|INVALID_ARGUMENT|NOT_FOUND/.test(e)) await rpc("drop_push_token", { t: row.token }, body.at).catch(() => {}); }
+  }
+  return json({ text: "ok", sent });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
     const body = await req.json();
+    if (body.mode === "push") return await sendPush(body);
     const key = Deno.env.get("GEMINI_API_KEY");
     if (!key) return json({ error: "missing key" }, 500);
 
