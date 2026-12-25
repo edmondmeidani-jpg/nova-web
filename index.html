@@ -6651,7 +6651,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-chmore],[d
 try{const mc=JSON.parse(localStorage.getItem("rodoc-coms")||"[]");if(mc.length){S.myComs=mc;COMS.push(...mc)}}catch(e){}
 
 function sxSheet(h){$("#sxs")?.remove();document.body.insertAdjacentHTML("beforeend",`<div class="mksh sxs" id="sxs" data-sxx><div class="mkshb"><div class="grab"></div>${h}</div></div>`)}
-const SXIMG={"➕":"follow","👤":"profile","📤":"share","🔗":"link","🙈":"nope","⚠️":"report","⛔":"block"};
+const SXIMG={"➕":"follow","👤":"profile","📤":"share","🔗":"link","🙈":"nope","⚠️":"report","⛔":"block","⬇️":"save","🗑":"trash","🗑️":"trash"};
 const sxIt=(a,icn,l,red)=>`<button class="sxi${red?" red":""}" ${a}><span class="sxic${SXIMG[icn]?" img":""}">${SXIMG[icn]?`<img src="img/act/${SXIMG[icn]}.webp" alt="">`:icn}</span><span class="grow">${l}</span></button>`;
 const allPosts=()=>[...S.mine,...(window.RB&&RB.on?[]:MYSAMPLE),...POSTS,...NOVAX];
 const tagify=h=>h.replace(/(^|[^&\p{L}\p{N}_])#([\p{L}_][\p{L}\p{N}_]{1,29})/gu,'$1<button class="htag" data-htag="$2">#$2</button>');
