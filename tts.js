@@ -96,6 +96,14 @@ Deno.serve(async (req) => {
     const key = Deno.env.get("GEMINI_API_KEY");
     if (!key) return json({ error: "missing key" }, 500);
 
+    if (body.mode === "caption") {
+      if (!body.audio || !body.audio.data) return json({ error: "no audio" }, 400);
+      const lang = String(body.lang || "").slice(0, 30);
+      const prompt = "Transcribe the speech in this audio exactly as spoken" + (lang ? " (spoken language: " + lang + ")" : " in its original language") + ". Do not translate. Return ONLY a JSON array of caption segments: [{\"s\":start_seconds,\"e\":end_seconds,\"t\":\"text\"}], each segment at most 6 words, times relative to the start of this audio. If there is no speech, return [].";
+      const { j, m } = await callGemini(key, "chat", { contents: [{ role: "user", parts: [{ inlineData: { mimeType: String(body.audio.mime || "audio/wav").split(";")[0], data: String(body.audio.data) } }, { text: prompt }] }], generationConfig: { temperature: 0, maxOutputTokens: 2048, responseMimeType: "application/json", thinkingConfig: { thinkingLevel: "low" } } }, body.model);
+      const out = (j?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
+      return out ? json({ text: out, model: m }) : json({ error: (j?.error?.message || JSON.stringify(j)).slice(0, 400) }, 502);
+    }
     if (body.mode === "chat") {
       const msgs = Array.isArray(body.messages) ? body.messages.slice(-14) : [];
       const contents = msgs.filter((m) => m && m.content).map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: String(m.content).slice(0, 4000) }] }));
