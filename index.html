@@ -3254,7 +3254,7 @@ html body .sndgo{background:linear-gradient(135deg,#22c7e0,#3b82f6)!important;bo
 .ctile img,.ctile>svg{width:100%;height:100%;object-fit:cover;display:block}
 .ctile.ring img{filter:brightness(.45) blur(2px)}
 .ctn{position:absolute;left:10px;bottom:8px;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 4px #000a}
-.ctr{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;animation:ctrp 1.2s ease-in-out infinite}
+.ctring{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;animation:ctrp 1.2s ease-in-out infinite}
 @keyframes ctrp{50%{opacity:.45}}
 .ctx{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;border:0;background:#0007;color:#fff;font-size:13px}
 .call.grp .cinfo{top:calc(14px + env(safe-area-inset-top))!important}
@@ -3785,7 +3785,7 @@ document.addEventListener("pointerdown",e=>{const sm=e.target.closest&&e.target.
  sm.addEventListener("pointermove",mv);sm.addEventListener("pointerup",up);sm.addEventListener("pointercancel",up)});
 function callGrid(){const g=$("#cgrid"),c=$(".call");if(!g||!c)return;const L=openCall.add||[];if(!L.length){g.hidden=true;c.classList.remove("grp");return}
  const all=[[openCall.who,1],...L,["me",1]];c.classList.add("grp");g.hidden=false;g.dataset.n=all.length;
- g.innerHTML=all.map(([n,ok])=>{const pe=n=="me"?null:P(n);return `<div class="ctile ${ok?"":"ring"}">${n=="me"?face("me",1):face(pe[1],pe[2])}<span class="ctn">${n=="me"?tr("Ti"):esc(n)}</span>${ok?"":`<span class="ctr">${tr("Po thërret…")}</span>`}${n!="me"&&n!=openCall.who?`<button class="ctx" data-ckick="${esc(n)}" aria-label="${tr("Hiq")}">✕</button>`:""}</div>`}).join("")}
+ g.innerHTML=all.map(([n,ok])=>{const pe=n=="me"?null:P(n);return `<div class="ctile ${ok?"":"ring"}">${n=="me"?face("me",1):face(pe[1],pe[2])}<span class="ctn">${n=="me"?tr("Ti"):esc(n)}</span>${ok?"":`<span class="ctring">${tr("Po thërret…")}</span>`}${n!="me"&&n!=openCall.who?`<button class="ctx" data-ckick="${esc(n)}" aria-label="${tr("Hiq")}">✕</button>`:""}</div>`}).join("")}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cadd],[data-cinv],[data-ckick],[data-cinvx]");if(!b)return;e.stopPropagation();const d=b.dataset;
  if(d.cinvx!=null){$("#cinvs")?.remove();return}
  if(d.ckick){openCall.add=(openCall.add||[]).filter(x=>x[0]!=d.ckick);callGrid();return}
