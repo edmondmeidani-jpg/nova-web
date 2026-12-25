@@ -3871,7 +3871,7 @@ const SUPW=(()=>{try{return document.createElement("canvas").toDataURL("image/we
 function shrink(file,max){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);{const g2=c.getContext("2d");g2.imageSmoothingEnabled=true;g2.imageSmoothingQuality="high";g2.drawImage(im,0,0,c.width,c.height)}URL.revokeObjectURL(u);ok(SUPW?c.toDataURL("image/webp",max>=2000?.92:.86):c.toDataURL("image/jpeg",max>=2000?.92:.85))};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
 function pickFile(kind){const f=document.getElementById({cover:"fCover",post:"fPost",avatar:"fAvatar",aied:"fAied",music:"fMusic",chatpic:"fChatpic",livepic:"fLivepic"}[kind]||"fStory");f.value="";f.click()}
 document.addEventListener("change",async e=>{
- if(e.target.id=="fAvatar"){const f=e.target.files&&e.target.files[0];if(!f)return;try{window.__myPhoto=await shrink(f,800);saveMe();const p=$("#ph2 .av");if(p)p.outerHTML=av(ME.seed,96,1);render(true);toast("Fotoja e profilit u ndryshua")}catch(err){toast("Kjo foto nuk u hap")}return}
+ if(e.target.id=="fAvatar"){const f=e.target.files&&e.target.files[0];if(!f)return;try{window.__myPhoto=await shrink(f,800);try{fetch(window.__myPhoto).then(r=>r.blob()).then(b=>IDB.put("avatar",b)).catch(()=>{})}catch(_){}saveMe();const p=$("#ph2 .av");if(p)p.outerHTML=av(ME.seed,96,1);render(true);toast("Fotoja e profilit u ndryshua")}catch(err){toast("Kjo foto nuk u hap")}return}
  if(e.target.id=="fLivepic"){const f=e.target.files&&e.target.files[0];if(!f)return;try{camMode("photo",await shrink(f,1080))}catch(err){toast("Kjo foto nuk u hap")}return} if(e.target.id=="fChatpic"){const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=await shrink(f,2048),n=$("#send")?.dataset.n;if(n)sendMsg(n,{img:d})}catch(err){toast("Kjo foto nuk u hap")}return}
  if(e.target.id=="fMusic"){const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith("audio/")){toast("Zgjidh një skedar muzike");return}
   const t={id:"u"+Date.now(),n:f.name.replace(/\.[^.]+$/,"").slice(0,40),g:"Nga telefoni",bpm:"",url:URL.createObjectURL(f)};S.myMusic.unshift(t);
@@ -6442,11 +6442,11 @@ window.RB=(()=>{
   if(touched.size){save();const open=$("#send")?.dataset.n;if(open&&touched.has(open))chatRefresh(open);else if(S.tab=="msg"&&!$("#ovl")?.children.length)render(true)}};
 
  /* profili im */
- R.meSync=()=>{if(!R.on||R.quiet)return;clearTimeout(R.mt);R.mt=setTimeout(async()=>{const b={name:ME.name,bio:ME.bio||""};
+ R.meSync=()=>{if(!R.on)return;if(R.quiet){clearTimeout(R.mq);R.mq=setTimeout(()=>R.meSync(),2500);return}clearTimeout(R.mt);R.mt=setTimeout(async()=>{const b={name:ME.name,bio:ME.bio||""};
   if(ME.user&&/^[a-z0-9._]{3,24}$/.test(ME.user)&&ME.user!="rodoc")b.username=ME.user;
   const ph=window.__myPhoto;
   try{let up=0;if(ph&&/^(data|blob):/.test(ph)){if(R.lastPh!==ph){b.avatar_url=await R.upload(await toBlob(ph));R.lastPh=ph;up=1;window.__myPhoto=b.avatar_url;try{localStorage.setItem(AK("nova-me"),JSON.stringify({me:{name:ME.name,user:ME.user,bio:ME.bio,from:ME.from,live:ME.live,job:ME.job,link:ME.link},photo:b.avatar_url}))}catch(_){}}}else b.avatar_url=ph||null;
-   await R.upd("profiles","id=eq."+ses.uid,b);if(up)toast("✓ "+tr("Fotoja e profilit u ruajt"))}catch(e){R.lastPh=null;toast(e.j&&e.j.code=="23505"?tr("Ky emër përdoruesi është i zënë"):tr("Profili nuk u ruajt në server: ")+R.errMsg(e))}},700)};
+   await R.upd("profiles","id=eq."+ses.uid,b);if(up){toast("✓ "+tr("Fotoja e profilit u ruajt"));IDB.del("avatar").catch(()=>{})}}catch(e){R.lastPh=null;toast(e.j&&e.j.code=="23505"?tr("Ky emër përdoruesi është i zënë"):tr("Profili nuk u ruajt në server: ")+R.errMsg(e))}},700)};
 
  R.push=async to=>{try{const at=await tok();if(at)await R.fnCall("rodoc-tts",{mode:"push",to,at})}catch(_){}};
  R.pushReg=async()=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform()||R.pushOK)return;const PN=C.Plugins&&C.Plugins.PushNotifications;if(!PN)return;R.pushOK=1;
@@ -6457,8 +6457,8 @@ window.RB=(()=>{
   let st=await PN.checkPermissions();if(st.receive==="prompt"||st.receive==="prompt-with-rationale")st=await PN.requestPermissions();if(st.receive!=="granted")return;await PN.register()}catch(e){console.log("pushReg",e)}};
  R.boot=async()=>{if(!ses)return;R.on=true;setTimeout(()=>R.pushReg(),2500);
   try{const me=(await R.get("profiles","id=eq."+ses.uid+"&select=*"))[0];
-   if(me){R.me=me;R.quiet=1;ME.name=me.name||ME.name;ME.user=me.username||((me.name||"user").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"").slice(0,16)||"user")+me.id.slice(0,4);ME.bio=me.bio||"";if(ME.from=="Korça"&&ME.live=="Paris"){ME.from="";ME.live="";ME.job=""}const lp0=window.__myPhoto;window.__myPhoto=me.avatar_url||(lp0&&/^data:/.test(lp0)?lp0:null);R.phRetry=!me.avatar_url&&!!window.__myPhoto;ME.uid=me.id;ME.seed="me";
-    if(me.birthday){const d=me.birthday.split("-");S.set.bd=[+d[2],+d[1],+d[0]];saveSet()}if(me.ai_ok)S.set.aiOk=true;saveMe();R.quiet=0;if(R.phRetry){R.phRetry=0;setTimeout(()=>R.meSync(),1500)}if(me.cover_url&&(!S.cover||!/^(data|blob):/.test(S.cover))){S.cover=me.cover_url;saveM()}setTimeout(()=>{R.coverSync();R.pubRetry();R.storyPub();R.loadStories();R.loadViews()},3000);clearInterval(R.tst);R.tst=setInterval(()=>{R.loadStories();R.loadViews()},60000);if(!me.username){R.meSync()}}
+   if(me){R.me=me;R.quiet=1;setTimeout(()=>{R.quiet=0},8000);ME.name=me.name||ME.name;ME.user=me.username||((me.name||"user").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"").slice(0,16)||"user")+me.id.slice(0,4);ME.bio=me.bio||"";if(ME.from=="Korça"&&ME.live=="Paris"){ME.from="";ME.live="";ME.job=""}const lp0=window.__myPhoto;window.__myPhoto=me.avatar_url||lp0||null;R.phRetry=!me.avatar_url&&!!window.__myPhoto;ME.uid=me.id;ME.seed="me";
+    if(me.birthday){const d=me.birthday.split("-");S.set.bd=[+d[2],+d[1],+d[0]];saveSet()}if(me.ai_ok)S.set.aiOk=true;saveMe();R.quiet=0;if(R.phRetry){R.phRetry=0;setTimeout(()=>R.meSync(),1500)}if(!window.__myPhoto)IDB.get("avatar").then(b=>{if(b&&!window.__myPhoto){window.__myPhoto=URL.createObjectURL(b);try{render(true)}catch(_){}R.meSync()}}).catch(()=>{});if(me.cover_url&&(!S.cover||!/^(data|blob):/.test(S.cover))){S.cover=me.cover_url;saveM()}setTimeout(()=>{R.coverSync();R.pubRetry();R.storyPub();R.loadStories();R.loadViews()},3000);clearInterval(R.tst);R.tst=setInterval(()=>{R.loadStories();R.loadViews()},60000);if(!me.username){R.meSync()}}
    R.get("moderators","user_id=eq."+ses.uid+"&select=user_id").then(a=>{R.isMod=a.length>0}).catch(()=>{});setTimeout(()=>{try{musLoad()}catch(e){}},0);
    CHATS.forEach(c=>{c[3]=0});S.unread=0;
    R.get("follows","following=eq."+ses.uid+"&select=follower").then(a=>{R.myFr=a.length;R.fans=new Set(a.map(x=>x.follower));try{render(true)}catch(_){}}).catch(()=>{});
@@ -6931,7 +6931,7 @@ document.addEventListener("click",e=>{
  if(d.sharep!=null){shareProfile();return}
  if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>toast("Linku u kopjua"),()=>toast(d.copy));return}
  if(d.sendp){(S.msgs[d.sendp]=S.msgs[d.sendp]||[]).push("Shiko profilin tim: rodoc.app/@"+ME.user);save();b.classList.add("done");toast("U dërgua te "+d.sendp);return}
- if(d.rmphoto!=null){window.__myPhoto=null;saveMe();editProfile();render(true);return}
+ if(d.rmphoto!=null){window.__myPhoto=null;try{IDB.del("avatar")}catch(_){}saveMe();editProfile();render(true);return}
  if(d.mypost){const L0=myPosts(),k=L0.findIndex(x=>String(x.id)==d.mypost);if(k<0)return;S.pfl=L0.map(x=>x.id).filter(i=>allPosts().some(q=>q.id==i));pfull(L0[k].id);return}
  if(d.drawer!=null){openDrawer();return}
  if(d.dgo){dgo(d.dgo);return}
