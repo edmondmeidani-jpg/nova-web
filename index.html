@@ -3394,6 +3394,15 @@ html body #view .stories .st .ring.mys>*,html body .stories .st .ring.mys>*{bord
 
 html body #ltitle,html body input#ltitle{color:#fff!important;-webkit-text-fill-color:#fff!important;caret-color:#fff!important;text-shadow:0 1px 3px #0008}
 html body #ltitle::placeholder{color:#ffffffb3!important;-webkit-text-fill-color:#ffffffb3!important}
+
+/* LIVE ring: rotating light made with transform (works on every WebView) */
+html body #view .stories .ring.live{position:relative!important;overflow:hidden!important;isolation:isolate}
+html body #view .stories .ring.live::before{content:"";position:absolute;left:-50%;top:-50%;width:200%;height:200%;z-index:-1;background:conic-gradient(#ff2d55 0deg,#ff2d55 60deg,#fff 95deg,#ffd60a 120deg,#ff6a00 160deg,#ff2d55 220deg,#ff4fd8 290deg,#ff2d55 360deg);animation:lvrot 1.6s linear infinite!important;will-change:transform}
+html body #view .stories .ring.live>*{position:relative;z-index:1}
+html body #view .stories .ring.live .lt{position:absolute;z-index:2}
+html body #view .stories .st:has(.ring.live){animation:lvbreath 1.8s ease-in-out infinite!important}
+@keyframes lvrot{to{transform:rotate(360deg)}}
+@keyframes lvbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 </style>
 <script>
 {
