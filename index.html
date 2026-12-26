@@ -1350,7 +1350,7 @@ nav .meav{display:grid;place-items:center}
 
 .aigo{background:linear-gradient(135deg,#5f8096,#364d5d)!important}
 .pimg{position:relative}
-.tw{width:100%;height:100%;display:block}
+.tw{width:100%;height:100%;display:block;background:#15171c}.tw>video{width:100%;height:100%;object-fit:cover;background:#15171c}
 .tw>svg,.tw>img,.tw>video{width:100%;height:100%;object-fit:cover;display:block}
 .fxo{position:absolute;inset:0;pointer-events:none}
 .fx-vig{background:radial-gradient(ellipse at center,transparent 45%,#000c 100%)}
@@ -7403,6 +7403,24 @@ if(vv){const fit=()=>{const h=Math.min(vv.height,window.innerHeight||1e9,documen
 document.addEventListener("touchmove",e=>{if(!m)return;dy=Math.max(0,e.touches[0].clientY-y0);m.style.transform=`translateY(${dy}px)`},{passive:true});
 document.addEventListener("touchend",()=>{if(!m)return;const el=m;m=null;el.style.transition="transform .22s ease";if(dy>70){el.style.transform="translateY(110%)";setTimeout(()=>{const d=el.parentNode;d&&d.remove()},220)}else el.style.transform="none"},{passive:true})})();
 
+
+/* Video thumbnails: no grey play icon, show the first frame */
+(function(){const TR="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7";let C={};try{C=JSON.parse(localStorage.getItem("nova-vth")||"{}")}catch(e){}
+const busy=new Map(),Q=[];let run=0;
+const key=u=>u.split("?")[0].split("#")[0];
+function save(){try{const k=Object.keys(C);while(k.length>60)delete C[k.shift()];localStorage.setItem("nova-vth",JSON.stringify(C))}catch(e){}}
+function apply(u,d){document.querySelectorAll("video[data-vth]").forEach(v=>{if(key(v.getAttribute("src")||"")==u)v.poster=d})}
+function next(){if(run>=2||!Q.length)return;const u=Q.shift();run++;const t=document.createElement("video");let done=0;
+ const fin=d=>{if(done)return;done=1;run--;clearTimeout(to);if(d){if(!u.startsWith("blob:")){C[u]=d;save()}apply(u,d)}t.removeAttribute("src");t.load();next()};
+ const to=setTimeout(()=>fin(null),12000);
+ t.muted=true;t.playsInline=true;t.preload="auto";if(!u.startsWith("blob:")&&!u.startsWith("data:"))t.crossOrigin="anonymous";
+ t.onloadeddata=()=>{try{t.currentTime=Math.min(.3,(t.duration||1)/3)}catch(e){fin(null)}};
+ t.onseeked=()=>{try{const w=320,h=Math.round(w*(t.videoHeight||16)/(t.videoWidth||9));const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(t,0,0,w,h);fin(c.toDataURL("image/jpeg",.72))}catch(e){fin(null)}};
+ t.onerror=()=>fin(null);t.src=u}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const u=key(e.target.getAttribute("src")||"");if(!u||C[u]||busy.has(u))return;busy.set(u,1);Q.push(u);next()}),{rootMargin:"300px"});
+function scan(root){(root.querySelectorAll?root:document).querySelectorAll("video[src]:not([poster]):not(.camv):not([data-vth])").forEach(v=>{const src=v.getAttribute("src");if(!src||/^(data:|mediastream)/.test(src))return;v.dataset.vth=1;const u=key(src);v.poster=C[u]||TR;if(!C[u])io.observe(v)})}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType==1){if(n.matches&&n.matches("video"))scan(n.parentNode||document);else if(n.querySelector&&n.querySelector("video"))scan(n)}}).observe(document.documentElement,{childList:true,subtree:true});
+scan(document)})();
 </script>
 </body>
 </html>
