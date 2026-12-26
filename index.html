@@ -1436,7 +1436,7 @@ nav .meav{display:grid;place-items:center}
 .npv.npthumb img,.npv.npthumb video{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;border-radius:0!important}
 .npdur{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;font:600 11px Inter,system-ui,sans-serif;padding:2px 6px;border-radius:8px;z-index:2}
 .npv.npthumb.big{position:fixed!important;inset:0;width:auto;z-index:9000;border-radius:0;aspect-ratio:auto;background:#000}.npv.npthumb.big img,.npv.npthumb.big video{object-fit:contain!important}
-.npt{position:relative}.vsndb{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:6;width:42px;height:42px;border-radius:50%;border:0;background:#0007;color:#fff;font-size:19px;display:grid;place-items:center}.nptv{position:absolute;left:6px;bottom:6px;color:#fff;filter:drop-shadow(0 1px 2px #000);display:flex}.tw>video{width:100%;height:100%;object-fit:cover;background:#15171c}
+.rcall,.rcall *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.rcall video.prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.npt{position:relative}.vsndb{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:6;width:42px;height:42px;border-radius:50%;border:0;background:#0007;color:#fff;font-size:19px;display:grid;place-items:center}.nptv{position:absolute;left:6px;bottom:6px;color:#fff;filter:drop-shadow(0 1px 2px #000);display:flex}.tw>video{width:100%;height:100%;object-fit:cover;background:#15171c}
 .tw>svg,.tw>img,.tw>video{width:100%;height:100%;object-fit:cover;display:block}
 .fxo{position:absolute;inset:0;pointer-events:none}
 .fx-vig{background:radial-gradient(ellipse at center,transparent 45%,#000c 100%)}
@@ -6764,7 +6764,7 @@ window.RB=(()=>{
   const F=(p,w=28)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="currentColor">${p}</svg>`;
   const I={min:SV('<path d="M4 20l6-6M10 18v-4H6M20 4l-6 6M14 6v4h4"/>',24),spk:F('<path d="M3 9.5v5h3.6L11.5 19V5L6.6 9.5z"/><path d="M15 8.6a4.8 4.8 0 0 1 0 6.8M17.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),vid:F('<rect x="2.5" y="6" width="13.5" height="12" rx="2.6"/><path d="M17 10.2l4.5-2.7v9l-4.5-2.7z"/>'),mic:F('<rect x="8.6" y="2.5" width="6.8" height="12" rx="3.4"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),micoff:F('<rect x="8.6" y="2.5" width="6.8" height="12" rx="3.4"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7M3.5 3.5l17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),flip:F('<path d="M7.6 6.5L9 4.5h6l1.4 2H20a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V8A1.5 1.5 0 0 1 4 6.5z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2" fill="none" stroke="#1b1f25" stroke-width="1.8" stroke-linecap="round"/>',24),msg:F('<path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9.5L5 21v-3.5H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5z"/>'),end:F('<path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/>',30)};
   if(!el){document.body.insertAdjacentHTML("beforeend",`<div id="rcall" class="rcall"><div class="rcbig" id="rcbig"></div><div class="rctop"><button class="rcmin" data-rcmin aria-label="${tr("Zvogëlo")}">${I.min}</button><div class="rcname"><h2 class="notr">${esc(c.name)}</h2><p id="rcst"></p></div><span class="rcsp"></span></div><div class="rcmid"><span class="rcav">${R.face(c.peer)}</span></div><div class="rcside"><button data-rcflip aria-label="${tr("Kthe kamerën")}">${I.flip}</button></div><div class="rcsmall" id="rcsmall"></div><div class="rcbar" id="rcbar"></div></div>`);el=$("#rcall")}
-  el.classList.toggle("on",c.state=="on");el.classList.toggle("rvid",!!(c.rv||(c.video&&c.cam!==false&&c.state=="on")));el.classList.toggle("vcall",!!c.video);el.classList.toggle("min",!!c.min);
+  el.classList.toggle("on",c.state=="on");el.classList.toggle("rvid",!!(c.rv||c.prev||(c.video&&c.cam!==false&&c.state=="on")));el.classList.toggle("vcall",!!c.video);el.classList.toggle("min",!!c.min);
   R.callTick();
   const B=(k,cls,ic0,lab)=>`<div class="rcb"><button data-${k} class="${cls}" aria-label="${lab}">${ic0}</button><small>${lab}</small></div>`;
   if(c.state=="in"){$("#rcbar").className="rcbar rcinc";$("#rcbar").innerHTML=`${B("rcend","rcno",I.end,tr("Refuzo"))}${B("rcacc","rcok",c.video?I.vid:I.end,tr("Prano"))}`}
@@ -6774,7 +6774,7 @@ window.RB=(()=>{
  R.callSpk=on=>{try{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Ringer;if(P&&P.speaker)P.speaker({on:!!on,call:true}).catch(()=>{})}catch(_){}};
  R.callAudioOff=()=>{try{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Ringer;if(P&&P.speaker)P.speaker({on:false,call:false}).catch(()=>{})}catch(_){}};
  R.callTick=()=>{const c=R.CALL,e=$("#rcst");if(!c||!e)return;const pt=$("#rcpt");if(pt)pt.textContent=c.state=="on"?cFmt(c.sec||0):"…";e.textContent=c.state=="out"?tr("Po thërret…"):c.state=="in"?(c.video?tr("Video thirrje hyrëse…"):tr("Thirrje hyrëse…")):c.state=="conn"?tr("Po lidhet…"):cFmt(c.sec||0)};
- R.callEnd=async(why,tell=true)=>{const c=R.CALL;if(!c)return;R.CALL=null;R.callProx(false);setTimeout(()=>{try{R.loadCalls(c.name)}catch(_){}},1500);if(c.id&&c.state=="on"&&c.sec){R.upd("calls","id=eq."+c.id,{status:"end",dur:c.sec|0}).catch(()=>{})}clearInterval(c.iv);clearInterval(c.tm);clearTimeout(c.to);try{SND.stopRing()}catch(_){}
+ R.callEnd=async(why,tell=true)=>{const c=R.CALL;if(!c)return;R.callPrevStop();R.CALL=null;R.callProx(false);setTimeout(()=>{try{R.loadCalls(c.name)}catch(_){}},1500);if(c.id&&c.state=="on"&&c.sec){R.upd("calls","id=eq."+c.id,{status:"end",dur:c.sec|0}).catch(()=>{})}clearInterval(c.iv);clearInterval(c.tm);clearTimeout(c.to);try{SND.stopRing()}catch(_){}
   if(tell&&c.id){const st=c.state=="in"?"no":c.state=="out"?"miss":"end";R.upd("calls","id=eq."+c.id,{status:st}).catch(()=>{})}
   if(c.id&&c.mine&&c.state=="out"&&c.peer)R.push(c.peer,c.video?"missv":"miss");
   try{c.tracks&&c.tracks.forEach(t=>t.stop())}catch(_){}try{c.rm&&c.rm.disconnect()}catch(_){}
@@ -6790,10 +6790,11 @@ window.RB=(()=>{
    rm.on(lk.RoomEvent.Disconnected,()=>{if(R.CALL===c)R.callEnd(tr("Thirrja mbaroi"),false)});
    await rm.connect(j.url,j.token);
    if(R.CALL!==c){rm.disconnect();return}
-   let tracks=[];try{tracks=await lk.createLocalTracks({audio:{echoCancellation:true,noiseSuppression:true},video:c.video?{facingMode:"user",resolution:{width:720,height:1280,frameRate:30}}:false})}catch(er){try{tracks=await lk.createLocalTracks({audio:true,video:false});c.video=false;toast(tr("Kamera nuk u hap · vazhdon vetëm me zë"))}catch(_){throw new Error(tr("Lejo mikrofonin te cilësimet e telefonit për Rodoc"))}}
+   R.callPrevStop();let tracks=[];try{tracks=await lk.createLocalTracks({audio:{echoCancellation:true,noiseSuppression:true},video:c.video?{facingMode:"user",resolution:{width:720,height:1280,frameRate:30}}:false})}catch(er){try{tracks=await lk.createLocalTracks({audio:true,video:false});c.video=false;toast(tr("Kamera nuk u hap · vazhdon vetëm me zë"))}catch(_){throw new Error(tr("Lejo mikrofonin te cilësimet e telefonit për Rodoc"))}}
    c.tracks=tracks;for(const t of tracks){await rm.localParticipant.publishTrack(t);if(t.kind=="video"){const v=t.attach();v.muted=true;v.playsInline=true;v.className="rcv loc";const sm=$("#rcsmall");if(sm){sm.querySelectorAll("video.loc").forEach(x=>x.remove());sm.appendChild(v)}RB.callPlace();}}
+   {const a=tracks.find(t=>t.kind=="audio");if(a&&c.mic===false)try{a.mute()}catch(_){}}
    rm.remoteParticipants.forEach(p=>p.trackPublications.forEach(pub=>{if(pub.track)attach(pub.track,pub,p)}));
-   c.spk=!!c.video;R.callSpk(c.spk);c.state="on";setTimeout(()=>R.callProxUpd(),50);c.sec=0;c.tm=setInterval(()=>{c.sec++;R.callTick()},1000);try{SND.conn()}catch(_){}R.callUI()
+   c.spk=c.spkSet?!!c.spk:!!c.video;R.callSpk(c.spk);c.state="on";setTimeout(()=>R.callProxUpd(),50);c.sec=0;c.tm=setInterval(()=>{c.sec++;R.callTick()},1000);try{SND.conn()}catch(_){}R.callUI()
   }catch(er){R.callEnd(tr("Thirrja nuk u lidh")+": "+String(er&&er.message||er).slice(0,80))}};
  R.CALLS={};R.loadCalls=async n=>{const u=R.RU[n];if(!u||!R.on)return;const q="or=(and(caller.eq."+ses.uid+",callee.eq."+u.id+"),and(caller.eq."+u.id+",callee.eq."+ses.uid+"))&order=created_at.asc&limit=100";
   let rows;try{rows=await R.get("calls",q+"&select=id,caller,video,status,created_at,dur")}catch(_){try{rows=await R.get("calls",q+"&select=id,caller,video,status,created_at")}catch(__){return}}
@@ -6801,10 +6802,13 @@ window.RB=(()=>{
  R.callPlace=()=>{const c=R.CALL,b=$("#rcbig"),sm=$("#rcsmall");if(!c||!b||!sm)return;const l=$("#rcall video.loc"),r=$("#rcall video.rem");if(!l||!r){c.swap=0}
   const big=c.swap?l:r,small=c.swap?r:l;if(big&&big.parentNode!==b){b.querySelectorAll("video").forEach(x=>x!==big&&sm.appendChild(x));b.appendChild(big)}if(small&&small.parentNode!==sm)sm.appendChild(small);
   [b,sm].forEach(x=>x.querySelectorAll("video").forEach(v=>{try{v.play()}catch(_){}}))};
+ R.callPrevStop=()=>{const c=R.CALL;try{c&&c.prev&&c.prev.getTracks().forEach(t=>t.stop())}catch(_){}if(c)c.prev=null;document.querySelectorAll("#rcall video.prev").forEach(v=>v.remove())};
+ R.callPrev=async()=>{const c=R.CALL;if(!c||c.prev||c.state=="on")return;try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:720},height:{ideal:1280}},audio:false});if(R.CALL!==c||c.state=="on"){st.getTracks().forEach(t=>t.stop());return}
+  c.prev=st;c.video=true;c.cam=true;const v=document.createElement("video");v.className="prev";v.muted=true;v.playsInline=true;v.autoplay=true;v.srcObject=st;const b=$("#rcbig");if(b){b.appendChild(v);v.play().catch(()=>{})}R.callUI()}catch(_){toast(tr("Lejo kamerën te cilësimet e telefonit për Rodoc"))}};
  R.callProx=on=>{try{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Ringer;if(P&&P.proximity)P.proximity({on:!!on}).catch(()=>{})}catch(_){}};
  R.callProxUpd=()=>{const c=R.CALL;R.callProx(!!(c&&c.state=="on"&&!c.spk&&!(c.video&&c.cam!==false)))};
  R.callStart=async(name,video)=>{if(R.CALL)return;const u=R.RU[name];if(!u||!u.id)return;
-  const c=R.CALL={peer:u.id,name,video:!!video,state:"out",mine:1};R.callUI();try{SND.ringback()}catch(_){}
+  const c=R.CALL={peer:u.id,name,video:!!video,state:"out",mine:1};R.callUI();if(video)R.callPrev();try{SND.ringback()}catch(_){}
   try{const row=(await R.ins("calls",{caller:ses.uid,callee:u.id,video:!!video}))[0];if(R.CALL!==c){R.upd("calls","id=eq."+row.id,{status:"miss"}).catch(()=>{});return}c.id=row.id;R.push(u.id,"call");
    c.iv=setInterval(async()=>{if(R.CALL!==c){clearInterval(c.iv);return}try{const r=(await R.get("calls","id=eq."+c.id+"&select=status"))[0];if(!r)return;
      if(r.status=="ok"&&c.state=="out"){clearInterval(c.iv);R.callJoin();c.iv=setInterval(async()=>{try{const q=(await R.get("calls","id=eq."+c.id+"&select=status"))[0];if(q&&q.status=="end"&&R.CALL===c)R.callEnd(tr("Thirrja mbaroi"),false)}catch(_){}},4000)}
@@ -7673,9 +7677,9 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  if(d.rcmax!=null){c.min=0;RB.callUI();return}
  if(d.rcmsg!=null){c.min=1;RB.callUI();try{closeOv();openChat(c.name)}catch(_){}return}
  if(d.rcmic!=null){c.mic=c.mic===false;const t=(c.tracks||[]).find(x=>x.kind=="audio");if(t){c.mic?t.unmute():t.mute()}RB.callUI();return}
- if(d.rcspk!=null){c.spk=!c.spk;RB.callSpk(c.spk);RB.callUI();RB.callProxUpd();return}
- if(d.rcflip!=null){const t=(c.tracks||[]).find(x=>x.kind=="video");if(t&&t.restartTrack){c.face=c.face=="environment"?"user":"environment";t.restartTrack({facingMode:c.face}).catch(()=>{})}return}
- if(d.rccam!=null){const t=(c.tracks||[]).find(x=>x.kind=="video");
+ if(d.rcspk!=null){c.spk=!c.spk;c.spkSet=1;RB.callSpk(c.spk);RB.callUI();RB.callProxUpd();return}
+ if(d.rcflip!=null){if(c.prev&&c.state!="on"){c.face=c.face=="environment"?"user":"environment";RB.callPrevStop();navigator.mediaDevices.getUserMedia({video:{facingMode:c.face},audio:false}).then(st=>{if(RB.CALL!==c)return st.getTracks().forEach(t=>t.stop());c.prev=st;const v=document.createElement("video");v.className="prev";v.muted=true;v.playsInline=true;v.autoplay=true;v.srcObject=st;$("#rcbig")?.appendChild(v);v.play().catch(()=>{});RB.callUI()}).catch(()=>{});return}const t=(c.tracks||[]).find(x=>x.kind=="video");if(t&&t.restartTrack){c.face=c.face=="environment"?"user":"environment";t.restartTrack({facingMode:c.face}).catch(()=>{})}return}
+ if(d.rccam!=null){if(c.state!="on"){if(c.prev){RB.callPrevStop();c.video=false;RB.callUI()}else RB.callPrev();return}const t=(c.tracks||[]).find(x=>x.kind=="video");
   if(t){c.cam=c.cam===false;c.cam?t.unmute():t.mute();RB.callUI();RB.callProxUpd();return}
   if(c.state=="on"&&c.rm&&window.LivekitClient){LivekitClient.createLocalVideoTrack({facingMode:"user",resolution:{width:720,height:1280,frameRate:30}}).then(async vt=>{c.tracks=(c.tracks||[]).concat(vt);await c.rm.localParticipant.publishTrack(vt);c.video=true;c.cam=true;const v=vt.attach();v.muted=true;v.playsInline=true;v.className="rcv loc";const sm=$("#rcsmall");if(sm){sm.querySelectorAll("video.loc").forEach(x=>x.remove());sm.appendChild(v)}RB.callPlace();if(!c.spk){c.spk=true;RB.callSpk(true)}RB.callUI();RB.callProxUpd()}).catch(()=>toast(tr("Lejo kamerën te cilësimet e telefonit për Rodoc")))}
   return}
