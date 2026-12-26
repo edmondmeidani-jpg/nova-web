@@ -5250,9 +5250,13 @@ function openRStory(gi,k=0){const L=(window.RB&&RB.STORIES)||[],g=L[gi];if(!g){c
  <button class="rsprev" data-rsnav="-1" aria-label="${tr("Mbrapa")}"></button><button class="rsmid" data-rsnav="0" aria-label="❤"></button><button class="rsnext" data-rsnav="1" aria-label="${tr("Tjetra")}"></button>
  <div class="rsfoot"><button class="rschat" data-chat="${esc(g.n)}">${tr("Dërgo mesazh")}…</button><button class="rslike ${RB.stLk&&RB.stLk.has(+it.id)?"on":""}" data-rslike="${it.id}" aria-label="❤">${ic("heart")}<svg class="hf" viewBox="0 0 24 24" width="30" height="30"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.5.4.6 1 .6 1.4 0C12.7 5.7 14 4.5 16.2 4.5c3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z" fill="#ff2d55"/></svg></button></div></div>`;
  g.seen=g.items.every(x=>RB.stSeen.has(x.id));
- if(m.music)try{playTrack(m.music,m.vol??1)}catch(_){}
+ if(m.music)try{playTrack(m.music,m.vol??1);if(MUS)MUS.story=1}catch(_){}
  const next=()=>{if($(".rst")&&+$(".rst").dataset.rk==k&&+$(".rst").dataset.rgi==gi)openRStory(gi,k+1)};
  if(vid){const v=$(".rst video");v.volume=Math.min(1,m.vvol??1);if(m.vvol===0)v.muted=true;v.onended=next;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else{const r=$(".rst");if(r){r._st=Date.now();r._rem=5000}openStory.t=setTimeout(next,5000)}}
+/* kur story mbyllet në çfarëdo mënyre (✕, mbrapa, mesazh, skedë tjetër), ndalo zërin */
+const rsGuard=()=>{try{if(document.querySelector(".rst"))return;if(MUS&&MUS.story)stopMusic();document.querySelectorAll("audio.rsau").forEach(a=>{try{a.pause()}catch(_){}a.remove()})}catch(_){}};
+new MutationObserver(()=>rsGuard()).observe(document.body,{childList:true,subtree:true});setInterval(rsGuard,1000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&document.querySelector(".rst")){if(MUS&&MUS.story&&MUS.au)MUS.au.pause();document.querySelectorAll(".rst video").forEach(v=>v.pause())}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rstory],[data-rsnav],[data-rsx],[data-rslike]");if(!b)return;e.stopPropagation();const d=b.dataset,r=$(".rst");
  if(d.rstory!=null){openRStory(+d.rstory,0);return}
  if(d.rsx!=null){clearTimeout(openStory.t);stopMusic();closeOv();render(true);return}
