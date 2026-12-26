@@ -114,20 +114,22 @@ async function sendPush(body) {
   const raw = Deno.env.get("FCM_SA");
   if (!body.at || !body.to) return json({ error: "bad request" }, 400);
   const sa = raw ? JSON.parse(raw) : null;
-  const kind = ["follow", "like", "cmt", "call"].includes(body.kind) ? body.kind : "msg";
-  let r = await rpc("push_targets2", { to_uid: body.to, kind }, body.at);
+  const kind = ["follow", "like", "cmt", "call", "miss", "missv"].includes(body.kind) ? body.kind : "msg";
+  const miss = kind === "miss" || kind === "missv";
+  let r = await rpc("push_targets2", { to_uid: body.to, kind: miss ? "call" : kind }, body.at);
   if (!r.ok && kind === "msg") r = await rpc("push_targets", { to_uid: body.to }, body.at);
   if (!r.ok) return json({ error: "targets " + r.status + " " + (await r.text()).slice(0, 200) }, 502);
   const rows = await r.json(); if (!rows.length) return json({ text: "ok", sent: 0 });
   let gt = null; let sent = 0;
   for (const row of rows.slice(0, 10)) {
     const who = String(row.sender_name || "Rodoc");
-    const title = kind === "msg" || kind === "call" ? who : "Rodoc";
-    const txt = kind === "call" ? "📞 " + who + " is calling you…" : kind === "follow" ? who + " started following you" : kind === "like" ? who + " liked your post ❤️" : kind === "cmt" ? who + " commented: " + String(row.body || "").slice(0, 100) : preview(row.body).slice(0, 140);
-    const an = { channel_id: kind === "msg" || kind === "call" ? "rodoc_msg" : "rodoc_act", tag: kind + "_" + who, icon: "ic_stat_rodoc", color: "#5e5ce6",
+    const title = kind === "msg" || kind === "call" || miss ? who : "Rodoc";
+    const txt = miss ? (kind === "missv" ? "🎥 Missed video call" : "📞 Missed call") : kind === "call" ? "📞 " + who + " is calling you…" : kind === "follow" ? who + " started following you" : kind === "like" ? who + " liked your post ❤️" : kind === "cmt" ? who + " commented: " + String(row.body || "").slice(0, 100) : preview(row.body).slice(0, 140);
+    const tag = (miss ? "call" : kind) + "_" + who;
+    const an = { channel_id: kind === "msg" || kind === "call" || miss ? "rodoc_msg" : "rodoc_act", tag, icon: "ic_stat_rodoc", color: "#5e5ce6",
       default_sound: true, default_vibrate_timings: true, notification_priority: "PRIORITY_HIGH", visibility: "PUBLIC" };
     if (row.sender_avatar && /^https:\/\//.test(row.sender_avatar)) an.image = row.sender_avatar;
-    if (String(row.token).startsWith("{")) { try { if (await webPushSend(row.token, { title, body: txt, kind, from: who, tag: kind + "_" + who }, body.at)) sent++; } catch (_) {} continue; }
+    if (String(row.token).startsWith("{")) { try { if (await webPushSend(row.token, { title, body: txt, kind, from: who, tag }, body.at)) sent++; } catch (_) {} continue; }
     if (!sa) continue; if (!gt) gt = await googleToken(sa);
     const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST", headers: { Authorization: "Bearer " + gt, "Content-Type": "application/json" },
       body: JSON.stringify({ message: { token: row.token, notification: { title, body: txt }, data: { kind, from: who }, android: { priority: "HIGH", notification: an } } }) });

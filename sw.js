@@ -5,7 +5,7 @@ self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { title: "Rodoc", body: e.data ? e.data.text() : "" }; }
   e.waitUntil(self.registration.showNotification(d.title || "Rodoc", {
-    body: d.body || "", icon: "img/nova-icon-512.png", badge: "img/nova-icon.png", tag: d.tag || undefined, renotify: !!d.tag, data: d
+    body: d.body || "", icon: "img/nova-icon-512.png", badge: "img/nova-icon.png", tag: d.tag || undefined, renotify: !!d.tag, requireInteraction: /^(call|miss)/.test(d.kind || ""), data: d
   }));
 });
 self.addEventListener("notificationclick", (e) => {

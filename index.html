@@ -6757,6 +6757,7 @@ window.RB=(()=>{
  R.callTick=()=>{const c=R.CALL,e=$("#rcst");if(!c||!e)return;const pt=$("#rcpt");if(pt)pt.textContent=c.state=="on"?cFmt(c.sec||0):"…";e.textContent=c.state=="out"?tr("Po thërret…"):c.state=="in"?(c.video?tr("Video thirrje hyrëse…"):tr("Thirrje hyrëse…")):c.state=="conn"?tr("Po lidhet…"):cFmt(c.sec||0)};
  R.callEnd=async(why,tell=true)=>{const c=R.CALL;if(!c)return;R.CALL=null;R.callProx(false);setTimeout(()=>{try{R.loadCalls(c.name)}catch(_){}},1500);if(c.id&&c.state=="on"&&c.sec){R.upd("calls","id=eq."+c.id,{status:"end",dur:c.sec|0}).catch(()=>{})}clearInterval(c.iv);clearInterval(c.tm);clearTimeout(c.to);try{SND.stopRing()}catch(_){}
   if(tell&&c.id){const st=c.state=="in"?"no":c.state=="out"?"miss":"end";R.upd("calls","id=eq."+c.id,{status:st}).catch(()=>{})}
+  if(c.id&&c.mine&&c.state=="out"&&c.peer)R.push(c.peer,c.video?"missv":"miss");
   try{c.tracks&&c.tracks.forEach(t=>t.stop())}catch(_){}try{c.rm&&c.rm.disconnect()}catch(_){}
   $("#rcall")?.remove();$("#rcpill")?.remove();R.callAudioOff();try{(c.aud||[]).forEach(x=>x.remove())}catch(_){}try{SND.end()}catch(_){}if(why)toast(why)};
  R.callJoin=async()=>{const c=R.CALL;if(!c)return;c.state="conn";R.callUI();try{SND.stopRing()}catch(_){}
@@ -6821,7 +6822,7 @@ window.RB=(()=>{
    else if(ios&&!sa){txt=tr("Për njoftime në iPhone: shtyp ⬆️ Shpërndaj → «Add to Home Screen» dhe hape Rodoc-un nga ikona.")}
    else return;
    document.body.insertAdjacentHTML("beforeend",`<div id="wpban" class="wpban"><span class="wpi">🔔</span><span class="wpt">${txt}</span>${btn}<button class="wpx" data-wpx aria-label="${tr("Mbyll")}">✕</button></div>`)}catch(_){}};
- R.wpOpen=d=>{try{const k=d.kind||d.n,f=d.from||d.f,room=d.room||d.r;if(k=="live"&&room){R.liveWatchRoom(room);return}if(k=="msg"&&f){closeOv();openChat(f);return}if((k=="follow"||k=="like"||k=="cmt")&&f){userProfile(f);return}if(k=="call"){setTimeout(()=>R.callPoll(),300)}}catch(_){}};
+ R.wpOpen=d=>{try{const k=d.kind||d.n,f=d.from||d.f,room=d.room||d.r;if(k=="live"&&room){R.liveWatchRoom(room);return}if((k=="msg"||k=="miss"||k=="missv")&&f){closeOv();openChat(f);return}if((k=="follow"||k=="like"||k=="cmt")&&f){userProfile(f);return}if(k=="call"){setTimeout(()=>R.callPoll(),300)}}catch(_){}};
  if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.rodocOpen)R.wpOpen(e.data.rodocOpen)});
  R.boot=async()=>{if(!ses)return;R.on=true;setTimeout(()=>R.pushReg(),2500);setTimeout(()=>{R.wpSub(false).then(()=>R.wpBanner());try{const q=new URLSearchParams(location.search);if(q.get("n")){const d={n:q.get("n"),f:q.get("f"),r:q.get("r")};history.replaceState(null,"",location.pathname);setTimeout(()=>R.wpOpen(d),1500)}}catch(_){}},3500);
   try{const me=(await R.get("profiles","id=eq."+ses.uid+"&select=*"))[0];
