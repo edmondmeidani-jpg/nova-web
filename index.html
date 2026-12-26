@@ -1431,6 +1431,11 @@ nav .meav{display:grid;place-items:center}
 .nptools .npai{background:#1b2433;color:#fff;border-color:#1b2433}.nptools .npai span{color:#fff}.nptools .npai svg{width:16px;height:16px}
 #npcnt{color:#8a93a0;font-size:12.5px}#npcnt.hi{color:#e5484d}
 .npdr span{display:none}.npdr{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;margin-right:8px;border-radius:22px;border:1px solid #1b243324;background:#ffffffb0;color:#1b2433;font:600 15px Inter,system-ui,sans-serif}
+.nptop{margin-top:4px}.nprow{display:flex;gap:12px;align-items:flex-start}.nprow textarea#npcap{flex:1;min-height:120px}
+.npv.npthumb{flex:none;width:96px;max-height:none;display:block;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #1b243326;background:#000;aspect-ratio:9/16}
+.npv.npthumb img,.npv.npthumb video{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;border-radius:0!important}
+.npdur{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;font:600 11px Inter,system-ui,sans-serif;padding:2px 6px;border-radius:8px;z-index:2}
+.npv.npthumb.big{position:fixed!important;inset:0;width:auto;z-index:9000;border-radius:0;aspect-ratio:auto;background:#000}.npv.npthumb.big img,.npv.npthumb.big video{object-fit:contain!important}
 .npt{position:relative}.vsndb{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:6;width:42px;height:42px;border-radius:50%;border:0;background:#0007;color:#fff;font-size:19px;display:grid;place-items:center}.nptv{position:absolute;left:6px;bottom:6px;color:#fff;filter:drop-shadow(0 1px 2px #000);display:flex}.tw>video{width:100%;height:100%;object-fit:cover;background:#15171c}
 .tw>svg,.tw>img,.tw>video{width:100%;height:100%;object-fit:cover;display:block}
 .fxo{position:absolute;inset:0;pointer-events:none}
@@ -4080,10 +4085,7 @@ function upChip(post){$("#upc")?.remove();const t0=S.tab;const chk=aiJudge("post
  setTimeout(tick,350)}
 function newPost(m){newPost.draft=null;
  $("#ovl").innerHTML=`<div class="ov"><div class="top"><button class="ib" data-close aria-label="Anulo">${ic("back")}</button><h2>Postim i ri</h2><span class="sp"></span><button class="npdr" data-drsave aria-label="${tr("Ruaj si draft")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1z"/></svg><span>${tr("Draft")}</span></button><button class="savebtn" data-publish>Publiko</button></div>
- <div class="np"><div class="npv" style="position:relative;container-type:inline-size">${m.video?`<video src="${m.video}" controls playsinline autoplay muted loop style="filter:${m.filter||"none"}"></video>`:`<img decoding="async" loading="lazy" src="${m.photo}" alt="">`}${m.studio?txo({texts:m.studio.texts,stk:m.studio.stk}):""}</div>
- ${m.video?`<p class="demo" style="text-align:left">Video · ${Math.floor((m.dur||0)/60)}:${String(Math.round((m.dur||0)%60)).padStart(2,"0")} (deri në 5 min)</p>`:""}
- ${!m.studio?`<button class="npstudio" data-npstudio>🎬 Rregullo në Rodoc Studio</button>`:""}<div class="npcard"><textarea id="npcap" rows="3" maxlength="300" placeholder="Shkruaj një përshkrim… #hashtag"></textarea><div class="nptools"><button type="button" data-nptag="#">#<span>${tr("Hashtag")}</span></button><span class="sp"></span><small id="npcnt">0/300</small></div></div>
- 
+ <div class="np"><div class="npcard nptop"><div class="nprow"><textarea id="npcap" rows="4" maxlength="300" placeholder="Shkruaj një përshkrim… #hashtag"></textarea><div class="npv npthumb" data-npbig style="position:relative;container-type:inline-size">${m.video?`<video src="${m.video}" playsinline autoplay muted loop style="filter:${m.filter||"none"}"></video><span class="npdur">${Math.floor((m.dur||0)/60)}:${String(Math.round((m.dur||0)%60)).padStart(2,"0")}</span>`:`<img decoding="async" src="${m.photo}" alt="">`}${m.studio?txo({texts:m.studio.texts,stk:m.studio.stk}):""}</div></div><div class="nptools"><button type="button" data-nptag="#">#<span>${tr("Hashtag")}</span></button><span class="sp"></span><small id="npcnt">0/300</small></div></div>
  </div></div>`;
  newPost.m=m;if(m.cap){const c=$("#npcap");if(c)c.value=m.cap}
 }
@@ -7692,6 +7694,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* postimi i ri: # dhe @ shtohen te përshkrimi, numëruesi i shkronjave */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-nptag]");if(!b)return;e.stopPropagation();const t=document.getElementById("npcap");if(!t)return;const ch=b.dataset.nptag,p=t.selectionStart??t.value.length,pre=t.value.slice(0,p),add=(pre&&!/\s$/.test(pre)?" ":"")+ch;t.value=pre+add+t.value.slice(t.selectionEnd??p);t.focus();const q=(pre+add).length;try{t.setSelectionRange(q,q)}catch(_){}t.dispatchEvent(new Event("input",{bubbles:true}))},true);
 document.addEventListener("input",e=>{if(e.target.id!="npcap")return;const c=document.getElementById("npcnt");if(c){const n=e.target.value.length;c.textContent=n+"/300";c.classList.toggle("hi",n>270)}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-npbig]");if(!b)return;e.stopPropagation();b.classList.toggle("big");const v=b.querySelector("video");if(v){v.muted=!b.classList.contains("big");v.play().catch(()=>{})}},true);
+document.addEventListener("focusin",e=>{if(e.target.id=="npcap")setTimeout(()=>{try{e.target.closest(".npcard").scrollIntoView({block:"start",behavior:"smooth"})}catch(_){}},300)});
 /* Video pa poster (LIVE/thirrje): hiq ikonën gri "play" të Android-it */
 (()=>{const P="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";const fix=v=>{if(!v.getAttribute("poster")&&!v.getAttribute("src"))v.setAttribute("poster",P)};
  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.tagName=="VIDEO")fix(n);else n.querySelectorAll&&n.querySelectorAll("video").forEach(fix)}}).observe(document.documentElement,{childList:true,subtree:true})})();
