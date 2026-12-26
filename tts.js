@@ -66,20 +66,60 @@ async function googleToken(sa) {
   gTok = j.access_token; gExp = Date.now() + (j.expires_in || 3600) * 1000; return gTok;
 }
 const rpc = (fn, args, at) => fetch(SB_URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: SB_PUB, Authorization: "Bearer " + at, "Content-Type": "application/json" }, body: JSON.stringify(args) });
+
+/* ---- Web Push (iPhone / shfletues) — RFC 8291 + VAPID ---- */
+const ub64 = (s) => Uint8Array.from(atob(String(s).replace(/-/g, "+").replace(/_/g, "/") + "===".slice((String(s).length + 3) % 4)), (c) => c.charCodeAt(0));
+const cat = (...a) => { const n = a.reduce((x, y) => x + y.length, 0), o = new Uint8Array(n); let i = 0; for (const b of a) { o.set(b, i); i += b.length; } return o; };
+const hmacB = async (key, data) => new Uint8Array(await crypto.subtle.sign("HMAC", await crypto.subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]), data));
+const te = (s) => new TextEncoder().encode(s);
+async function vapidAuth(endpoint) {
+  const pub = Deno.env.get("VAPID_PUBLIC") || "", prv = Deno.env.get("VAPID_PRIVATE") || "";
+  if (!pub || !prv) throw new Error("VAPID mungon");
+  const P = ub64(pub.trim()); const jwk = { kty: "EC", crv: "P-256", x: b64u(P.slice(1, 33)), y: b64u(P.slice(33, 65)), d: prv.trim(), ext: true };
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const u = b64uS(JSON.stringify({ typ: "JWT", alg: "ES256" })) + "." + b64uS(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: "https://edmondmeidani-jpg.github.io/nova-web/" }));
+  const sig = new Uint8Array(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, te(u)));
+  return "vapid t=" + u + "." + b64u(sig) + ", k=" + pub.trim();
+}
+async function webPushEncrypt(sub, payload) {
+  const ua = ub64(sub.keys.p256dh), auth = ub64(sub.keys.auth);
+  const eph = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const asPub = new Uint8Array(await crypto.subtle.exportKey("raw", eph.publicKey));
+  const uaKey = await crypto.subtle.importKey("raw", ua, { name: "ECDH", namedCurve: "P-256" }, false, []);
+  const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: "ECDH", public: uaKey }, eph.privateKey, 256));
+  const prkKey = await hmacB(auth, shared);
+  const ikm = (await hmacB(prkKey, cat(te("WebPush: info\0"), ua, asPub, new Uint8Array([1])))).slice(0, 32);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const prk = await hmacB(salt, ikm);
+  const cek = (await hmacB(prk, cat(te("Content-Encoding: aes128gcm\0"), new Uint8Array([1])))).slice(0, 16);
+  const nonce = (await hmacB(prk, cat(te("Content-Encoding: nonce\0"), new Uint8Array([1])))).slice(0, 12);
+  const k = await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["encrypt"]);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, k, cat(te(payload), new Uint8Array([2]))));
+  const rs = new Uint8Array([0, 0, 16, 0]);
+  return cat(salt, rs, new Uint8Array([asPub.length]), asPub, ct);
+}
+async function webPushSend(tokenJson, msg, at) {
+  let sub; try { sub = JSON.parse(tokenJson); } catch (_) { return false; }
+  if (!sub || !sub.endpoint || !sub.keys) return false;
+  const body = await webPushEncrypt(sub, JSON.stringify(msg));
+  const r = await fetch(sub.endpoint, { method: "POST", headers: { Authorization: await vapidAuth(sub.endpoint), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "86400", Urgency: "high" }, body });
+  if (r.status === 404 || r.status === 410) { if (at) await rpc("drop_push_token", { t: tokenJson }, at).catch(() => {}); return false; }
+  return r.ok;
+}
 function preview(body) {
   try { const m = JSON.parse(body); if (m.img) return "📷 Foto"; if (m.video) return "🎬 Video"; if (m.st) return m.st; if (m.t) return String(m.t); } catch (_) {}
   return String(body || "");
 }
 async function sendPush(body) {
-  const raw = Deno.env.get("FCM_SA"); if (!raw) return json({ error: "FCM_SA mungon" }, 500);
+  const raw = Deno.env.get("FCM_SA");
   if (!body.at || !body.to) return json({ error: "bad request" }, 400);
-  const sa = JSON.parse(raw);
+  const sa = raw ? JSON.parse(raw) : null;
   const kind = ["follow", "like", "cmt", "call"].includes(body.kind) ? body.kind : "msg";
   let r = await rpc("push_targets2", { to_uid: body.to, kind }, body.at);
   if (!r.ok && kind === "msg") r = await rpc("push_targets", { to_uid: body.to }, body.at);
   if (!r.ok) return json({ error: "targets " + r.status + " " + (await r.text()).slice(0, 200) }, 502);
   const rows = await r.json(); if (!rows.length) return json({ text: "ok", sent: 0 });
-  const gt = await googleToken(sa); let sent = 0;
+  let gt = null; let sent = 0;
   for (const row of rows.slice(0, 10)) {
     const who = String(row.sender_name || "Rodoc");
     const title = kind === "msg" || kind === "call" ? who : "Rodoc";
@@ -87,6 +127,8 @@ async function sendPush(body) {
     const an = { channel_id: kind === "msg" || kind === "call" ? "rodoc_msg" : "rodoc_act", tag: kind + "_" + who, icon: "ic_stat_rodoc", color: "#5e5ce6",
       default_sound: true, default_vibrate_timings: true, notification_priority: "PRIORITY_HIGH", visibility: "PUBLIC" };
     if (row.sender_avatar && /^https:\/\//.test(row.sender_avatar)) an.image = row.sender_avatar;
+    if (String(row.token).startsWith("{")) { try { if (await webPushSend(row.token, { title, body: txt, kind, from: who, tag: kind + "_" + who }, body.at)) sent++; } catch (_) {} continue; }
+    if (!sa) continue; if (!gt) gt = await googleToken(sa);
     const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST", headers: { Authorization: "Bearer " + gt, "Content-Type": "application/json" },
       body: JSON.stringify({ message: { token: row.token, notification: { title, body: txt }, data: { kind, from: who }, android: { priority: "HIGH", notification: an } } }) });
     if (res.ok) sent++;
@@ -146,14 +188,16 @@ async function lkToken(body) {
   return json({ text: "ok", token, url: LK_URL, host });
 }
 async function liveNotify(body) {
-  const raw = Deno.env.get("FCM_SA"); if (!raw || !body.at) return json({ text: "ok", sent: 0 });
-  const sa = JSON.parse(raw);
+  const raw = Deno.env.get("FCM_SA"); if (!body.at) return json({ text: "ok", sent: 0 });
+  const sa = raw ? JSON.parse(raw) : null;
   const r = await rpc("live_targets", {}, body.at);
   if (!r.ok) return json({ error: "live_targets " + r.status + " " + (await r.text()).slice(0, 200) }, 502);
   const rows = await r.json(); if (!rows.length) return json({ text: "ok", sent: 0 });
-  const gt = await googleToken(sa); let sent = 0;
+  let gt = null; let sent = 0;
   for (const row of rows.slice(0, 500)) {
     const who = String(row.host_name || "Rodoc");
+    if (String(row.token).startsWith("{")) { try { if (await webPushSend(row.token, { title: "🔴 " + who + " is LIVE", body: String(row.title || "Join now!").slice(0, 100), kind: "live", room: String(row.room), from: who, tag: "live_" + row.room }, body.at)) sent++; } catch (_) {} continue; }
+    if (!sa) continue; if (!gt) gt = await googleToken(sa);
     const an = { channel_id: "rodoc_act", tag: "live_" + row.room, icon: "ic_stat_rodoc", color: "#ff2d55", default_sound: true, default_vibrate_timings: true, notification_priority: "PRIORITY_HIGH", visibility: "PUBLIC" };
     if (row.host_avatar && /^https:\/\//.test(row.host_avatar)) an.image = row.host_avatar;
     const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST", headers: { Authorization: "Bearer " + gt, "Content-Type": "application/json" },
@@ -167,6 +211,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
     const body = await req.json();
+    if (body.mode === "vapid") return json({ key: (Deno.env.get("VAPID_PUBLIC") || "").trim() });
     if (body.mode === "push") return await sendPush(body);
     if (body.mode === "lk") return await lkToken(body);
     if (body.mode === "golive") return await liveNotify(body);

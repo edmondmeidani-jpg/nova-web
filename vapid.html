@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rodoc · Çelësat e njoftimeve</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3f1ec;color:#1e1b18;padding:20px 16px 40px}
+h1{font-size:22px;margin:4px 0 6px}p{color:#5b5650;line-height:1.45;margin:6px 0}
+.card{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 6px 20px #0000000f}
+.lbl{font-weight:700;font-size:15px;margin-bottom:6px}
+.key{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all;background:#f4f4f5;border-radius:10px;padding:10px;min-height:20px}
+button{border:0;border-radius:14px;padding:12px 16px;font-weight:700;font-size:15px;margin-top:10px;width:100%}
+.go{background:#2563eb;color:#fff}.cp{background:#e5e7eb;color:#111}
+.warn{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:14px;padding:12px;font-size:14px}
+</style>
+</head>
+<body>
+<h1>🔔 Çelësat e njoftimeve (VAPID)</h1>
+<p>Këta çelësa krijohen <b>vetëm në telefonin tënd</b>. Nuk dërgohen askund dhe nuk i sheh askush tjetër.</p>
+<div class="warn">Mos ia dërgo askujt çelësin <b>PRIVATE</b>, as Claude-it. Ngjite vetëm te Supabase → Edge Functions → Secrets.</div>
+<button class="go" id="gen">Krijo çelësat</button>
+<div class="card"><div class="lbl">1. Emri: VAPID_PUBLIC</div><div class="key" id="pub">—</div><button class="cp" data-c="pub">Kopjo VAPID_PUBLIC</button></div>
+<div class="card"><div class="lbl">2. Emri: VAPID_PRIVATE</div><div class="key" id="prv">—</div><button class="cp" data-c="prv">Kopjo VAPID_PRIVATE</button></div>
+<p>Krijoji vetëm <b>një herë</b>. Nëse i krijon prapë, duhet t'i ndërrosh të dyja te Supabase.</p>
+<script>
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+document.getElementById("gen").onclick=async()=>{
+  const k=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+  const pub=new Uint8Array(await crypto.subtle.exportKey("raw",k.publicKey));
+  const jwk=await crypto.subtle.exportKey("jwk",k.privateKey);
+  document.getElementById("pub").textContent=b64u(pub);
+  document.getElementById("prv").textContent=jwk.d;
+};
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{
+  const t=document.getElementById(b.dataset.c).textContent;if(t==="—")return;
+  try{await navigator.clipboard.writeText(t);b.textContent="✓ U kopjua"}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.c));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Tani shtyp Copy"}
+  setTimeout(()=>b.textContent=b.dataset.c==="pub"?"Kopjo VAPID_PUBLIC":"Kopjo VAPID_PRIVATE",2000);
+});
+</script>
+</body>
+</html>
