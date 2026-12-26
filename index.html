@@ -4045,7 +4045,7 @@ document.addEventListener("change",async e=>{
  if(e.target.id=="fLivepic"){const f=e.target.files&&e.target.files[0];if(!f)return;try{camMode("photo",await shrink(f,1080))}catch(err){toast("Kjo foto nuk u hap")}return} if(e.target.id=="fChatpic"){const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=await shrink(f,2048),n=$("#send")?.dataset.n;if(n)sendMsg(n,{img:d})}catch(err){toast("Kjo foto nuk u hap")}return}
  if(e.target.id=="fMusic"){const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith("audio/")){toast("Zgjidh një skedar muzike");return}
   const t={id:"u"+Date.now(),n:f.name.replace(/\.[^.]+$/,"").slice(0,40),g:"Nga telefoni",bpm:"",url:URL.createObjectURL(f)};S.myMusic.unshift(t);
-  if(MS&&$("#msheet")){MS.cur=t.id;MS.tab="you";playTrack(t.id);msList()}else if(EP&&$("#epp")){EP.e.music=t.id;epPanel();playTrack(t.id,EP.e.vol)}else if(newPost.m){newPost.m.music=t.id;$("#mchips").innerHTML=musChips(t.id);playTrack(t.id)}
+  if(MS&&$("#msheet")){MS.cur=t.id;MS.tab="you";playTrack(t.id);msList()}else if(EP&&$("#epp")){EP.e.music=t.id;epPanel();playTrack(t.id,EP.e.vol)}else if(newPost.m){newPost.m.music=t.id;($("#mchips")||{}).innerHTML=musChips(t.id);playTrack(t.id)}
   toast("Muzika u shtua 🎵");return}
  if(e.target.id=="fAied"){const f=e.target.files&&e.target.files[0];if(!f)return;
   if(f.type.startsWith("video/")){const url=URL.createObjectURL(f);let dur=0;try{dur=await vidLen(url)}catch(err){}if(dur>300.5){URL.revokeObjectURL(url);toast("Video mund të jetë deri në 5 minuta");return}aiEditor({video:url,dur});return}
@@ -4083,7 +4083,7 @@ function newPost(m){newPost.draft=null;
  <div class="np"><div class="npv" style="position:relative;container-type:inline-size">${m.video?`<video src="${m.video}" controls playsinline autoplay muted loop style="filter:${m.filter||"none"}"></video>`:`<img decoding="async" loading="lazy" src="${m.photo}" alt="">`}${m.studio?txo({texts:m.studio.texts,stk:m.studio.stk}):""}</div>
  ${m.video?`<p class="demo" style="text-align:left">Video · ${Math.floor((m.dur||0)/60)}:${String(Math.round((m.dur||0)%60)).padStart(2,"0")} (deri në 5 min)</p>`:""}
  ${!m.studio?`<button class="npstudio" data-npstudio>🎬 Rregullo në Rodoc Studio</button>`:""}<div class="npcard"><textarea id="npcap" rows="3" maxlength="300" placeholder="Shkruaj një përshkrim… #hashtag"></textarea><div class="nptools"><button type="button" data-nptag="#">#<span>${tr("Hashtag")}</span></button><span class="sp"></span><small id="npcnt">0/300</small></div></div>
- <h4 class="th4" style="display:flex;gap:8px;align-items:center">${i3d("mus",26)}<span>Muzika</span></h4><div id="mchips">${musBtn(m.music)}</div>
+ 
  </div></div>`;
  newPost.m=m;if(m.cap){const c=$("#npcap");if(c)c.value=m.cap}
 }
@@ -7394,7 +7394,7 @@ document.addEventListener("click",e=>{
  if(d.chatpic!=null){pickFile("chatpic");return}
  if(d.emo!=null){const x=$("#emo");x.hidden=!x.hidden;return}
  if(d.stk){const n=$("#send").dataset.n;$("#emo").hidden=true;sendMsg(n,{st:d.stk});return}
- if(d.msopen){if(d.msopen=="np")musicSheet(newPost.m.music,(id,v,o)=>{newPost.m.music=id;if(v!=null)newPost.m.vol=v;if(o){newPost.m.mstart=o.start;newPost.m.mlen=o.len;newPost.m.vvol=o.vv}$("#mchips").innerHTML=musBtn(id)});else musicSheet(EP.e.music,(id,v,o)=>{EP.e.music=id;if(v!=null)EP.e.vol=v;if(o){EP.e.mstart=o.start;EP.e.mlen=o.len;EP.e.vvol=o.vv}epPanel()});return}
+ if(d.msopen){if(d.msopen=="np")musicSheet(newPost.m.music,(id,v,o)=>{newPost.m.music=id;if(v!=null)newPost.m.vol=v;if(o){newPost.m.mstart=o.start;newPost.m.mlen=o.len;newPost.m.vvol=o.vv}($("#mchips")||{}).innerHTML=musBtn(id)});else musicSheet(EP.e.music,(id,v,o)=>{EP.e.music=id;if(v!=null)EP.e.vol=v;if(o){EP.e.mstart=o.start;EP.e.mlen=o.len;EP.e.vvol=o.vv}epPanel()});return}
  if(d.msclose!=null){if(!e.target.closest(".ms"))msClose();return}
  if(d.msx!=null){msClose();return}
  if(d.muse){MS.cur=d.muse;msClose();return}
@@ -7404,7 +7404,7 @@ document.addEventListener("click",e=>{
  if(d.mpick){const id=d.mpick;if(MS.cur==id&&MUS&&MUS.id==id){stopMusic()}else{MS.cur=id;playTrack(id,MS.v??.6);S.recentMus=[id,...S.recentMus.filter(x=>x!=id)].slice(0,20)}msList();return}
  if(d.mfav){const id=d.mfav;S.favMus.has(id)?S.favMus.delete(id):(S.favMus.add(id),toast("U ruajt te të preferuarat"));msList();return}
  if(d.mfoot){MS.vol=d.mfoot=="vol";document.querySelectorAll("[data-mfoot]").forEach(x=>x.classList.toggle("on",x==b));msList();return}
- if(d.npm){const id=d.npm=="-"?null:d.npm;newPost.m.music=id;$("#mchips").innerHTML=musChips(id);if(id)playTrack(id);else stopMusic();return}
+ if(d.npm){const id=d.npm=="-"?null:d.npm;newPost.m.music=id;($("#mchips")||{}).innerHTML=musChips(id);if(id)playTrack(id);else stopMusic();return}
  if(d.logout!=null){window.RB&&RB.signOut();S.authed=false;try{localStorage.removeItem("nova-auth")}catch(e){}closeOv();AU={mode:"login",step:"start",via:""};authView();return}
  if((d.prov||d.via=="phone")&&!(RB.cfg&&RB.cfg[d.prov||"phone"])){toast(tr("Kjo mënyrë hyrjeje aktivizohet së shpejti. Për tani përdor Google ose e-mail."));return}
  if(d.prov){AU.via=PROV.find(p=>p[0]==d.prov)[2];AU.step="connect";authView();RB.oauth(d.prov);return}
