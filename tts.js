@@ -74,7 +74,7 @@ async function sendPush(body) {
   const raw = Deno.env.get("FCM_SA"); if (!raw) return json({ error: "FCM_SA mungon" }, 500);
   if (!body.at || !body.to) return json({ error: "bad request" }, 400);
   const sa = JSON.parse(raw);
-  const kind = body.kind === "follow" ? "follow" : "msg";
+  const kind = ["follow", "like", "cmt"].includes(body.kind) ? body.kind : "msg";
   let r = await rpc("push_targets2", { to_uid: body.to, kind }, body.at);
   if (!r.ok && kind === "msg") r = await rpc("push_targets", { to_uid: body.to }, body.at);
   if (!r.ok) return json({ error: "targets " + r.status + " " + (await r.text()).slice(0, 200) }, 502);
@@ -82,9 +82,9 @@ async function sendPush(body) {
   const gt = await googleToken(sa); let sent = 0;
   for (const row of rows.slice(0, 10)) {
     const who = String(row.sender_name || "Rodoc");
-    const title = kind === "follow" ? "Rodoc" : who;
-    const txt = kind === "follow" ? who + " started following you" : preview(row.body).slice(0, 140);
-    const an = { channel_id: kind === "follow" ? "rodoc_act" : "rodoc_msg", tag: kind + "_" + who, icon: "ic_stat_rodoc", color: "#5e5ce6",
+    const title = kind === "msg" ? who : "Rodoc";
+    const txt = kind === "follow" ? who + " started following you" : kind === "like" ? who + " liked your post ❤️" : kind === "cmt" ? who + " commented: " + String(row.body || "").slice(0, 100) : preview(row.body).slice(0, 140);
+    const an = { channel_id: kind === "msg" ? "rodoc_msg" : "rodoc_act", tag: kind + "_" + who, icon: "ic_stat_rodoc", color: "#5e5ce6",
       default_sound: true, default_vibrate_timings: true, notification_priority: "PRIORITY_HIGH", visibility: "PUBLIC" };
     if (row.sender_avatar && /^https:\/\//.test(row.sender_avatar)) an.image = row.sender_avatar;
     const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST", headers: { Authorization: "Bearer " + gt, "Content-Type": "application/json" },
