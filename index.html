@@ -1362,7 +1362,7 @@ nav .meav{display:grid;place-items:center}
 .rcall:not(.on) .rcav{animation:rcpulse 1.8s ease-in-out infinite}@keyframes rcpulse{50%{box-shadow:0 0 0 22px #ffffff0d,0 18px 50px #0008}}
 .rcside{position:absolute;right:14px;top:calc(84px + env(safe-area-inset-top));display:none;flex-direction:column;gap:14px;z-index:4}.rcall.rvid .rcside{display:flex}
 .rcside button{width:52px;height:52px;border-radius:50%;border:0;background:#1c2128cc;color:#fff;display:grid;place-items:center}
-.rcsmall{position:absolute;right:14px;bottom:calc(150px + env(safe-area-inset-bottom));width:104px;height:150px;border-radius:16px;overflow:hidden;background:#0e1417;box-shadow:0 8px 24px #0008;z-index:3}.rcsmall:empty,.rcall:not(.rvid) .rcsmall{display:none}.rcsmall video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.rcsmall{position:absolute;right:14px;bottom:calc(150px + env(safe-area-inset-bottom));width:104px;height:150px;border-radius:16px;overflow:hidden;background:#0e1417;box-shadow:0 8px 24px #0008;z-index:3}.rcsmall:empty,.rcall:not(.rvid) .rcsmall{display:none}.rcsmall video{width:100%;height:100%;object-fit:cover}.rcall video.loc{transform:scaleX(-1)}.rcsmall{touch-action:none;transition:left .25s ease,top .25s ease;cursor:grab}.rcsmall.drag{transition:none}
 .rcbar{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;display:grid;grid-template-columns:repeat(3,1fr);row-gap:18px;padding:24px 8px 20px;border-radius:34px;background:#14181ee6;border:1px solid #ffffff14}
 .rcbar.row{display:flex;justify-content:space-around;padding:12px 8px;border-radius:40px}.rcbar.row small{display:none}
 .rcbar.rcinc{display:flex;justify-content:space-around;background:transparent;border:0;bottom:calc(60px + env(safe-area-inset-bottom))}
@@ -6763,22 +6763,25 @@ window.RB=(()=>{
  R.callJoin=async()=>{const c=R.CALL;if(!c)return;c.state="conn";R.callUI();try{SND.stopRing()}catch(_){}
   try{const lk=await R.lkLib();const at=await tok();const r=await R.fnCall("rodoc-tts",{mode:"lk",at,room:"call_"+c.id,name:ME.name});const j=await r.json().catch(()=>null);
    if(!r.ok||!j||!j.token)throw new Error((j&&j.error)||("HTTP "+r.status));
-   if(R.CALL!==c)return;const rm=new lk.Room({adaptiveStream:true,dynacast:true});c.rm=rm;
-   const attach=(tr0,pub,p)=>{if(R.CALL!==c)return;const el=tr0.attach();if(tr0.kind=="video"){el.playsInline=true;el.className="rcv";const b=$("#rcbig");if(b){b.innerHTML="";b.appendChild(el)}c.rv=1;$("#rcall")?.classList.add("rvid")}else{el.style.display="none";document.body.appendChild(el);c.aud=(c.aud||[]).concat(el)}};
+   if(R.CALL!==c)return;const rm=new lk.Room({adaptiveStream:true,dynacast:true,videoCaptureDefaults:{resolution:{width:720,height:1280,frameRate:30}},publishDefaults:{simulcast:true,videoEncoding:{maxBitrate:2500000,maxFramerate:30}}});c.rm=rm;
+   const attach=(tr0,pub,p)=>{if(R.CALL!==c)return;const el=tr0.attach();if(tr0.kind=="video"){el.playsInline=true;el.className="rcv rem";const b=$("#rcbig");if(b){b.querySelectorAll("video.rem").forEach(x=>x.remove());b.appendChild(el)}c.rv=1;$("#rcall")?.classList.add("rvid");R.callPlace()}else{el.style.display="none";document.body.appendChild(el);c.aud=(c.aud||[]).concat(el)}};
    rm.on(lk.RoomEvent.TrackSubscribed,attach);
    rm.on(lk.RoomEvent.TrackUnsubscribed,(t)=>{try{t.detach().forEach(e=>e.remove())}catch(_){}if(t.kind=="video"){c.rv=0;$("#rcall")?.classList.remove("rvid")}});
    rm.on(lk.RoomEvent.ParticipantDisconnected,()=>{if(R.CALL===c)R.callEnd(tr("Thirrja mbaroi"))});
    rm.on(lk.RoomEvent.Disconnected,()=>{if(R.CALL===c)R.callEnd(tr("Thirrja mbaroi"),false)});
    await rm.connect(j.url,j.token);
    if(R.CALL!==c){rm.disconnect();return}
-   let tracks=[];try{tracks=await lk.createLocalTracks({audio:{echoCancellation:true,noiseSuppression:true},video:c.video?{facingMode:"user",resolution:{width:640,height:960}}:false})}catch(er){try{tracks=await lk.createLocalTracks({audio:true,video:false});c.video=false;toast(tr("Kamera nuk u hap · vazhdon vetëm me zë"))}catch(_){throw new Error(tr("Lejo mikrofonin te cilësimet e telefonit për Rodoc"))}}
-   c.tracks=tracks;for(const t of tracks){await rm.localParticipant.publishTrack(t);if(t.kind=="video"){const v=t.attach();v.muted=true;v.playsInline=true;v.className="rcv";const sm=$("#rcsmall");if(sm){sm.innerHTML="";sm.appendChild(v)}}}
+   let tracks=[];try{tracks=await lk.createLocalTracks({audio:{echoCancellation:true,noiseSuppression:true},video:c.video?{facingMode:"user",resolution:{width:720,height:1280,frameRate:30}}:false})}catch(er){try{tracks=await lk.createLocalTracks({audio:true,video:false});c.video=false;toast(tr("Kamera nuk u hap · vazhdon vetëm me zë"))}catch(_){throw new Error(tr("Lejo mikrofonin te cilësimet e telefonit për Rodoc"))}}
+   c.tracks=tracks;for(const t of tracks){await rm.localParticipant.publishTrack(t);if(t.kind=="video"){const v=t.attach();v.muted=true;v.playsInline=true;v.className="rcv loc";const sm=$("#rcsmall");if(sm){sm.querySelectorAll("video.loc").forEach(x=>x.remove());sm.appendChild(v)}RB.callPlace();}}
    rm.remoteParticipants.forEach(p=>p.trackPublications.forEach(pub=>{if(pub.track)attach(pub.track,pub,p)}));
    c.spk=!!c.video;R.callSpk(c.spk);c.state="on";setTimeout(()=>R.callProxUpd(),50);c.sec=0;c.tm=setInterval(()=>{c.sec++;R.callTick()},1000);try{SND.conn()}catch(_){}R.callUI()
   }catch(er){R.callEnd(tr("Thirrja nuk u lidh")+": "+String(er&&er.message||er).slice(0,80))}};
  R.CALLS={};R.loadCalls=async n=>{const u=R.RU[n];if(!u||!R.on)return;const q="or=(and(caller.eq."+ses.uid+",callee.eq."+u.id+"),and(caller.eq."+u.id+",callee.eq."+ses.uid+"))&order=created_at.asc&limit=100";
   let rows;try{rows=await R.get("calls",q+"&select=id,caller,video,status,created_at,dur")}catch(_){try{rows=await R.get("calls",q+"&select=id,caller,video,status,created_at")}catch(__){return}}
   R.CALLS[u.id]=rows;if($("#send")?.dataset.n==n)chatRefresh(n)};
+ R.callPlace=()=>{const c=R.CALL,b=$("#rcbig"),sm=$("#rcsmall");if(!c||!b||!sm)return;const l=$("#rcall video.loc"),r=$("#rcall video.rem");if(!l||!r){c.swap=0}
+  const big=c.swap?l:r,small=c.swap?r:l;if(big&&big.parentNode!==b){b.querySelectorAll("video").forEach(x=>x!==big&&sm.appendChild(x));b.appendChild(big)}if(small&&small.parentNode!==sm)sm.appendChild(small);
+  [b,sm].forEach(x=>x.querySelectorAll("video").forEach(v=>{try{v.play()}catch(_){}}))};
  R.callProx=on=>{try{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Ringer;if(P&&P.proximity)P.proximity({on:!!on}).catch(()=>{})}catch(_){}};
  R.callProxUpd=()=>{const c=R.CALL;R.callProx(!!(c&&c.state=="on"&&!c.spk&&!(c.video&&c.cam!==false)))};
  R.callStart=async(name,video)=>{if(R.CALL)return;const u=R.RU[name];if(!u||!u.id)return;
@@ -6827,7 +6830,7 @@ window.RB=(()=>{
  R.boot=async()=>{if(!ses)return;R.on=true;setTimeout(()=>R.pushReg(),2500);setTimeout(()=>{R.wpSub(false).then(()=>R.wpBanner());try{const q=new URLSearchParams(location.search);if(q.get("n")){const d={n:q.get("n"),f:q.get("f"),r:q.get("r")};history.replaceState(null,"",location.pathname);setTimeout(()=>R.wpOpen(d),1500)}}catch(_){}},3500);
   try{const me=(await R.get("profiles","id=eq."+ses.uid+"&select=*"))[0];
    if(me){R.me=me;R.quiet=1;setTimeout(()=>{R.quiet=0},8000);ME.name=me.name||ME.name;ME.user=me.username||((me.name||"user").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"").slice(0,16)||"user")+me.id.slice(0,4);ME.bio=me.bio||"";if(ME.from=="Korça"&&ME.live=="Paris"){ME.from="";ME.live="";ME.job=""}const lp0=window.__myPhoto;window.__myPhoto=me.avatar_url||lp0||null;R.phRetry=!me.avatar_url&&!!window.__myPhoto;ME.uid=me.id;ME.seed="me";
-    if(me.birthday){const d=me.birthday.split("-");S.set.bd=[+d[2],+d[1],+d[0]];saveSet()}if(me.ai_ok)S.set.aiOk=true;saveMe();R.quiet=0;if(R.phRetry){R.phRetry=0;setTimeout(()=>R.meSync(),1500)}if(!window.__myPhoto)IDB.get("avatar").then(b=>{if(b&&!window.__myPhoto){window.__myPhoto=URL.createObjectURL(b);try{render(true)}catch(_){}R.meSync()}}).catch(()=>{});if(me.cover_url&&(!S.cover||!/^(data|blob):/.test(S.cover))){S.cover=me.cover_url;saveM()}setTimeout(()=>{R.coverSync();R.pubRetry();R.storyPub();R.loadStories();R.loadViews()},3000);clearInterval(R.tst);R.loadComs();R.ntCount();clearInterval(R.tnc);R.tnc=setInterval(()=>R.ntCount(),15000);R.loadLives();clearInterval(R.tlv);R.tlv=setInterval(()=>R.loadLives(),20000);R.tst=setInterval(()=>{R.loadStories();R.loadViews()},60000);if(!me.username){R.meSync()}}
+    if(me.birthday){const d=me.birthday.split("-");S.set.bd=[+d[2],+d[1],+d[0]];saveSet()}if(me.ai_ok)S.set.aiOk=true;saveMe();R.quiet=0;if(R.phRetry){R.phRetry=0;setTimeout(()=>R.meSync(),1500)}if(!window.__myPhoto)IDB.get("avatar").then(b=>{if(b&&!window.__myPhoto){window.__myPhoto=URL.createObjectURL(b);try{render(true)}catch(_){}R.meSync()}}).catch(()=>{});if(me.cover_url&&(!S.cover||!/^(data|blob):/.test(S.cover))){S.cover=me.cover_url;saveM()}setTimeout(()=>{R.coverSync();R.pubRetry();R.storyPub();R.loadStories();R.loadViews()},3000);clearInterval(R.tst);R.loadComs();R.ntCount();clearInterval(R.tnc);R.tnc=setInterval(()=>R.ntCount(),15000);R.loadLives();clearInterval(R.tlv);R.tlv=setInterval(()=>R.loadLives(),8000);R.tst=setInterval(()=>{R.loadStories();R.loadViews()},60000);if(!me.username){R.meSync()}}
    R.get("moderators","user_id=eq."+ses.uid+"&select=user_id").then(a=>{R.isMod=a.length>0}).catch(()=>{});setTimeout(()=>{try{musLoad()}catch(e){}},0);
    CHATS.forEach(c=>{c[3]=0});S.unread=0;
    R.get("follows","following=eq."+ses.uid+"&select=follower").then(a=>{R.myFr=a.length;R.fans=new Set(a.map(x=>x.follower));try{render(true)}catch(_){}}).catch(()=>{});
@@ -6918,7 +6921,7 @@ window.RB=(()=>{
    const out=[];for(const r of rows){if(r.host==ses.uid)continue;if(!R.BYID[r.host]){try{const p=(await R.get("profiles","id=eq."+r.host+"&select=id,name,username,bio,avatar_url,cover_url,verified"))[0];if(p)R.addUser(p)}catch(_){}}const u=R.BYID[r.host];if(u)out.push({room:r.room,uid:r.host,n:u.n,title:r.title})}
    const sig=out.map(x=>x.room).join();if(sig!==R.lkSig){R.LIVES=out;R.lkSig=sig;if(S.tab=="home"&&!$("#ovl")?.children.length)render(true)}}catch(e){}};
  R.lkConnect=async(room,name)=>{const lk=await R.lkLib();const at=await tok();const r=await R.fnCall("rodoc-tts",{mode:"lk",at,room,name});const j=await r.json().catch(()=>null);if(!r.ok||!j||!j.token)throw new Error((j&&j.error)||("HTTP "+r.status));
-   const rm=new lk.Room({adaptiveStream:true,dynacast:true});R.lkRoom=rm;
+   const rm=new lk.Room({adaptiveStream:true,dynacast:true,videoCaptureDefaults:{resolution:{width:720,height:1280,frameRate:30}},publishDefaults:{simulcast:true,videoEncoding:{maxBitrate:2500000,maxFramerate:30}}});R.lkRoom=rm;
    const cnt=()=>{const e=$("#lv");if(e&&L)e.textContent=Math.max(0,rm.remoteParticipants.size-(L.me?0:1))};
    rm.on(lk.RoomEvent.DataReceived,(p)=>{try{const m=JSON.parse(new TextDecoder().decode(p));R.lkGot(m)}catch(_){}});
    rm.on(lk.RoomEvent.ParticipantConnected,p=>{cnt();if(L&&L.me&&p.name)ljoin(p.name);if(L){L.v=rm.remoteParticipants.size;L.peak=Math.max(L.peak||0,L.v)}});
@@ -6956,7 +6959,7 @@ window.RB=(()=>{
     const att=(t)=>{if(t.kind=="video"){const v=$(".lroom video.lkv");if(v){t.attach(v);$(".lroom .lkwait")?.remove()}}else if(t.kind=="audio"){const a=t.attach();a.style.display="none";document.body.appendChild(a);a.classList.add("lka")}};
     rm.on(lk.RoomEvent.TrackSubscribed,att);
     rm.remoteParticipants.forEach(p=>p.trackPublications.forEach(pub=>{if(pub.track)att(pub.track)}));
-    const hostIn=[...rm.remoteParticipants.values()].some(p=>p.identity==g.uid);if(!hostIn)R.lkOver();
+    const hostIn=()=>[...rm.remoteParticipants.values()].some(p=>p.identity==g.uid);if(!hostIn())setTimeout(()=>{if(R.lkRoom===rm&&L&&L.hostId==g.uid&&!hostIn())R.lkOver()},7000);
     const unlock=()=>{try{rm.startAudio()}catch(_){}};document.addEventListener("click",unlock,{once:true});unlock();
    }catch(err){lc(tr("LIVE nuk u lidh me serverin")+": "+esc(String(err&&err.message||err)),"sys")}};
  R.dbg=()=>({S,CHATS,POSTS,ME,SUGG});
@@ -7642,7 +7645,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  if(d.rcflip!=null){const t=(c.tracks||[]).find(x=>x.kind=="video");if(t&&t.restartTrack){c.face=c.face=="environment"?"user":"environment";t.restartTrack({facingMode:c.face}).catch(()=>{})}return}
  if(d.rccam!=null){const t=(c.tracks||[]).find(x=>x.kind=="video");
   if(t){c.cam=c.cam===false;c.cam?t.unmute():t.mute();RB.callUI();RB.callProxUpd();return}
-  if(c.state=="on"&&c.rm&&window.LivekitClient){LivekitClient.createLocalVideoTrack({facingMode:"user",resolution:{width:640,height:960}}).then(async vt=>{c.tracks=(c.tracks||[]).concat(vt);await c.rm.localParticipant.publishTrack(vt);c.video=true;c.cam=true;const v=vt.attach();v.muted=true;v.playsInline=true;v.className="rcv";const sm=$("#rcsmall");if(sm){sm.innerHTML="";sm.appendChild(v)}if(!c.spk){c.spk=true;RB.callSpk(true)}RB.callUI();RB.callProxUpd()}).catch(()=>toast(tr("Lejo kamerën te cilësimet e telefonit për Rodoc")))}
+  if(c.state=="on"&&c.rm&&window.LivekitClient){LivekitClient.createLocalVideoTrack({facingMode:"user",resolution:{width:720,height:1280,frameRate:30}}).then(async vt=>{c.tracks=(c.tracks||[]).concat(vt);await c.rm.localParticipant.publishTrack(vt);c.video=true;c.cam=true;const v=vt.attach();v.muted=true;v.playsInline=true;v.className="rcv loc";const sm=$("#rcsmall");if(sm){sm.querySelectorAll("video.loc").forEach(x=>x.remove());sm.appendChild(v)}RB.callPlace();if(!c.spk){c.spk=true;RB.callSpk(true)}RB.callUI();RB.callProxUpd()}).catch(()=>toast(tr("Lejo kamerën te cilësimet e telefonit për Rodoc")))}
   return}
 },true);
 
@@ -7659,6 +7662,20 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cmlk]");if(!b||!window.RB)return;e.stopImmediatePropagation();const id=+b.dataset.cmlk,rid=+b.dataset.cmrid;
  const on=!b.classList.contains("on");b.classList.toggle("on",on);const sm=b.querySelector("small");const n=Math.max(0,(+sm.textContent||0)+(on?1:-1));sm.textContent=n||"";if(on){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
  RB.cmLike(id,rid).then(st=>{b.classList.toggle("on",st);const c=(RB.CM[rid]||[]).find(x=>x.id==id);if(c)sm.textContent=c.lk||""})},true);
+
+/* Video pa poster (LIVE/thirrje): hiq ikonën gri "play" të Android-it */
+(()=>{const P="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";const fix=v=>{if(!v.getAttribute("poster")&&!v.getAttribute("src"))v.setAttribute("poster",P)};
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.tagName=="VIDEO")fix(n);else n.querySelectorAll&&n.querySelectorAll("video").forEach(fix)}}).observe(document.documentElement,{childList:true,subtree:true})})();
+/* Thirrje video: dritarja e vogël lëviz me gisht; prekja e ndërron me të madhen */
+(()=>{let d=null;
+ document.addEventListener("pointerdown",e=>{const sm=e.target.closest&&e.target.closest("#rcsmall");if(!sm||!sm.querySelector("video"))return;const r=sm.getBoundingClientRect();d={sm,x:e.clientX,y:e.clientY,ox:r.left,oy:r.top,w:r.width,h:r.height,mv:0,id:e.pointerId};try{sm.setPointerCapture(e.pointerId)}catch(_){}},true);
+ document.addEventListener("pointermove",e=>{if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.mv&&Math.hypot(dx,dy)<8)return;if(!d.mv){d.mv=1;d.sm.classList.add("drag");d.sm.style.right="auto";d.sm.style.bottom="auto"}
+  const W=innerWidth,H=innerHeight;d.sm.style.left=Math.max(8,Math.min(W-d.w-8,d.ox+dx))+"px";d.sm.style.top=Math.max(8,Math.min(H-d.h-8,d.oy+dy))+"px";e.preventDefault()},{capture:true,passive:false});
+ const up=e=>{if(!d||e.pointerId!==d.id)return;const x=d;d=null;x.sm.classList.remove("drag");
+  if(x.mv){const r=x.sm.getBoundingClientRect(),W=innerWidth;x.sm.style.left=(r.left+r.width/2<W/2?12:W-r.width-12)+"px";window.__rcNoClick=Date.now();return}
+  const c=window.RB&&RB.CALL;if(c&&document.querySelector("#rcall video.rem")&&document.querySelector("#rcall video.loc")){c.swap=c.swap?0:1;RB.callPlace()}window.__rcNoClick=Date.now()};
+ document.addEventListener("pointerup",up,true);document.addEventListener("pointercancel",e=>{if(d&&e.pointerId===d.id){d.sm.classList.remove("drag");d=null}},true);
+ document.addEventListener("click",e=>{if(Date.now()-(window.__rcNoClick||0)<400&&e.target.closest&&e.target.closest("#rcsmall")){e.stopImmediatePropagation();e.preventDefault()}},true)})();
 /* Video thumbnails: no grey play icon, show the first frame */
 (function(){const TR="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7";let C={};try{C=JSON.parse(localStorage.getItem("nova-vth")||"{}")}catch(e){}
 const busy=new Map(),Q=[];let run=0;
