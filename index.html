@@ -3672,9 +3672,9 @@ function livePrev(i){const lv=LIVES[i];if(!lv)return"";const [n,s,l,t,v]=lv,fo=(
 function homeView(){document.body.classList.add("hl");
  return `<div class="top hometop"><h1>Rodoc</h1><span class="sp"></span><button class="lbtn" data-golist aria-label="LIVE tani">LIVE</button><button class="ib" data-open="com" aria-label="Komunitete" style="display:var(--mcom,grid)">${ic("com")}</button><button class="ib" data-open="search" aria-label="Kërko">${ic("search")}</button><button class="ib" data-open="notif" aria-label="Njoftime">${ic("bell")}</button></div>
  <div class="stories"><div class="st" style="position:relative">${S.storyUp!=null?`<button class="ring upl" style="display:block;width:66px;height:66px;--up:${S.storyUp}%">${av(ME.seed,0,1).replace('width:0px;height:0px','')}</button>`:S.myStory?`<button data-mystory class="ring rgb mys" style="display:block;width:66px;height:66px">${av(ME.seed,0,1).replace('width:0px;height:0px','')}</button>`:`<button data-addstory class="ring seen" style="display:block;width:66px;height:66px">${av(ME.seed,0,1).replace('width:0px;height:0px','')}</button>`}<button class="add" data-addstory aria-label="Shto story" style="position:absolute;right:0;top:46px">+</button>${S.myStory?"Story jote":"Shto Story"}</div>
- ${(window.RB&&RB.on?RB.STORIES:[]).map((g,i)=>MUTED.has(g.n)?"":`<button class="st" data-rstory="${i}"><div class="ring ${g.seen?"seen":"rgb"}">${RB.face(g.uid)}</div><span class="notr">${esc(g.n)}</span></button>`).join('')}${(window.RB&&RB.on?RB.LIVES:[]).map((g,i)=>`<button class="st" data-rlive="${i}"><div class="ring live">${RB.face(g.uid)}<span class="lt">LIVE</span></div><span class="notr">${esc(g.n)}</span></button>`).join('')}${((window.RB&&RB.on)?[]:LIVES).map(([n,s,l],i)=>`<button class="st" data-watch="${i}"><div class="ring live">${av(s,0,l).replace('width:0px;height:0px','')}<span class="lt">LIVE</span></div>${n}</button>`).join('')}
- ${((window.RB&&RB.on)?[]:PEOPLE.slice(0,7)).map(([n,s,l],i)=>`<button class="st" data-story="${i}"><div class="ring ${S.seen.has(i)?"seen":""}">${av(s,0,l).replace('width:0px;height:0px','')}</div>${n}</button>`).join('')}</div>
- ${(window.RB&&RB.on)?(POSTS.forEach(p=>{if(p.who=="Rodoc"&&!p.real&&!p.z0){p.z0=1;p.l=0;p.c=0;p.s=0}}),[...S.mine,...POSTS.filter(p=>(p.real||p.who=="Rodoc")&&!MUTED.has(p.who))].sort((a,b)=>(b.rid||0)-(a.rid||0)).map(postHtml).join('')+(RB.LIVES.length?"":"")):(a=>a.slice(0,2).map(postHtml).join('')+livePrev(0)+`<div class="sugg"><h3>Njih njerëz</h3><div class="srow">${SUGG.map((_,i)=>suggCard(i)).join('')}</div></div>`+a.slice(2,5).map(postHtml).join('')+livePrev(2)+a.slice(5,9).map(postHtml).join('')+livePrev(1)+a.slice(9).map(postHtml).join(''))([...S.mine,...POSTS])}${(window.RB&&RB.on)?"":'<p class="demo">Demo · njerëzit dhe postimet janë shembull</p>'}`;
+ ${(window.RB&&RB.on?RB.STORIES:[]).map((g,i)=>MUTED.has(g.n)?"":`<button class="st" data-rstory="${i}"><div class="ring ${g.seen?"seen":"rgb"}">${RB.face(g.uid)}</div><span class="notr">${esc(g.n)}</span></button>`).join('')}${(window.RB&&RB.on?RB.LIVES:[]).map((g,i)=>`<button class="st" data-rlive="${i}"><div class="ring live">${RB.face(g.uid)}<span class="lt">LIVE</span></div><span class="notr">${esc(g.n)}</span></button>`).join('')}${(isReal()?[]:LIVES).map(([n,s,l],i)=>`<button class="st" data-watch="${i}"><div class="ring live">${av(s,0,l).replace('width:0px;height:0px','')}<span class="lt">LIVE</span></div>${n}</button>`).join('')}
+ ${(isReal()?[]:PEOPLE.slice(0,7)).map(([n,s,l],i)=>`<button class="st" data-story="${i}"><div class="ring ${S.seen.has(i)?"seen":""}">${av(s,0,l).replace('width:0px;height:0px','')}</div>${n}</button>`).join('')}</div>
+ ${isReal()?(POSTS.forEach(p=>{if(p.who=="Rodoc"&&!p.real&&!p.z0){p.z0=1;p.l=0;p.c=0;p.s=0}}),[...S.mine,...POSTS.filter(p=>(p.real||p.who=="Rodoc")&&!MUTED.has(p.who))].sort((a,b)=>(b.rid||0)-(a.rid||0)).map(postHtml).join('')+""):(a=>a.slice(0,2).map(postHtml).join('')+livePrev(0)+`<div class="sugg"><h3>Njih njerëz</h3><div class="srow">${SUGG.map((_,i)=>suggCard(i)).join('')}</div></div>`+a.slice(2,5).map(postHtml).join('')+livePrev(2)+a.slice(5,9).map(postHtml).join('')+livePrev(1)+a.slice(9).map(postHtml).join(''))([...S.mine,...POSTS])}${isReal()?"":'<p class="demo">Demo · njerëzit dhe postimet janë shembull</p>'}`;
 }
 function comView(){
  const f=S.cf,list=COMS.map((c,i)=>({c,i})).filter(x=>f=="Të gjitha"||x.c[3]==f);
@@ -4453,6 +4453,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vsnd]");if(!b)return;e.stopPropagation();S.vsnd=!S.vsnd;document.querySelectorAll(".vfeed video.rvv").forEach(v=>{if(!v.paused)v.muted=!S.vsnd});b.querySelector("span").textContent=S.vsnd?"🔊":"🔇"},true);
 
 /* ===== Hesht (mute) dhe draftet ===== */
+function isReal(){if(window.RB&&RB.on)return true;try{const x=JSON.parse(localStorage.getItem("rodoc-sb")||"null");return !!(x&&x.uid)}catch(_){return false}}
+
 const MUTED=new Set((()=>{try{return JSON.parse(localStorage.getItem("nova-muted")||"[]")}catch(_){return[]}})());
 const saveMuted=()=>{try{localStorage.setItem("nova-muted",JSON.stringify([...MUTED]))}catch(_){}};
 const DRAFTS=(()=>{try{return JSON.parse(localStorage.getItem("nova-drafts")||"[]")}catch(_){return[]}})();
@@ -4540,7 +4542,7 @@ const LEKRATE=1,lek=n=>Math.round(n*LEKRATE).toLocaleString("sq")+" Lekë";
 S.shopCat=S.shopCat||"Të gjitha";S.fav=S.fav||new Set();S.myItems=S.myItems||[];S.vl=S.vl||new Set();S.vs=S.vs||new Set();S.vf=S.vf||new Set();
 S.reports=S.reports||[["Koment","\"Je i shëmtuar\" – nën postimin e Erës","Ngacmim"],["LIVE","Transmetim ndeshjeje futbolli","Të drejtat e autorit"],["Profil","Llogari që kërkon para për \"investim\"","Mashtrim"]];
 
-function vidView(){if((window.RB&&RB.on))return vidViewReal();return vidView0()}
+function vidView(){if(isReal())return vidViewReal();return vidView0()}
 function vidViewReal(){const vs=[...S.mine,...POSTS].filter(p=>p.video&&(p.real||p.mine)).sort((a,b)=>(b.rid||0)-(a.rid||0));
  if(!vs.length)return `<div class="vfeed m3"><section class="vid vempty"><div class="vemp"><div style="font-size:54px">🎬</div><b>${tr("Ende s'ka video")}</b><p>${tr("Videot që postojnë ti dhe miqtë do të dalin këtu.")}</p><button class="golive" data-act="newpost" style="max-width:240px;background:linear-gradient(135deg,#6366f1,#a855f7)">${tr("Posto një video")}</button></div></section></div>`;
  setTimeout(vidObs,60);
@@ -7149,7 +7151,7 @@ document.addEventListener("click",e=>{
  if(d.mod){const[i,a]=d.mod.split(":");S.reports.splice(+i,1);toast(a=="del"?"U fshi dhe përdoruesi u njoftua":a=="warn"?"Përdoruesi u paralajmërua":"U lejua");$("#modl").innerHTML=modList();return}
  if(d.rlive!=null){RB.liveWatch(+d.rlive);return}
  if(d.watch){watchLive(+d.watch);return}
- if(d.golist!=null){if((window.RB&&RB.on)){if(RB.LIVES.length)RB.liveWatch(0);else{toast(tr("Askush s'është LIVE tani. Hap ti një LIVE!"));setupLive()}return}watchLive(Math.random()*LIVES.length|0);return}
+ if(d.golist!=null){if(isReal()){if(window.RB&&RB.LIVES.length)RB.liveWatch(0);else{toast(tr("Askush s'është LIVE tani. Hap ti një LIVE!"));setupLive()}return}watchLive(Math.random()*LIVES.length|0);return}
  if(d.lend!=null){L&&L.me?endMyLive():(closeOv(),render(true));return}
  if(d.lfol!=null){b.classList.toggle("done");b.querySelector("span").textContent=b.classList.contains("done")?"Ndjek ✓":"Ndiq";return}
  if(d.lpk!=null){if(L&&L.pk)toast("PK është duke u luajtur");else if(guestCount()!=1&&guestCount()!=3)toast("PK luhet 1 kundër 1 (2 veta në LIVE) ose 2 kundër 2 (4 veta)");else if(!pkElig())toast("Vetëm Host-i dhe mysafirët mund të luajnë PK");else pkCard("out");return}
