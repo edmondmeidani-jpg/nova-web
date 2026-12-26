@@ -74,7 +74,7 @@ async function sendPush(body) {
   const raw = Deno.env.get("FCM_SA"); if (!raw) return json({ error: "FCM_SA mungon" }, 500);
   if (!body.at || !body.to) return json({ error: "bad request" }, 400);
   const sa = JSON.parse(raw);
-  const kind = ["follow", "like", "cmt"].includes(body.kind) ? body.kind : "msg";
+  const kind = ["follow", "like", "cmt", "call"].includes(body.kind) ? body.kind : "msg";
   let r = await rpc("push_targets2", { to_uid: body.to, kind }, body.at);
   if (!r.ok && kind === "msg") r = await rpc("push_targets", { to_uid: body.to }, body.at);
   if (!r.ok) return json({ error: "targets " + r.status + " " + (await r.text()).slice(0, 200) }, 502);
@@ -82,9 +82,9 @@ async function sendPush(body) {
   const gt = await googleToken(sa); let sent = 0;
   for (const row of rows.slice(0, 10)) {
     const who = String(row.sender_name || "Rodoc");
-    const title = kind === "msg" ? who : "Rodoc";
-    const txt = kind === "follow" ? who + " started following you" : kind === "like" ? who + " liked your post ❤️" : kind === "cmt" ? who + " commented: " + String(row.body || "").slice(0, 100) : preview(row.body).slice(0, 140);
-    const an = { channel_id: kind === "msg" ? "rodoc_msg" : "rodoc_act", tag: kind + "_" + who, icon: "ic_stat_rodoc", color: "#5e5ce6",
+    const title = kind === "msg" || kind === "call" ? who : "Rodoc";
+    const txt = kind === "call" ? "📞 " + who + " is calling you…" : kind === "follow" ? who + " started following you" : kind === "like" ? who + " liked your post ❤️" : kind === "cmt" ? who + " commented: " + String(row.body || "").slice(0, 100) : preview(row.body).slice(0, 140);
+    const an = { channel_id: kind === "msg" || kind === "call" ? "rodoc_msg" : "rodoc_act", tag: kind + "_" + who, icon: "ic_stat_rodoc", color: "#5e5ce6",
       default_sound: true, default_vibrate_timings: true, notification_priority: "PRIORITY_HIGH", visibility: "PUBLIC" };
     if (row.sender_avatar && /^https:\/\//.test(row.sender_avatar)) an.image = row.sender_avatar;
     const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST", headers: { Authorization: "Bearer " + gt, "Content-Type": "application/json" },
@@ -132,9 +132,16 @@ async function lkToken(body) {
   if (!body.at || !body.room) return json({ error: "bad request" }, 400);
   const u = await whoAmI(body.at);
   const room = String(body.room).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
-  const host = room === "live_" + u.id;
+  let host = room === "live_" + u.id;
+  const cm = /^call_(\d+)$/.exec(room);
+  if (cm) {
+    const r = await fetch(SB_URL + "/rest/v1/calls?id=eq." + cm[1] + "&select=caller,callee,status", { headers: { apikey: SB_PUB, Authorization: "Bearer " + body.at } });
+    const row = r.ok ? (await r.json())[0] : null;
+    if (!row || (row.caller !== u.id && row.callee !== u.id)) return json({ error: "not your call" }, 403);
+    host = true;
+  }
   const { k, s } = await lkPairGet();
-  const token = await lkJwt(k, s, { sub: u.id + (host ? "" : "_" + Math.random().toString(36).slice(2, 7)), name: String(body.name || "").slice(0, 40),
+  const token = await lkJwt(k, s, { sub: u.id + (host && !cm ? "" : "_" + Math.random().toString(36).slice(2, 7)), name: String(body.name || "").slice(0, 40),
     video: { room, roomJoin: true, canPublish: host, canSubscribe: true, canPublishData: true } });
   return json({ text: "ok", token, url: LK_URL, host });
 }
