@@ -528,9 +528,9 @@ nav .plus{width:48px;height:48px;border-radius:50%;background:linear-gradient(13
 .uptx{padding:10px;font-size:12px;color:#dde;line-height:1.3}
 .tgh{display:flex;align-items:center;gap:14px;padding:16px}.tgi{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#a855f7);display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff}.tgh b{font-size:19px;display:block}.tgh small{color:var(--dim)}
 .ic.cic{border-radius:50%!important;overflow:hidden}.ic.cic svg{border-radius:50%}
-.upc{position:fixed;top:calc(env(safe-area-inset-top) + 58px);left:12px;z-index:250;width:54px;height:72px;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 6px 18px #0009;animation:upin .35s cubic-bezier(.2,1.3,.4,1)}
-.upc>video,.upc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
-.upc>svg{position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%) rotate(-90deg)}
+.upc{position:fixed;top:calc(env(safe-area-inset-top) + 58px);left:12px;z-index:250;width:60px;height:80px;border-radius:12px;overflow:hidden;background:#3a4252;border:2px solid #fff;box-shadow:0 6px 18px #0006;animation:upin .35s cubic-bezier(.2,1.3,.4,1)}
+.upc>video,.upc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82)}.upbar{position:absolute;left:5px;right:5px;bottom:5px;height:4px;border-radius:2px;background:#ffffff55;overflow:hidden;z-index:2}.upbar>i{display:block;height:100%;width:0;background:#fff;border-radius:2px;transition:width .25s linear}.upc.done .upbar>i{background:#25d366}
+.upc>svg{position:absolute;left:50%;top:50%;width:40px;height:40px;filter:drop-shadow(0 1px 3px #0008);transform:translate(-50%,-50%) rotate(-90deg)}
 .upc circle{fill:none;stroke-width:4}.upc .bg{stroke:#ffffff40}.upc .fg{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
 .upc>b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:800;text-shadow:0 1px 3px #000a}
 .upc.done .fg{stroke:#25d366}.upc.done>b{font-size:0}.upc.done>b svg{background:#25d366;border-radius:50%;padding:3px;width:22px;height:22px}
@@ -2246,7 +2246,7 @@ body.hl .mlen button:not(.on){background:#2b26200f}body.hl .mlen button.on{backg
 .pimg.landp .tw{height:auto!important;width:100%}
 .pimg.landp .tw>video{width:100%!important;height:auto!important;object-fit:contain!important;background:transparent!important;box-shadow:0 8px 30px #0006}
 .pimg .tw>video+.vplay,.pimg .vplay{display:none}
-.igpost .pimg:has(video)::after{content:"";position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 4.9v14.2c0 .9 1 1.5 1.8 1l11.6-7.1c.7-.4.7-1.5 0-1.9L9.3 3.9c-.8-.5-1.8.1-1.8 1z' fill='%23ffffff' fill-opacity='.88'/%3E%3C/svg%3E") center/100% no-repeat;filter:drop-shadow(0 3px 10px #0007);pointer-events:none;z-index:2;opacity:.95}
+.igpost .pimg:has(video)::after{display:none!important;content:"";position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 4.9v14.2c0 .9 1 1.5 1.8 1l11.6-7.1c.7-.4.7-1.5 0-1.9L9.3 3.9c-.8-.5-1.8.1-1.8 1z' fill='%23ffffff' fill-opacity='.88'/%3E%3C/svg%3E") center/100% no-repeat;filter:drop-shadow(0 3px 10px #0007);pointer-events:none;z-index:2;opacity:.95}
 
 .sdpanel.full{max-height:none}
 .cfrow{display:flex;gap:12px;overflow-x:auto;padding:14px 2px 18px;scrollbar-width:none}.cfrow::-webkit-scrollbar{display:none}
@@ -4072,12 +4072,13 @@ function musBtn(cur){const t=cur&&trk(cur);return `<button class="mpickbtn" data
 function musChips(cur){const {loc,all}=myTracks(),L=[...S.myMusic,...loc,...all];
  return `<button data-npm="-" class="${cur==null?"on":""}">Pa muzikë</button><button data-file="music" class="up">📱 Nga telefoni</button>${L.map(t=>`<button data-npm="${t.id}" class="${cur==t.id?"on":""}">${t.url?"📱 ":"♪ "}${esc(t.n)}</button>`).join('')}`}
 function upChip(post){$("#upc")?.remove();const t0=S.tab;const chk=aiJudge("post",{text:post.txt||"",media:post.video?"video":"photo"});
- const th=post.video?`<video src="${post.video}" muted playsinline preload="metadata"></video>`:`<img decoding="async" loading="lazy" src="${post.photo}" alt="">`;
- document.body.insertAdjacentHTML("beforeend",`<div class="upc" id="upc" role="status" aria-live="polite">${th}<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="bg"/><circle cx="24" cy="24" r="21" class="fg" id="upring"/></svg><b id="uppct" class="notr">0%</b></div>`);
+ const th=post.video?`<video src="${post.video}#t=0.1" muted playsinline preload="auto"></video>`:`<img decoding="async" loading="lazy" src="${post.photo}" alt="">`;
+ document.body.insertAdjacentHTML("beforeend",`<div class="upc" id="upc" role="status" aria-live="polite">${th}<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="bg"/><circle cx="24" cy="24" r="21" class="fg" id="upring"/></svg><b id="uppct" class="notr">0%</b><i class="upbar"><i id="upbarf"></i></i></div>`);
+  if(post.video){try{const tv=document.createElement("video");tv.muted=true;tv.playsInline=true;tv.preload="auto";tv.src=post.video;tv.addEventListener("loadeddata",()=>{try{tv.currentTime=Math.min(0.5,(tv.duration||1)/3)}catch(_){}},{once:true});tv.addEventListener("seeked",()=>{try{const c=document.createElement("canvas");c.width=120;c.height=160;const x=c.getContext("2d"),r=Math.max(c.width/tv.videoWidth,c.height/tv.videoHeight),w=tv.videoWidth*r,h=tv.videoHeight*r;x.drawImage(tv,(c.width-w)/2,(c.height-h)/2,w,h);const u=c.toDataURL("image/jpeg",.8),el0=document.querySelector("#upc>video");if(el0)el0.outerHTML=`<img src="${u}" alt="">`}catch(_){}tv.removeAttribute("src");tv.load()},{once:true});tv.load()}catch(_){}}
  const C=2*Math.PI*21,ring=$("#upring"),pct=$("#uppct"),el=$("#upc");ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
  let v=0;const tick=()=>{if(!document.body.contains(el))return;
   const step=v<60?3+Math.random()*6:v<85?1+Math.random()*4:v<97?.5+Math.random()*2:1;v=Math.min(100,v+step);
-  ring.style.strokeDashoffset=C*(1-v/100);pct.textContent=Math.floor(v)+"%";
+  ring.style.strokeDashoffset=C*(1-v/100);pct.textContent=Math.floor(v)+"%";{const bf=document.getElementById("upbarf");if(bf)bf.style.width=v+"%"}
   if(v<100){setTimeout(tick,post.video?140:110);return}
   chk.then(r=>{if(r.v=="reject"){el.classList.add("bad");pct.textContent="✕";mkSheet(`<div class="sxok" style="background:#ef4444">✕</div><h3 style="text-align:center">Postimi nuk u publikua</h3><p style="text-align:center">🤖 ${esc(r.why)}</p><button class="mkbtn" data-mkshx>Në rregull</button>`);setTimeout(()=>el.remove(),1500);return}
   S.mine.unshift(post);save();window.RB&&RB.pub(post);el.classList.add("done");pct.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
