@@ -6698,7 +6698,7 @@ window.RB=(()=>{
  R.isReal=n=>!!R.RU[n];
  R.defAv=(key,name)=>{const P=[["#9db4c4","#5f8096"],["#a9c1b5","#5f8a78"],["#c9b9a4","#8c7a63"],["#a8b3c9","#5d6b8c"],["#b7c4cc","#6b7f8c"],["#c4b5a8","#86735f"]],h=[...String(key)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%P.length,G=P[h],gid="dg"+h,ini=esc(((name||"").trim().split(/\s+/).map(w=>w[0]||"").join("").slice(0,2)||"?").toUpperCase());
   return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${G[0]}"/><stop offset="1" stop-color="${G[1]}"/></linearGradient><radialGradient id="${gid}h" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#${gid})"/><rect width="100" height="100" fill="url(#${gid}h)"/><circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><text x="50" y="50" dy=".35em" text-anchor="middle" font-family="inherit" font-weight="700" font-size="${ini.length>1?28:34}" letter-spacing="1" fill="#fff" style="text-shadow:0 1px 2px #0003">${ini}</text></svg>`};
- R.face=(id,sm)=>{const u=R.BYID[id],p=u&&u.p;if(!u&&ses&&id==ses.uid){const ma=R.me&&R.me.avatar_url;return ma?`<img decoding="async" src="${esc(ma)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:R.defAv(id,ME.name)}if(p&&p.avatar_url)return `<img decoding="async" loading="lazy" src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`;
+ R.face=(id,sm)=>{const u=R.BYID[id],p=u&&u.p;if(ses&&id==ses.uid){const ma=window.__myPhoto||(R.me&&R.me.avatar_url)||(p&&p.avatar_url);return ma?`<img decoding="async" src="${esc(ma)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:R.defAv(id,ME.name)}if(p&&p.avatar_url)return `<img decoding="async" loading="lazy" src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`;
   return R.defAv(id,u&&u.n)};
 
  const ago=ts=>{const d=(Date.now()-new Date(ts))/1000,sq=S.set.lang=="Shqip";return d<60?"tani":d<3600?Math.floor(d/60)+" min më parë":d<86400?Math.floor(d/3600)+(sq?" orë më parë":" h ago"):Math.floor(d/86400)+(sq?" ditë më parë":" d ago")};
@@ -7358,8 +7358,12 @@ document.addEventListener("scroll",e=>{const c=e.target;if(!c.classList||!c.clas
 function rsRef(){const r=document.querySelector(".rst");if(!r)return {};const L=(window.RB&&RB.STORIES)||[],g=L[+r.dataset.rgi],it=g&&g.items[+r.dataset.rk];return it?{sr:{u:it.media_url,v:it.media_type=="video"?1:0,id:it.id}}:{}}
 function rsSend(inp){const t=(inp.value||"").trim(),n=inp.dataset.rsto;if(!t||!n)return;try{if(window.RB&&RB.RU&&RB.RU[n])RB.sendMsg(n,{t,...rsRef()});else{S.msgs=S.msgs||{};(S.msgs[n]=S.msgs[n]||[]).push({w:"me",t,...rsRef()})}}catch(_){}
  inp.value="";inp.closest(".rspill")?.classList.remove("hast");inp.blur();try{SND.vib&&SND.vib(12)}catch(_){}toast(tr("Mesazhi u dërgua"))}
-document.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.contains("rsin")){window.__rsPause&&__rsPause(1);rsKb()}});
-document.addEventListener("focusout",e=>{if(e.target.classList&&e.target.classList.contains("rsin")){setTimeout(()=>{if(document.activeElement&&document.activeElement.classList.contains("rsin"))return;window.__rsResume&&__rsResume();const f=document.querySelector(".rst .rsfoot");if(f)f.style.transform=""},120)}});
+document.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.contains("rsin")){window.__rsPause&&__rsPause(1);rsKb();const r=e.target.closest(".rst");if(r){r.classList.add("rsfoc");if(!r.querySelector(".rsemo")){const n=e.target.dataset.rsto;r.insertAdjacentHTML("beforeend",`<div class="rsemo">${["😍","😂","😳","🤩","❤️","👏","🔥","🎉"].map(x=>`<button data-rsemo="${x}" data-rsn="${esc(n)}">${x}</button>`).join("")}</div>`)}}}});
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-rsemo]");if(b){e.preventDefault();e.stopPropagation();const n=b.dataset.rsn,em=b.dataset.rsemo;try{if(window.RB&&RB.RU&&RB.RU[n])RB.sendMsg(n,{t:em,...rsRef()})}catch(_){}
+ const r=b.getBoundingClientRect();for(let i=0;i<6;i++){const f=document.createElement("div");f.className="rsfly";f.textContent=em;f.style.cssText=`left:${r.left+r.width/2-14+(Math.random()*60-30)}px;top:${r.top-10}px;animation-delay:${i*70}ms`;document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
+ try{SND.vib&&SND.vib(15)}catch(_){}document.activeElement&&document.activeElement.blur();toast(tr("Reagimi u dërgua")+" "+em);return}
+ if(e.target.closest&&e.target.closest(".rst.rsfoc")&&!e.target.closest(".rsfoot")){e.preventDefault();document.activeElement&&document.activeElement.blur()}},true);
+document.addEventListener("focusout",e=>{if(e.target.classList&&e.target.classList.contains("rsin")){setTimeout(()=>{if(document.activeElement&&document.activeElement.classList.contains("rsin"))return;window.__rsResume&&__rsResume();const f=document.querySelector(".rst .rsfoot");if(f)f.style.transform="";const r=document.querySelector(".rst");if(r){r.classList.remove("rsfoc");r.querySelector(".rsemo")?.remove()}},120)}});
 document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("rsin"))e.target.closest(".rspill")?.classList.toggle("hast",!!e.target.value.trim())});
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.classList&&e.target.classList.contains("rsin")){e.preventDefault();rsSend(e.target)}});
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-rssend]");if(!b)return;e.preventDefault();e.stopPropagation();const i=b.closest(".rspill")?.querySelector(".rsin");if(i)rsSend(i)},true);
@@ -8023,5 +8027,20 @@ html body .p3 .p3hd{margin-top:-62px!important}
 .srw{display:flex;flex-direction:column;max-width:78%}.mr.me .srw{align-items:flex-end}.srw .bb2{max-width:none!important}.mr.them .srw{align-items:flex-start}
 </style>
 <style id="rsprofcss">.rst .shead [data-rsprof]{cursor:pointer;position:relative;z-index:6;pointer-events:auto}</style>
+<style id="cmmecss">html body .cmme{background:#1b1e24!important;color:#fff!important;border-radius:6px!important;padding:1px 6px!important;font-size:11px!important;font-weight:700!important;vertical-align:2px}</style>
+<style id="sttk">
+/* Story si TikTok: kartë me qoshe të rrumbullakëta mbi sfond të errët, foto e plotë brenda */
+html body .story:not(.x1):not(.x2){background:#121214!important}
+html body .story:not(.x1):not(.x2)>.bg{top:calc(env(safe-area-inset-top) + 6px)!important;left:6px!important;right:6px!important;width:auto!important;height:calc(100% - 92px - env(safe-area-inset-bottom) - env(safe-area-inset-top) - 6px)!important;border-radius:18px!important;background:#2a2a2e!important;object-fit:contain}
+html body .story:not(.x1):not(.x2)>img.bg{object-fit:contain!important}
+/* kur shkruan: emoji të mëdha mbi story dhe fushë e bardhë mbi tastierë */
+.rsemo{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.5);display:grid;grid-template-columns:repeat(4,64px);justify-content:center;align-content:center;gap:26px 22px;padding-bottom:120px;animation:rsemoIn .18s ease-out}
+.rsemo button{width:64px;height:64px;border:0;background:none;font-size:52px;line-height:1;display:grid;place-items:center;transition:transform .12s}.rsemo button:active{transform:scale(1.25)}
+@keyframes rsemoIn{from{opacity:0}to{opacity:1}}
+html body .rst.rsfoc .rsfoot{z-index:30;left:0!important;right:0!important;bottom:0!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-radius:20px 20px 0 0}
+html body .rst.rsfoc .rspill{background:#f1f2f4}
+html body .rst.rsfoc .rsin{color:#111}html body .rst.rsfoc .rsin::placeholder{color:#8a8f98}
+html body .rst.rsfoc .rslike,html body .rst.rsfoc .rsshare,html body .rst.rsfoc .rsq{display:none!important}
+</style>
 </body>
 </html>
