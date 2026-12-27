@@ -5121,7 +5121,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 (function(){let sx=0,sy=0,st=0,ok=false;
  const hscroll=el=>{for(let e=el;e&&e!==document.body;e=e.parentElement){if(e.scrollWidth>e.clientWidth+4){const o=getComputedStyle(e).overflowX;if(o=="auto"||o=="scroll")return true}}return false};
  document.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();
-  const ov=document.getElementById("ovl");ok=e.touches.length==1&&!(ov&&ov.children.length)&&!document.querySelector(".csfull,.sheet,.lroom,.call")&&!e.target.closest("input,textarea,[contenteditable],.sk,video")&&!hscroll(e.target)},{passive:true});
+  const ov=document.getElementById("ovl");ok=e.touches.length==1&&!(ov&&ov.children.length)&&!document.querySelector(".csfull,.sheet,.lroom,.call")&&!e.target.closest("input,textarea,[contenteditable],.sk,video,.stories,.pcs")&&!hscroll(e.target)},{passive:true});
  document.addEventListener("touchend",e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy,dt=Date.now()-st;
   if(Math.abs(dx)<55||Math.abs(dy)>Math.abs(dx)*.6||dt>900)return;
   let to=null,dir=dx>0?1:-1;
@@ -6729,11 +6729,11 @@ window.RB=(()=>{
    const r=(await R.ins("stories",{author:ses.uid,media_url:url,media_type:type,meta}))[0];if(S.myStory===st){st.rid=r.id;st.pubing=0;saveM()}try{window.stSpin&&stSpin()}catch(_){}}
   catch(e){st.pubing=0;st.tries=(st.tries||0)+1;console.log("storyPub",e);if(st.tries<4)setTimeout(()=>R.storyPub(),15000*st.tries);else if(/stories|relation|42P01/i.test(String(e&&e.message)+JSON.stringify(e&&e.j||{})))toast(tr("Story mbeti vetëm te ti: tabela e story-ve mungon në server"))}};
  R.storyDel=st=>{if(R.on&&st&&st.rid)R.del("stories","id=eq."+st.rid).catch(()=>{})};
- R.loadStories=async()=>{if(!R.on)return;try{if(!R._stLkLoaded){R._stLkLoaded=1;R.get("story_views","viewer=eq."+ses.uid+"&liked=eq.true&select=story_id&limit=500").then(v=>{v.forEach(x=>R.stLk.add(+x.story_id));R.stLkSave()}).catch(()=>{})}const rows=await R.get("stories","select=id,author,media_url,media_type,meta,created_at&expires_at=gt."+encodeURIComponent(new Date().toISOString())+"&order=created_at.asc&limit=300");
+ R.loadStories=async()=>{if(!R.on)return;try{if(!R._stLkLoaded){R._stLkLoaded=1;R.get("story_views","viewer=eq."+ses.uid+"&liked=eq.true&select=story_id&limit=500").then(v=>{v.forEach(x=>R.stLk.add(+x.story_id));R.stLkSave()}).catch(()=>{})}const rows=await R.get("stories","select=id,author,media_url,media_type,meta,created_at&expires_at=gt."+encodeURIComponent(new Date().toISOString())+"&order=created_at.asc&limit=1500");{const miss=[...new Set(rows.map(r=>r.author))].filter(id=>!R.BYID[id]);for(let k=0;k<miss.length;k+=80){try{const ps=await R.get("profiles","id=in.("+miss.slice(k,k+80).join(",")+")&select=id,name,username,bio,avatar_url,cover_url,verified");ps.forEach(p=>R.addUser(p))}catch(_){}}}
    const by={};for(const r of rows){if(r.author==ses.uid){if(S.myStory&&!S.myStory.rid&&Math.abs(new Date(r.created_at)-S.myStory.at)<6e5){S.myStory.rid=r.id;saveM()}continue}
     if(!R.BYID[r.author]){try{const p=(await R.get("profiles","id=eq."+r.author+"&select=id,name,username,bio,avatar_url,cover_url,verified"))[0];if(p)R.addUser(p)}catch(_){}}const u=R.BYID[r.author];if(!u)continue;
     (by[r.author]=by[r.author]||{uid:r.author,n:u.n,items:[]}).items.push(r)}
-   const L=Object.values(by);L.forEach(g=>g.seen=g.items.every(x=>R.stSeen.has(x.id)));L.sort((a,b)=>a.seen-b.seen);
+   let L=Object.values(by);L.forEach(g=>g.seen=g.items.every(x=>R.stSeen.has(x.id)));L.sort((a,b)=>a.seen-b.seen);L=L.slice(0,150);
    const sig=L.map(g=>g.uid+g.items.length+g.seen).join();if(sig!==R.stSig){R.STORIES=L;R.stSig=sig;if(S.tab=="home"&&!$("#ovl")?.children.length)render(true)}}catch(e){}};
  R.myViews=null;R.loadViews=async()=>{const st=S.myStory;if(!R.on||!st||!st.rid)return;try{const v=await R.get("story_views","story_id=eq."+st.rid+"&select=viewer,liked,created_at&order=created_at.desc");
    for(const x of v)if(!R.BYID[x.viewer]){try{const p=(await R.get("profiles","id=eq."+x.viewer+"&select=id,name,username,bio,avatar_url,cover_url,verified"))[0];if(p)R.addUser(p)}catch(_){}}
@@ -8083,5 +8083,6 @@ html body #sxs .sxcancel{display:none!important}
 .sact2.tk .samore{border:0;background:none;width:44px;height:44px;display:grid;place-items:center}
 html body #sxs .sxa i.bri.cp,html body #sxs [data-sxcopy] i.bri{background:#2a7cf6!important}
 </style>
+<style id="strow">html body #view .stories:not(.x1){overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x proximity;flex-wrap:nowrap!important;scrollbar-width:none}html body #view .stories .st{scroll-snap-align:start;flex:none!important}html body #view .stories::-webkit-scrollbar{display:none}</style>
 </body>
 </html>
