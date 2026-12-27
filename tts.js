@@ -133,7 +133,7 @@ async function sendPush(body) {
     if (!sa) continue; if (!gt) gt = await googleToken(sa);
     /* thirrja: mesazh pa njoftim, që aplikacioni të hapë vetë ekranin e plotë të thirrjes (edhe kur është i mbyllur) */
     const msg = kind === "call"
-      ? { token: row.token, data: { kind, from: who, cid: String(body.cid || ""), video: body.video ? "1" : "0" }, android: { priority: "HIGH", ttl: "45s" } }
+      ? { token: row.token, data: { kind, from: who, cid: String(body.cid || ""), video: body.video ? "1" : "0", dk: String(body.dk || "").slice(0, 64) }, android: { priority: "HIGH", ttl: "45s" } }
       : { token: row.token, notification: { title, body: txt }, data: { kind, from: who }, android: { priority: "HIGH", notification: an } };
     const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST", headers: { Authorization: "Bearer " + gt, "Content-Type": "application/json" },
       body: JSON.stringify({ message: msg }) });
