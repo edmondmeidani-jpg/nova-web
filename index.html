@@ -7371,6 +7371,8 @@ function rsKb(){const vv=window.visualViewport;if(!vv)return;const f=()=>{const 
 /* story: prek foton ose emrin lart = hap profilin e tij */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rsprof]");if(!b)return;e.preventDefault();e.stopPropagation();const n=b.dataset.rsprof;try{clearTimeout(openStory.t);stopMusic()}catch(_){}try{const v=document.querySelector(".rst video");v&&v.pause()}catch(_){}closeOv();
  if(n==ME.name||n=="Rodoc"&&window.RB&&RB.me&&RB.me.username=="rodoc"){S.tab="me";render()}else{render(true);setTimeout(()=>userProfile(n),30)}},true);
+/* story: foto vertikale mbush kartën, të tjerat qëndrojnë brenda kartës gri (si TikTok) */
+document.addEventListener("load",e=>{const t=e.target;if(t&&t.tagName=="IMG"&&t.classList.contains("bg")&&t.closest(".story")){t.classList.toggle("tall",t.naturalWidth&&t.naturalHeight/t.naturalWidth>1.6)}},true);
 /* postimi i ri: # dhe @ shtohen te përshkrimi, numëruesi i shkronjave */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-nptag]");if(!b)return;e.stopPropagation();const t=document.getElementById("npcap");if(!t)return;const ch=b.dataset.nptag,p=t.selectionStart??t.value.length,pre=t.value.slice(0,p),add=(pre&&!/\s$/.test(pre)?" ":"")+ch;t.value=pre+add+t.value.slice(t.selectionEnd??p);t.focus();const q=(pre+add).length;try{t.setSelectionRange(q,q)}catch(_){}t.dispatchEvent(new Event("input",{bubbles:true}))},true);
 document.addEventListener("input",e=>{if(e.target.id!="npcap")return;const c=document.getElementById("npcnt");if(c){const n=e.target.value.length;c.textContent=n+"/300";c.classList.toggle("hi",n>270)}});
@@ -8030,9 +8032,13 @@ html body .p3 .p3hd{margin-top:-62px!important}
 <style id="cmmecss">html body .cmme{background:#1b1e24!important;color:#fff!important;border-radius:6px!important;padding:1px 6px!important;font-size:11px!important;font-weight:700!important;vertical-align:2px}</style>
 <style id="sttk">
 /* Story si TikTok: kartë me qoshe të rrumbullakëta mbi sfond të errët, foto e plotë brenda */
-html body .story:not(.x1):not(.x2){background:#121214!important}
-html body .story:not(.x1):not(.x2)>.bg{top:calc(env(safe-area-inset-top) + 6px)!important;left:6px!important;right:6px!important;width:auto!important;height:calc(100% - 92px - env(safe-area-inset-bottom) - env(safe-area-inset-top) - 6px)!important;border-radius:18px!important;background:#2a2a2e!important;object-fit:contain}
-html body .story:not(.x1):not(.x2)>img.bg{object-fit:contain!important}
+html body .story:not(.x1):not(.x2){background:#000!important}
+html body .story:not(.x1):not(.x2)>.bg,html body .story:not(.x1):not(.x2)>.stbk{top:calc(env(safe-area-inset-top) + 8px)!important;left:0!important;right:0!important;width:100%!important;height:calc(100% - 96px - env(safe-area-inset-bottom) - env(safe-area-inset-top) - 8px)!important;border-radius:18px!important;overflow:hidden}
+html body .story.mine:not(.x1)>.bg{object-fit:cover!important;background:#000!important}
+html body .story.rst:not(.x1)>.bg{background:#3a3a3d!important}
+html body .story.rst:not(.x1)>img.bg{object-fit:contain!important;object-position:center center!important;padding:0}
+html body .story.rst:not(.x1)>img.bg.tall{object-fit:cover!important}
+
 /* kur shkruan: emoji të mëdha mbi story dhe fushë e bardhë mbi tastierë */
 .rsemo{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.5);display:grid;grid-template-columns:repeat(4,64px);justify-content:center;align-content:center;gap:26px 22px;padding-bottom:120px;animation:rsemoIn .18s ease-out}
 .rsemo button{width:64px;height:64px;border:0;background:none;font-size:52px;line-height:1;display:grid;place-items:center;transition:transform .12s}.rsemo button:active{transform:scale(1.25)}
