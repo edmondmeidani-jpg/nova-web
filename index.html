@@ -595,7 +595,7 @@ body:has(#ovl .ov) .mknav{display:none}
 .mkin.big{padding:2px 14px 10px;flex-wrap:wrap}.mkin.big b{font-size:22px;font-weight:700}.mkin.big span{font-size:13px}
 .mkprot{display:flex;gap:12px;align-items:center;margin:10px 14px;padding:12px;border-radius:10px;background:#e8b04a14;border:1px solid #e8b04a40}
 .mkprot b{display:block;font-size:14.5px}.mkprot span{color:var(--dim);font-size:13px}
-.mkdesc{padding:0 14px;color:#d5dde3;line-height:1.5}
+.mkdesc{padding:0 14px;color:#3d4550;line-height:1.5}
 .mktab{margin:10px 14px;border-top:1px solid var(--line)}.mktab div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .mktab span{color:var(--dim)}.mktab .tot b,.mktab .tot span{color:var(--ink);font-weight:800;font-size:16px}
 .mksel{display:flex;align-items:center;gap:12px;padding:6px 14px}.mksel b{font-size:16px}.mksel small{display:block;color:var(--dim);font-size:13px}.mksel small:first-of-type{color:#f5b301}
@@ -4872,21 +4872,21 @@ function shopView(){
   body=mkInbox();
  }else if(t=="me"){
   const mine=all.filter(x=>x.mine),fav=all.filter(x=>S.fav.has(x.id)),list=S.mkme=="fav"?fav:mine;
-  body=`<div class="mkme">${av(ME.seed,64,1)}<div class="grow"><b>${esc(mkMyName())} <button class="mkren" data-mkren aria-label="${tr("Ndrysho emrin e dyqanit")}">✎</button></b><small>★★★★★ <span>Ende pa vlerësime</span></small><small>📍 Paris</small></div></div>
-  <div class="mkst"><div><b class="notr">${mine.length}</b><span>Në shitje</span></div><div><b class="notr">${fav.length}</b><span>Të preferuara</span></div><div><b class="notr">0</b><span>Shitje</span></div></div>
+  body=`<div class="mkme">${av(ME.seed,64,1)}<div class="grow"><b>${esc(mkMyName())} <button class="mkren" data-mkren aria-label="${tr("Ndrysho emrin e dyqanit")}">✎</button></b><small>★★★★★ <span>Ende pa vlerësime</span></small>${(()=>{const c=(mine.find(x=>x.city&&x.city!="—")||{}).city;return c?`<small>📍 ${esc(c)}</small>`:""})()}</div></div>
+  <div class="mkst"><div><b class="notr">${mine.length}</b><span>Në shitje</span></div><div><b class="notr">${fav.length}</b><span>Të preferuara</span></div><div><b class="notr">${mine.filter(x=>x.sold).length}</b><span>Shitje</span></div></div>
   <button class="mkbtn" data-mksell>Shit një artikull</button>
-  <div class="mktabs t3"><button data-mkme="items" class="${S.mkme=="items"||!S.mkme?"on":""}">Artikujt e mi</button><button data-mkme="fav" class="${S.mkme=="fav"?"on":""}">Të preferuarat</button><button data-mkme="ord" class="${S.mkme=="ord"?"on":""}">Blerjet</button></div>
-  ${S.mkme=="ord"?mkOrders():list.length?`<div class="mkg">${list.map(mkCard).join('')}</div>`:`<p class="mkempty">${S.mkme=="fav"?"Prek ♡ te një artikull për ta ruajtur këtu":"Ende s'ke asnjë artikull në shitje"}</p>`}`;
+  <div class="mktabs ${isReal()?"t2":"t3"}"><button data-mkme="items" class="${S.mkme=="items"||!S.mkme?"on":""}">Artikujt e mi</button><button data-mkme="fav" class="${S.mkme=="fav"?"on":""}">Të preferuarat</button>${isReal()?"":`<button data-mkme="ord" class="${S.mkme=="ord"?"on":""}">Blerjet</button>`}</div>
+  ${S.mkme=="ord"&&!isReal()?mkOrders():list.length?`<div class="mkg">${list.map(mkCard).join('')}</div>`:`<p class="mkempty">${S.mkme=="fav"?"Prek ♡ te një artikull për ta ruajtur këtu":"Ende s'ke asnjë artikull në shitje"}</p>`}`;
  }else{
   const chips=["",...MKC],F=S.mkf||{};let list=all.filter(x=>(!S.mkcat||x.c==S.mkcat)&&(!F.cond||!F.cond.length||F.cond.includes(x.cd||0))&&(!F.min||x.p>=F.min)&&(!F.max||x.p<=F.max));
   if(F.sort=="new")list=list.filter(x=>x.mine).concat(list.filter(x=>!x.mine).reverse());if(F.sort=="lo")list=list.slice().sort((a,b)=>a.p-b.p);if(F.sort=="hi")list=list.slice().sort((a,b)=>b.p-a.p);
   const nf=(F.sort&&F.sort!="rel"?1:0)+((F.cond||[]).length?1:0)+(F.min||F.max?1:0);
   body=`${S.mkcat?"":`<div class="mkhero"><div><b>Rodoc <span>Market</span></b><small>${isReal()?tr("Bli dhe shit me njerëzit pranë teje · bisedo direkt me shitësin"):"Bli e shit me mbrojtje · AI kontrollon çdo artikull"}</small></div><button data-mksell class="mkhs">+ Shit</button></div>
-  <div class="mkcc">${MKC.map(c=>`<button data-mkcat="${c}"><span>${mkSvg(c)}</span><small>${c}</small></button>`).join('')}</div><h3 class="mkh3 mkkolh">${tr("Koleksione")}</h3><div class="mkkol">${MKKOL.map(([n,i])=>`<button data-mkit="${i}"><img src="img/kol/${n}.webp" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`}<div class="mkchips"><button class="mkfbtn ${nf?"on":""}" data-mkfilter><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filtro</span>${nf?`<b class="notr">${nf}</b>`:""}</button>${chips.map(c=>`<button data-mkcat="${c}" class="${c==S.mkcat?"on":""}">${c||"Shiko të gjitha"}</button>`).join('')}</div>
+  <div class="mkcc">${MKC.map(c=>`<button data-mkcat="${c}"><span>${mkSvg(c)}</span><small>${c}</small></button>`).join('')}</div><h3 class="mkh3 mkkolh">${tr("Koleksione")}</h3><div class="mkkol">${MKKOL.map(([n,i])=>`<button ${isReal()?`data-mkcat="${(MKI[i]||[])[2]||MKC[0]}"`:`data-mkit="${i}"`}><img src="img/kol/${n}.webp" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`}<div class="mkchips"><button class="mkfbtn ${nf?"on":""}" data-mkfilter><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filtro</span>${nf?`<b class="notr">${nf}</b>`:""}</button>${chips.map(c=>`<button data-mkcat="${c}" class="${c==S.mkcat?"on":""}">${c||"Shiko të gjitha"}</button>`).join('')}</div>
   <div class="mkg" id="mkg">${list.map(mkCard).join('')}</div><p class="mkempty" id="mknone" style="display:none">S'u gjet asnjë artikull</p>`;
  }
  return `<div class="mk"><div class="mktop"><button class="ib" data-tab="home" aria-label="Mbrapa">${ic("back")}</button><label class="mksearch">${ic("search",20)}<input id="shopq" placeholder="Kërko një artikull ose anëtar" aria-label="Kërko një artikull ose anëtar" value="${esc(q)}"><button type="button" class="mkcam" data-mkcam aria-label="Kërko me foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/><path d="M19 3v3M17.5 4.5h3"/></svg></button></label></div>
- ${body}<p class="demo">Demo · pagesat lidhen me Google Play / Stripe në versionin e plotë</p></div>
+ ${body}${isReal()?"":`<p class="demo">Demo · pagesat lidhen me Google Play / Stripe në versionin e plotë</p>`}</div>
  <div class="mknav">${[["home","Kreu",'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>'],["browse","Shfleto",'<rect x="3" y="3" width="7.5" height="7.5" rx="2.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.5"/>'],["sell","Shit",'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'],["msg","Mesazhe",'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/>'],["me","Profili",'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>']].map(([k,l,p])=>`<button data-mknav="${k}" class="${S.mkt==k?"on":""}"><svg viewBox="0 0 24 24" fill="${S.mkt==k&&k=="home"?"currentColor":"none"}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${k=="msg"&&mkUnread()?'<i class="mkdot"></i>':""}<span>${l}</span></button>`).join('')}</div>`;
 }
 function mkFind(id){return mkAll().find(z=>String(z.id)==String(id))}
@@ -7327,7 +7327,7 @@ const qrDraw=url=>{const box=document.getElementById("qrbox");if(!box)return;con
 {const _sv=sellView;sellView=function(){_sv();if(isReal())try{document.querySelectorAll("#ovl label.mkboost,#ovl .mknote,#ovl #mkcalc>div:not(.tot)").forEach((e,i)=>e.remove())}catch(_){}}}
 function mkRealPatch(id){if(!isReal())return;const x=mkFind(id),o=document.querySelector("#ovl .mkd");if(!x||!o)return;
  o.querySelectorAll(".mkprot,.mkin.big,[data-mkboost],.mkboosted,[data-mkbuy],[data-mkoffer]").forEach(e=>e.remove());
- o.querySelectorAll(".mkcalc>div:not(.tot)").forEach((e,i)=>{if(i>0)e.remove()});o.querySelectorAll(".mkcalc .tot span").forEach(e=>e.textContent=tr("Çmimi"));
+ o.querySelectorAll(".mkcalc").forEach(e=>e.remove());
  o.querySelectorAll(".mktab>div").forEach(r=>{const a=r.querySelector("span");if(a&&/Dërgesa/.test(a.textContent))r.querySelector("b").textContent=tr("Merret vesh me shitësin")});
  const dm=o.querySelector("p.demo");if(dm)dm.textContent="🛡 "+tr("Takohu në një vend publik dhe kontrollo artikullin para se të paguash. Mos paguaj kurrë paraprakisht dhe mos jep të dhënat e kartës.");
  if(!x.mine&&x.selName){const ask=o.querySelector("[data-mkask]");const btn=`<button class="mkbtn" data-mkrchat="${esc(x.selName)}" data-mkrt="${esc(x.t)}">💬 ${tr("Shkruaji shitësit")}</button>`;if(ask)ask.outerHTML=btn;else if(!x.sold){const pr=o.querySelector(".mkpr");pr&&pr.insertAdjacentHTML("afterend",btn)}
@@ -7337,6 +7337,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  if(d.mkdel){const x=S.myItems.find(z=>String(z.id)==d.mkdel);if(x&&x.rid)RB.mkDel(x.rid);return}
  const id=d.mksold||d.mkpsave;setTimeout(()=>{const x=S.myItems.find(z=>String(z.id)==id);if(x)RB.mkUpd(x)},60)},true);
 document.addEventListener("click",e=>{if(isReal()&&e.target.closest&&e.target.closest('[data-tab="shop"]'))setTimeout(()=>window.RB&&RB.loadMarket(),200)},true);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-mknav="msg"]');if(!b||!isReal())return;e.stopImmediatePropagation();e.preventDefault();closeOv();S.tab="msg";render(true)},true);
 /* postimi i ri: # dhe @ shtohen te përshkrimi, numëruesi i shkronjave */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-nptag]");if(!b)return;e.stopPropagation();const t=document.getElementById("npcap");if(!t)return;const ch=b.dataset.nptag,p=t.selectionStart??t.value.length,pre=t.value.slice(0,p),add=(pre&&!/\s$/.test(pre)?" ":"")+ch;t.value=pre+add+t.value.slice(t.selectionEnd??p);t.focus();const q=(pre+add).length;try{t.setSelectionRange(q,q)}catch(_){}t.dispatchEvent(new Event("input",{bubbles:true}))},true);
 document.addEventListener("input",e=>{if(e.target.id!="npcap")return;const c=document.getElementById("npcnt");if(c){const n=e.target.value.length;c.textContent=n+"/300";c.classList.toggle("hi",n>270)}});
