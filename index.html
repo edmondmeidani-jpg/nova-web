@@ -3831,11 +3831,10 @@ function meView(){
  const body=pt=="about"?`<div class="about"><p>📍 Jeton në <b>${esc(ME.live)}</b>, nga <b>${esc(ME.from)}</b></p><p>💼 <b>${esc(ME.job)}</b></p><p>🗓 Në Rodoc që nga <b>janari 2026</b></p></div>`
   :mosaic(pt=="all"?mp:pt=="photo"?mp.filter(p=>!p.video):vids);
  return `<div class="pv2"><div class="pcov">${S.cover?`<img decoding="async" loading="lazy" src="${S.cover}" alt="Sfondi im" style="${covStyle()}">`:starsCover()}<div class="pshade"></div><button class="menu-btn" data-drawer aria-label="Menyja">${ic("burger")}</button><button class="cbtn" ${S.cover?"data-cvmenu":'data-file="cover"'} aria-label="Ndrysho sfondin">${ic("img")}Sfondi</button></div>
- <div class="ppan"><div class="prow"><div class="pst"><b>${RB.on?(RB.myFr??0):"2,4 M"}</b><span>Ndjekës</span></div>
-  <div class="pav ${S.myStory?"has":""}"><button class="pv" data-mystory aria-label="${S.myStory?"Shiko story-n":"Shto story"}">${av(ME.seed,0,1).replace('width:0px;height:0px','')}</button><button class="padd" data-file="story" aria-label="Shto story">+</button></div>
-  <div class="pst"><b>${RB.on?[...(S.fol||[])].filter(n=>RB.isReal(n)).length:12}</b><span>Ndjek</span></div></div>
- <h2 class="phandle">@${esc(ME.user)}${RB.on&&!(RB.me&&RB.me.verified)?"":VB("Rodoc")}</h2><div class="pname">${esc(ME.name)} · ${RB.on&&!(RB.me&&RB.me.verified)?"":`<i class="offl">Llogari zyrtare</i> · `}<span class="notr">${mp.length} ${S.set.lang=="Shqip"?(mp.length==1?"postim":"postime"):(mp.length==1?"post":"posts")}</span></div>
- <p class="pbio">${esc(ME.bio)}</p>${ME.link?`<a class="plink" href="${esc(ME.link.startsWith("http")?ME.link:"https://"+ME.link)}" target="_blank" rel="noopener">🔗 ${esc(ME.link)}</a>`:""}
+ <div class="ppan p3"><div class="p3hd"><div class="pav ${S.myStory?"has":""}"><button class="pv" data-mystory aria-label="${S.myStory?"Shiko story-n":"Shto story"}">${av(ME.seed,0,1).replace('width:0px;height:0px','')}</button><button class="padd" data-file="story" aria-label="Shto story">+</button></div>
+ <h2 class="phandle">@${esc(ME.user)}${RB.on&&!(RB.me&&RB.me.verified)?"":VB("Rodoc")}</h2><div class="pname">${esc(ME.name)}${RB.on&&!(RB.me&&RB.me.verified)?"":` · <span>Llogari zyrtare</span>`}</div></div>
+ <div class="p3st"><div class="pst"><b>${RB.on?(RB.myFr??0):"2,4 M"}</b><span>Ndjekës</span></div><div class="pst"><b>${RB.on?[...(S.fol||[])].filter(n=>RB.isReal(n)).length:12}</b><span>Ndjek</span></div><div class="pst"><b>${(()=>{const n=mp.reduce((t,p)=>t+(+p.l||0),0);return n>=1e6?(n/1e6).toFixed(1).replace(".",",")+" M":n>=1e4?(n/1e3).toFixed(1).replace(".",",")+" K":n.toLocaleString("fr")})()}</b><span>Pëlqime</span></div></div>
+ ${ME.bio?`<p class="pbio">${esc(ME.bio)}</p>`:""}${ME.link?`<a class="plink" href="${esc(ME.link.startsWith("http")?ME.link:"https://"+ME.link)}" target="_blank" rel="noopener">🔗 ${esc(ME.link)}</a>`:""}
  <div class="pbtn"><button class="p1" data-editp>Ndrysho profilin</button><button class="p2" data-sharep>Shpërndaje</button></div>
  <div class="ttabs">${[["grid","gridI","Postimet"],["priv","lock","Private"],["rep","igRepost","Ripostimet"],["sav","igSave","Të ruajturat"],["lik","igHeart","Të pëlqyerat"]].map(([k,i,l])=>`<button data-gt="${k}" class="${(S.gt||"grid")==k?"on":""}" aria-label="${l}">${ic(i,26)}</button>`).join('')}</div>
  <div class="pgal2">${gridList()}</div></div></div>`;
@@ -7907,6 +7906,48 @@ html body.hl #view .stories .st>.add.add.add,html body #view .stories .st>.add.a
 html body.hl #view .stories .st>.add.add.add::before,html body #view .stories .st>.add.add.add::before{display:none!important}
 html body.hl .ppan .pav .padd.padd.padd,html body .ppan .pav .padd.padd.padd,html body .pav .padd.padd.padd{left:50%!important;right:auto!important;bottom:-13px!important;transform:translateX(-50%)!important;width:30px!important;height:30px!important;border-radius:50%!important;z-index:5;background:linear-gradient(#7b8494,#7b8494) center/12px 2.4px no-repeat,linear-gradient(#7b8494,#7b8494) center/2.4px 12px no-repeat,radial-gradient(circle at 40% 30%,#fff,#eef1f5)!important;border:2px solid #cfd5dd!important;box-shadow:0 4px 10px rgba(0,0,0,.28)!important}
 html body.hl .ppan .pav .padd.padd.padd::before,html body .pav .padd.padd.padd::before{display:none!important}
+</style>
+<style id="p3css">
+/* Profili si modeli: foto djathtas mbi kartë, emri djathtas, 3 numra, butona të bardhë, skeda me vijë poshtë */
+html body .ppan.p3{position:relative;padding-top:0!important}
+html body .p3 .p3hd{display:flex;flex-direction:column;align-items:flex-end;padding:0 22px;margin-top:-74px;position:relative;z-index:3;text-align:right}
+html body .p3 .p3hd .pav{margin:0!important;left:auto!important;bottom:auto!important}
+html body .p3 .phandle{margin:16px 0 2px!important;font:800 26px/1.15 Inter,system-ui,sans-serif!important;text-align:right!important;color:#1b1e24!important;display:flex;align-items:center;gap:6px;justify-content:flex-end}
+html body .p3 .pname{margin:0!important;font-size:15.5px!important;color:#5b616b!important;text-align:right!important}
+html body .p3 .pname span{background:none!important;color:#5b616b!important;padding:0!important;font-style:normal!important;font-weight:500!important}
+html body .p3 .p3st{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:22px 10px 6px}
+html body .p3 .p3st .pst{display:flex;flex-direction:column;align-items:center;gap:2px}
+html body .p3 .p3st .pst b{font:800 25px/1.1 Inter,system-ui,sans-serif!important;color:#1b1e24!important}
+html body .p3 .p3st .pst span{font-size:15px!important;color:#5b616b!important}
+html body .p3 .pbio,html body .p3 .plink{text-align:center!important;display:block;margin:6px 22px 0!important}
+html body.hl .p3 .pbtn,html body .p3 .pbtn{margin:18px 16px 6px!important;gap:12px!important}
+html body.hl .p3 .pbtn .p1,html body.hl .p3 .pbtn .p2,html body .p3 .pbtn .p1,html body .p3 .pbtn .p2{background:linear-gradient(180deg,#fff,#f3f4f6)!important;color:#1b1e24!important;border:1px solid #e6e8ec!important;box-shadow:0 4px 14px rgba(20,24,32,.08),inset 0 1px 0 #fff!important;font-weight:700!important;height:46px!important;border-radius:23px!important}
+html body.hl .p3 .ttabs,html body .p3 .ttabs{background:transparent!important;border:0!important;border-bottom:1px solid #e3e5e9!important;box-shadow:none!important;border-radius:0!important;margin:14px 0 2px!important;padding:0 6px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body.hl .p3 .ttabs button,html body .p3 .ttabs button{background:none!important;box-shadow:none!important;border-radius:0!important;position:relative;padding:10px 0 12px!important;color:#7a808a}
+html body.hl .p3 .ttabs button.on,html body .p3 .ttabs button.on{background:none!important;box-shadow:none!important;color:#1b1e24}
+html body.hl .p3 .ttabs button.on svg,html body .p3 .ttabs button.on svg{color:#1b1e24!important}
+html body .p3 .ttabs button.on::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;border-radius:2px;background:#1b1e24}
+html body.hl .ppan.p3,html body .ppan.p3{background:linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(250,250,251,.92) 120px,#fafafb 260px)!important;-webkit-backdrop-filter:blur(22px) saturate(1.1);backdrop-filter:blur(22px) saturate(1.1);border-top:1px solid rgba(255,255,255,.8)!important}
+html body .p3 .pav:not(.x1):not(.x2):not(.x3):not(.x4) .av:not(.x1):not(.x2):not(.x3):not(.x4){background:#fff!important;padding:4px!important;border:0!important;box-shadow:0 12px 30px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.04)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .p3 .pav:not(.x1):not(.x2):not(.x3):not(.x4) .av:not(.x1):not(.x2):not(.x3):not(.x4)>*{border-radius:28px!important;clip-path:inset(0 round 28px);box-shadow:none!important}
+html body.hl .p3 .pav .padd.padd.padd.padd,html body .p3 .pav .padd.padd.padd.padd{left:auto!important;right:-8px!important;bottom:-8px!important;transform:none!important;width:32px!important;height:32px!important;background:linear-gradient(#1b1e24,#1b1e24) center/13px 2.6px no-repeat,linear-gradient(#1b1e24,#1b1e24) center/2.6px 13px no-repeat,#fff!important;border:1px solid #e3e5e9!important;box-shadow:0 4px 12px rgba(0,0,0,.25)!important}
+html body .p3 .gq2>*{aspect-ratio:3/3.6!important}
+html body .p3 .ttabs button[data-gt="grid"]::before{content:"";position:absolute;right:calc(50% - 26px);top:50%;margin-top:-4px;border:5px solid transparent;border-top:6px solid currentColor;border-bottom:0}
+html body .p3 .pav:not(.x1):not(.x2):not(.x3):not(.x4) .av:not(.x1):not(.x2):not(.x3):not(.x4)::after,html body .p3 .pav:not(.x1):not(.x2):not(.x3):not(.x4) .av:not(.x1):not(.x2):not(.x3):not(.x4)::before{display:none!important}
+</style>
+<style id="homewhite">
+/* Faqja e parë si profili: kornizë e bardhë e hollë; me ngjyra kur ka story, jeshile kur është online */
+html body #view .stories .st .ring:not(.live):not(.upl):not(.x1):not(.x2):not(.x3):not(.x4):not(.y1){background:#fff!important;padding:4px!important;border:0!important;box-shadow:0 10px 24px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.04)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
+html body #view .stories .st .ring:not(.live):not(.upl):not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)::after,html body #view .stories .st .ring:not(.live):not(.upl):not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)::before{display:none!important}
+html body #view .stories .st .ring:not(.live):not(.upl):not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)>*,html body #view .stories .st .ring:not(.live):not(.upl):not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)>.av>*{border-radius:35px!important;clip-path:inset(0 round 35px)!important;width:100%!important;height:100%!important;display:block;object-fit:cover}
+html body #view .ph .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1){background:#fff!important;padding:2.5px!important;border:0!important;box-shadow:0 10px 24px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.04)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
+html body #view .ph .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)::after,html body #view .ph .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)::before{display:none!important}
+html body #view .ph .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)>*,html body #view .ph .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)>.av>*{border-radius:12px!important;clip-path:inset(0 round 12px)!important;width:100%!important;height:100%!important;display:block;object-fit:cover}
+html body .npa:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1) .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1){background:#fff!important;padding:4px!important;border:0!important;box-shadow:0 10px 24px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.04)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
+html body .npa:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1) .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)::after,html body .npa:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1) .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)::before{display:none!important}
+html body .npa:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1) .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)>*,html body .npa:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1) .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1)>.av>*{border-radius:24px!important;clip-path:inset(0 round 24px)!important;width:100%!important;height:100%!important;display:block;object-fit:cover}
+html body #view .stories .st .ring.onl:not(.live):not(.upl):not(.x1):not(.x2):not(.x3):not(.x4):not(.y1),html body #view .ph .av.onl:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1),html body .npa.online:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1) .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1){background:#2ee27a!important;box-shadow:0 0 16px rgba(46,226,122,.7),0 0 30px rgba(46,226,122,.3),0 10px 24px rgba(0,0,0,.3)!important}
+html body #view .stories .st .ring:not(.seen):not(.live):not(.upl):not(.x1):not(.x2):not(.x3):not(.x4):not(.y1),html body #view .ph .srg:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1) .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1),html body .npa:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1) .srg .av:not(.x1):not(.x2):not(.x3):not(.x4):not(.y1){background:conic-gradient(from var(--rga,0deg),#ff3b30,#ff9500,#ffcc00,#30d158,#0a84ff,#5e5ce6,#bf5af2,#ff3b30)!important;animation:rgspin 3.5s linear infinite!important;box-shadow:0 0 14px rgba(191,90,242,.4),0 10px 24px rgba(0,0,0,.28)!important}
 </style>
 </body>
 </html>
