@@ -3995,7 +3995,7 @@ function openChat(n){try{window.RB&&RB.RU&&RB.RU[n]&&RB.loadCalls(n)}catch(_){}
  const pe=P(n);
  $("#ovl").innerHTML=`<div class="ov chat"><div class="ctop"><button class="ib" data-close aria-label="Mbrapa">${ic("back")}</button><span class="cav ${n!="Rodoc"&&isOnline(n)?"online":""}" ${n=="Rodoc"?"data-nprof":""}>${av(pe[1],40,pe[2])}</span><div class="cn"><b>${n.toLowerCase()}${VB(n)}</b><small>${n=="Rodoc"?"Llogari zyrtare · Rodoc":isOnline(n)?"Aktiv tani":"@"+esc(String(n).toLowerCase().replace(/\s+/g,""))}</small></div><span class="sp"></span><button class="ib" data-call="${n}" data-cv="0" aria-label="Thirrje">${ic("phone")}</button><button class="ib" data-call="${n}" aria-label="Video thirrje">${ic("vid")}</button><button class="ib cmore" data-chbg="${esc(n)}" aria-label="Më shumë"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button></div>
  <div class="bubbles2" id="bub">${chatBody(n)}</div>
- <div class="emo" id="emo" hidden><div class="emh">✨ Rodoc 3D</div><div class="emg">${E3.map(x=>`<button data-stk="e:${x[0]}" aria-label="${x[0]}">${e3svg(x[0],40)}</button>`).join('')}</div>${Object.entries(EMO_ALL).map(([c,l])=>`<div class="emh">${c}</div><div class="emg u">${l.split(" ").map(x=>`<button data-stk="${x}">${x}</button>`).join("")}</div>`).join("")}</div>
+ <div class="emo" id="emo" hidden><div class="emgrab"><i></i></div><div class="emh">✨ Rodoc 3D</div><div class="emg">${E3.map(x=>`<button data-stk="e:${x[0]}" aria-label="${x[0]}">${e3svg(x[0],40)}</button>`).join('')}</div>${Object.entries(EMO_ALL).map(([c,l])=>`<div class="emh">${c}</div><div class="emg u">${l.split(" ").map(x=>`<button data-stk="${x}">${x}</button>`).join("")}</div>`).join("")}</div>
  <form class="send2" id="send" data-n="${n}"><button type="button" class="cam" data-chatpic aria-label="Kamera">${ic("camera")}</button><input id="stext" placeholder="Mesazhi juaj…" autocomplete="off"><span class="cic" id="cic"><button type="button" data-vmic="${esc(n)}" aria-label="Mesazh zanor">${ic("mic")}</button><button type="button" data-chatpic aria-label="Foto">${ic("img")}</button><button type="button" data-emo aria-label="Ngjitëse">${ic("smiley")}</button><button type="button" data-chmore aria-label="Më shumë">${ic("plusc")}</button></span><button type="button" class="ctxb" id="ctxb" data-ctx aria-label="Përkthe mesazhin" hidden>🌐</button><button class="sendt" id="sendt" aria-label="Dërgo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 10.8 13.2"/><path d="M21.5 2.5 14.6 21.5l-3.8-8.3-8.3-3.8z"/></svg></button></form></div>`;
  const b=$("#bub");b.scrollTop=b.scrollHeight;nav();applyChatBg(n);
 }
@@ -4020,6 +4020,13 @@ function emoFx(x,from){const k=fxKind(x);fxSound(k);try{navigator.vibrate&&navig
 
  box.innerHTML=html;setTimeout(()=>box.remove(),3400)}
 
+/* paneli i emojive: mbyllet duke e tërhequr poshtë ose duke prekur bisedën */
+(()=>{let y0=0,dy=0,on=0,el=null;
+ document.addEventListener("touchstart",e=>{const x=e.target.closest&&e.target.closest("#emo");if(!x||x.hidden)return;el=x;y0=e.touches[0].clientY;dy=0;on=e.target.closest(".emgrab")||x.scrollTop<=0?1:0},{passive:true});
+ document.addEventListener("touchmove",e=>{if(!on||!el)return;dy=e.touches[0].clientY-y0;if(dy<=0){el.style.transform="";if(!e.target.closest(".emgrab"))on=0;return}if(el.scrollTop>0&&!e.target.closest(".emgrab")){on=0;return}if(e.cancelable)e.preventDefault();el.style.transition="none";el.style.transform=`translateY(${dy}px)`},{passive:false});
+ const end=()=>{if(!el)return;const x=el;el=null;x.style.transition="transform .2s ease";if(on&&dy>70){x.style.transform="translateY(100%)";setTimeout(()=>{x.hidden=true;x.style.transform="";x.style.transition=""},190)}else x.style.transform="";on=0;dy=0};
+ document.addEventListener("touchend",end,{passive:true});document.addEventListener("touchcancel",end,{passive:true});
+ document.addEventListener("click",e=>{const em=document.getElementById("emo");if(!em||em.hidden)return;if(e.target.closest&&e.target.closest("#bub"))em.hidden=true},true)})();
 /* mesazhet zanore: mbaj shtypur mikrofonin, lësho për ta dërguar, rrëshqit majtas për ta anuluar */
 function vmFmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function vmHtml(m){const u=String(m.au||"");let h="";for(let i=0;i<26;i++){const v=5+Math.abs(Math.sin((i+1)*1.7+(u.length%7)))*15;h+=`<i style="height:${v|0}px"></i>`}return `<div class="vm" data-vm="${esc(u)}"><button type="button" class="vmp" aria-label="${tr("Luaj")}"><svg viewBox="0 0 24 24" width="22" height="22"><path class="pl" d="M8 5v14l11-7z" fill="currentColor"/><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button><span class="vmw">${h}</span><small class="vmt">${vmFmt(m.d)}</small></div>`}
@@ -5196,7 +5203,7 @@ function coverEditor(src){const A={z:1,x:50,y:50,...(src==S.cover&&S.coverAdj||{
   if(e.target.closest("[data-cvok]")){S.cover=src;S.coverAdj={...A};saveM();try{window.RB&&RB.coverSync&&RB.coverSync()}catch(_){}o.remove();render(true);toast("Sfondi u ndryshua")}})}
 /* butoni mbrapa i telefonit: dy herë për të dalë */
 (function(){const C=window.Capacitor,App=C&&C.Plugins&&C.Plugins.App;if(!App||!App.addListener)return;let t0=0;
- App.addListener("backButton",()=>{if(typeof sdBack=="function"&&sdBack())return;const ed=document.querySelector(".cved,.csfull");if(ed){ed.remove();return}
+ App.addListener("backButton",()=>{{const em=document.querySelector("#emo:not([hidden])");if(em){em.hidden=true;return}const cp=document.getElementById("chpop");if(cp){cp.remove();return}}if(typeof sdBack=="function"&&sdBack())return;const ed=document.querySelector(".cved,.csfull");if(ed){ed.remove();return}
   const sh=document.querySelector(".sheet,.sxsh,#sx");const ov=document.getElementById("ovl");
   try{if(navBack())return}catch(e){if(ov&&ov.children.length){ov.innerHTML="";return}}
   if(S.tab!="home"){S.tab="home";render();return}
@@ -8135,7 +8142,7 @@ html body .p3 .p3hd{margin-top:-62px!important}
 .srp img,.srp video{width:110px;height:180px;object-fit:cover;border-radius:14px;background:#111;display:block;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .srw{display:flex;flex-direction:column;max-width:78%}.mr.me .srw{align-items:flex-end}.srw .bb2{max-width:none!important}.mr.them .srw{align-items:flex-start}
 </style>
- <style id="vmcss">[data-vmic]{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ <style id="emgcss">.emgrab{position:sticky;top:-4px;z-index:2;background:#111;display:flex;justify-content:center;padding:8px 0 4px;margin:0 -10px;touch-action:none}.emgrab i{width:40px;height:5px;border-radius:3px;background:#ffffff55}.emo .emh{top:13px}</style> <style id="vmcss">[data-vmic]{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .vm{display:flex;align-items:center;gap:9px;min-width:190px;padding:2px 2px}.vmp{width:34px;height:34px;border-radius:50%;border:0;background:#ffffff33;color:inherit;display:grid;place-items:center;flex:none}.mr.them .vmp{background:#0000000f}
 .vm .pa{display:none}.vm.pl .pa{display:block}.vm.pl .pl{display:none}
 .vmw{display:flex;align-items:center;gap:2px;flex:1;height:26px}.vmw i{width:3px;border-radius:2px;background:currentColor;opacity:.38}.vmw i.f{opacity:1}.vmt{font-size:12px;opacity:.8;min-width:30px;text-align:right}
