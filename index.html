@@ -8142,7 +8142,14 @@ html body .p3 .p3hd{margin-top:-62px!important}
 .srp img,.srp video{width:110px;height:180px;object-fit:cover;border-radius:14px;background:#111;display:block;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .srw{display:flex;flex-direction:column;max-width:78%}.mr.me .srw{align-items:flex-end}.srw .bb2{max-width:none!important}.mr.them .srw{align-items:flex-start}
 </style>
- <style id="emgcss">.emgrab{position:sticky;top:-4px;z-index:2;background:#111;display:flex;justify-content:center;padding:8px 0 4px;margin:0 -10px;touch-action:none}.emgrab i{width:40px;height:5px;border-radius:3px;background:#ffffff55}.emo .emh{top:13px}</style> <style id="vmcss">[data-vmic]{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ <style id="sdroomcss">/* paneli dhe muzika nuk e mbulojnë videon: videoja zvogëlohet sipër, si te TikTok */
+.sdo .sdpanel{max-height:52dvh}
+body:has(.sdo) #msheet.mdark .ms,body:has(.sdo) #msheet .ms{height:54dvh!important;max-height:54dvh!important}body:has(.sdo) #msheet{background:transparent!important}
+.sdo:has(#sdpanel:not([hidden])) .sdstage,body:has(#msheet) .sdo .sdstage{place-items:start center;padding-top:4px}
+.sdo:has(#sdpanel:not([hidden])) .sdframe,body:has(#msheet) .sdo .sdframe{height:calc(48dvh - 80px);max-height:calc(48dvh - 80px)}
+.sdo .sdframe{transition:height .22s ease,max-height .22s ease}body:has(#msheet) .sdo .sdframe{height:calc(46dvh - 86px)!important;max-height:calc(46dvh - 86px)!important}body:has(#msheet) .sdo .sdtools,body:has(#msheet) .sdo .sdbot{visibility:hidden}
+.sdpanel .tx15g{display:flex!important;grid-template-columns:none!important;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sdpanel .tx15g::-webkit-scrollbar{display:none}.sdpanel .tx15g>button{flex:0 0 78px}</style> <style id="emgcss">.emgrab{position:sticky;top:-4px;z-index:2;background:#111;display:flex;justify-content:center;padding:8px 0 4px;margin:0 -10px;touch-action:none}.emgrab i{width:40px;height:5px;border-radius:3px;background:#ffffff55}.emo .emh{top:13px}</style> <style id="vmcss">[data-vmic]{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .vm{display:flex;align-items:center;gap:9px;min-width:190px;padding:2px 2px}.vmp{width:34px;height:34px;border-radius:50%;border:0;background:#ffffff33;color:inherit;display:grid;place-items:center;flex:none}.mr.them .vmp{background:#0000000f}
 .vm .pa{display:none}.vm.pl .pa{display:block}.vm.pl .pl{display:none}
 .vmw{display:flex;align-items:center;gap:2px;flex:1;height:26px}.vmw i{width:3px;border-radius:2px;background:currentColor;opacity:.38}.vmw i.f{opacity:1}.vmt{font-size:12px;opacity:.8;min-width:30px;text-align:right}
