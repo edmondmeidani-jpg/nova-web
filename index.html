@@ -4800,7 +4800,7 @@ function itemView(id){
  <div class="detail"><div class="pic">${prod(x.c,typeof x.id=="number"?x.id:7)}</div><div class="in"><h2>${esc(x.t)}</h2><div class="price">${x.p} €</div><p style="color:var(--dim)">${esc(x.d)} · ${esc(x.c)} · 📍 ${esc(x.city)}</p>
  <div class="li" style="padding:12px 0">${av(sel[1],44,sel[2])}<div class="grow"><b>${x.mine?"Ti":sel[0]}</b><small>★ 4.9 · 37 shitje</small></div></div>
  <p style="color:var(--dim);font-size:13px">🛡 Paguaj vetëm brenda Rodoc-ut. Mos dërgo para me transfertë apo jashtë aplikacionit.</p></div></div>
- <div class="dbtns"><button data-chat="${sel[0]}">Mesazh shitësit</button><button class="buy" data-toast="Blerja: pagesat lidhen në versionin e plotë">Bli · ${x.p} €</button></div></div>`;
+ <div class="dbtns"><button data-mkask="${esc(String(x.id))}">Mesazh shitësit</button><button class="buy" data-toast="Blerja: pagesat lidhen në versionin e plotë">Bli · ${x.p} €</button></div></div>`;
 }
 function sellView(){
  $("#ovl").innerHTML=`<div class="ov"><div class="top"><button class="ib" data-close aria-label="Mbrapa">${ic("back")}</button><h2>Shit diçka</h2></div>
@@ -4963,7 +4963,7 @@ function mkOrder(i){const z=(S.mkord||[])[i];if(!z)return;S.mkcurOrd=i;const x=m
  :z.dAt?`<div class="mkbox"><b>📦 Porosia u dorëzua</b><p><span>Kontrolloje artikullin dhe konfirmo ose raporto një problem deri më</span> <b class="notr">${when(dl)}</b> (<span class="notr">${hrs} ${mkU()}</span>).</p><p><span>Nëse s'bën asgjë, porosia konfirmohet automatikisht dhe shitësi paguhet.</span></p><div class="mkdl"><span>Koha që të mbetet</span><b class="notr">${mkLeft(dl-Date.now())}</b></div></div>
   <button class="mkbtn" data-mkok="${i}">✓ Gjithçka në rregull</button><button class="mkbtn o red" data-mkprob="${i}">⚠️ Kam një problem</button>`
  :`<div class="mkbox"><b>🚚 ${MKST[h]}</b><p><span>Pas dorëzimit ke kohë për ta kontrolluar dhe konfirmuar porosinë:</span> <b class="notr">${hrs} ${mkU()}</b>.</p><p><span>Paratë mbahen të sigurta nga Rodoc deri atëherë.</span></p></div>`}
- ${z.st=="prob"&&z.ai=="need_info"?`<button class="mkbtn" data-mkmore="${i}">📷 Shto më shumë prova</button>`:""}<button class="mkbtn o" data-chat="${sel[0]}">Shkruaji shitësit</button>
+ ${z.st=="prob"&&z.ai=="need_info"?`<button class="mkbtn" data-mkmore="${i}">📷 Shto më shumë prova</button>`:""}<button class="mkbtn o" data-mkask="${esc(String(z.id))}">Shkruaji shitësit</button>
  <div class="mkprot">${i3d("wcamp",34)}<div><b>Mbrojtja e blerësit</b><span>Paratë i mban Rodoc dhe i jep shitësit vetëm pasi ti konfirmon, ose pasi kalon afati pa problem.</span></div></div>
  <p class="demo" style="padding-bottom:30px">Demo · hapat ecin me minuta që ta shohësh si funksionon</p></div></div>`}
 const MKPR=["Artikulli është i dëmtuar","Nuk punon","Nuk është si në përshkrim","Mungon diçka","Artikull i falsifikuar","Artikull i gabuar"];
@@ -5052,7 +5052,7 @@ document.addEventListener("click",e=>{
  closeOv();S.tab="shop";S.mkt="me";S.mkme="ord";render();toast("Porosia u krijua (demo · pa pagesë të vërtetë)");return}
  if(d.mkoffer!=null){const x=mkFind(d.mkoffer);mkSheet(`<h3>Bëj një ofertë</h3><p>Çmimi: <b class="notr">${mkE(x.p)}</b></p><div class="mkofq">${[.9,.85,.8].map(r=>`<button data-mkofs="${Math.round(x.p*r*2)/2}">${Math.round(x.p*r*2)/2} €<small class="notr">-${Math.round((1-r)*100)}%</small></button>`).join('')}</div><label class="mkofi"><input id="mkofv" type="number" min="1" inputmode="decimal" placeholder="Ose shkruaj shumën (€)"></label><button class="mkbtn" data-mkofs="">Dërgo ofertën</button>`);return}
  if(d.mkofs!=null){const v=d.mkofs||$("#mkofv")?.value;if(!v||+v<=0){toast("Shkruaj një shumë");return}const x=mkFind(S.mkcur);if(!x)return;const c=mkConv(x);$("#mksheet")?.remove();mkSend(c.id,"💶 "+tr("Ofertë")+": "+mkE(+v),{of:+v});mkChat(c.id);return}
- if(d.mkask!=null){const x=mkFind(d.mkask);if(!x)return;const c=mkConv(x);if(!c.m.length)mkSend(c.id,tr("Përshëndetje! A është ende në dispozicion?"));mkChat(c.id);return}
+ if(d.mkask!=null){const x=mkFind(d.mkask);if(!x){toast(tr("Ky artikull nuk gjendet më"));return}const c=mkConv(x);if(!c.m.length)mkSend(c.id,tr("Përshëndetje! A është ende në dispozicion?"));mkChat(c.id);return}
  if(d.mkseller!=null){mkSeller(+d.mkseller);return}
  if(d.mkfilter!=null){mkFilterSheet();return}
  if(d.mkfs!=null){const F=S.mkf=S.mkf||{};F.sort=d.mkfs;mkFilterSheet();return}
