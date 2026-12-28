@@ -4020,6 +4020,15 @@ function emoFx(x,from){const k=fxKind(x);fxSound(k);try{navigator.vibrate&&navig
 
  box.innerHTML=html;setTimeout(()=>box.remove(),3400)}
 
+/* menyja anësore: kur hap diçka dhe kthehesh mbrapa, mbetet aty ku ishe */
+document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("dpanel"))window.__dTop=t.scrollTop},true);
+document.addEventListener("click",e=>{if(e.target.classList&&e.target.classList.contains("drawer")){window.__dKeep=0;window.__dTop=0;return}const b=e.target.closest&&e.target.closest(".dpanel [data-dgo],.dpanel [data-rules],.dpanel button");if(b)window.__dKeep=1},true);
+/* Pastro memorien: mbyllet duke e tërhequr poshtë */
+(()=>{let y0=0,dy=0,el=null;
+ document.addEventListener("touchstart",e=>{const x=e.target.closest&&e.target.closest("#cmsh");if(!x||e.target.closest("button"))return;el=x;y0=e.touches[0].clientY;dy=0},{passive:true});
+ document.addEventListener("touchmove",e=>{if(!el)return;dy=e.touches[0].clientY-y0;if(dy<=0){el.style.transform="";return}if(e.cancelable)e.preventDefault();el.style.transition="none";el.style.transform=`translateY(${dy}px)`},{passive:false});
+ const end=()=>{if(!el)return;const x=el;el=null;x.style.transition="transform .2s ease";if(dy>80){x.style.transform="translateY(100%)";setTimeout(()=>document.getElementById("cmbg")?.remove(),190)}else x.style.transform="";dy=0};
+ document.addEventListener("touchend",end,{passive:true});document.addEventListener("touchcancel",end,{passive:true})})();
 /* paneli i emojive: mbyllet duke e tërhequr poshtë ose duke prekur bisedën */
 (()=>{let y0=0,dy=0,on=0,el=null;
  document.addEventListener("touchstart",e=>{const x=e.target.closest&&e.target.closest("#emo");if(!x||x.hidden)return;el=x;y0=e.touches[0].clientY;dy=0;on=e.target.closest(".emgrab")||x.scrollTop<=0?1:0},{passive:true});
@@ -6358,7 +6367,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  if(d.sndpost){$("#sndpg")?.remove();stopMusic();pfull(+d.sndpost);return}
 },true);
 
-function openDrawer(){
+function openDrawer(){openDrawer0();try{const p=document.querySelector(".drawer .dpanel");if(p&&window.__dKeep&&window.__dTop){p.style.animation="none";p.scrollTop=window.__dTop;requestAnimationFrame(()=>{p.scrollTop=window.__dTop})}else window.__dTop=0;window.__dKeep=0}catch(_){}}
+function openDrawer0(){
  $("#actb")?.remove();
  const G={wallet:["#f59e0b","#ea580c"],invite:["#22c55e","#0d9488"],clock2:["#3b82f6","#6366f1"],clock:["#06b6d4","#3b82f6"],igSave:["#eab308","#f97316"],qr:["#64748b","#334155"],studio:["#5f8096","#7393a8"],vid:["#ef4444","#364d5d"],fire:["#f97316","#ef4444"],book:["#5f8096","#6366f1"],shield:["#10b981","#059669"],lock:["#0ea5e9","#2563eb"],gear:["#64748b","#475569"],help:["#14b8a6","#0891b2"]};
  const GL={wallet:"wallet",bag:"market",invite:"invite",clock2:"hourglass",clock:"clock",igSave:"saved",qr:"qr",studio:"studio2",vid:"live",fire:"promote",book:"book",lock:"lock",shield:"shield",help:"help",gear:"gear"};
