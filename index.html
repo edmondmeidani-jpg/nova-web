@@ -3987,16 +3987,16 @@ function chatBody(n){const pe=P(n),c=CHATS.find(c=>c[0]==n),L=window.RB&&RB.isRe
  const lastMe=L.map(m=>m.w).lastIndexOf("me"),seen=lastMe>=0&&lastMe<L.length-1||(S.seenChat&&S.seenChat[n]);
  return chCalls(n,L,L.map((m,i)=>{const nx=L[i+1],tail=!nx||nx.w!=m.w,first=i==0||L[i-1].w!=m.w;
   const jc=!m.img&&!m.st&&m.t?emoOnly(m.t):0;
-  const ct=m.w!="me"&&m.t&&!jc?chatTr(m.t,n+":"+i):{t:m.t,note:""},body=jc?`<span class="jmb j${jc>1?2:1}" data-emofx="${esc(m.t.trim())}">${esc(m.t.trim())}</span>`:m.img?`<img decoding="async" loading="lazy" src="${m.img}" alt="">`:m.st?`<span class="stk ${m.st.startsWith("e:")?"":"stu"}" data-emofx="${esc(m.st)}">${m.st.startsWith("e:")?e3svg(m.st.slice(2),72,1):`<span class="ua">${m.st}</span>`}</span>`:esc(ct.t)+(ct.note?`<span class="cnote">${ct.note}</span>`:"");
+  const ct=m.w!="me"&&m.t&&!jc?chatTr(m.t,n+":"+i):{t:m.t,note:""},body=jc?`<span class="jmb j${jc>1?2:1}" data-emofx="${esc(m.t.trim())}">${esc(m.t.trim())}</span>`:m.au?vmHtml(m):m.img?`<img decoding="async" loading="lazy" src="${m.img}" alt="">`:m.st?`<span class="stk ${m.st.startsWith("e:")?"":"stu"}" data-emofx="${esc(m.st)}">${m.st.startsWith("e:")?e3svg(m.st.slice(2),72,1):`<span class="ua">${m.st}</span>`}</span>`:esc(ct.t)+(ct.note?`<span class="cnote">${ct.note}</span>`:"");
   const srh=m.sr&&m.sr.u?`<div class="srp"><small>${m.w=="me"?tr("Ju përgjigjët story-t"):tr("Iu përgjigj story-t tënde")}</small>${m.sr.v?`<video src="${esc(m.sr.u)}#t=0.1" muted playsinline preload="metadata"></video>`:`<img decoding="async" loading="lazy" src="${esc(m.sr.u)}" alt="">`}</div>`:"";
-  return `<div class="mr ${m.w=="me"?"me":"them"} ${tail?"tail":""} ${first?"first":""}" ${window.RB&&RB.isReal(n)?`data-mi="${i}"`:""}>${m.w!="me"?(tail?av(pe[1],30,pe[2]):`<span class="avsp"></span>`):""}${srh?`<div class="srw">${srh}`:""}<div class="bb2 ${m.img?"pic":""} ${m.st||jc?"st":""}">${body}</div>${srh?`</div>`:""}</div>${i==lastMe&&seen?`<div class="seen">Parë</div>`:""}`}))+(S.typing==n?`<div class="mr them tail">${av(pe[1],30,pe[2])}<div class="bb2 typ"><i></i><i></i><i></i></div></div>`:"")}
+  return `<div class="mr ${m.w=="me"?"me":"them"} ${tail?"tail":""} ${first?"first":""}" ${window.RB&&RB.isReal(n)?`data-mi="${i}"`:""}>${m.w!="me"?(tail?av(pe[1],30,pe[2]):`<span class="avsp"></span>`):""}${srh?`<div class="srw">${srh}`:""}<div class="bb2 ${m.img?"pic":""} ${m.au?"vmb":""} ${m.st||jc?"st":""}">${body}</div>${srh?`</div>`:""}</div>${i==lastMe&&seen?`<div class="seen">Parë</div>`:""}`}))+(S.typing==n?`<div class="mr them tail">${av(pe[1],30,pe[2])}<div class="bb2 typ"><i></i><i></i><i></i></div></div>`:"")}
 function openChat(n){try{window.RB&&RB.RU&&RB.RU[n]&&RB.loadCalls(n)}catch(_){}
  S.read=S.read||{};if(!S.read[n]){S.read[n]=1;const c=CHATS.find(c=>c[0]==n);S.unread=Math.max(0,S.unread-(c?c[3]:0))}
  const pe=P(n);
  $("#ovl").innerHTML=`<div class="ov chat"><div class="ctop"><button class="ib" data-close aria-label="Mbrapa">${ic("back")}</button><span class="cav ${n!="Rodoc"&&isOnline(n)?"online":""}" ${n=="Rodoc"?"data-nprof":""}>${av(pe[1],40,pe[2])}</span><div class="cn"><b>${n.toLowerCase()}${VB(n)}</b><small>${n=="Rodoc"?"Llogari zyrtare · Rodoc":isOnline(n)?"Aktiv tani":"@"+esc(String(n).toLowerCase().replace(/\s+/g,""))}</small></div><span class="sp"></span><button class="ib" data-call="${n}" data-cv="0" aria-label="Thirrje">${ic("phone")}</button><button class="ib" data-call="${n}" aria-label="Video thirrje">${ic("vid")}</button><button class="ib cmore" data-chbg="${esc(n)}" aria-label="Më shumë"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button></div>
  <div class="bubbles2" id="bub">${chatBody(n)}</div>
  <div class="emo" id="emo" hidden><div class="emh">✨ Rodoc 3D</div><div class="emg">${E3.map(x=>`<button data-stk="e:${x[0]}" aria-label="${x[0]}">${e3svg(x[0],40)}</button>`).join('')}</div>${Object.entries(EMO_ALL).map(([c,l])=>`<div class="emh">${c}</div><div class="emg u">${l.split(" ").map(x=>`<button data-stk="${x}">${x}</button>`).join("")}</div>`).join("")}</div>
- <form class="send2" id="send" data-n="${n}"><button type="button" class="cam" data-chatpic aria-label="Kamera">${ic("camera")}</button><input id="stext" placeholder="Mesazhi juaj…" autocomplete="off"><span class="cic" id="cic"><button type="button" data-toast="Mbaj shtypur për mesazh zanor" aria-label="Mesazh zanor">${ic("mic")}</button><button type="button" data-chatpic aria-label="Foto">${ic("img")}</button><button type="button" data-emo aria-label="Ngjitëse">${ic("smiley")}</button><button type="button" data-chmore aria-label="Më shumë">${ic("plusc")}</button></span><button type="button" class="ctxb" id="ctxb" data-ctx aria-label="Përkthe mesazhin" hidden>🌐</button><button class="sendt" id="sendt" aria-label="Dërgo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 10.8 13.2"/><path d="M21.5 2.5 14.6 21.5l-3.8-8.3-8.3-3.8z"/></svg></button></form></div>`;
+ <form class="send2" id="send" data-n="${n}"><button type="button" class="cam" data-chatpic aria-label="Kamera">${ic("camera")}</button><input id="stext" placeholder="Mesazhi juaj…" autocomplete="off"><span class="cic" id="cic"><button type="button" data-vmic="${esc(n)}" aria-label="Mesazh zanor">${ic("mic")}</button><button type="button" data-chatpic aria-label="Foto">${ic("img")}</button><button type="button" data-emo aria-label="Ngjitëse">${ic("smiley")}</button><button type="button" data-chmore aria-label="Më shumë">${ic("plusc")}</button></span><button type="button" class="ctxb" id="ctxb" data-ctx aria-label="Përkthe mesazhin" hidden>🌐</button><button class="sendt" id="sendt" aria-label="Dërgo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 10.8 13.2"/><path d="M21.5 2.5 14.6 21.5l-3.8-8.3-8.3-3.8z"/></svg></button></form></div>`;
  const b=$("#bub");b.scrollTop=b.scrollHeight;nav();applyChatBg(n);
 }
 function chatRefresh(n){const b=$("#bub");if(!b)return;b.innerHTML=chatBody(n);b.scrollTop=b.scrollHeight}
@@ -4020,6 +4020,34 @@ function emoFx(x,from){const k=fxKind(x);fxSound(k);try{navigator.vibrate&&navig
 
  box.innerHTML=html;setTimeout(()=>box.remove(),3400)}
 
+/* mesazhet zanore: mbaj shtypur mikrofonin, lësho për ta dërguar, rrëshqit majtas për ta anuluar */
+function vmFmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function vmHtml(m){const u=String(m.au||"");let h="";for(let i=0;i<26;i++){const v=5+Math.abs(Math.sin((i+1)*1.7+(u.length%7)))*15;h+=`<i style="height:${v|0}px"></i>`}return `<div class="vm" data-vm="${esc(u)}"><button type="button" class="vmp" aria-label="${tr("Luaj")}"><svg viewBox="0 0 24 24" width="22" height="22"><path class="pl" d="M8 5v14l11-7z" fill="currentColor"/><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button><span class="vmw">${h}</span><small class="vmt">${vmFmt(m.d)}</small></div>`}
+const VM={a:null,el:null};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".vm .vmp");if(!b)return;e.stopPropagation();const w=b.closest(".vm"),u=w.dataset.vm;if(!u)return;
+ if(VM.el===w&&VM.a){if(VM.a.paused)VM.a.play().catch(()=>{});else VM.a.pause();return}
+ try{VM.a&&VM.a.pause()}catch(_){}VM.el&&VM.el.classList.remove("on","pl");const a=new Audio(u);a.preload="auto";VM.a=a;VM.el=w;w.classList.add("on");
+ const t=w.querySelector(".vmt"),bars=[...w.querySelectorAll(".vmw i")],d0=t.textContent;
+ a.onplay=()=>w.classList.add("pl");a.onpause=()=>w.classList.remove("pl");
+ a.ontimeupdate=()=>{const d=isFinite(a.duration)?a.duration:0;if(d){const k=a.currentTime/d;bars.forEach((x,i)=>x.classList.toggle("f",i/bars.length<=k))}t.textContent=vmFmt(a.currentTime)};
+ a.onended=()=>{w.classList.remove("pl","on");bars.forEach(x=>x.classList.remove("f"));t.textContent=d0;if(VM.el===w){VM.el=null;VM.a=null}};
+ a.onerror=()=>{w.classList.remove("pl","on");toast(tr("Mesazhi zanor nuk u luajt"))};a.play().catch(()=>{w.classList.remove("pl","on")})},true);
+const VR={};
+function vmStop(send){const r=VR.r;if(!r)return;VR.send=send;try{r.state!="inactive"&&r.stop()}catch(_){}clearInterval(VR.ti);$("#vmrec")?.remove();$("#send")?.classList.remove("vmon")}
+async function vmStart(n,x){if(VR.r)return;if(!navigator.mediaDevices||!window.MediaRecorder){toast(tr("Ky telefon nuk lejon regjistrimin e zërit këtu"));return}
+ VR.n=n;VR.x=x;VR.want=1;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){VR.want=0;toast(tr("Lejo mikrofonin te cilësimet e telefonit për Rodoc"));return}
+ if(!VR.want){st.getTracks().forEach(t=>t.stop());return}
+ const mt=["audio/webm;codecs=opus","audio/mp4","audio/webm","audio/ogg"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";let r;try{r=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:48000}:undefined)}catch(e){st.getTracks().forEach(t=>t.stop());toast(tr("Ky telefon nuk lejon regjistrimin e zërit këtu"));return}
+ const ch=[];VR.r=r;VR.t0=Date.now();r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+ r.onstop=()=>{st.getTracks().forEach(t=>t.stop());const d=(Date.now()-VR.t0)/1000,send=VR.send,nn=VR.n;VR.r=null;if(!send)return;if(d<0.8){toast(tr("Mbaje shtypur më gjatë për të regjistruar"));return}
+  const type=(r.mimeType||mt||"audio/webm").split(";")[0];const blob=new Blob(ch,{type});if(!blob.size){toast(tr("Zëri nuk u regjistrua"));return}sendMsg(nn,{au:URL.createObjectURL(blob),d:Math.round(d)})};
+ r.start(250);try{SND.vib&&SND.vib(20)}catch(_){}
+ const bar=$("#send");if(bar){bar.classList.add("vmon");bar.insertAdjacentHTML("beforeend",`<div id="vmrec" class="vmrec"><span class="vmdot"></span><b id="vmrt">0:00</b><span class="vmhint">‹ ${tr("Rrëshqit për ta anuluar")}</span></div>`)}
+ VR.ti=setInterval(()=>{const e=$("#vmrt");if(e)e.textContent=vmFmt((Date.now()-VR.t0)/1000);if(Date.now()-VR.t0>120000)vmStop(true)},250)}
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-vmic]");if(!b)return;e.preventDefault();try{b.setPointerCapture&&b.setPointerCapture(e.pointerId)}catch(_){}VR.down=1;VR.px=e.clientX;vmStart(b.dataset.vmic,e.clientX)},true);
+document.addEventListener("pointermove",e=>{if(!VR.down)return;const dx=e.clientX-(VR.px||0);const h=$("#vmrec .vmhint");if(h)h.style.transform=`translateX(${Math.min(0,dx)}px)`;if(dx<-90){VR.down=0;VR.want=0;vmStop(false);toast(tr("U anulua"))}},true);
+["pointerup","pointercancel"].forEach(k=>document.addEventListener(k,e=>{if(!VR.down)return;VR.down=0;if(!VR.r){VR.want=0;if(k=="pointerup")toast(tr("Mbaj shtypur për mesazh zanor"));return}vmStop(k=="pointerup")},true));
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("[data-vmic]"))e.preventDefault()},true);
 function sendMsg(n,m){if(window.RB&&RB.isReal(n)&&RB.on)return RB.sendMsg(n,m);(S.msgs[n]=S.msgs[n]||[]).push({w:"me",...m});save();chatRefresh(n);try{SND.sent()}catch(e){}
  {const fx=m.st||(m.t&&emoOnly(m.t)?m.t.trim():null);if(fx)setTimeout(()=>{const els=document.querySelectorAll("#bub .mr.me .bb2.st");emoFx(fx,els[els.length-1])},60)}
  clearTimeout(sendMsg.t);clearTimeout(sendMsg.t2);sendMsg.t=setTimeout(()=>{S.typing=n;chatRefresh(n)},900);
@@ -6697,7 +6725,7 @@ window.RB=(()=>{
  R.del=(t,q)=>R.f("/rest/v1/"+t+"?"+q,{m:"DELETE"});
  R.rpc=(fn,b={})=>R.f("/rest/v1/rpc/"+fn,{m:"POST",body:b});
  const toBlob=async u=>(await fetch(u)).blob();
- const extOf=b=>({"audio/mpeg":"mp3","audio/mp3":"mp3","audio/mp4":"m4a","audio/x-m4a":"m4a","audio/aac":"aac","audio/wav":"wav","audio/x-wav":"wav","audio/ogg":"ogg","image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mp4"})[b.type]||(b.type.startsWith("video")?"mp4":"jpg");
+ const extOf=b=>({"audio/mpeg":"mp3","audio/mp3":"mp3","audio/mp4":"m4a","audio/x-m4a":"m4a","audio/aac":"aac","audio/wav":"wav","audio/x-wav":"wav","audio/ogg":"ogg","audio/webm":"webm","image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mp4"})[b.type]||(b.type.startsWith("video")?"mp4":"jpg");
  R.upload=async blob=>{if(blob&&blob.size>50*1024*1024)throw new Error(tr("Skedari është mbi 50 MB. Shkurto videon ose zgjidh cilësi më të ulët."));const p=ses.uid+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,7)+"."+extOf(blob);
   await R.f("/storage/v1/object/media/"+p,{m:"POST",body:blob,h:{"Content-Type":/quicktime|x-m4v/i.test(blob.type||"")?"video/mp4":(blob.type||"application/octet-stream")}});return SB+"/storage/v1/object/public/media/"+p};
  R.signOut=async()=>{try{await R.f("/auth/v1/logout",{m:"POST"})}catch(e){}store(null);R.on=false;clearInterval(R.ti);clearInterval(R.tp)};
@@ -6782,8 +6810,8 @@ window.RB=(()=>{
  const chatRow=(n,txt,ts,inc)=>{let c=CHATS.find(c=>c[0]==n);if(!c){c=[n,"","",0];CHATS.unshift(c)}else if(inc){CHATS.splice(CHATS.indexOf(c),1);CHATS.unshift(c)}
   c[1]=txt;c[2]=hhmm(ts);if(inc&&$("#send")?.dataset.n!=n){c[3]=(c[3]||0)+1;S.unread=(S.unread||0)+1;S.read=S.read||{};S.read[n]=0}};
  R.sendMsg=(n,m)=>{const loc={w:"me",...m,ts:new Date().toISOString()};(S.msgs[n]=S.msgs[n]||[]).push(loc);save();chatRefresh(n);try{SND.sent()}catch(e){}
-  const u=R.RU[n];chatRow(n,m.img?"📷":m.st||m.t||"",new Date());
-  (async()=>{try{let mm={...m};if(mm.img&&/^(data|blob):/.test(mm.img))mm.img=await R.upload(await toBlob(mm.img));
+  const u=R.RU[n];chatRow(n,m.au?"🎤 "+tr("Mesazh zanor"):m.img?"📷":m.st||m.t||"",new Date());
+  (async()=>{try{let mm={...m};if(mm.img&&/^(data|blob):/.test(mm.img))mm.img=await R.upload(await toBlob(mm.img));if(mm.au&&/^(data|blob):/.test(mm.au)){mm.au=await R.upload(await toBlob(mm.au));loc.au=mm.au;save()}
     const body=mm.t&&!mm.st&&!mm.img&&!mm.sr&&mm.t[0]!="{"?mm.t:JSON.stringify(mm);const row=await R.ins("messages",{sender:ses.uid,receiver:u.id,body});try{if(row&&row[0])loc.rid=row[0].id}catch(_){}R.push(u.id)}
    catch(e){toast(tr("Mesazhi nuk u dërgua: ")+R.errMsg(e))}})()};
  R.seen=new Set();R.pollMsgs=async first=>{if(R.polling)return;R.polling=1;try{await R._poll(first)}finally{R.polling=0}};
@@ -6795,8 +6823,8 @@ window.RB=(()=>{
    if(CHM.hid.includes(r.id)||(CHM.del[n]&&new Date(r.created_at).getTime()<=CHM.del[n]))continue;
    if(mine&&!first)continue;
    const m=parse(r.body);S.msgs[n].push({w:mine?"me":"t",...m,rid:r.id,ts:r.created_at});touched.add(n);
-   chatRow(n,m.img?"📷":m.st||m.t||"",r.created_at,!mine&&!first);
-   if(!mine&&!first&&!CHM.mute.includes(n)){try{if($("#send")?.dataset.n==n)SND.inc();else pushN("msg",n,n,String(m.t||"📷").slice(0,80),{chat:n})}catch(e){}}}
+   chatRow(n,m.au?"🎤 "+tr("Mesazh zanor"):m.img?"📷":m.st||m.t||"",r.created_at,!mine&&!first);
+   if(!mine&&!first&&!CHM.mute.includes(n)){try{if($("#send")?.dataset.n==n)SND.inc();else pushN("msg",n,n,String(m.t||(m.au?"🎤 "+tr("Mesazh zanor"):"📷")).slice(0,80),{chat:n})}catch(e){}}}
   if(touched.size){save();const open=$("#send")?.dataset.n;if(open&&touched.has(open))chatRefresh(open);else if(S.tab=="msg"&&!$("#ovl")?.children.length)render(true)}};
 
  /* profili im */
@@ -8107,7 +8135,13 @@ html body .p3 .p3hd{margin-top:-62px!important}
 .srp img,.srp video{width:110px;height:180px;object-fit:cover;border-radius:14px;background:#111;display:block;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .srw{display:flex;flex-direction:column;max-width:78%}.mr.me .srw{align-items:flex-end}.srw .bb2{max-width:none!important}.mr.them .srw{align-items:flex-start}
 </style>
- <style id="noselcss">#chpop,#chpop *,#bub .mr,#bub .mr *,.li[data-chat],.li[data-chat] *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}</style> <style id="stk2css">.sdov .sdstk,.stov .sdstk{transform:translate(-50%,-50%) rotate(var(--r,0deg))} .sdstk.sel{outline:none!important}
+ <style id="vmcss">[data-vmic]{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vm{display:flex;align-items:center;gap:9px;min-width:190px;padding:2px 2px}.vmp{width:34px;height:34px;border-radius:50%;border:0;background:#ffffff33;color:inherit;display:grid;place-items:center;flex:none}.mr.them .vmp{background:#0000000f}
+.vm .pa{display:none}.vm.pl .pa{display:block}.vm.pl .pl{display:none}
+.vmw{display:flex;align-items:center;gap:2px;flex:1;height:26px}.vmw i{width:3px;border-radius:2px;background:currentColor;opacity:.38}.vmw i.f{opacity:1}.vmt{font-size:12px;opacity:.8;min-width:30px;text-align:right}
+#send{position:relative}.vmrec{position:absolute;left:0;right:56px;top:0;bottom:0;display:flex;align-items:center;gap:10px;padding:0 16px;background:inherit;background-color:var(--bg,#fff);border-radius:inherit;z-index:5;font:600 15px system-ui,-apple-system,sans-serif;color:#111}
+.vmdot{width:11px;height:11px;border-radius:50%;background:#e53935;animation:vmb 1s infinite}@keyframes vmb{50%{opacity:.25}}.vmhint{margin-left:auto;opacity:.6;font-weight:500;font-size:13px;white-space:nowrap}
+#send.vmon [data-vmic]{transform:scale(1.35);background:#e53935!important;color:#fff!important;border-radius:50%}</style> <style id="noselcss">#chpop,#chpop *,#bub .mr,#bub .mr *,.li[data-chat],.li[data-chat] *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}</style> <style id="stk2css">.sdov .sdstk,.stov .sdstk{transform:translate(-50%,-50%) rotate(var(--r,0deg))} .sdstk.sel{outline:none!important}
 .stw{display:block;background:#fff;color:#111;font:800 .3em/1.1 system-ui,-apple-system,sans-serif;padding:.35em .6em;border-radius:.4em;box-shadow:0 .15em .5em #0004;white-space:nowrap}
 .stpl{display:block;font:700 .26em/1.25 system-ui,-apple-system,sans-serif;width:15em;background:#fff;color:#111;border-radius:.9em;padding:.8em;text-align:center;box-shadow:0 .3em 1em #0005;white-space:normal}
 .stpl b{display:block;font-weight:800}.stpl .pv{display:flex;gap:.5em;margin-top:.7em}.stpl .pv button{flex:1;border:0;border-radius:.6em;background:#f1f1f1;color:#111;font:inherit;padding:.7em .3em;position:relative;overflow:hidden}
