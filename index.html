@@ -7312,16 +7312,16 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   await new Promise(z=>setTimeout(z,500));row.classList.add("ok");row.querySelector("b").textContent="0 KB";b.textContent="✓";try{SND.vib&&SND.vib(15)}catch(_){}}},true);
 
 /* Tërhiq poshtë për ta rifreskuar (si TikTok: dy pika të vogla në mes, vetëm lart-poshtë) */
-(()=>{let y0=null,x0=0,dy=0,on=false,busy=false,lock=0;const ok=()=>!document.querySelector("#ovl>*")&&(S.tab=="home"||S.tab=="me");const sc=()=>{const v=$("#view");return Math.max(v?v.scrollTop:0,document.scrollingElement?document.scrollingElement.scrollTop:0)};
+(()=>{let y0=null,x0=0,dy=0,on=false,busy=false,lock=0;const ok=()=>!document.querySelector("#ovl>*")&&(S.tab=="home"||S.tab=="me"||S.tab=="shop");const sc=()=>{const v=$("#view");return Math.max(v?v.scrollTop:0,document.scrollingElement?document.scrollingElement.scrollTop:0)};
  const ring=()=>{let r=document.getElementById("ptr2");if(!r){r=document.createElement("div");r.id="ptr2";r.innerHTML='<i class="pa"></i><i class="pb"></i>';document.body.appendChild(r)}return r};
  const reset=r=>{r.classList.remove("spin","out");r.style.opacity="";r.style.transform="";r.style.setProperty("--g","0px")};
- document.addEventListener("touchstart",e=>{if(busy||!ok()||sc()>2||e.touches.length>1)return;if(e.target.closest("input,textarea,.stories,.pcs"))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;on=false;lock=0},{passive:true});
+ document.addEventListener("touchstart",e=>{if(busy||!ok()||sc()>2||e.touches.length>1)return;if(e.target.closest("input,textarea,.stories,.pcs,.mkchips,.mkcats"))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;on=false;lock=0},{passive:true});
  document.addEventListener("touchmove",e=>{if(y0==null)return;const t=e.touches[0],dx=t.clientX-x0;dy=t.clientY-y0;
   if(!lock&&(Math.abs(dx)>8||Math.abs(dy)>8))lock=Math.abs(dy)>Math.abs(dx)*1.3?1:2;if(lock==2){y0=null;return}
   if(dy<=0||sc()>2){if(on){reset(ring());on=false}return}on=true;const r=ring(),p=Math.min(1,dy/100);r.style.opacity=Math.min(1,dy/35);r.style.transform=`translateY(${Math.round(Math.min(dy*.2,16))}px)`;r.style.setProperty("--g",Math.round(p*8)+"px")},{passive:true});
  document.addEventListener("touchend",async()=>{if(y0==null&&!on)return;const d=dy;y0=null;if(!on)return;on=false;const r=ring();if(d<100){reset(r);return}
   busy=true;r.style.opacity=1;r.style.transform="translateY(14px)";r.style.setProperty("--g","0px");r.classList.add("spin");try{SND.vib&&SND.vib(10)}catch(_){}
-  const t0=Date.now();try{if(window.RB&&RB.on){await Promise.race([Promise.all([RB.loadPosts&&RB.loadPosts(),RB.loadStories&&RB.loadStories(),RB.ntCount&&RB.ntCount(),RB.loadLives&&RB.loadLives()].map(p=>Promise.resolve(p).catch(()=>{}))),new Promise(z=>setTimeout(z,6000))])}}catch(_){}
+  const t0=Date.now();try{if(window.RB&&RB.on){await Promise.race([Promise.all([RB.loadPosts&&RB.loadPosts(),RB.loadStories&&RB.loadStories(),RB.ntCount&&RB.ntCount(),RB.loadLives&&RB.loadLives(),S.tab=="shop"&&RB.loadMarket&&RB.loadMarket()].map(p=>Promise.resolve(p).catch(()=>{}))),new Promise(z=>setTimeout(z,6000))])}}catch(_){}
   const w=800-(Date.now()-t0);if(w>0)await new Promise(z=>setTimeout(z,w));try{render(true)}catch(_){}r.classList.add("out");setTimeout(()=>{reset(r);busy=false},300)},{passive:true})})();
 /* video që telefoni s'e luan dot (p.sh. format i iPhone-it në Android të vjetër): trego mesazh në vend të ekranit të zi */
 document.addEventListener("error",e=>{const v=e.target;if(!v||v.tagName!="VIDEO"||!v.getAttribute("src"))return;const er=v.error;if(!er||(er.code!==4&&er.code!==3))return;const box=v.parentElement;if(!box||box.querySelector(".verr"))return;
