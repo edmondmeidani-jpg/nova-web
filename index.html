@@ -3572,8 +3572,28 @@ html body .hometop .nbadge{position:absolute;top:-4px;right:-4px;min-width:22px;
 .commem{padding:6px 24px 12px}
 .comform{margin:6px 16px 12px;display:flex;flex-direction:column;gap:8px}.comform textarea{min-height:70px;border-radius:16px;border:1px solid #0002;padding:12px;font:15px Outfit,system-ui,sans-serif;resize:vertical}.comform .pill{align-self:flex-end}
 .cpost{margin:0 12px 10px;padding:12px 14px;border-radius:18px;background:#ffffffb8;box-shadow:0 1px 4px #0001}.cph{display:flex;align-items:center;gap:10px}.cph b{display:block}.cph small{opacity:.6;font-size:12px}.cpost p{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+#modov .stf{color:#f1f5f9}#modov .stf h3,#modov .stfr b,#modov .stf p{color:#f1f5f9}#modov .stfr small{color:#cbd5e1}#modov .stfr button{color:#fff;background:#ffffff1f;border-radius:10px;padding:8px 12px;font-weight:700}#modov .stfr button.add{background:#2563eb}
+#modov .rp .acts{flex-wrap:wrap}#modov .rp .acts button{color:#fff;flex:1 1 calc(50% - 8px);padding:10px 8px;line-height:1.2}#modov .rp .acts .del{background:#b91c1c}#modov .rp .acts button:not(.del){background:#334155}
+.mdt{display:flex;gap:6px;padding:10px 14px 4px;position:sticky;top:0;z-index:2;background:var(--bg,#0f1115)}.mdt button{flex:1;padding:10px 6px;border-radius:12px;border:1px solid var(--line,#ffffff22);background:transparent;color:inherit;font-weight:700;font-size:14px}.mdt button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.mdpv{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:14px;line-height:1.35;word-break:break-word}.mdimg{width:64px;height:84px;object-fit:cover;border-radius:10px;flex:none;background:#0003}
+.mdrs{margin-top:6px;font-size:13px;color:var(--dim);display:grid;gap:3px}.mdn{font-style:normal;font-size:12px;padding:2px 7px;border-radius:999px;background:#ef444422;color:#f87171;margin-left:4px}.mdn.h{background:#64748b33;color:var(--dim)}
+.mdacts{flex-wrap:wrap}.mdacts button{flex:1 1 auto}.mderr{font-family:ui-monospace,monospace;font-size:13px;word-break:break-word}.mdst summary{font-size:13px;color:var(--dim);margin-top:6px}.mdst pre{white-space:pre-wrap;word-break:break-word;font-size:11px;max-height:220px;overflow:auto;background:#0003;padding:8px;border-radius:8px}
+.mdclr{margin:0 16px 6px;padding:8px 12px;border-radius:10px;border:1px solid #ef4444;color:#f87171;background:transparent;font-weight:700}
+.mdsr{display:flex;gap:8px;margin-top:10px}.mdsr input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--line,#ffffff22);background:transparent;color:inherit;font-size:15px}.mdgo{padding:0 14px;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;border:0}
+.agesh{text-align:center;padding:4px 6px 8px}.agesh .ei{width:56px;height:56px}.bdin{width:100%;box-sizing:border-box;margin:12px 0 4px;padding:14px;border-radius:14px;border:1px solid #cbd5e1;font-size:17px;background:#fff;color:#111}.bderr{color:#ef4444;font-size:13px;min-height:18px;margin:2px 0 8px}
+.banov{position:fixed;inset:0;z-index:2147483000;background:#0b0d12f2;display:flex;align-items:center;justify-content:center;padding:24px}.banb{max-width:360px;width:100%;text-align:center;color:#f1f5f9}.banb .ei{width:64px;height:64px}.banb h2{margin:12px 0 8px;font-size:21px}.banb p{color:#cbd5e1;font-size:15px;line-height:1.4;margin:6px 0}.banb .banr{font-size:14px;color:#94a3b8}.banb button{display:block;width:100%;margin-top:10px;padding:14px;border-radius:14px;border:0;background:#2563eb;color:#fff;font-weight:700;font-size:16px}.banb button.o{background:transparent;border:1px solid #ffffff33}
 </style>
 <script>
+window.RODOC_BUILD="421";(function(){const Q=[],seen=new Set();let n=0;
+ const noise=/ResizeObserver|^Script error\.?$|Failed to fetch|NetworkError|Load failed|AbortError|play\(\)|NotAllowedError|NotSupportedError|interrupted by a (new load|call to pause)|Network request failed|The operation was aborted/i;
+ async function flush(){if(flush.b||!Q.length)return;const R=window.RB;if(!R||!R.f){clearTimeout(flush.t);flush.t=setTimeout(flush,4000);return}flush.b=1;while(Q.length){const x=Q.shift();try{await R.f("/rest/v1/app_errors",{m:"POST",body:x,h:{Prefer:"return=minimal"}})}catch(_){break}}flush.b=0}
+ function add(msg,stack){msg=String(msg||"").slice(0,480);if(!msg||noise.test(msg))return;const k=msg.slice(0,120);if(seen.has(k)||n>=8)return;seen.add(k);n++;
+  let sc="main";try{const o=document.querySelector("#ovl>*");sc=o?(o.id||o.className||"ov"):"main"}catch(_){}
+  let nat=false;try{nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(_){}
+  Q.push({msg,stack:String(stack||"").slice(0,1900),screen:String(sc).slice(0,90),build:window.RODOC_BUILD+(nat?" android":" web"),device:navigator.userAgent.slice(0,190)});flush()}
+ window.addEventListener("error",e=>{if(e&&e.target&&e.target!==window&&!e.message)return;add(e.message,(e.error&&e.error.stack)||((e.filename||"")+":"+(e.lineno||0)+":"+(e.colno||0)))});
+ window.addEventListener("unhandledrejection",e=>{const r=e&&e.reason;add(r&&r.message||r,r&&r.stack)});
+ window.rodocErr=add})();
 function EI(n,c){return `<img class="ei${c?" "+c:""}" src="img/ei/${n}.webp" alt="" aria-hidden="true">`}
 const EMAP=[["🎙️","mic"],["🎙","mic"],["🔇","mute"],["🛡️","shield"],["🛡","shield"],["⛔","minus"],["🚫","ban"],["🚪","door"],["＠","at"],["🙋","hand"],["➕","plus"],["🚩","8"],["📋","clip"],["🛠️","tools"],["🛠","tools"],["🪙","coin"],["🔍","search"],["🤖","robot"],["❤️","heart"],["💬","chat"],["👤","user"],["📍","pin"],["🗓️","cal"],["🗓","cal"],["👑","crown"],["📦","box"],["🔒","lock"],["🛍️","bags"],["🛍","bags"],["✨","spark"],["🔴","rec"],["⚔️","10"],["🔗","7"],["✓","" ]];
 function emI(l){const t=typeof tr=="function"?tr(l):l;for(const [k,f] of EMAP)if(f&&t.startsWith(k)){return EI(f)+" <span class=\"notr\">"+String(t.slice(k.length).trim()).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c])+"</span>"}return t}
@@ -4567,7 +4587,7 @@ function giftBanner(name,seed,long,g){pkScore(name,g[2]);if(g[4])bigQueue(g[4],n
   el.innerHTML=`${av(seed,38,long)}<div class="gt"><b>${esc(name)}</b><span>dërgoi ${g[1]}</span></div><img decoding="async" loading="lazy" src="${g[3]}" alt=""><i class="gx">x1</i>`;
   box.appendChild(el);while(box.children.length>2)box.firstChild.remove()}
  clearTimeout(el.t);el.t=setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),300)},3000);return combo}
-function sendGift(){ if(L&&L.me){toast(tr("Host-i nuk mund t'i dërgojë dhurata vetes"));$("#gp")?.remove();return}
+function sendGift(){ if(!ageGate("gift"))return; if(L&&L.me){toast(tr("Host-i nuk mund t'i dërgojë dhurata vetes"));$("#gp")?.remove();return}
  const x=GIFTS[L.pick];
  if(S.coins<x[2]){toast("S'ke mjaft monedha");return}
  S.coins-=x[2];saveL();L.gifts+=x[2];
@@ -4721,6 +4741,16 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vsnd]");if(!b)return;e.stopPropagation();S.vsnd=!S.vsnd;document.querySelectorAll(".vfeed video.rvv").forEach(v=>{if(!v.paused)v.muted=!S.vsnd});document.querySelectorAll("[data-vsnd] span").forEach(x=>x.textContent=S.vsnd?"🔊":"🔇")},true);
 
 /* ===== Hesht (mute) dhe draftet ===== */
+function ageAdult(){const b=S.set&&S.set.bd;if(!b||!b[2])return null;const [d,m,y]=b,n=new Date();const a=n.getFullYear()-y-((n.getMonth()+1<m||(n.getMonth()+1==m&&n.getDate()<d))?1:0);return a>=18}
+function ageGate(kind){if(!isReal())return true;const a=ageAdult();if(a===true)return true;
+ const W={live:tr("LIVE-i"),gift:tr("Dhuratat"),coins:tr("Monedhat"),sell:tr("Shitja në Market")}[kind]||"";
+ if(a===false){sxSheet(`<div class="agesh">${EI("lock")}<h3 class="sxh">${tr("Vetëm për 18+")}</h3><p class="sxp">${W} ${tr("në Rodoc lejohet vetëm për persona mbi 18 vjeç. Mund të vazhdosh të shikosh, të ndjekësh dhe të komentosh.")}</p><button class="sxbig" data-agex>${tr("Në rregull")}</button></div>`);return false}
+ sxSheet(`<div class="agesh"><h3 class="sxh">${tr("Data e lindjes")}</h3><p class="sxp">${tr("Na duhet një herë që të sigurohemi që je mbi 18 vjeç. Nuk shfaqet në profil dhe nuk mund ta ndryshosh më pas.")}</p><input type="date" id="bdin" class="bdin" max="${new Date().toISOString().slice(0,10)}" min="1920-01-01"><p class="bderr" id="bderr"></p><button class="sxbig" data-bdsave="${kind}">${tr("Ruaj")}</button></div>`);return false}
+document.addEventListener("click",async e=>{if(e.target.closest&&e.target.closest("[data-agex]")){$("#sxs")?.remove();return}const b=e.target.closest&&e.target.closest("[data-bdsave]");if(!b)return;e.stopPropagation();const v=$("#bdin")?.value,er=$("#bderr");
+ if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){er.textContent=tr("Zgjidh datën e lindjes");return}
+ const [y,m,d]=v.split("-").map(Number);b.disabled=true;
+ try{await RB.bdSave(v);S.set.bd=[d,m,y];const a=ageAdult();S.set.age18=!!a;saveSet();$("#sxs")?.remove();if(a)toast(tr("Faleminderit! Tani mund të vazhdosh"));else ageGate(b.dataset.bdsave)}
+ catch(x){b.disabled=false;er.textContent=RB.errMsg?RB.errMsg(x):String(x)}},true);
 function isReal(){if(window.RB&&RB.on)return true;try{const x=JSON.parse(localStorage.getItem("rodoc-sb")||"null");return !!(x&&x.uid)}catch(_){return false}}
 
 const MUTED=new Set((()=>{try{return JSON.parse(localStorage.getItem("nova-muted")||"[]")}catch(_){return[]}})());
@@ -5100,7 +5130,7 @@ function itemView(id){
 }
 function mkSheet(h){$("#mksheet")?.remove();document.body.insertAdjacentHTML("beforeend",`<div class="mksh" id="mksheet" data-mkshx><div class="mkshb"><div class="grab"></div>${h}</div></div>`)}
 function sellView(){
- S.mkph=[];
+ if(!ageGate("sell"))return;S.mkph=[];
  $("#ovl").innerHTML=`<div class="ov mkd"><div class="mkdtop"><button class="ib" data-mkx aria-label="Mbyll">${ic("back")}</button><h2>Shit një artikull</h2><span class="sp"></span></div>
  <form class="form mkform" id="sell"><div class="mkphs" id="mkphs"></div><label class="mkadd"><input type="file" id="mkfile" accept="image/*" multiple hidden><span>＋ Shto foto</span><small>Deri në 5 foto · fotot e mira shiten më shpejt</small></label>
  <label for="st">Titulli</label><input id="st" required maxlength="50" placeholder="P.sh. Xhaketë dimri e zezë">
@@ -6228,7 +6258,7 @@ function openSettings(){
 }
 let ADM=[];try{ADM=JSON.parse(localStorage.getItem("nova-admins")||"[]")}catch(e){}
 const saveAdm=()=>{try{localStorage.setItem("nova-admins",JSON.stringify(ADM))}catch(e){}};
-const isOwner=()=>!!OFFICIAL,isStaff=()=>isOwner()||ADM.includes(ME.name);
+const isOwner=()=>isReal()?!!(window.RB&&RB.modRole=="owner"):!!OFFICIAL,isStaff=()=>isReal()?!!(window.RB&&RB.isMod):(isOwner()||ADM.includes(ME.name));
 function mkAdmin(){const c=S.mkcfg,R=S.mkrev;return `<div class="stf mkadm"><h3>${EI("bags")} Rodoc Market · fitimi i Rodoc-ut</h3>
  <div class="mkcalc"><div><span>Fitimi gjithsej</span><b class="notr">${mkE(R.t)}</b></div><div><span>Nga Mbrojtja e blerësit</span><b class="notr">${mkE(R.fee)}</b></div><div><span>Nga komisioni i shitësve</span><b class="notr">${mkE(R.com)}</b></div><div><span>Shitje</span><b class="notr">${R.n}</b></div></div>
  ${isOwner()?`<p class="mkfh" style="padding:10px 0 4px!important">Përqindjet e Rodoc-ut</p><div class="mkadf"><label><span>Komisioni i shitësit (%)</span><input id="mkacom" type="number" min="0" max="30" step="0.5" value="${c.com}"></label><label><span>Mbrojtja e blerësit (%)</span><input id="mkabp" type="number" min="0" max="20" step="0.5" value="${c.bp}"></label><label><span>Tarifa fikse (€)</span><input id="mkafix" type="number" min="0" max="5" step="0.05" value="${c.fix}"></label><label><span>Afati i blerësit për konfirmim (orë)</span><input id="mkahrs" type="number" min="12" max="168" step="1" value="${c.hrs||48}"></label></div><button class="mkbtn" style="width:100%;margin:10px 0 0" data-mkasave>Ruaj përqindjet</button>`:""}
@@ -6239,7 +6269,7 @@ function staffBox(){return aiModBox()+mkAdmin()+`<div class="stf"><h3>${EI("crow
  ${isOwner()?`<div class="lshs" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff9" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="admq" placeholder="Kërko emrin e asistentit…" autocomplete="off"></div><div id="admres">${admRes("")}</div>`:""}</div>`}
 function admRes(q){q=q.trim().toLowerCase();return PEOPLE.filter(p=>!ADM.includes(p[0])&&(!q||p[0].toLowerCase().includes(q))).slice(0,q?8:3).map(p=>`<div class="stfr">${av(p[1],32,p[2])}<b>${esc(p[0])}</b><button class="add" data-admadd="${esc(p[0])}">+ Bëje asistent</button></div>`).join("")}
 function openMod(){
- $("#ovl").insertAdjacentHTML("beforeend",`<div class="ov" id="modov" style="z-index:15"><div class="top"><button class="ib" data-modclose aria-label="Mbrapa">${ic("back")}</button><h2>Moderimi</h2></div><div style="overflow-y:auto;flex:1"><div id="stfb">${staffBox()}</div><div id="modl">${modList()}</div></div></div>`);
+ $("#ovl").insertAdjacentHTML("beforeend",`<div class="ov" id="modov" style="z-index:15"><div class="top"><button class="ib" data-modclose aria-label="Mbrapa">${ic("back")}</button><h2>Moderimi</h2></div><div style="overflow-y:auto;flex:1"><div id="stfb">${isReal()?"":staffBox()}</div><div id="modl">${isReal()?"":modList()}</div></div></div>`);
 }
 function modList(){return S.reports.length?`<p class="demo" style="text-align:left;padding:8px 16px">${S.reports.length} raportime presin shqyrtim</p>`+S.reports.map((r,i)=>`<div class="rp"><b>${r[0]} · ${r[2]}</b><div style="color:var(--dim);font-size:14px;margin-top:4px">${esc(r[1])}</div><div class="acts"><button class="del" data-mod="${i}:del">Fshi</button><button data-mod="${i}:warn">Paralajmëro</button><button data-mod="${i}:ok">Lejo</button></div></div>`).join(''):`<p class="demo" style="padding:30px">S'ka raportime 🎉</p>`}
 
@@ -6925,7 +6955,7 @@ window.RB=(()=>{
  R.folSync0=n=>{const u=R.RU[n];if(!u||!R.on)return;(S.fol&&S.fol.has(n)?R.ins("follows",{follower:ses.uid,following:u.id}).then(x=>{setTimeout(()=>R.push(u.id,"follow"),400);return x}):R.del("follows","follower=eq."+ses.uid+"&following=eq."+u.id)).catch(e=>{if(!/duplicate|23505/i.test(String(e&&e.message)))R.srvErr("follow",e)})};
  R.blkSync=n=>{const u=R.RU[n];if(!u||!R.on)return;(S.blocked.has(n)?R.ins("blocks",{blocker:ses.uid,blocked:u.id}):R.del("blocks","blocker=eq."+ses.uid+"&blocked=eq."+u.id)).catch(()=>{})};
  R.report=(key,reason)=>{if(!R.on)return;const [k,v]=String(key).split(":");let type="post",id=v;
-  if(k=="user"){type="profile";id=(R.RU[v]||{}).id||v}else if(k=="post"){const p=allPosts().find(x=>x.id==v);id=p&&p.rid?String(p.rid):v}else if(k=="live")type="live";else if(k=="mk")type="market";else if(k=="msg"||k=="chat")type="message";
+  if(k=="user"){type="profile";id=(R.RU[v]||{}).id||v}else if(k=="post"){const p=allPosts().find(x=>x.id==v);id=p&&p.rid?String(p.rid):v}else if(k=="live"){type="live";id=(R.RU[v]||{}).id||v}else if(k=="lcm"){type="live_comment";id=(R.RU[v]||{}).id||v}else if(k=="mk")type="market";else if(k=="app")type="app";else if(k=="story")type="story";else if(k=="msg"||k=="chat")type="message";
   R.ins("reports",{reporter:ses.uid,target_type:type,target_id:String(id),reason:String(reason).slice(0,500)}).catch(()=>{})};
 
  /* mesazhet */
@@ -7121,7 +7151,7 @@ window.RB=(()=>{
   try{const me=(await R.get("profiles","id=eq."+ses.uid+"&select=*"))[0];
    if(me){R.me=me;R.quiet=1;setTimeout(()=>{R.quiet=0},8000);ME.name=me.name||ME.name;ME.user=me.username||((me.name||"user").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"").slice(0,16)||"user")+me.id.slice(0,4);ME.bio=me.bio||"";if(ME.from=="Korça"&&ME.live=="Paris"){ME.from="";ME.live="";ME.job=""}const lp0=window.__myPhoto;window.__myPhoto=me.avatar_url||lp0||null;R.phRetry=!me.avatar_url&&!!window.__myPhoto;ME.uid=me.id;ME.seed="me";
     if(me.birthday){const d=me.birthday.split("-");S.set.bd=[+d[2],+d[1],+d[0]];saveSet()}if(me.ai_ok)S.set.aiOk=true;saveMe();R.quiet=0;if(R.phRetry){R.phRetry=0;setTimeout(()=>R.meSync(),1500)}if(!window.__myPhoto)IDB.get("avatar").then(b=>{if(b&&!window.__myPhoto){window.__myPhoto=URL.createObjectURL(b);try{render(true)}catch(_){}R.meSync()}}).catch(()=>{});if(me.cover_url&&(!S.cover||!/^(data|blob):/.test(S.cover))){S.cover=me.cover_url;saveM()}setTimeout(()=>{R.coverSync();R.pubRetry();R.storyPub();R.loadStories();R.loadViews()},3000);clearInterval(R.tst);R.loadComs();R.ntCount();clearInterval(R.tnc);R.tnc=setInterval(()=>R.ntCount(),10000);R.beat();clearInterval(R.tbt);R.tbt=setInterval(()=>R.beat(),45000);setTimeout(()=>R.openU(),1200);setTimeout(()=>R.callLaunch(),600);setTimeout(()=>R.fsiAsk(),6000);setTimeout(()=>R.rtOpen(),800);R.loadLives();clearInterval(R.tlv);R.tlv=setInterval(()=>R.loadLives(),8000);R.tst=setInterval(()=>{R.loadStories();R.loadViews()},60000);if(!me.username){R.meSync()}}
-   R.get("moderators","user_id=eq."+ses.uid+"&select=user_id").then(a=>{R.isMod=a.length>0}).catch(()=>{});setTimeout(()=>{try{musLoad()}catch(e){}},0);
+   R.get("moderators","user_id=eq."+ses.uid+"&select=user_id,role").catch(()=>R.get("moderators","user_id=eq."+ses.uid+"&select=user_id")).then(a=>{R.isMod=a.length>0;R.modRole=a[0]&&a[0].role||(a.length?"mod":"")}).catch(()=>{});R.banCheck();R.bdSync();setTimeout(()=>{try{musLoad()}catch(e){}},0);
    CHATS.forEach(c=>{c[3]=0});S.unread=0;
    R.get("follows","following=eq."+ses.uid+"&select=follower").then(a=>{R.myFr=a.length;R.fans=new Set(a.map(x=>x.follower));try{render(true)}catch(_){}}).catch(()=>{});
    const ps=await R.get("profiles","select=id,name,username,bio,avatar_url,cover_url,verified&order=created_at.desc&limit=300");
@@ -7155,7 +7185,78 @@ window.RB=(()=>{
  R.finishProfile=async(name,bd)=>{await R.upd("profiles","id=eq."+ses.uid,{name,birthday:bd,tos_at:new Date().toISOString()});AU.post=0;await R.boot();authDone("Llogaria u krijua 💜")};
  R.verified=n=>{if(!R.on)return false;if(n===ME.name&&R.me&&R.me.verified)return true;const u=R.RU[n];return !!(u&&u.p&&u.p.verified)};
  R.isMod=false;
- R.modLoad=async()=>{const el=$("#modl");if(!el)return;if(!R.isMod){el.innerHTML=`<p class="demo" style="padding:30px">${tr("Vetëm moderatorët e shohin këtë panel.")}</p>`;return}
+ R.banCheck=async()=>{try{const b=(await R.get("bans","user_id=eq."+ses.uid+"&select=until,reason"))[0];if(!b||(b.until&&Date.parse(b.until)<Date.now())){$("#banov")?.remove();return}
+   const u=b.until?new Date(b.until).toLocaleString(undefined,{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+   $("#banov")?.remove();document.body.insertAdjacentHTML("beforeend",`<div id="banov" class="banov"><div class="banb">${EI("lock")}<h2>${tr("Llogaria jote është pezulluar")}</h2><p>${b.until?tr("Pezullimi mbaron më")+" <b class='notr'>"+esc(u)+"</b>":tr("Pezullimi është i përhershëm.")}</p>${b.reason?`<p class="banr">${tr("Arsyeja")}: <span class="notr">${esc(b.reason)}</span></p>`:""}<p class="banr">${tr("Mund të shikosh Rodoc-un, por nuk mund të publikosh, komentosh, shkruash ose bësh LIVE.")}</p><button data-banok>${tr("Kuptova")}</button><button class="o" data-rules>${tr("Rregullat e komunitetit")}</button><button class="o" data-logout>${tr("Dil")}</button></div></div>`)}catch(_){}};
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-banok],#banov [data-logout],#banov [data-rules]"))$("#banov")?.remove()},true);
+ R.bdSync=async()=>{try{const d=await R.rpc("my_birthday");if(typeof d=="string"&&/^\d{4}-\d{2}-\d{2}/.test(d)){const [y,m,dd]=d.slice(0,10).split("-").map(Number);S.set.bd=[dd,m,y];S.set.age18=!!ageAdult();saveSet()}else if(d===null){S.set.bd=null;S.set.age18=false;saveSet()}}catch(_){}};
+ R.bdSave=async v=>{await R.upd("profiles","id=eq."+ses.uid,{birthday:v});const d=await R.rpc("my_birthday");if(!d)throw new Error(tr("Data nuk u ruajt. Provo sërish."));return d};
+ try{Object.assign(I18N_EN,{"Raportimet": "Reports", "Gabimet": "Errors", "Ekipi": "Team", "Vetëm pronari dhe moderatorët e shohin këtë panel.": "Only the owner and moderators can see this panel.", "Nëse thotë që mungon një tabelë, ngjit SQL-në e moderimit te Supabase.": "If it says a table is missing, run the moderation SQL in Supabase.", "raste presin shqyrtim": "cases waiting for review", "raportime": "reports", "Postim": "Post", "Koment": "Comment", "Profil": "Profile", "Koment në LIVE": "LIVE comment", "Mesazh Market-i": "Market message", "Mesazh": "Message", "Problem në aplikacion": "App problem", "Fshih postimin": "Hide post", "Fshi": "Delete", "Fshih komentin": "Hide comment", "Fshi artikullin": "Delete item", "Mbyll LIVE-in": "End LIVE", "Pezullo 7 ditë": "Suspend 7 days", "Pezullo përgjithmonë": "Suspend forever", "U trajtua": "Handled", "Lejo": "Allow", "e fshehur": "hidden", "është fshirë": "deleted", "nga": "by", "S'ka raportime": "No reports", "gabime në 30 ditët e fundit": "errors in the last 30 days", "Fshi të gjitha": "Delete all", "përdorues": "users", "Detajet": "Details", "U rregullua · fshije": "Fixed · delete", "S'ka gabime": "No errors", "Ekipi i moderimit": "Moderation team", "Moderatorët shohin raportimet, fshehin përmbajtje dhe pezullojnë llogari. Vetëm pronari shton ose heq moderatorë.": "Moderators see reports, hide content and suspend accounts. Only the owner adds or removes moderators.", "Pronari": "Owner", "Moderator": "Moderator", "Hiq": "Remove", "Shkruaj emrin e përdoruesit…": "Type a username…", "Kërko": "Search", "Llogaritë e pezulluara": "Suspended accounts", "deri më": "until", "përgjithmonë": "forever", "Hiq pezullimin": "Lift suspension", "Asnjë llogari e pezulluar": "No suspended accounts", "U shtua si moderator": "Added as moderator", "S'u gjet askush": "No one found", "Shtyp sërish për ta konfirmuar": "Tap again to confirm", "U ruajt": "Saved", "Llogaria jote është pezulluar": "Your account is suspended", "Pezullimi mbaron më": "The suspension ends on", "Pezullimi është i përhershëm.": "The suspension is permanent.", "Arsyeja": "Reason", "Mund të shikosh Rodoc-un, por nuk mund të publikosh, komentosh, shkruash ose bësh LIVE.": "You can browse Rodoc, but you can't post, comment, message or go LIVE.", "Kuptova": "Got it", "Dil": "Log out", "Vetëm për 18+": "18+ only", "në Rodoc lejohet vetëm për persona mbi 18 vjeç. Mund të vazhdosh të shikosh, të ndjekësh dhe të komentosh.": "on Rodoc is only for people over 18. You can still watch, follow and comment.", "Në rregull": "OK", "Data e lindjes": "Date of birth", "Na duhet një herë që të sigurohemi që je mbi 18 vjeç. Nuk shfaqet në profil dhe nuk mund ta ndryshosh më pas.": "We need it once to make sure you're over 18. It isn't shown on your profile and can't be changed later.", "Ruaj": "Save", "Zgjidh datën e lindjes": "Choose your date of birth", "Faleminderit! Tani mund të vazhdosh": "Thanks! You can continue now", "Data nuk u ruajt. Provo sërish.": "The date wasn't saved. Try again.", "LIVE-i": "LIVE", "Dhuratat": "Gifts", "Monedhat": "Coins", "Shitja në Market": "Selling on the Market", "Mesazh i ri në Market": "New Market message"})}catch(_){}
+ R.MD={tab:"rep",G:[],E:[]};const confirmTap=k=>{if(R._ct===k&&Date.now()-R._ctT<5000){R._ct=null;return true}R._ct=k;R._ctT=Date.now();toast(tr("Shtyp sërish për ta konfirmuar"));return false};
+ R.modName=id=>id==ses.uid?ME.name:((R.BYID[id]||{}).n||"@"+String(id||"").slice(0,6));
+ R.modLoad=async()=>{const top=$("#stfb"),el=$("#modl");if(!el)return;
+  if(!R.isMod){if(top)top.innerHTML="";el.innerHTML=`<p class="demo" style="padding:30px">${tr("Vetëm pronari dhe moderatorët e shohin këtë panel.")}</p>`;return}
+  const t=R.MD.tab;if(top)top.innerHTML=`<div class="mdt">${[["rep",tr("Raportimet")],["err",tr("Gabimet")],["team",tr("Ekipi")]].map(([k,l])=>`<button data-mdtab="${k}" class="${k==t?"on":""}">${l}</button>`).join("")}</div>`;
+  el.innerHTML='<p class="demo" style="padding:30px">…</p>';
+  try{if(t=="rep")await R.modReports(el);else if(t=="err")await R.modErrors(el);else await R.modTeam(el)}catch(e){el.innerHTML=`<p class="demo" style="padding:30px">${esc(R.errMsg(e))}<br><small>${tr("Nëse thotë që mungon një tabelë, ngjit SQL-në e moderimit te Supabase.")}</small></p>`}};
+ R.modReports=async el=>{const rs=await R.get("reports","select=*&status=eq.open&order=created_at.desc&limit=300");
+  const G=[],key={};for(const r of rs){const k=r.target_type+":"+r.target_id;if(!key[k]){key[k]={type:r.target_type,id:r.target_id,rs:[],at:r.created_at};G.push(key[k])}key[k].rs.push(r)}
+  const ids=t=>[...new Set(G.filter(g=>g.type==t&&/^\d+$/.test(g.id)).map(g=>g.id))];const uids=t=>G.filter(g=>t.includes(g.type)&&/^[0-9a-f-]{36}$/.test(g.id)).map(g=>g.id);
+  const PO={},CO={},MK={};
+  try{const a=ids("post");if(a.length)(await R.get("posts","id=in.("+a.join(",")+")&select=id,author,caption,media_url,media_type,hidden")).forEach(x=>PO[x.id]=x)}catch(_){}
+  try{const a=ids("comment");if(a.length)(await R.get("comments","id=in.("+a.join(",")+")&select=id,author,body,hidden")).forEach(x=>CO[x.id]=x)}catch(_){}
+  try{const a=ids("market");if(a.length)(await R.get("market_items","id=in.("+a.join(",")+")&select=id,seller,title,price,photos")).forEach(x=>MK[x.id]=x)}catch(_){}
+  const need=new Set([...uids(["profile","live","live_comment"]),...Object.values(PO).map(x=>x.author),...Object.values(CO).map(x=>x.author),...Object.values(MK).map(x=>x.seller),...rs.map(r=>r.reporter)].filter(Boolean));
+  for(const id of need)if(id!=ses.uid)await R.ensureUser(id);
+  const TL={post:"Postim",comment:"Koment",profile:"Profil",live:"LIVE",live_comment:"Koment në LIVE",market:"Market",market_msg:"Mesazh Market-i",message:"Mesazh",story:"Story",app:"Problem në aplikacion"};
+  G.forEach(g=>{g.who=null;g.pv="";g.gone=false;const p=PO[g.id],c=CO[g.id],m=MK[g.id];
+   if(g.type=="post"){if(p){g.who=p.author;g.hidden=p.hidden;g.pv=(p.media_url&&p.media_type=="photo"?`<img class="mdimg" src="${esc(p.media_url)}" alt="">`:p.media_url?`<video class="mdimg" src="${esc(p.media_url)}" muted playsinline preload="metadata"></video>`:"")+`<span>${esc(p.caption||"")}</span>`}else g.gone=true}
+   else if(g.type=="comment"){if(c){g.who=c.author;g.hidden=c.hidden;g.pv=`<span>“${esc(c.body)}”</span>`}else g.gone=true}
+   else if(g.type=="market"){if(m){g.who=m.seller;g.pv=(m.photos&&m.photos[0]?`<img class="mdimg" src="${esc(m.photos[0])}" alt="">`:"")+`<span>${esc(m.title)} · ${esc(String(m.price))} €</span>`}else g.gone=true}
+   else if(["profile","live","live_comment"].includes(g.type)&&/^[0-9a-f-]{36}$/.test(g.id))g.who=g.id});
+  R.MD.G=G;
+  el.innerHTML=G.length?`<p class="demo" style="text-align:left;padding:8px 16px">${G.length} ${tr("raste presin shqyrtim")} · ${rs.length} ${tr("raportime")}</p>`+G.map((g,i)=>{const rr=[...new Set(g.rs.map(r=>r.reason))];
+    const A=[];if(g.type=="post"&&!g.gone){A.push(`<button class="del" data-mda="hide:${i}">${tr("Fshih postimin")}</button>`);A.push(`<button class="del" data-mda="delpost:${i}">${tr("Fshi")}</button>`)}
+    if(g.type=="comment"&&!g.gone)A.push(`<button class="del" data-mda="hidecm:${i}">${tr("Fshih komentin")}</button>`);
+    if(g.type=="market"&&!g.gone)A.push(`<button class="del" data-mda="delmk:${i}">${tr("Fshi artikullin")}</button>`);
+    if(g.type=="live"&&g.who)A.push(`<button class="del" data-mda="endlive:${i}">${tr("Mbyll LIVE-in")}</button>`);
+    if(g.who&&g.who!=ses.uid){A.push(`<button class="del" data-mda="ban7:${i}">${tr("Pezullo 7 ditë")}</button>`);A.push(`<button class="del" data-mda="banx:${i}">${tr("Pezullo përgjithmonë")}</button>`)}
+    A.push(`<button data-mda="done:${i}">${tr("U trajtua")}</button>`,`<button data-mda="rejected:${i}">${tr("Lejo")}</button>`);
+    return `<div class="rp"><b><span>${tr(TL[g.type]||g.type)}</span>${g.who?` · <span class="notr">${esc(R.modName(g.who))}</span>`:""}${g.rs.length>1?` <i class="mdn">${g.rs.length}×</i>`:""}${g.hidden?` <i class="mdn h">${tr("e fshehur")}</i>`:""}${g.gone?` <i class="mdn h">${tr("është fshirë")}</i>`:""}</b>
+     ${g.pv?`<div class="mdpv">${g.pv}</div>`:""}<div class="mdrs">${rr.map(x=>`<div>🚩 <span class="notr">${esc(x)}</span></div>`).join("")}<small>${tr("nga")} <span class="notr">${[...new Set(g.rs.map(r=>esc(R.modName(r.reporter))))].slice(0,4).join(", ")}</span> · ${new Date(g.at).toLocaleString()}</small></div><div class="acts mdacts">${A.join("")}</div></div>`}).join(""):`<p class="demo" style="padding:30px">${tr("S'ka raportime")} 🎉</p>`};
+ R.modErrors=async el=>{const rs=await R.get("app_errors","select=*&order=created_at.desc&limit=300");const G=[],k={};for(const r of rs){const q=r.msg.slice(0,140);if(!k[q]){k[q]={msg:r.msg,stack:r.stack,rs:[],users:new Set()};G.push(k[q])}k[q].rs.push(r);k[q].users.add(r.user_id||"anon")}
+  R.MD.E=G;el.innerHTML=G.length?`<p class="demo" style="text-align:left;padding:8px 16px">${rs.length} ${tr("gabime në 30 ditët e fundit")}</p><button class="mdclr" data-mda="errall:0">${tr("Fshi të gjitha")}</button>`+G.map((g,i)=>{const l=g.rs[0];return `<div class="rp"><b class="notr mderr">${esc(g.msg)}</b><div class="mdrs"><small>${g.rs.length}× · ${g.users.size} ${tr("përdorues")} · build <span class="notr">${esc(l.build||"?")}</span> · <span class="notr">${esc(l.screen||"")}</span> · ${new Date(l.created_at).toLocaleString()}</small></div><details class="mdst"><summary>${tr("Detajet")}</summary><pre class="notr">${esc((g.stack||"")+"\n\n"+(l.device||""))}</pre></details><div class="acts"><button data-mda="errdel:${i}">${tr("U rregullua · fshije")}</button></div></div>`}).join(""):`<p class="demo" style="padding:30px">${tr("S'ka gabime")} 🎉</p>`};
+ R.modTeam=async el=>{const ms=await R.get("moderators","select=user_id,role&order=added_at.asc").catch(()=>R.get("moderators","select=user_id"));for(const m of ms)if(m.user_id!=ses.uid)await R.ensureUser(m.user_id);
+  let bans=[];try{bans=await R.get("bans","select=*&order=created_at.desc&limit=100");for(const b of bans)await R.ensureUser(b.user_id)}catch(_){}
+  const own=R.modRole=="owner";
+  el.innerHTML=`<div class="stf"><h3>${EI("crown")} ${tr("Ekipi i moderimit")}</h3><p>${tr("Moderatorët shohin raportimet, fshehin përmbajtje dhe pezullojnë llogari. Vetëm pronari shton ose heq moderatorë.")}</p>
+   ${ms.map(m=>`<div class="stfr"><b><span class="notr">${esc(R.modName(m.user_id))}</span><small>${m.role=="owner"?"👑 "+tr("Pronari"):"🛡 "+tr("Moderator")}</small></b>${own&&m.role!="owner"?`<button data-mda="unmod:${esc(m.user_id)}">${tr("Hiq")}</button>`:""}</div>`).join("")}
+   ${own?`<div class="mdsr"><input id="mdq" placeholder="${tr("Shkruaj emrin e përdoruesit…")}" autocomplete="off" enterkeyhint="search"><button class="mdgo" data-mda="find:0">${tr("Kërko")}</button></div><div id="mdres"></div>`:""}</div>
+   <div class="stf"><h3>${EI("lock")} ${tr("Llogaritë e pezulluara")}</h3>${bans.length?bans.map(b=>`<div class="stfr"><b><span class="notr">${esc(R.modName(b.user_id))}</span><small>${b.until?tr("deri më")+" "+new Date(b.until).toLocaleDateString():tr("përgjithmonë")}${b.reason?" · <span class='notr'>"+esc(b.reason)+"</span>":""}</small></b><button data-mda="unban:${esc(b.user_id)}">${tr("Hiq pezullimin")}</button></div>`).join(""):`<p>${tr("Asnjë llogari e pezulluar")}</p>`}</div>`};
+ R.modAct=async(act,arg)=>{const g=R.MD.G[+arg],now=new Date().toISOString();
+  const close=async st=>{const ids=g.rs.map(r=>r.id).join(",");await R.upd("reports","id=in.("+ids+")",{status:st,handled_by:ses.uid,handled_at:now}).catch(()=>R.upd("reports","id=in.("+ids+")",{status:st}))};
+  const ban=async days=>{const reason=(g.rs[0]&&g.rs[0].reason||"").slice(0,300);await R.f("/rest/v1/bans?on_conflict=user_id",{m:"POST",body:{user_id:g.who,until:days?new Date(Date.now()+days*864e5).toISOString():null,reason,by_user:ses.uid},h:{Prefer:"resolution=merge-duplicates,return=minimal"}})};
+  try{
+   if(act=="hide"){await R.upd("posts","id=eq."+g.id,{hidden:true});await close("done")}
+   else if(act=="delpost"){if(!confirmTap("delpost"+arg))return;await R.del("posts","id=eq."+g.id);await close("done")}
+   else if(act=="hidecm"){await R.upd("comments","id=eq."+g.id,{hidden:true});await close("done")}
+   else if(act=="delmk"){if(!confirmTap("delmk"+arg))return;await R.del("market_items","id=eq."+g.id);await close("done")}
+   else if(act=="endlive"){await R.upd("lives","host=eq."+g.who+"&ended_at=is.null",{ended_at:now});await close("done")}
+   else if(act=="ban7"){await ban(7);await close("done")}
+   else if(act=="banx"){if(!confirmTap("banx"+arg))return;await ban(0);await close("done")}
+   else if(act=="done"||act=="rejected")await close(act);
+   else if(act=="errdel"){const e=R.MD.E[+arg];await R.del("app_errors","id=in.("+e.rs.map(r=>r.id).join(",")+")")}
+   else if(act=="errall"){if(!confirmTap("errall"))return;await R.del("app_errors","id=gt.0")}
+   else if(act=="unban"){await R.del("bans","user_id=eq."+arg)}
+   else if(act=="unmod"){if(!confirmTap("unmod"+arg))return;await R.del("moderators","user_id=eq."+arg)}
+   else if(act=="addmod"){await R.ins("moderators",{user_id:arg,role:"mod"});toast(tr("U shtua si moderator"))}
+   else if(act=="find"){const q=($("#mdq")?.value||"").trim();const box=$("#mdres");if(!box)return;if(q.length<2){box.innerHTML="";return}
+     const rows=await R.get("profiles","or=(name.ilike.*"+encodeURIComponent(q)+"*,username.ilike.*"+encodeURIComponent(q)+"*)&select=id,name,username,avatar_url&limit=8");rows.forEach(p=>R.addUser(p));
+     box.innerHTML=rows.filter(p=>p.id!=ses.uid).map(p=>`<div class="stfr"><b><span class="notr">${esc(p.name||p.username||"")}</span><small class="notr">@${esc(p.username||"")}</small></b><button class="add" data-mda="addmod:${p.id}">+ ${tr("Moderator")}</button></div>`).join("")||`<p>${tr("S'u gjet askush")}</p>`;return}
+   if(act!="addmod")toast(tr("U ruajt"))}catch(e){toast(R.errMsg(e))}R.modLoad()};
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mda],[data-mdtab]");if(!b)return;e.stopPropagation();if(b.dataset.mdtab){R.MD.tab=b.dataset.mdtab;R.modLoad();return}const v=b.dataset.mda,i=v.indexOf(":");R.modAct(v.slice(0,i),v.slice(i+1))},true);
+ document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="mdq"){e.preventDefault();R.modAct("find","0")}});
+ R.modLoad_old=async()=>{const el=$("#modl");if(!el)return;if(!R.isMod){el.innerHTML=`<p class="demo" style="padding:30px">${tr("Vetëm moderatorët e shohin këtë panel.")}</p>`;return}
   el.innerHTML='<p class="demo" style="padding:30px">…</p>';
   try{const rs=await R.get("reports","select=*&status=eq.open&order=created_at.desc&limit=100");
    const nm=id=>(R.BYID[id]||{}).n||(id==ses.uid?ME.name:"?");
@@ -7163,7 +7264,7 @@ window.RB=(()=>{
      const tgt=r.target_type=="profile"?nm(r.target_id):r.target_type+" #"+esc(r.target_id);
      return `<div class="rp"><b>${esc(tgt)} · ${esc(r.target_type)}</b><div style="color:var(--dim);font-size:14px;margin-top:4px">${esc(r.reason)}<br><small>${tr("nga")} ${esc(nm(r.reporter))} · ${new Date(r.created_at).toLocaleString()}</small></div><div class="acts">${r.target_type=="post"?`<button class="del" data-rmod="${r.id}:hide:${esc(r.target_id)}">${tr("Fshih postimin")}</button>`:""}<button data-rmod="${r.id}:done">${tr("U trajtua")}</button><button data-rmod="${r.id}:rejected">${tr("Lejo")}</button></div></div>`}).join(''):`<p class="demo" style="padding:30px">${tr("S'ka raportime")} 🎉</p>`}
   catch(e){el.innerHTML=`<p class="demo" style="padding:30px">${esc(R.errMsg(e))}</p>`}};
- R.modAct=async(id,act,pid)=>{try{if(act=="hide"&&pid){await R.upd("posts","id=eq."+pid,{hidden:true});act="done"}await R.upd("reports","id=eq."+id,{status:act});toast(tr("U ruajt"))}catch(e){toast(R.errMsg(e))}R.modLoad()};
+ R.modAct_old=async(id,act,pid)=>{try{if(act=="hide"&&pid){await R.upd("posts","id=eq."+pid,{hidden:true});act="done"}await R.upd("reports","id=eq."+id,{status:act});toast(tr("U ruajt"))}catch(e){toast(R.errMsg(e))}R.modLoad()};
 
 
  /* ===== Pëlqime, komente, njoftime të vërteta ===== */
@@ -7910,7 +8011,7 @@ document.addEventListener("click",e=>{
  if(d.recharge!=null){rechargeSheet();return}
  if(d.rclose2!=null){if(!e.target.closest(".ms"))document.querySelector("#rsheet")?.remove();return}
  if(d.pack){document.querySelectorAll("[data-pack]").forEach(x=>x.classList.toggle("on",x==b));rechargeSheet.pick=+d.pack;return}
- if(d.buy!=null){const p=PACKS[rechargeSheet.pick??2];S.coins+=p[0];saveL();S.tx.unshift(["Rimbushje",p[0],"c","tani"]);document.querySelector("#rsheet")?.remove();if($(".wal2"))walletView();toast("+"+p[0]+" monedha prove (demo · pa pagesë)");return}
+ if(d.buy!=null){if(!ageGate("coins"))return;const p=PACKS[rechargeSheet.pick??2];S.coins+=p[0];saveL();S.tx.unshift(["Rimbushje",p[0],"c","tani"]);document.querySelector("#rsheet")?.remove();if($(".wal2"))walletView();toast("+"+p[0]+" monedha prove (demo · pa pagesë)");return}
  if(d.wtx!=null){txView();return}
  if(d.withdraw!=null){withdrawView();return}
  if(d.wg){if(d.wg=="withdraw")withdrawView();else toast(b.textContent.trim()+" (demo)");return}
@@ -8008,7 +8109,7 @@ document.addEventListener("click",e=>{
   if(d.lffv!=null){CAM.ff=d.lffv||null;CAM.fx="n";camFx();document.querySelectorAll("[data-lffv]").forEach(x=>x.classList.toggle("on",x===b));fxShow(b.dataset.n||"");return}  if(d.lfxv){CAM.fx=d.lfxv;camFx();document.querySelectorAll("[data-lfxv]").forEach(x=>x.classList.toggle("on",x===b));return}
  if(d.lset!=null){const st=S.lset||(S.lset={cm:true,words:""});lsSheet(`<h3>${tr("Cilësimet e LIVE-it")}</h3><label class="lvo" style="font-size:16px"><span style="flex:1">${tr("Lejo komentet")}<small>${tr("Shikuesit mund të shkruajnë")}</small></span><input type="checkbox" id="lscm" ${st.cm?"checked":""} style="width:22px;height:22px"></label><label class="lvo" style="font-size:16px;flex-direction:column;align-items:stretch"><span>${tr("Fjalë të ndaluara")}<small>${tr("Komentet me këto fjalë fshihen (ndaji me presje)")}</small></span><input id="lswords" value="${esc(st.words||"")}" style="margin-top:8px;padding:10px;border-radius:10px;border:0;background:#fff2;color:#fff"></label>`);return}
  if(d.lsshare!=null){try{navigator.share?navigator.share({title:"Rodoc LIVE",url:location.origin+location.pathname}):navigator.clipboard.writeText(location.origin+location.pathname).then(()=>toast(tr("Linku u kopjua")),()=>toast(location.origin+location.pathname))}catch(e){}return}
- if(d.lmore!=null){moreSheet();return} if(d.lview2!=null){viewSheet();return} if(d.lview){document.querySelectorAll("[data-lmode]").forEach(x=>x.classList.toggle("on",x.dataset.lmode==(d.lview=="cam"?"cam":"photo")));if(d.lview=="cam")camMode("cam");else if(d.lview=="prof"){CAM.img=null;camMode("photo")}else{$("#gp")?.remove();pickFile("livepic")}return} if(d.lcat){document.querySelectorAll("[data-lcat]").forEach(x=>x.classList.toggle("on",x===b));$("#lcat").value=d.lcat;return} if(d.openmod!=null){openMod();if(window.RB&&RB.on)RB.modLoad();return} if(d.rmod){const[a,b2,c]=d.rmod.split(":");RB.modAct(a,b2,c);return}
+ if(d.lmore!=null){moreSheet();return} if(d.lview2!=null){viewSheet();return} if(d.lview){document.querySelectorAll("[data-lmode]").forEach(x=>x.classList.toggle("on",x.dataset.lmode==(d.lview=="cam"?"cam":"photo")));if(d.lview=="cam")camMode("cam");else if(d.lview=="prof"){CAM.img=null;camMode("photo")}else{$("#gp")?.remove();pickFile("livepic")}return} if(d.lcat){document.querySelectorAll("[data-lcat]").forEach(x=>x.classList.toggle("on",x===b));$("#lcat").value=d.lcat;return} if(d.openmod!=null){openMod();if(window.RB&&RB.on)RB.modLoad();return} if(d.rmod){const[a,b2,c]=d.rmod.split(":");RB.modAct_old(a,b2,c);return}
  if(d.modclose!=null){$("#modov")?.remove();return}
  if(d.mod){const[i,a]=d.mod.split(":");S.reports.splice(+i,1);toast(a=="del"?"U fshi dhe përdoruesi u njoftua":a=="warn"?"Përdoruesi u paralajmërua":"U lejua");$("#modl").innerHTML=modList();return}
  if(d.rlive!=null){RB.liveWatch(+d.rlive);return}
@@ -8062,7 +8163,7 @@ document.addEventListener("click",e=>{
  if(d.lcinv!=null){const n=d.lcinv;$("#acs")?.remove();if(guestCount()>=8){toast("Vendet janë plot");return}const p=PEOPLE.find(q=>q[0]==n);toast(`Ftesa u dërgua te ${n}`);lc(`📩 ${esc(n)} u ftua në LIVE si mysafir`,"sys");setTimeout(()=>{if(L&&p&&addGuest(p[0],p[1],p[2]))toast(`${n} pranoi ftesën 🎉`)},2500);return}
  if(d.lcat!=null){$("#acs")?.remove();const i=$("#lin");if(i){i.value="@"+d.lcat+" ";const r=i.closest(".lroom");if(r&&matchMedia("(pointer:coarse)").matches){kbStart();r.classList.add("typing","kbfloat")}i.focus({preventScroll:true})}return}
  if(d.lcfol!=null){$("#acs")?.remove();toast(`Tani ndjek ${d.lcfol}`);return}
- if(d.lcrep!=null){$("#acs")?.remove();toast("Faleminderit! Komenti u raportua te ekipi");return}
+ if(d.lcrep!=null){$("#acs")?.remove();try{if(window.RB&&RB.on){const t=[...document.querySelectorAll(`#lcm .lc[data-lcu="${CSS.escape(d.lcrep)}"]`)].map(x=>x.textContent).slice(-3).join(" | ");RB.report("lcm:"+d.lcrep,("Koment në LIVE"+(L&&L.host?" te "+L.host:"")+": "+t).slice(0,480))}}catch(_){}toast("Faleminderit! Komenti u raportua te ekipi");return}
  if(d.lshto!=null){b.textContent="U dërgua ✓";b.classList.add("sent");b.removeAttribute("data-lshto");L0.shares++;const e2=$("#lsh");if(e2)e2.textContent=L0.shares;return}
  if(d.gtile!=null){if(L.me||isStaff()||d.gtile==ME.name||(L.mods&&L.mods.has(ME.name)))gMenu(d.gtile);return}
  if(d.gma!=null){const n=b.closest("[data-gmn]").dataset.gmn,t=document.querySelector(`#gwin [data-gname="${n}"]`);$("#acs")?.remove();if(!t)return;L.mods=L.mods||new Set();
@@ -8091,7 +8192,7 @@ document.addEventListener("click",e=>{
  if(d.rules!=null){rulesView();return}
  if(d.rclose!=null){$("#rulesov")?.remove();return}
  if(d.lreport!=null){reportView();return}
- if(d.rep){$("#gp")?.remove();toast("Faleminderit! Raportimi u dërgua te ekipi");return}
+ if(d.rep){$("#gp")?.remove();try{if(window.RB&&RB.on&&L&&L.host)RB.report("live:"+L.host,d.rep)}catch(_){}toast("Faleminderit! Raportimi u dërgua te ekipi");return}
  if(d.lmod!=null){$("#gp")?.remove();const ns=[...new Set([...document.querySelectorAll("#lcm [data-lcu]")].map(x=>x.dataset.lcu))].reverse().slice(0,12);L.ban=L.ban||new Set();$(".lroom").insertAdjacentHTML("beforeend",`<div class="gp lvs" id="gp"><div class="grab"></div><h3>${tr("Moderimi")}</h3>${ns.length?ns.map(n=>{const p=PEOPLE.find(q=>q[0]==n);return `<div class="lvo" style="font-size:16px">${p?av(p[1],36,p[2]):""}<span style="flex:1">${esc(n)}</span><button class="lmb" data-lban="${esc(n)}">${L.ban.has(n)?tr("Hiq bllokimin"):tr("Blloko")}</button></div>`}).join(""):`<p style="color:#fffa;padding:10px">${tr("Askush s'ka komentuar ende")}</p>`}</div>`);return}
  if(d.lban){L.ban=L.ban||new Set();const n=d.lban;if(L.ban.has(n)){L.ban.delete(n);b.textContent=tr("Blloko");toast(n+" "+tr("u zhbllokua"))}else{L.ban.add(n);b.textContent=tr("Hiq bllokimin");document.querySelectorAll(`#lcm [data-lcu="${n}"]`).forEach(x=>x.remove());toast(n+" "+tr("u bllokua nga LIVE-i"))}return}
  if(d.fol){const i=+d.fol;S.follow.has(i)?S.follow.delete(i):(S.follow.add(i),toast("Po ndjek "+SUGG[i][0]));{const nm=SUGG[i][0];if(window.RB&&RB.isReal(nm)){S.fol=S.fol||new Set();S.follow.has(i)?S.fol.add(nm):S.fol.delete(nm);RB.folSync(nm)}}render(true);return}
@@ -8142,7 +8243,7 @@ document.addEventListener("submit",e=>{e.preventDefault();
   if(!n){toast("Shkruaj emrin");return}if(!/^[a-z0-9._]{3,24}$/.test(u)){toast("Emri i përdoruesit: 3–24 shkronja të vogla, numra, . ose _");return}
   Object.assign(ME,{name:n,user:u,bio:$("#eb").value.trim(),from:$("#ef1").value.trim(),live:$("#el").value.trim(),job:$("#ej").value.trim(),link:$("#ek").value.trim()});saveMe();closeOv();render(true);toast("Profili u ruajt 💜");return}
  if(e.target.id=="sell"){const t=$("#st").value.trim(),p=+$("#sp").value;if(!t||!p)return;S.myItems.unshift({id:"m"+Date.now(),t,c:$("#scat").value,p,city:"Paris",d:$("#sd").value.trim()||"Pa përshkrim",mine:1});closeOv();S.tab="shop";S.shopCat="Të gjitha";render();toast("U publikua në dyqan");return}
- if(e.target.id=="lsetup"){if(!$("#lage").checked||!$("#lrules").checked)return;S.rulesOk=true;saveL();startLive($("#ltitle").value.trim()||"LIVE");return}
+ if(e.target.id=="lsetup"){if(!$("#lage").checked||!$("#lrules").checked)return;if(!ageGate("live"))return;S.rulesOk=true;saveL();startLive($("#ltitle").value.trim()||"LIVE");return}
  if(e.target.id=="cmf"){cmSend();return}
  if(e.target.id=="asf"){const i=$("#asi"),v=i.value;i.value="";asSend(v);return}
  if(e.target.id=="lform"){const v=$("#lin").value.trim();if(!v)return;const r=L&&L.rep;lc(`<b>${ME.name}</b>${r?`<span class="lat">@${esc(r)}</span> `:""}${esc(v)}`);if(L&&L.real&&window.RB)RB.lkSend({t:"c",n:ME.name,x:v,r:r||undefined});lcReply(null);$("#lin").value="";$("#lin").blur();return}
