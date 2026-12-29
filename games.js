@@ -1,0 +1,656 @@
+/* Rodoc Lojëra */
+window.__GMCSS="#gmroot{background:#f3f0eb!important;height:100%;overflow:hidden;color:#1b1e24;display:flex;flex-direction:column;font-family:Inter,system-ui,-apple-system,sans-serif}\n#gmroot *{box-sizing:border-box}\n#gmroot button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}\n#gmroot .gmtop{display:flex;align-items:center;gap:12px;padding:12px 16px 8px;flex:none}\n#gmroot .gmtop h2{flex:1;font-size:24px;font-weight:800;margin:0;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n#gmroot .gmib{width:42px;height:42px;border-radius:50%;background:#fff!important;display:grid;place-items:center;box-shadow:0 2px 8px #0000001a,inset 0 1px 0 #fff;font-size:22px!important;line-height:1;color:#1b1e24!important;flex:none}\n#gmroot .gmscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}\n#gmroot .gmsr{padding:0 16px 8px}#gmroot .gmsr input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #e5e1da;background:#fff;font-size:16px;color:#1b1e24}\n#gmroot .gmoff{display:inline-flex;gap:6px;align-items:center;margin:0 16px;padding:6px 12px;border-radius:999px;background:#e3f2e7;color:#166534;font-size:13px;font-weight:600}\n#gmroot .gmcont{display:flex!important;gap:14px;align-items:center;margin:14px 16px 4px;width:calc(100% - 32px);border-radius:22px;padding:14px!important;text-align:left;background:linear-gradient(135deg,#1f2433,#3b2f6a)!important;color:#fff!important;box-shadow:0 10px 26px #2a2f5c44}\n#gmroot .gmcont img{width:70px;height:70px;border-radius:18px;flex:none;box-shadow:0 6px 14px #0006}#gmroot .gmcont span{flex:1;min-width:0}#gmroot .gmcont small{opacity:.75;font-size:12.5px;display:block}#gmroot .gmcont b{font-size:19px;display:block;margin:2px 0}#gmroot .gmcont i{font-style:normal;background:#fff;color:#1f2433;font-weight:800;border-radius:999px;padding:10px 15px;font-size:14px;flex:none}\n#gmroot .gmchips{display:flex;gap:8px;padding:14px 16px 4px;overflow-x:auto;scrollbar-width:none}#gmroot .gmchips::-webkit-scrollbar{display:none}\n#gmroot .gmchips button{padding:8px 15px!important;border-radius:999px;background:#fff!important;font-size:14px;font-weight:600;color:#4b5563!important;white-space:nowrap;box-shadow:0 1px 4px #0000001a}#gmroot .gmchips button.on{background:#1f2433!important;color:#fff!important}\n#gmroot h3{font-size:17px;font-weight:800;margin:16px 16px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}#gmroot h3 small{font-weight:600;color:#6b7280;font-size:12.5px;text-align:right}\n#gmroot .gmgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;padding:0 14px}\n#gmroot .gmt{text-align:center;display:block!important;padding:0!important;min-width:0}#gmroot .gmti{position:relative;display:block}#gmroot .gmti img{width:100%;aspect-ratio:1;border-radius:24px;box-shadow:0 10px 20px #0000002e,0 2px 4px #0000001a;display:block;transition:transform .15s}\n#gmroot .gmt:active .gmti img{transform:scale(.94)}\n#gmroot .gmt b{display:block;font-size:13.5px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gmroot .gmt small{display:block;font-size:11.5px;color:#6b7280}\n#gmroot .gmtag{position:absolute;top:6px;left:6px;background:#ffffffeb;color:#1f2433;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:8px;font-style:normal}#gmroot .gmtag.dk{background:#1f2433;color:#fff}\n#gmroot .gmt.soon img{filter:saturate(.35) brightness(.92)}\n#gmroot .gmstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px}#gmroot .gmstats div{background:#fff;border-radius:16px;padding:10px;display:grid;grid-template-columns:40px 1fr;column-gap:10px;align-items:center;box-shadow:0 2px 8px #0000000f}\n#gmroot .gmstats img{width:40px;height:40px;border-radius:11px;grid-row:span 2}#gmroot .gmstats b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gmroot .gmstats small{font-size:11.5px;color:#6b7280}\n#gmroot .gmsh{position:absolute;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:50;animation:gmfade .18s}\n#gmroot .gmshb{width:100%;max-height:88%;overflow-y:auto;background:#f7f5f1;color:#1b1e24;border-radius:26px 26px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));animation:gmup .22s cubic-bezier(.2,.8,.2,1)}\n@keyframes gmup{from{transform:translateY(40%);opacity:.4}}@keyframes gmfade{from{opacity:0}}\n#gmroot .gmshh{display:flex;align-items:center;gap:12px;margin-bottom:12px}#gmroot .gmshh img{width:56px;height:56px;border-radius:15px;box-shadow:0 6px 14px #0003}#gmroot .gmshh b{font-size:20px;font-weight:800}\n#gmroot .gmshl{font-size:13.5px;color:#6b7280;margin:10px 2px 8px;font-weight:600}\n#gmroot .gmbig{display:block!important;width:100%;padding:15px!important;border-radius:16px;background:linear-gradient(135deg,#4b5b8c,#2a2f5c 55%,#3b2f6a)!important;color:#fff!important;font-weight:800;font-size:16px;margin-top:10px;box-shadow:0 8px 18px #2a2f5c40}\n#gmroot .gmbig.o{background:#fff!important;color:#1f2433!important;box-shadow:0 2px 8px #0000001a}#gmroot .gmbig[disabled]{opacity:.45}\n#gmroot .gmlv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#gmroot .gmlv button{padding:14px 6px!important;border-radius:14px;background:#fff!important;font-weight:700;box-shadow:0 2px 8px #0000001a}\n#gmroot .gmlink{display:block;margin:14px auto 0;color:#4b5b8c!important;font-weight:700;font-size:14px}\n#gmroot .gmrt{margin:0 0 10px!important;font-size:19px!important}#gmroot .gmrules p{font-size:15px;line-height:1.5;color:#374151;margin:0 0 10px}\n#gmroot .gmend{text-align:center;padding:6px 0}#gmroot .gmendi{font-size:58px;line-height:1;margin:4px 0 8px;filter:drop-shadow(0 6px 10px #0003)}#gmroot .gmend h3{display:block!important;margin:0 0 6px!important;font-size:20px!important;line-height:1.3}\n#gmroot.gmgame{background:radial-gradient(120% 80% at 50% 0%,#2a3148 0%,#151926 55%,#0d1018 100%)!important;color:#eef1f7}\n#gmroot .gmdk h2{color:#fff}#gmroot .gmdk .gmib{background:#ffffff1a!important;color:#fff!important;box-shadow:inset 0 1px 0 #ffffff26}\n#gmroot .bgsc{font-weight:800;font-size:16px;background:#ffffff1a;padding:8px 12px;border-radius:999px;flex:none}\n#gmroot .gmplay{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:4px 12px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;gap:8px}\n#gmroot .gmstat{min-height:22px;margin:4px 0 0;font-weight:700;font-size:15px;color:#cfd6e6;text-align:center}#gmroot .gmstat.warn{color:#fca5a5}#gmroot .gmstat.good{color:#86efac}\n#gmroot .gmroll{max-width:300px;margin-top:4px}\n#gmroot .chpl{background:none!important;box-shadow:none!important;border:0!important;color:#eef1f7;width:100%;max-width:380px;display:flex;align-items:center;gap:8px;padding:6px 4px}#gmroot .chpl b{font-size:15px}#gmroot .chav{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#ffffff14}\n#gmroot .chcap{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:60%}#gmroot .chp.sm{font-size:15px!important}\n#gmroot .chbw{width:100%;max-width:380px;padding:8px;border-radius:14px;background:linear-gradient(145deg,#6b4a2b,#3d2814);box-shadow:0 18px 40px #000a,inset 0 2px 0 #ffffff30,inset 0 -3px 0 #0006}\n#gmroot .chb{display:grid;grid-template-columns:repeat(8,1fr);border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px #0006}\n#gmroot .chc{position:relative;aspect-ratio:1;display:grid;place-items:center}\n#gmroot .chc.l{background:linear-gradient(135deg,#f0dcb4,#e3c896)}#gmroot .chc.d{background:linear-gradient(135deg,#b58658,#946a40)}\n#gmroot .chc.sel{box-shadow:inset 0 0 0 3px #facc15}#gmroot .chc.lm{background-image:linear-gradient(#facc1559,#facc1559)}#gmroot .chc.chk{background:radial-gradient(circle,#ef4444 0%,#ef444400 75%),linear-gradient(135deg,#b58658,#946a40)}\n#gmroot .chr,#gmroot .chf{position:absolute;font-size:8.5px;font-style:normal;font-weight:700;opacity:.65;color:#3d2814}#gmroot .chr{left:2px;top:1px}#gmroot .chf{right:2px;bottom:0}\n#gmroot .chp{font-size:min(9.4vw,38px);line-height:1;font-family:\"Segoe UI Symbol\",\"Noto Sans Symbols2\",\"Apple Symbols\",serif;position:relative;z-index:1}\n#gmroot .chp.w{color:#fbfbf8;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 3px 4px #0008}\n#gmroot .chp.b{color:#1d1a17;text-shadow:0 0 1px #fff8,0 3px 4px #0009,0 -1px 0 #ffffff40}\n#gmroot .chc em{position:absolute;inset:0;margin:auto;pointer-events:none}#gmroot .chc em.dot{width:28%;height:28%;border-radius:50%;background:#1f293766;box-shadow:0 1px 0 #fff4}#gmroot .chc em.cap{width:88%;height:88%;border-radius:50%;box-shadow:inset 0 0 0 4px #1f293766}\n#gmroot .chpro{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#gmroot .chpro button{background:linear-gradient(135deg,#f0dcb4,#c9a070)!important;border-radius:14px;padding:10px 0!important;box-shadow:0 4px 10px #0003}#gmroot .chpro .chp{font-size:40px}\n#gmroot .bgpl{width:100%;max-width:400px;display:flex;align-items:center;gap:8px;padding:4px}#gmroot .bgpl b{font-size:15px}#gmroot .bgpl small{margin-left:auto;color:#aab3c5;font-size:12px}#gmroot .bgpl .bgk{position:static;width:22px;height:22px}\n#gmroot .bgbw{width:100%;max-width:400px;display:flex;gap:6px;align-items:stretch}\n#gmroot .bgbd{flex:1;position:relative;display:grid;grid-template-columns:1fr 18px 1fr;grid-template-rows:1fr 1fr;aspect-ratio:1/1.08;padding:8px;border-radius:12px;background:linear-gradient(145deg,#7a5230,#4a2f17);box-shadow:0 18px 40px #000a,inset 0 2px 0 #ffffff30,inset 0 -3px 0 #0007}\n#gmroot .bgq{display:grid;grid-template-columns:repeat(6,1fr);background:linear-gradient(180deg,#2f5a45,#24483a);box-shadow:inset 0 0 12px #0008}\n#gmroot .bgq:nth-child(1){border-radius:6px 0 0 0}#gmroot .bgq:nth-child(3){border-radius:0 6px 0 0}#gmroot .bgq:nth-child(4){border-radius:0 0 0 6px}#gmroot .bgq:nth-child(6){border-radius:0 0 6px 0}\n#gmroot .bgp{position:relative;height:100%}#gmroot .bgp svg{position:absolute;inset:0 6% ;width:88%;height:84%}#gmroot .bgp.b svg{top:auto;bottom:0}\n#gmroot .bgp.e polygon{fill:#e9d6b0}#gmroot .bgp.o polygon{fill:#a4472e}#gmroot .bgp.to polygon{fill:#facc15}#gmroot .bgp.to{filter:drop-shadow(0 0 6px #facc15)}\n#gmroot .bgbar{background:linear-gradient(90deg,#3a2412,#5a3a1f,#3a2412);position:relative;box-shadow:inset 0 0 6px #000a}\n#gmroot .bgk{position:absolute;left:50%;width:min(8.6vw,30px);height:min(8.6vw,30px);margin-left:max(-4.3vw,-15px);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;z-index:2}\n#gmroot .bgk.w{background:radial-gradient(circle at 35% 30%,#fff,#e8e2d6 55%,#b9b0a0);color:#3a2412;box-shadow:0 2px 3px #0009,inset 0 -2px 2px #0002}\n#gmroot .bgk.b{background:radial-gradient(circle at 35% 30%,#6b6f7a,#2a2d35 55%,#0f1115);color:#fff;box-shadow:0 2px 3px #0009,inset 0 1px 1px #ffffff40}\n#gmroot .bgk.fr{box-shadow:0 0 0 2px #facc15,0 0 10px #facc15}#gmroot .bgp.sel .bgk.fr{box-shadow:0 0 0 3px #22c55e,0 0 12px #22c55e}\n#gmroot .bgbar .bgk{width:min(4.2vw,16px);height:min(4.2vw,16px);margin-left:max(-2.1vw,-8px)}\n#gmroot .bgdice{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;gap:10px;pointer-events:none;z-index:3}\n#gmroot .bgd{font-size:44px;line-height:1;color:#fff;text-shadow:0 4px 8px #000a;background:#fff0}#gmroot .bgd.u{opacity:.3}\n#gmroot .bgoff{width:54px;border-radius:12px;background:linear-gradient(180deg,#3a2412,#2a1a0d)!important;color:#d6c3a5!important;font-size:10.5px;font-weight:700;line-height:1.3;box-shadow:inset 0 0 8px #000a}#gmroot .bgoff b{font-size:14px;color:#fff}#gmroot .bgoff.to{box-shadow:0 0 0 2px #facc15,0 0 14px #facc15!important;color:#fff!important}\n#gmroot .dmop{width:100%;display:flex;align-items:center;gap:8px}#gmroot .dmop small{margin-left:auto;color:#aab3c5}#gmroot .dmbacks{display:flex;gap:2px}#gmroot .dmbacks i{width:10px;height:18px;border-radius:3px;background:linear-gradient(135deg,#3b2f6a,#1f2433);box-shadow:inset 0 0 0 1px #ffffff30}\n#gmroot .dmtable{width:100%;flex:1;min-height:180px;max-height:52vh;border-radius:18px;background:radial-gradient(circle at 50% 40%,#2d6a4f,#1b4332);box-shadow:inset 0 0 30px #000a,0 10px 24px #0007;padding:12px;display:flex;align-items:center;justify-content:center;overflow:auto}\n#gmroot .dmline{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-items:center}#gmroot .dmempty{color:#d1fae5;opacity:.8}\n#gmroot .dmt{display:inline-flex;flex-direction:row;align-items:center;background:linear-gradient(145deg,#fffef8,#e9e4d6);border-radius:6px;padding:2px;box-shadow:0 3px 5px #0007,inset 0 -2px 0 #0002,inset 0 1px 0 #fff}\n#gmroot .dmt>b{width:1.5px;align-self:stretch;background:#0004;margin:2px 1px}#gmroot .dmt.v{flex-direction:column}#gmroot .dmt.v>b{width:auto;height:1.5px;margin:1px 2px}\n#gmroot .dmh{display:grid;grid-template-columns:repeat(3,5px);grid-template-rows:repeat(3,5px);gap:1px;padding:1px}#gmroot .dmh i{width:5px;height:5px;border-radius:50%}#gmroot .dmh i.on{background:radial-gradient(circle at 35% 30%,#555,#000)}\n#gmroot .dmhand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 0}#gmroot .dmhand .dmt{cursor:pointer;transform:scale(1.55);margin:14px 10px;transition:transform .15s}#gmroot .dmhand .dmt.no{opacity:.45}#gmroot .dmhand .dmt.sel{transform:scale(1.55) translateY(-6px);box-shadow:0 0 0 2px #facc15,0 6px 10px #0008}\n#gmroot .dmsides{display:flex;gap:10px}#gmroot .dmsides button{padding:10px 14px!important;border-radius:12px;background:#ffffff1f!important;font-weight:700}\n#gmroot .dmact{width:100%;max-width:320px}\n#gmroot .mlbw{width:100%;max-width:380px;border-radius:18px;padding:8px;background:linear-gradient(145deg,#7a5230,#4a2f17);box-shadow:0 18px 40px #000a,inset 0 2px 0 #ffffff30}\n#gmroot .mlb{width:100%;display:block}#gmroot .mlb .bg{fill:#e7cf9f}#gmroot .mlb line{stroke:#5a3a1f;stroke-width:1.1;stroke-linecap:round}\n#gmroot .mlp .hit{fill:transparent}#gmroot .mlp .dot{fill:#5a3a1f}#gmroot .mlp.to .dot{fill:#16a34a;r:2.4px}#gmroot .mlp.to .hit{fill:#16a34a22}\n#gmroot .mlp .st.s1{fill:url(#none);fill:#f8f5ee;stroke:#8a7a60;stroke-width:.5}#gmroot .mlp .st.s2{fill:#23262e;stroke:#000;stroke-width:.5}#gmroot .mlp .sh{fill:#ffffff8a;pointer-events:none}\n#gmroot .mlp.sel .st{stroke:#facc15;stroke-width:1.4}#gmroot .mlp.rm .st{stroke:#ef4444;stroke-width:1.4}#gmroot .mlp.lm .st{stroke:#38bdf8;stroke-width:1}\n#gmroot .mlst{width:22px;height:22px;border-radius:50%;display:inline-block}#gmroot .mlst.s1,#gmroot .mlhand i.s1{background:radial-gradient(circle at 35% 30%,#fff,#d9d2c3)}#gmroot .mlst.s2,#gmroot .mlhand i.s2{background:radial-gradient(circle at 35% 30%,#666a75,#15171c)}\n#gmroot .mlhand{margin-left:auto;display:flex;gap:2px}#gmroot .mlhand i{width:12px;height:12px;border-radius:50%;box-shadow:0 1px 2px #0008}\n#gmroot.mlgame .gmplay{padding-left:6px;padding-right:6px}\n#gmroot .mltop{display:flex;justify-content:center;width:100%}#gmroot .mlmid{display:flex;align-items:center;width:100%;gap:6px;flex:1}\n#gmroot .mlop{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:76px;padding:8px 6px;border-radius:16px;background:#ffffff0f;position:relative}#gmroot .mlop.on{box-shadow:0 0 0 2px #facc15}\n#gmroot .mlav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#4b5b8c,#3b2f6a);box-shadow:0 4px 10px #0006}#gmroot .mlop b{font-size:13px}#gmroot .mlop small{font-size:11px;color:#aab3c5}\n#gmroot .mlop em{position:absolute;top:-6px;right:-4px;font-style:normal;font-size:10.5px;font-weight:800;background:#ef4444;color:#fff;padding:2px 6px;border-radius:8px}\n#gmroot .mltable{flex:1;min-height:150px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#2d6a4f,#1b4332);box-shadow:inset 0 0 30px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px}\n#gmroot .mltable small{color:#d1fae5;font-size:12px}#gmroot .mlplayed{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}\n#gmroot .mcard{width:40px;height:58px;border-radius:7px;background:linear-gradient(160deg,#fff,#eeeae2);color:#16181d;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:3px 4px;box-shadow:0 3px 6px #0008,inset 0 -2px 0 #0001;flex:none;font-weight:800}\n#gmroot .mcard b{font-size:15px;line-height:1}#gmroot .mcard i{font-style:normal;font-size:20px;align-self:flex-end;line-height:1}#gmroot .mcard.red{color:#dc2626}#gmroot .mcard.jk b{font-size:16px}#gmroot .mcard.jk i{font-size:14px}\n#gmroot .mlhandw{width:100%;overflow-x:auto;padding:16px 4px 6px}#gmroot .mlhandc{display:flex;justify-content:center;min-width:max-content;padding:0 2px}#gmroot .mlhandc .mcard{margin-left:-21px;width:46px;height:66px;transition:transform .12s}#gmroot .mlhandc .mcard:first-child{margin-left:0}#gmroot .mlhandc .mcard.up{transform:translateY(-14px);box-shadow:0 0 0 2px #facc15,0 6px 10px #0009}\n#gmroot .mlact{display:flex;gap:10px;width:100%;max-width:360px}#gmroot .mlact .gmbig{margin-top:0}\n#gmroot .kuiz{max-width:440px;margin:0 auto;width:100%}#gmroot .kzhd{width:100%;display:flex;justify-content:space-between;font-weight:700;color:#cfd6e6}#gmroot .kzt{background:#ffffff1a;border-radius:999px;padding:2px 10px}\n#gmroot .kzbar{width:100%;height:8px;border-radius:8px;background:#ffffff1a;overflow:hidden}#gmroot .kzbar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#facc15);transition:width 1s linear}\n#gmroot .kzq{font-size:21px;line-height:1.35;text-align:center;margin:18px 6px 10px;font-weight:800}\n#gmroot .kzo{display:grid;gap:10px;width:100%}#gmroot .kzo button{padding:16px!important;border-radius:16px;background:linear-gradient(180deg,#ffffff1f,#ffffff0f)!important;box-shadow:inset 0 1px 0 #ffffff26,0 4px 10px #0004;font-weight:700;font-size:16px;text-align:left}\n#gmroot .kzo button.ok{background:linear-gradient(180deg,#22c55e,#15803d)!important}#gmroot .kzo button.bad{background:linear-gradient(180deg,#ef4444,#b91c1c)!important}#gmroot .kzo button.dim{opacity:.5}\n#gmroot .kzcats{display:grid;grid-template-columns:1fr 1fr;gap:10px}#gmroot .kzcats button{background:#fff!important;border-radius:16px;padding:16px 8px!important;font-weight:800;font-size:15px;box-shadow:0 2px 8px #0000001a;display:flex!important;flex-direction:column;align-items:center;gap:6px}#gmroot .kzcats span{font-size:30px}#gmroot .kzcats button:last-child{grid-column:span 2}\n\n#gmroot .bgd{width:40px;height:40px;border-radius:9px;background:linear-gradient(145deg,#fff,#e6e1d6);box-shadow:0 6px 12px #000a,inset 0 -3px 0 #0002,inset 0 1px 0 #fff;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:6px;font-size:0;text-shadow:none}#gmroot .bgd i{width:7px;height:7px;border-radius:50%;margin:auto}#gmroot .bgd i.on{background:radial-gradient(circle at 35% 30%,#444,#000)}#gmroot .bgd.u{opacity:.35}\n";
+/* Rodoc · Lojëra (luhen pa internet) */
+(function(){
+"use strict";
+let A=null;                       // API nga aplikacioni
+const RG={};window.RodocGames=RG;
+const SR=()=>{const h=document.getElementById("gmhost");return h&&h.shadowRoot};
+const $=s=>{const r=SR();return r?r.querySelector(s):null};RG.q=$;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- gjuha ---------- */
+const NAMES={ // emrat e lojërave sipas gjuhës
+ tavell:{English:"Backgammon",Français:"Backgammon",Italiano:"Backgammon",Deutsch:"Backgammon",Español:"Backgammon"},
+ murlan:{English:"Murlan",Français:"Murlan",Italiano:"Murlan",Deutsch:"Murlan",Español:"Murlan"},
+ shah:{English:"Chess",Français:"Échecs",Italiano:"Scacchi",Deutsch:"Schach",Español:"Ajedrez"},
+ domino:{English:"Dominoes",Français:"Dominos",Italiano:"Domino",Deutsch:"Domino",Español:"Dominó"},
+ mulli:{English:"Mill",Français:"Jeu du moulin",Italiano:"Filetto",Deutsch:"Mühle",Español:"Molino"},
+ kuiz:{English:"Albania Quiz",Français:"Quiz Albanie",Italiano:"Quiz Albania",Deutsch:"Albanien-Quiz",Español:"Quiz de Albania"},
+ bilardo:{English:"Billiards",Français:"Billard",Italiano:"Biliardo",Deutsch:"Billard",Español:"Billar"},
+ darts:{English:"Darts",Français:"Fléchettes",Italiano:"Freccette",Deutsch:"Darts",Español:"Dardos"},
+ bowling:{English:"Bowling",Français:"Bowling",Italiano:"Bowling",Deutsch:"Bowling",Español:"Bolos"},
+ gara:{English:"Car racing",Français:"Course auto",Italiano:"Corse d'auto",Deutsch:"Autorennen",Español:"Carreras"},
+ raketa:{English:"Space",Français:"Espace",Italiano:"Spazio",Deutsch:"Weltraum",Español:"Espacio"},
+ mahjong:{English:"Mahjong",Français:"Mahjong",Italiano:"Mahjong",Deutsch:"Mahjong",Español:"Mahjong"},
+ kubi:{English:"Logic cube",Français:"Cube logique",Italiano:"Cubo logico",Deutsch:"Logikwürfel",Español:"Cubo lógico"},
+ puzzle:{English:"Puzzle",Français:"Puzzle",Italiano:"Puzzle",Deutsch:"Puzzle",Español:"Puzle"},
+ fjale:{English:"Words",Français:"Mots",Italiano:"Parole",Deutsch:"Wörter",Español:"Palabras"},
+ mines:{English:"Mines",Français:"Mines",Italiano:"Mine",Deutsch:"Minen",Español:"Minas"},
+ rrota:{English:"Wheel of luck",Français:"Roue de la chance",Italiano:"Ruota della fortuna",Deutsch:"Glücksrad",Español:"Rueda de la suerte"},
+ zare:{English:"Dice",Français:"Dés",Italiano:"Dadi",Deutsch:"Würfel",Español:"Dados"}
+};
+const EN={ // tekstet e lojërave në anglisht (gjuhët e tjera marrin anglishten kur mungon)
+ "Lojëra":"Games","Luhen pa internet · për udhëtim":"Play offline · great for travel","Vazhdo lojën":"Continue game","Luaj":"Play","Të gjitha":"All","Tavolinë":"Board","Letra":"Cards","Strategji":"Strategy","Arcade":"Arcade",
+ "Lojërat shqiptare":"Albanian classics","me shokun ose me telefonin":"with a friend or the phone","Së shpejti":"Coming soon","Statistikat e tua":"Your stats","Kërko lojë…":"Search games…",
+ "Kundër telefonit":"Against the phone","Lehtë":"Easy","Mesatar":"Medium","Vështirë":"Hard","2 lojtarë në këtë telefon":"2 players on this phone","Vazhdo":"Continue","Lojë e re":"New game","Rregullat":"Rules","Mbyll":"Close",
+ "Fitore":"Wins","Humbje":"Losses","Barazime":"Draws","Rekordi":"Best","fitore":"wins","Ende s'ke luajtur":"Not played yet","Fitove!":"You won!","Humbe":"You lost","Barazim":"Draw","Luaj sërish":"Play again","Kthehu te lojërat":"Back to games",
+ "Radha jote":"Your turn","Telefoni po mendon…":"The phone is thinking…","Radha e":"Turn:","E bardha":"White","E zeza":"Black","Ti":"You","Telefoni":"Phone","Lojtari 1":"Player 1","Lojtari 2":"Player 2","Kthe":"Undo","Shah!":"Check!","Shah mat!":"Checkmate!","Pat — barazim":"Stalemate — draw","Material i pamjaftueshëm — barazim":"Insufficient material — draw","Zgjidh figurën":"Choose a piece",
+ "Hidh zaret":"Roll dice","Nuk ke lëvizje":"No legal moves","Jepi telefonin":"Hand the phone to","Gati":"Ready","Gamon! Fitore e dyfishtë":"Gammon! Double win","Nxirr jashtë":"Bear off",
+ "Merr nga stiva":"Draw","Kalo":"Pass","Stiva":"Boneyard","Pikë":"Points","Raundi":"Round","Fitoi raundin":"won the round","Loja deri në 100 pikë":"Game to 100 points","Lojë e bllokuar":"Blocked game","Majtas":"Left","Djathtas":"Right",
+ "Vendos":"Place","Lëviz":"Move","Fluturo":"Fly","Hiq një gur të kundërshtarit":"Remove an opponent's piece","Mulli!":"Mill!","Gurë për t'u vendosur":"Pieces to place",
+ "Pas":"Pass","Zgjidh letrat":"Select cards","Kjo kombinim nuk vlen":"That combination isn't valid","Duhet më e lartë":"You need a higher play","I pari":"1st","I dyti":"2nd","I treti":"3rd","I fundit":"Last","Bombë!":"Bomb!","letra":"cards","fillon me 3♣":"starts with 3♣","mbaroi letrat":"is out of cards","Renditja":"Ranking",
+ "Pyetja":"Question","Pikët":"Score","Koha mbaroi":"Time's up","Saktë!":"Correct!","Gabim":"Wrong","Përgjigja e saktë":"Correct answer","Përfundim":"Result","Histori":"History","Gjeografi":"Geography","Kulturë":"Culture","Sport":"Sport","Përzier":"Mixed","Zgjidh temën":"Choose a topic","pyetje":"questions",
+ "Ruajtur automatikisht":"Saved automatically","Lëvizja nuk lejohet":"Move not allowed"
+};
+function lang(){try{return A.lang()}catch(_){return "Shqip"}}
+function T(s){const l=lang();if(l=="Shqip"||!s)return s;return EN[s]||(A&&A.tr?A.tr(s):s)||s}
+function N(id,sq){const l=lang();if(l=="Shqip")return sq;const o=NAMES[id];return (o&&(o[l]||o.English))||sq}
+RG.T=T;
+
+/* ---------- ruajtja ---------- */
+const KEY="rodoc-games";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}
+const DB=load();DB.st=DB.st||{};DB.save=DB.save||{};
+function stat(id){return DB.st[id]=DB.st[id]||{w:0,l:0,d:0,best:0}}
+function record(id,res,score){const s=stat(id);if(res=="w")s.w++;else if(res=="l")s.l++;else if(res=="d")s.d++;if(score!=null&&score>s.best)s.best=score;save(DB)}
+function keep(id,state,sub){DB.save[id]=state;DB.last={id,at:Date.now(),sub:sub||""};save(DB)}
+function drop(id){delete DB.save[id];if(DB.last&&DB.last.id==id)delete DB.last;save(DB)}
+RG._db=DB;
+
+/* ---------- lista e lojërave ---------- */
+const GAMES=[
+ {id:"tavell",sq:"Tavëll",cat:"Tavolinë",ic:"tavell",ok:1,two:1},
+ {id:"murlan",sq:"Murlan",cat:"Letra",ic:"letra",ok:1,tag:"4"},
+ {id:"shah",sq:"Shah",cat:"Strategji",ic:"shah",ok:1,two:1,lv:1},
+ {id:"domino",sq:"Domino",cat:"Tavolinë",ic:"domino",ok:1,two:1},
+ {id:"mulli",sq:"Mulli",cat:"Tavolinë",ic:"mulli",ok:1,two:1,lv:1},
+ {id:"kuiz",sq:"Kuiz Shqipëria",cat:"Strategji",ic:"quiz",ok:1},
+ {id:"bilardo",sq:"Bilardo",cat:"Arcade",ic:"bilardo"},{id:"darts",sq:"Shigjeta",cat:"Arcade",ic:"darts"},{id:"bowling",sq:"Bowling",cat:"Arcade",ic:"bowling"},
+ {id:"gara",sq:"Gara makinash",cat:"Arcade",ic:"gara"},{id:"raketa",sq:"Hapësirë",cat:"Arcade",ic:"raketa"},{id:"mahjong",sq:"Mahjong",cat:"Tavolinë",ic:"mahjong"},
+ {id:"kubi",sq:"Kubi logjik",cat:"Strategji",ic:"kubi"},{id:"puzzle",sq:"Puzzle",cat:"Strategji",ic:"puzzle"},{id:"fjale",sq:"Fjalë",cat:"Strategji",ic:"fjale"},
+ {id:"mines",sq:"Mina",cat:"Strategji",ic:"mines"},{id:"rrota",sq:"Rrota e fatit",cat:"Arcade",ic:"rrota"},{id:"zare",sq:"Zare",cat:"Tavolinë",ic:"zare"}
+];
+const IMG=n=>"img/gm/"+n+".webp";
+RG.GAMES=GAMES;
+
+/* ---------- pamja ---------- */
+let V={screen:"hub",cat:"Të gjitha",q:""};
+let CUR=null;            // loja e hapur {id, back()}
+function root(){return $("#gmroot")}
+function frame(html,cls){const o=document.getElementById("ovl");if(!o)return;let h=document.getElementById("gmhost");
+ if(!h||!o.contains(h)){o.innerHTML='<div class="ov" id="gmhost" style="background:#0d1018"></div>';h=document.getElementById("gmhost");const sr=h.attachShadow({mode:"open"});sr.innerHTML=`<style>${window.__GMCSS||""}</style><div id="gmwrap" style="position:absolute;inset:0"></div>`;sr.addEventListener("click",onClick,true);sr.addEventListener("input",onInput,true)}
+ h.shadowRoot.getElementById("gmwrap").innerHTML=`<div class="gmov ${cls||""}" id="gmroot">${html}</div>`}
+function subTxt(g){const s=stat(g.id);if(g.id=="kuiz")return s.best?T("Rekordi")+": "+s.best:T(g.cat);return s.w?s.w+" "+T("fitore"):T(g.cat)}
+function hub(){CUR=null;V.screen="hub";
+ const last=DB.last&&DB.save[DB.last.id]?GAMES.find(g=>g.id==DB.last.id):null;
+ const cats=["Të gjitha","Tavolinë","Letra","Strategji","Arcade"];
+ const match=g=>(V.cat=="Të gjitha"||g.cat==V.cat)&&(!V.q||N(g.id,g.sq).toLowerCase().includes(V.q.toLowerCase())||g.sq.toLowerCase().includes(V.q.toLowerCase()));
+ const ok=GAMES.filter(g=>g.ok&&match(g)),soon=GAMES.filter(g=>!g.ok&&match(g));
+ const tile=g=>`<button class="gmt${g.ok?"":" soon"}" data-gm="${g.id}"><span class="gmti"><img src="${IMG(g.ic)}" alt="" loading="lazy">${g.ok?(g.tag?`<i class="gmtag">${g.tag==4?"4 ":""}👤</i>`:""):`<i class="gmtag dk">${T("Së shpejti")}</i>`}</span><b>${esc(N(g.id,g.sq))}</b>${g.ok?`<small>${esc(subTxt(g))}</small>`:""}</button>`;
+ frame(`<div class="gmtop"><button class="gmib" data-gmx aria-label="${T("Mbyll")}">‹</button><h2>${T("Lojëra")}</h2><button class="gmib" data-gmsearch aria-label="search">⌕</button></div>
+ <div class="gmscroll">
+ ${V.q!==""||V.search?`<div class="gmsr"><input id="gmq" value="${esc(V.q)}" placeholder="${T("Kërko lojë…")}" autocomplete="off"></div>`:""}
+ <span class="gmoff">✈️ ${T("Luhen pa internet · për udhëtim")}</span>
+ ${last?`<button class="gmcont" data-gmcont="${last.id}"><img src="${IMG(last.ic)}" alt=""><span><small>${T("Vazhdo lojën")}</small><b>${esc(N(last.id,last.sq))}</b><small>${esc(DB.last.sub||"")}</small></span><i>▶ ${T("Luaj")}</i></button>`:""}
+ <div class="gmchips">${cats.map(c=>`<button data-gmcat="${c}" class="${V.cat==c?"on":""}">${T(c)}</button>`).join("")}</div>
+ ${ok.length?`<h3>${T("Lojërat shqiptare")}<small>${T("me shokun ose me telefonin")}</small></h3><div class="gmgrid">${ok.map(tile).join("")}</div>`:""}
+ ${soon.length?`<h3>${T("Së shpejti")}</h3><div class="gmgrid">${soon.map(tile).join("")}</div>`:""}
+ <h3>${T("Statistikat e tua")}</h3>
+ <div class="gmstats">${GAMES.filter(g=>g.ok).map(g=>{const s=stat(g.id);return `<div><img src="${IMG(g.ic)}" alt=""><b>${esc(N(g.id,g.sq))}</b><small>${g.id=="kuiz"?(s.best?T("Rekordi")+" "+s.best:T("Ende s'ke luajtur")):(s.w+s.l+s.d?`${s.w} ${T("Fitore")} · ${s.l} ${T("Humbje")}`:T("Ende s'ke luajtur"))}</small></div>`}).join("")}</div>
+ <div style="height:30px"></div></div>`,"gmhub");
+ if(V.search){const q=$("#gmq");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+}
+function sheet(html){closeSheet();const r=root();if(!r)return;r.insertAdjacentHTML("beforeend",`<div class="gmsh" id="gmsh"><div class="gmshb">${html}</div></div>`)}
+function closeSheet(){$("#gmsh")?.remove()}
+RG.sheet=sheet;RG.closeSheet=closeSheet;
+function pick(id){const g=GAMES.find(x=>x.id==id);if(!g)return;
+ if(!g.ok){A.toast(N(g.id,g.sq)+" · "+T("Së shpejti"));return}
+ const has=!!DB.save[id];
+ if(id=="kuiz"){CUR={id:"kuiz"};RG.kuiz.menu();return}
+ sheet(`<div class="gmshh"><img src="${IMG(g.ic)}" alt=""><b>${esc(N(g.id,g.sq))}</b></div>
+  ${has?`<button class="gmbig" data-gmplay="${id}|cont">▶ ${T("Vazhdo")}</button>`:""}
+  ${g.id=="murlan"?`<button class="gmbig ${has?"o":""}" data-gmplay="${id}|ai2">${T("Lojë e re")} · ${T("Kundër telefonit")}</button>`:
+   `<p class="gmshl">${T("Kundër telefonit")}</p><div class="gmlv"><button data-gmplay="${id}|ai1">${T("Lehtë")}</button><button data-gmplay="${id}|ai2">${T("Mesatar")}</button><button data-gmplay="${id}|ai3">${T("Vështirë")}</button></div>`}
+  ${g.two?`<button class="gmbig o" data-gmplay="${id}|two">👥 ${T("2 lojtarë në këtë telefon")}</button>`:""}
+  <button class="gmlink" data-gmrules="${id}">${T("Rregullat")}</button>`)}
+function start(id,mode){closeSheet();const G=RG[id];if(!G)return;
+ let st=null;if(mode=="cont"){st=DB.save[id];mode=st&&st.mode||"ai2"}else drop(id);
+ CUR={id};G.open(mode,st)}
+RG.api={T,N,esc,rnd,shuffle,sleep,IMG,frame,sheet,closeSheet,keep,drop,record,stat,hub:()=>hub(),toast:m=>A.toast(m),
+ gameTop:(id,sq,right)=>`<div class="gmtop gmdk"><button class="gmib" data-gmback aria-label="back">‹</button><h2>${esc(N(id,sq))}</h2>${right||""}</div>`,
+ end:(id,res,msg,again)=>{RG.api.drop(id);sheet(`<div class="gmend ${res}"><div class="gmendi">${res=="w"?"🏆":res=="d"?"🤝":"😕"}</div><h3>${esc(msg)}</h3><button class="gmbig" data-gmagain="${id}|${again||""}">${T("Luaj sërish")}</button><button class="gmbig o" data-gmhub>${T("Kthehu te lojërat")}</button></div>`)},
+ pass:(name,cb)=>{sheet(`<div class="gmend"><div class="gmendi">📱</div><h3>${T("Jepi telefonin")} ${esc(name)}</h3><button class="gmbig" data-gmpassok>${T("Gati")}</button></div>`);RG._passcb=cb}
+};
+RG.rules={};
+
+/* ---------- ngjarjet ---------- */
+function onClick(e){const r=root();if(!r||!r.contains(e.target))return;const t=e.target.closest("button,[data-gmcell],[data-dmi],[data-mc]");
+ if(e.target.id=="gmsh"){closeSheet();return}
+ if(!t)return;const d=t.dataset;
+ if(d.gmx!=null){A.close();return}
+ if(d.gmsearch!=null){V.search=!V.search;if(!V.search)V.q="";hub();return}
+ if(d.gmcat){V.cat=d.gmcat;hub();return}
+ if(d.gm){pick(d.gm);return}
+ if(d.gmcont){start(d.gmcont,"cont");return}
+ if(d.gmplay){const [id,m]=d.gmplay.split("|");start(id,m);return}
+ if(d.gmrules){sheet(`<h3 class="gmrt">${T("Rregullat")} · ${esc(N(d.gmrules,GAMES.find(g=>g.id==d.gmrules).sq))}</h3><div class="gmrules">${(RG.rules[d.gmrules]||(()=>""))()}</div><button class="gmbig" data-gmshx>${T("Mbyll")}</button>`);return}
+ if(d.gmshx!=null){closeSheet();return}
+ if(d.gmhub!=null){closeSheet();hub();return}
+ if(d.gmagain){const [id,m]=d.gmagain.split("|");closeSheet();if(m)start(id,m);else pick(id);return}
+ if(d.gmpassok!=null){closeSheet();const cb=RG._passcb;RG._passcb=null;cb&&cb();return}
+ if(d.gmback!=null){RG.back();return}
+ if(CUR&&RG[CUR.id]&&RG[CUR.id].click)RG[CUR.id].click(t,e)}
+function onInput(e){if(e.target.id=="gmq"){V.q=e.target.value;const pos=e.target.selectionStart;hub();const q=$("#gmq");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(_){}}}}
+RG.back=()=>{const r=root();if(!r)return false;if($("#gmsh")){closeSheet();return true}
+ if(CUR){const G=RG[CUR.id];try{G&&G.leave&&G.leave()}catch(_){}CUR=null;hub();return true}return false};
+RG.open=api=>{A=api;V.search=false;V.q="";hub()};
+RG.isOpen=()=>!!root();
+})();
+
+/* Shah */
+(function(){
+const RG=window.RodocGames,U=RG.api,T=U.T;
+const GL={K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};
+const VAL={P:100,N:320,B:330,R:500,Q:900,K:0};
+// tabela të thjeshta pozicioni (për të bardhin, rreshti 0 = rreshti 8)
+const PST={
+ P:[0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0],
+ N:[-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50],
+ B:[-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20],
+ R:[0,0,0,0,0,0,0,0,5,10,10,10,10,10,10,5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,0,0,0,5,5,0,0,0],
+ Q:[-20,-10,-10,-5,-5,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,5,5,5,0,-10,-5,0,5,5,5,5,0,-5,0,0,5,5,5,5,0,-5,-10,5,5,5,5,5,0,-10,-10,0,5,0,0,0,0,-10,-20,-10,-10,-5,-5,-10,-10,-20],
+ K:[-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20]
+};
+const col=p=>p?(p===p.toUpperCase()?"w":"b"):null, up=p=>p.toUpperCase();
+function init(){const r="rnbqkbnr";const b=Array(64).fill("");for(let i=0;i<8;i++){b[i]=r[i];b[8+i]="p";b[48+i]="P";b[56+i]=r[i].toUpperCase()}
+ return {b,t:"w",c:"KQkq",ep:-1,h:0,n:1}}
+const D={N:[-17,-15,-10,-6,6,10,15,17],K:[-9,-8,-7,-1,1,7,8,9],B:[-9,-7,7,9],R:[-8,-1,1,8]};
+const fx=i=>i&7;
+function attacked(s,sq,by){const b=s.b;
+ // ushtarët
+ const pd=by=="w"?[7,9]:[-9,-7];for(const d of pd){const f=sq+d;if(f<0||f>63)continue;if(Math.abs(fx(f)-fx(sq))!=1)continue;if(b[f]==(by=="w"?"P":"p"))return true}
+ for(const d of D.N){const f=sq+d;if(f<0||f>63||Math.abs(fx(f)-fx(sq))>2)continue;if(b[f]==(by=="w"?"N":"n"))return true}
+ for(const d of D.K){const f=sq+d;if(f<0||f>63||Math.abs(fx(f)-fx(sq))>1)continue;if(b[f]==(by=="w"?"K":"k"))return true}
+ const ray=(dirs,ps)=>{for(const d of dirs){let f=sq;for(;;){const p=f;f+=d;if(f<0||f>63||Math.abs(fx(f)-fx(p))>1)break;const x=b[f];if(x){if(col(x)==by&&ps.includes(up(x)))return true;break}}}return false};
+ return ray(D.B,"BQ")||ray(D.R,"RQ")}
+function kingSq(s,c){return s.b.indexOf(c=="w"?"K":"k")}
+function inCheck(s,c){return attacked(s,kingSq(s,c),c=="w"?"b":"w")}
+function pseudo(s){const b=s.b,c=s.t,ms=[];
+ for(let i=0;i<64;i++){const p=b[i];if(!p||col(p)!=c)continue;const P=up(p);
+  if(P=="P"){const dir=c=="w"?-8:8,start=c=="w"?6:1,last=c=="w"?0:7;const f=i+dir;
+   const add=(to,cap)=>{if((to>>3)==last){for(const pr of "QRBN")ms.push({f:i,t:to,pr,cap})}else ms.push({f:i,t:to,cap})};
+   if(f>=0&&f<64&&!b[f]){add(f);if((i>>3)==start&&!b[f+dir])ms.push({f:i,t:f+dir,dbl:1})}
+   for(const dx of [-1,1]){const t=f+dx;if(t<0||t>63||Math.abs(fx(t)-fx(i))!=1||(t>>3)!=(f>>3))continue;if(b[t]&&col(b[t])!=c)add(t,b[t]);else if(t==s.ep)ms.push({f:i,t,ep:1,cap:c=="w"?"p":"P"})}
+  }else if(P=="N"||P=="K"){for(const d of D[P]){const t=i+d;if(t<0||t>63||Math.abs(fx(t)-fx(i))>(P=="N"?2:1))continue;if(!b[t]||col(b[t])!=c)ms.push({f:i,t,cap:b[t]||undefined})}
+   if(P=="K"){const o=c=="w"?"b":"w";
+    if(c=="w"&&i==60){if(s.c.includes("K")&&!b[61]&&!b[62]&&b[63]=="R"&&!attacked(s,60,o)&&!attacked(s,61,o)&&!attacked(s,62,o))ms.push({f:60,t:62,cs:1});if(s.c.includes("Q")&&!b[59]&&!b[58]&&!b[57]&&b[56]=="R"&&!attacked(s,60,o)&&!attacked(s,59,o)&&!attacked(s,58,o))ms.push({f:60,t:58,cs:1})}
+    if(c=="b"&&i==4){if(s.c.includes("k")&&!b[5]&&!b[6]&&b[7]=="r"&&!attacked(s,4,o)&&!attacked(s,5,o)&&!attacked(s,6,o))ms.push({f:4,t:6,cs:1});if(s.c.includes("q")&&!b[3]&&!b[2]&&!b[1]&&b[0]=="r"&&!attacked(s,4,o)&&!attacked(s,3,o)&&!attacked(s,2,o))ms.push({f:4,t:2,cs:1})}}
+  }else{const dirs=P=="B"?D.B:P=="R"?D.R:D.K;for(const d of dirs){let f=i;for(;;){const p=f;f+=d;if(f<0||f>63||Math.abs(fx(f)-fx(p))>1)break;if(b[f]){if(col(b[f])!=c)ms.push({f:i,t:f,cap:b[f]});break}ms.push({f:i,t:f})}}}
+ }return ms}
+function make(s,m){const b=s.b.slice(),p=b[m.f],c=s.t;b[m.t]=m.pr?(c=="w"?m.pr:m.pr.toLowerCase()):p;b[m.f]="";
+ if(m.ep)b[m.t+(c=="w"?8:-8)]="";
+ if(m.cs){if(m.t==62){b[61]=b[63];b[63]=""}else if(m.t==58){b[59]=b[56];b[56]=""}else if(m.t==6){b[5]=b[7];b[7]=""}else if(m.t==2){b[3]=b[0];b[0]=""}}
+ let cr=s.c;const rm=ch=>{cr=cr.replace(ch,"")};
+ if(p=="K"){rm("K");rm("Q")}if(p=="k"){rm("k");rm("q")}
+ for(const [sq,ch] of [[63,"K"],[56,"Q"],[7,"k"],[0,"q"]])if(m.f==sq||m.t==sq)rm(ch);
+ return {b,t:c=="w"?"b":"w",c:cr,ep:m.dbl?(m.f+m.t)/2:-1,h:(up(p)=="P"||m.cap)?0:s.h+1,n:s.n+(c=="b"?1:0)}}
+function legal(s){return pseudo(s).filter(m=>!inCheck(make(s,m),s.t))}
+function insufficient(b){const ps=b.filter(x=>x&&up(x)!="K");if(!ps.length)return true;if(ps.length==1&&"NBnb".includes(ps[0]))return true;return false}
+function evalPos(s){let v=0;for(let i=0;i<64;i++){const p=s.b[i];if(!p)continue;const P=up(p);const w=col(p)=="w";v+=(w?1:-1)*(VAL[P]+PST[P][w?i:(56-(i&56))+(i&7)])}return v}
+function order(ms){return ms.sort((a,b)=>((b.cap?VAL[up(b.cap)]:0)+(b.pr?800:0))-((a.cap?VAL[up(a.cap)]:0)+(a.pr?800:0)))}
+let NODES=0;
+function ab(s,d,a,bb){NODES++;const ms=legal(s);if(!ms.length)return inCheck(s,s.t)?(s.t=="w"?-100000-d:100000+d):0;if(d==0)return quies(s,a,bb,3);
+ order(ms);if(s.t=="w"){let best=-1e9;for(const m of ms){best=Math.max(best,ab(make(s,m),d-1,a,bb));a=Math.max(a,best);if(a>=bb||NODES>60000)break}return best}
+ let best=1e9;for(const m of ms){best=Math.min(best,ab(make(s,m),d-1,a,bb));bb=Math.min(bb,best);if(a>=bb||NODES>60000)break}return best}
+function quies(s,a,bb,d){const st=evalPos(s);if(d==0)return st;
+ if(s.t=="w"){if(st>=bb)return st;a=Math.max(a,st);for(const m of order(legal(s).filter(m=>m.cap))){const v=quies(make(s,m),a,bb,d-1);if(v>=bb)return v;a=Math.max(a,v)}return a}
+ if(st<=a)return st;bb=Math.min(bb,st);for(const m of order(legal(s).filter(m=>m.cap))){const v=quies(make(s,m),a,bb,d-1);if(v<=a)return v;bb=Math.min(bb,v)}return bb}
+function best(s,lv){const ms=order(legal(s));if(!ms.length)return null;NODES=0;const depth=lv==1?1:lv==2?2:3;
+ const sc=ms.map(m=>({m,v:ab(make(s,m),depth-1,-1e9,1e9)+(lv==1?(Math.random()*160-80):lv==2?Math.random()*20:0)}));
+ sc.sort((x,y)=>s.t=="w"?y.v-x.v:x.v-y.v);return sc[0].m}
+RG._chess={init,legal,make,inCheck,best,evalPos};
+
+/* ---------- pamja ---------- */
+let G=null;
+function sub(){return G.mode=="two"?(G.s.t=="w"?T("E bardha"):T("E zeza")):T("Ti")+" ⚪ · "+T("Telefoni")+" ⚫"}
+function save(){if(!G.over)U.keep("shah",{mode:G.mode,s:G.s,hist:G.hist.slice(-40),last:G.last},sub())}
+function status(){if(G.over)return G.over;const chk=inCheck(G.s,G.s.t);
+ if(G.mode!="two"&&G.s.t=="b")return T("Telefoni po mendon…");
+ return (G.mode=="two"?(G.s.t=="w"?T("E bardha"):T("E zeza")):T("Radha jote"))+(chk?" · "+T("Shah!"):"")}
+function draw(){const s=G.s,lm=G.last,ks=inCheck(s,s.t)?kingSq(s,s.t):-1;
+ const tg=G.sel!=null?legal(s).filter(m=>m.f==G.sel):[];
+ const cells=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++){const i=r*8+c,p=s.b[i],dark=(r+c)%2==1;const t=tg.find(m=>m.t==i);
+  cells.push(`<div class="chc ${dark?"d":"l"}${G.sel==i?" sel":""}${lm&&(lm.f==i||lm.t==i)?" lm":""}${i==ks?" chk":""}" data-gmcell="${i}">${c==0?`<i class="chr">${8-r}</i>`:""}${r==7?`<i class="chf">${"abcdefgh"[c]}</i>`:""}${p?`<span class="chp ${col(p)}">${GL[up(p)]}</span>`:""}${t?`<em class="${p||t.ep?"cap":"dot"}"></em>`:""}</div>`)}
+ const capd=c=>{const all="QRRBBNNPPPPPPPP".split(""),on=s.b.filter(x=>x&&col(x)==c).map(up);const left=[...on];const miss=[];for(const p of all){const k=left.indexOf(p);if(k>=0)left.splice(k,1);else miss.push(p)}return miss.map(p=>`<span class="chp ${c} sm">${GL[p]}</span>`).join("")};
+ U.frame(U.gameTop("shah","Shah",`<button class="gmib" data-chundo aria-label="${T("Kthe")}">↶</button>`)+`
+ <div class="gmplay chess"><div class="chpl top"><span class="chav b">⚫</span><b>${G.mode=="two"?T("E zeza"):T("Telefoni")}</b><span class="chcap">${capd("w")}</span></div>
+ <div class="chbw"><div class="chb">${cells.join("")}</div></div>
+ <div class="chpl"><span class="chav w">⚪</span><b>${G.mode=="two"?T("E bardha"):T("Ti")}</b><span class="chcap">${capd("b")}</span></div>
+ <p class="gmstat${inCheck(s,s.t)&&!G.over?" warn":""}">${esc(status())}</p></div>`,"gmgame")}
+const esc=U.esc;
+function after(){const s=G.s,ms=legal(s);
+ if(!ms.length){if(inCheck(s,s.t)){const winW=s.t=="b";G.over=T("Shah mat!");draw();
+   if(G.mode=="two")U.end("shah","d",(winW?T("E bardha"):T("E zeza"))+" · "+T("Shah mat!"),"two");
+   else{U.record("shah",winW?"w":"l");U.end("shah",winW?"w":"l",winW?T("Fitove!")+" "+T("Shah mat!"):T("Humbe")+" · "+T("Shah mat!"),G.mode)}return}
+  G.over=T("Pat — barazim");draw();if(G.mode!="two")U.record("shah","d");U.end("shah","d",G.over,G.mode);return}
+ if(insufficient(s.b)||s.h>=100){G.over=T("Material i pamjaftueshëm — barazim");draw();if(G.mode!="two")U.record("shah","d");U.end("shah","d",G.over,G.mode);return}
+ save();draw();if(G.mode!="two"&&s.t=="b")setTimeout(ai,350)}
+function ai(){if(!G||G.over||G.s.t!="b")return;const lv=+G.mode.slice(2)||2;const m=best(G.s,lv);if(!m)return;G.hist.push(G.s);G.s=make(G.s,m);G.last=m;G.sel=null;after()}
+function move(m){G.hist.push(G.s);G.s=make(G.s,m);G.last=m;G.sel=null;after()}
+RG.shah={open(mode,st){G={mode,s:st?st.s:init(),hist:st&&st.hist||[],last:st&&st.last||null,sel:null,over:null};draw();if(mode!="two"&&G.s.t=="b")setTimeout(ai,400)},
+ leave(){if(G&&!G.over)save();G=null},
+ click(t){if(!G)return;
+  if(t.dataset.chundo!=null){if(G.over)return;if(G.mode=="two"){if(G.hist.length){G.s=G.hist.pop();G.last=null}}else{if(G.hist.length>=2&&G.s.t=="w"){G.hist.pop();G.s=G.hist.pop();G.last=null}}G.sel=null;save();draw();return}
+  if(t.dataset.chpr){const m=G.pend.find(x=>x.pr==t.dataset.chpr);U.closeSheet();G.pend=null;if(m)move(m);return}
+  const c=t.dataset.gmcell;if(c==null||G.over)return;if(G.mode!="two"&&G.s.t=="b")return;const i=+c,p=G.s.b[i];
+  if(G.sel!=null){const ms=legal(G.s).filter(m=>m.f==G.sel&&m.t==i);if(ms.length){if(ms.length>1){G.pend=ms;U.sheet(`<h3 class="gmrt">${T("Zgjidh figurën")}</h3><div class="chpro">${"QRBN".split("").map(x=>`<button data-chpr="${x}"><span class="chp ${G.s.t}">${GL[x]}</span></button>`).join("")}</div>`);return}move(ms[0]);return}}
+  if(p&&col(p)==G.s.t){G.sel=G.sel==i?null:i}else G.sel=null;draw()}};
+RG.rules.shah=()=>T("Rregullat")=="Rules"?
+ `<p>Classic chess rules: castling, en passant and pawn promotion are included. Checkmate wins; stalemate, 50 moves without a capture or pawn move, and insufficient material are draws.</p><p>Tap a piece, then tap one of the marked squares. ↶ undoes your last move.</p>`:
+ `<p>Rregullat klasike të shahut: rokada, marrja "en passant" dhe kthimi i ushtarit në figurë janë të përfshira. Shah mati fiton; pati, 50 lëvizje pa marrje ose pa lëvizur ushtar dhe materiali i pamjaftueshëm janë barazim.</p><p>Prek një figurë, pastaj një nga kutitë e shënuara. ↶ kthen lëvizjen e fundit.</p>`;
+})();
+
+/* Tavëll (backgammon) — i bardhi (ti) lëviz 23→0, i ziu 0→23 */
+(function(){
+const RG=window.RodocGames,U=RG.api,T=U.T,esc=U.esc;
+function init(){const p=Array(24).fill(0);
+ // i bardhë = pozitiv, i zi = negativ
+ p[23]=2;p[12]=5;p[7]=3;p[5]=5; p[0]=-2;p[11]=-5;p[16]=-3;p[18]=-5;
+ return {p,bar:{w:0,b:0},off:{w:0,b:0},t:"w",dice:[],used:[]}}
+const sgn=c=>c=="w"?1:-1;
+function allHome(s,c){if(s.bar[c])return false;for(let i=0;i<24;i++){const v=s.p[i]*sgn(c);if(v>0){if(c=="w"&&i>5)return false;if(c=="b"&&i<18)return false}}return true}
+// lëvizjet e vetme për një zar d
+function singles(s,c,d){const r=[],P=s.p,g=sgn(c);
+ const open=t=>P[t]*g>=-1;
+ if(s.bar[c]){const t=c=="w"?24-d:d-1;if(open(t))r.push({f:"bar",t,d});return r}
+ const home=allHome(s,c);
+ for(let i=0;i<24;i++){if(P[i]*g<=0)continue;const t=c=="w"?i-d:i+d;
+  if(t>=0&&t<24){if(open(t))r.push({f:i,t,d})}
+  else if(home){const dist=c=="w"?i+1:24-i;
+   if(dist==d)r.push({f:i,t:"off",d});
+   else if(d>dist){let higher=false;for(let k=0;k<24;k++){if(P[k]*g<=0)continue;const dk=c=="w"?k+1:24-k;if(dk>dist){higher=true;break}}if(!higher)r.push({f:i,t:"off",d})}}}
+ return r}
+function apply(s,c,m){const n={p:s.p.slice(),bar:{...s.bar},off:{...s.off},t:s.t},g=sgn(c),o=c=="w"?"b":"w";
+ if(m.f=="bar")n.bar[c]--;else n.p[m.f]-=g;
+ if(m.t=="off")n.off[c]++;else{if(n.p[m.t]*g==-1){n.p[m.t]=0;n.bar[o]++;m.hit=1}n.p[m.t]+=g}
+ return n}
+// të gjitha sekuencat e plota të lejuara
+function sequences(s,c,dice){const out=[];let maxLen=0;
+ const orders=dice.length==2&&dice[0]!=dice[1]?[[dice[0],dice[1]],[dice[1],dice[0]]]:[dice.length==2?[dice[0],dice[0],dice[0],dice[0]]:dice];
+ const rec=(st,ds,seq)=>{if(!ds.length){out.push({seq,st});maxLen=Math.max(maxLen,seq.length);return}
+  const ms=singles(st,c,ds[0]);if(!ms.length){out.push({seq,st});maxLen=Math.max(maxLen,seq.length);return}
+  for(const m of ms){const mm={...m};const ns=apply(st,c,mm);rec(ns,ds.slice(1),[...seq,mm])}};
+ for(const o of orders)rec(s,o,[]);
+ let L=out.filter(x=>x.seq.length==maxLen);
+ if(maxLen==1&&dice.length==2&&dice[0]!=dice[1]){const hi=Math.max(...dice);if(L.some(x=>x.seq[0].d==hi))L=L.filter(x=>x.seq[0].d==hi)}
+ // hiq dublikatat sipas pozicionit përfundimtar
+ const seen=new Set();return L.filter(x=>{const k=JSON.stringify([x.st.p,x.st.bar,x.st.off,x.seq.map(m=>m.f+">"+m.t)]);if(seen.has(k))return false;seen.add(k);return true})}
+function pip(s,c){let v=s.bar[c]*25;for(let i=0;i<24;i++){const n=s.p[i]*sgn(c);if(n>0)v+=n*(c=="w"?i+1:24-i)}return v}
+function score(st,c){const o=c=="w"?"b":"w",g=sgn(c);let v=0;
+ v+=(pip(st,o)-pip(st,c))*1.0; v+=st.off[c]*12; v+=st.bar[o]*18;
+ for(let i=0;i<24;i++){const n=st.p[i]*g;
+  if(n==1){// gur i vetëm: rrezik sipas gurëve kundërshtarë përpara
+   let danger=0;for(let k=0;k<24;k++){const m=st.p[k]*g;if(m<0){const dist=c=="w"?i-k:k-i; if(dist<0&&-dist<=12)danger+= -dist<=6?2:1}}if(st.bar[o])danger+=2;
+   const home=c=="w"?i<=5:i>=18; v-=danger*(home?5:3.5)}
+  if(n>=2){v+=6;const home=c=="w"?i<=5:i>=18;if(home)v+=5;if(c=="w"?(i>=4&&i<=9):(i>=14&&i<=19))v+=3}}
+ return v}
+function aiPick(s,c,dice,lv){const L=sequences(s,c,dice);if(!L.length||!L[0].seq.length)return [];
+ const sc=L.map(x=>({x,v:score(x.st,c)+(lv==1?Math.random()*60:lv==2?Math.random()*8:0)}));sc.sort((a,b)=>b.v-a.v);return sc[0].x.seq}
+RG._bg={init,sequences,apply,singles};
+
+let G=null;
+const name=c=>G.mode=="two"?(c=="w"?T("Lojtari 1"):T("Lojtari 2")):(c=="w"?T("Ti"):T("Telefoni"));
+function save(){if(!G.over)U.keep("tavell",{mode:G.mode,s:G.s,sc:G.sc},`${name("w")} ${G.sc.w} – ${G.sc.b} ${name("b")}`)}
+function avail(){if(!G.seqs)return [];const k=G.done.length;return G.seqs.filter(x=>G.done.every((m,i)=>x.seq[i]&&x.seq[i].f==m.f&&x.seq[i].t==m.t&&x.seq[i].d==m.d)&&x.seq.length>k).map(x=>x.seq[k])}
+function stack(n,c,top,hl,from){const k=Math.abs(n);if(!k)return "";const show=Math.min(k,5);let h="";
+ for(let j=0;j<show;j++)h+=`<i class="bgk ${c}${j==show-1&&from?" fr":""}" style="${top?"top":"bottom"}:${j*16.5}%">${j==show-1&&k>5?k:""}</i>`;return h}
+function draw(){const s=G.s,av=(G.mode=="two"||G.s.t=="w")?avail():[],fromSet=new Set(av.map(m=>String(m.f))),toSet=new Set(G.sel!=null?av.filter(m=>String(m.f)==String(G.sel)).map(m=>String(m.t)):[]);
+ const pt=(i,top)=>{const n=s.p[i],c=n>0?"w":"b";return `<div class="bgp ${top?"t":"b"} ${i%2?"o":"e"}${toSet.has(String(i))?" to":""}${String(G.sel)==String(i)?" sel":""}" data-gmcell="${i}"><svg viewBox="0 0 10 50" preserveAspectRatio="none"><polygon points="${top?"0,0 10,0 5,46":"0,50 10,50 5,4"}"/></svg>${stack(n,c,top,0,fromSet.has(String(i)))}</div>`};
+ const half=(arr,top)=>arr.map(i=>pt(i,top)).join("");
+ const dice=G.s.dice.length?G.s.dice.map((d,k)=>`<span class="bgd${G.usedD[k]?" u":""}">${[0,1,2,3,4,5,6,7,8].map(x=>`<i${({1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]})[d].includes(x)?' class="on"':""}></i>`).join("")}</span>`).join(""):"";
+ const mine=G.mode=="two"||s.t=="w";
+ U.frame(U.gameTop("tavell","Tavëll",`<span class="bgsc">${G.sc.w} – ${G.sc.b}</span>`)+`
+ <div class="gmplay tavell">
+ <div class="bgpl"><i class="bgk b"></i><b>${esc(name("b"))}</b><small>${pip(s,"b")} · ${T("Nxirr jashtë")}: ${s.off.b}/15</small></div>
+ <div class="bgbw"><div class="bgbd">
+  <div class="bgq">${half([12,13,14,15,16,17],1)}</div><div class="bgbar${s.bar.b?"":" e"}" data-gmcell="bar">${stack(-s.bar.b,"b",1,0,s.t=="b"&&fromSet.has("bar"))}</div><div class="bgq">${half([18,19,20,21,22,23],1)}</div>
+  <div class="bgq">${half([11,10,9,8,7,6],0)}</div><div class="bgbar${s.bar.w?"":" e"}" data-gmcell="bar">${stack(s.bar.w,"w",0,0,s.t=="w"&&fromSet.has("bar"))}</div><div class="bgq">${half([5,4,3,2,1,0],0)}</div>
+  <div class="bgdice">${dice}</div>
+ </div><button class="bgoff${toSet.has("off")?" to":""}" data-gmcell="off">⇥ ${T("Nxirr jashtë")}<br><b>${s.off[s.t]}/15</b></button></div>
+ <div class="bgpl"><i class="bgk w"></i><b>${esc(name("w"))}</b><small>${pip(s,"w")} · ${T("Nxirr jashtë")}: ${s.off.w}/15</small></div>
+ <p class="gmstat">${esc(G.msg||"")}</p>
+ ${mine&&!G.s.dice.length&&!G.over?`<button class="gmbig gmroll" data-bgroll>🎲 ${T("Hidh zaret")}</button>`:""}
+ </div>`,"gmgame")}
+function roll(){const a=1+U.rnd(6),b=1+U.rnd(6);G.s.dice=[a,b];G.usedD=a==b?[0,0]:[0,0];G.done=[];G.base=JSON.parse(JSON.stringify(G.s));
+ G.seqs=sequences(G.s,G.s.t,G.s.dice);
+ if(!G.seqs.length||!G.seqs[0].seq.length){G.msg=T("Nuk ke lëvizje");draw();setTimeout(endTurn,1300);return}
+ G.msg=(G.mode=="two"||G.s.t=="w")?T("Radha jote"):T("Telefoni po mendon…");draw()}
+function markDice(){const dd=G.s.dice;if(dd[0]==dd[1]){const n=G.done.length;G.usedD=[n>=2?1:0,n>=4?1:0]}else G.usedD=dd.map(d=>G.done.some(m=>m.d==d)?1:0)}
+function step(m){const c=G.s.t;const ns=RG._bg.apply(G.s,c,{...m});ns.dice=G.s.dice;G.s=ns;G.done.push(m);G.sel=null;markDice();
+ if(G.s.off[c]==15){win(c);return}
+ if(!avail().length){draw();setTimeout(endTurn,350);return}draw()}
+function win(c){G.over=1;const o=c=="w"?"b":"w";const gam=G.s.off[o]==0;G.sc[c]+=gam?2:1;draw();
+ if(G.mode=="two")U.end("tavell","d",name(c)+" · "+T("Fitove!")+(gam?" "+T("Gamon! Fitore e dyfishtë"):""),"two");
+ else{U.record("tavell",c=="w"?"w":"l");U.end("tavell",c=="w"?"w":"l",c=="w"?T("Fitove!")+(gam?" "+T("Gamon! Fitore e dyfishtë"):""):T("Humbe"),G.mode)}}
+function endTurn(){if(!G||G.over)return;G.s.dice=[];G.seqs=null;G.done=[];G.s.t=G.s.t=="w"?"b":"w";G.msg="";save();
+ if(G.mode=="two"){draw();U.pass(name(G.s.t),()=>{G.msg=T("Radha jote");draw()});return}
+ if(G.s.t=="b"){G.msg=T("Telefoni po mendon…");draw();setTimeout(aiTurn,600)}else{G.msg=T("Radha jote");draw()}}
+async function aiTurn(){if(!G||G.over)return;roll();if(!G.seqs||!G.seqs.length||!G.seqs[0].seq.length)return;const lv=+G.mode.slice(2)||2;const seq=aiPick(G.base,"b",G.s.dice,lv);
+ for(const m of seq){await U.sleep(550);if(!G||G.over)return;step({f:m.f,t:m.t,d:m.d});if(G.over)return}}
+RG.tavell={open(mode,st){G={mode,s:st?st.s:init(),sc:st&&st.sc||{w:0,b:0},sel:null,done:[],usedD:[0,0],msg:""};
+  if(st&&G.s.dice&&G.s.dice.length){G.s.dice=[]} // pas rihapjes fillon me hedhje zaresh
+  if(!st){const a=1+U.rnd(6);let b=1+U.rnd(6);while(b==a)b=1+U.rnd(6);G.s.t=a>b?"w":"b";G.msg=`🎲 ${a} : ${b}`}
+  draw();if(mode!="two"&&G.s.t=="b")setTimeout(aiTurn,900)},
+ leave(){if(G&&!G.over){if(G.base&&G.done.length){G.s=G.base;G.s.dice=[]}save()}G=null},
+ click(t){if(!G||G.over)return;const mine=G.mode=="two"||G.s.t=="w";if(!mine)return;
+  if(t.dataset.bgroll!=null){if(!G.s.dice.length)roll();return}
+  const c=t.dataset.gmcell;if(c==null||!G.s.dice.length)return;const av=avail();
+  if(G.sel!=null){const m=av.find(x=>String(x.f)==String(G.sel)&&String(x.t)==String(c));if(m){step(m);return}
+   // nëse ka vetëm një mënyrë për ta nxjerrë jashtë/ lëvizur me prekje të dytë mbi gur
+  }
+  if(av.some(x=>String(x.f)==String(c))){G.sel=String(G.sel)==String(c)?null:c;
+   const opts=av.filter(x=>String(x.f)==String(G.sel));if(opts.length==1&&G.sel!=null&&opts[0].t=="off"&&!av.some(x=>String(x.f)==String(c)&&x.t!="off")){} draw();return}
+  G.sel=null;draw()}};
+RG.rules.tavell=()=>T("Rregullat")=="Rules"?
+ `<p>Each player has 15 checkers. Roll the dice and move your checkers toward your home (bottom right). Doubles are played four times. A single opposing checker (a blot) can be hit and sent to the bar; checkers on the bar must re-enter first. When all your checkers are home you can bear them off. First to bear off all 15 wins — if the opponent has borne off none, it's a gammon (2 points).</p><p>Tap a checker, then a highlighted point.</p>`:
+ `<p>Secili lojtar ka 15 gurë. Hidh zaret dhe lëviz gurët drejt shtëpisë tënde (poshtë djathtas). Zaret e njëjta luhen katër herë. Një gur i vetëm i kundërshtarit mund të goditet dhe shkon në mes; gurët në mes duhet të hyjnë të parët. Kur të gjithë gurët janë në shtëpi, fillon t'i nxjerrësh jashtë. Fiton kush i nxjerr të 15 i pari — nëse kundërshtari s'ka nxjerrë asnjë, është "gamon" (2 pikë).</p><p>Prek një gur, pastaj një nga trekëndëshat e ndriçuar.</p>`;
+})();
+
+/* Domino (dyshja-gjashta), 2 lojtarë, deri në 100 pikë */
+(function(){
+const RG=window.RodocGames,U=RG.api,T=U.T,esc=U.esc;
+const PIPS={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const half=n=>`<span class="dmh">${[0,1,2,3,4,5,6,7,8].map(k=>`<i${PIPS[n].includes(k)?' class="on"':""}></i>`).join("")}</span>`;
+const tile=(a,b,o)=>`<span class="dmt${o&&o.v?" v":""}${o&&o.cls?" "+o.cls:""}"${o&&o.attr?" "+o.attr:""}>${half(a)}<b></b>${half(b)}</span>`;
+function deal(){const all=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)all.push([a,b]);U.shuffle(all);return {h:[all.slice(0,7),all.slice(7,14)],pile:all.slice(14),line:[],L:null,R:null}}
+const pips=h=>h.reduce((s,t)=>s+t[0]+t[1],0);
+function fits(r,t){if(!r.line.length)return ["L"];const o=[];if(t[0]==r.L||t[1]==r.L)o.push("L");if(t[0]==r.R||t[1]==r.R)o.push("R");return o}
+function place(r,t,side){if(!r.line.length){r.line.push([t[0],t[1]]);r.L=t[0];r.R=t[1];return}
+ if(side=="L"){const x=t[1]==r.L?[t[0],t[1]]:[t[1],t[0]];r.line.unshift(x);r.L=x[0]}else{const x=t[0]==r.R?[t[0],t[1]]:[t[1],t[0]];r.line.push(x);r.R=x[1]}}
+let G=null;
+const name=p=>G.mode=="two"?(p==0?T("Lojtari 1"):T("Lojtari 2")):(p==0?T("Ti"):T("Telefoni"));
+function save(){if(!G.over)U.keep("domino",{mode:G.mode,r:G.r,t:G.t,sc:G.sc,passes:G.passes},`${name(0)} ${G.sc[0]} – ${G.sc[1]} ${name(1)}`)}
+function canPlay(p){return G.r.h[p].some(t=>fits(G.r,t).length)}
+function draw(){const r=G.r,me=G.mode=="two"?G.t:0,op=1-me,myTurn=G.mode=="two"||G.t==0;
+ const hand=r.h[me].map((t,i)=>{const ok=myTurn&&G.t==me&&fits(r,t).length;return tile(t[0],t[1],{v:1,cls:(ok?"ok":"no")+(G.sel==i?" sel":""),attr:`data-dmi="${i}"`})}).join("");
+ const line=r.line.map(x=>tile(x[0],x[1],{v:x[0]==x[1]})).join("");
+ const selT=G.sel!=null?r.h[me][G.sel]:null,sides=selT?fits(r,selT):[];
+ U.frame(U.gameTop("domino","Domino",`<span class="bgsc">${G.sc[0]} – ${G.sc[1]}</span>`)+`
+ <div class="gmplay domino">
+ <div class="dmop"><b>${esc(name(op))}</b><span class="dmbacks">${r.h[op].map(()=>`<i></i>`).join("")}</span><small>${T("Stiva")}: ${r.pile.length}</small></div>
+ <div class="dmtable"><div class="dmline">${line||`<p class="dmempty">${esc(name(G.t))} · ${T("Luaj")}</p>`}</div></div>
+ ${sides.length==2&&r.line.length?`<div class="dmsides"><button data-dmside="L">◀ ${T("Majtas")} (${r.L})</button><button data-dmside="R">${T("Djathtas")} (${r.R}) ▶</button></div>`:""}
+ <p class="gmstat">${esc(G.msg||"")}</p>
+ <div class="dmhand">${hand}</div>
+ ${myTurn&&!G.over&&!canPlay(G.t)?`<div class="dmact">${r.pile.length?`<button class="gmbig" data-dmdraw>${T("Merr nga stiva")}</button>`:`<button class="gmbig" data-dmpass>${T("Kalo")}</button>`}</div>`:""}
+ </div>`,"gmgame")}
+function roundEnd(winner,blocked){const r=G.r;let pts;
+ if(blocked){const a=pips(r.h[0]),b=pips(r.h[1]);if(a==b){G.msg=T("Lojë e bllokuar")+" · "+T("Barazim");newRound(G.t);return}winner=a<b?0:1;pts=pips(r.h[1-winner])}
+ else pts=pips(r.h[1-winner]);
+ G.sc[winner]+=pts;
+ if(G.sc[winner]>=100){G.over=1;draw();if(G.mode=="two")U.end("domino","d",name(winner)+" · "+T("Fitove!")+` ${G.sc[0]} – ${G.sc[1]}`,"two");else{U.record("domino",winner==0?"w":"l");U.end("domino",winner==0?"w":"l",(winner==0?T("Fitove!"):T("Humbe"))+` ${G.sc[0]} – ${G.sc[1]}`,G.mode)}return}
+ U.sheet(`<div class="gmend"><div class="gmendi">🁫</div><h3>${esc(name(winner))} ${T("Fitoi raundin")} (+${pts})</h3><p class="gmshl">${(blocked?T("Lojë e bllokuar")+" · ":"")}${G.sc[0]} – ${G.sc[1]} · ${T("Loja deri në 100 pikë")}</p><button class="gmbig" data-dmnext="${winner}">${T("Raundi")} →</button></div>`)}
+function newRound(starter){G.r=deal();G.sel=null;G.passes=0;
+ if(starter==null){let best=-1;for(let p=0;p<2;p++)for(const t of G.r.h[p]){const v=t[0]==t[1]?100+t[0]:t[0]+t[1];if(v>best){best=v;starter=p}}}
+ G.t=starter;G.msg=name(G.t)+" · "+T("Luaj");save();draw();turnStart()}
+function turnStart(){if(G.over)return;if(G.mode=="two"){draw();return}if(G.t==1)setTimeout(ai,700)}
+function next(){G.sel=null;G.t=1-G.t;save();
+ if(G.mode=="two"){draw();U.pass(name(G.t),()=>{G.msg=name(G.t)+" · "+T("Luaj");draw()});return}
+ G.msg=G.t==0?T("Radha jote"):T("Telefoni po mendon…");draw();turnStart()}
+function play(p,i,side){const t=G.r.h[p].splice(i,1)[0];place(G.r,t,side);G.passes=0;
+ if(!G.r.h[p].length){draw();roundEnd(p,false);return}next()}
+function pass(){G.passes++;G.msg=name(G.t)+" · "+T("Kalo");if(G.passes>=2&&!G.r.pile.length){draw();roundEnd(null,true);return}next()}
+async function ai(){if(!G||G.over||G.t!=1)return;const r=G.r,lv=+G.mode.slice(2)||2;
+ for(;;){const opts=[];r.h[1].forEach((t,i)=>fits(r,t).forEach(s=>opts.push({i,s,v:t[0]+t[1]+(t[0]==t[1]?3:0)})));
+  if(opts.length){let o;if(lv==1)o=opts[U.rnd(opts.length)];else{opts.sort((a,b)=>b.v-a.v);o=opts[0]}play(1,o.i,o.s);return}
+  if(!r.pile.length){pass();return}r.h[1].push(r.pile.pop());G.msg=T("Telefoni")+" · "+T("Merr nga stiva");draw();await U.sleep(450);if(!G||G.over)return}}
+RG.domino={open(mode,st){G={mode,sc:st?st.sc:[0,0],sel:null,msg:"",passes:st?st.passes||0:0};if(st){G.r=st.r;G.t=st.t;G.msg=name(G.t)+" · "+T("Luaj");draw();turnStart()}else newRound(null)},
+ leave(){if(G&&!G.over)save();G=null},
+ click(t){if(!G||G.over)return;const d=t.dataset;
+  if(d.dmnext!=null){U.closeSheet();newRound(+d.dmnext);return}
+  const me=G.mode=="two"?G.t:0;if(G.mode!="two"&&G.t!=0)return;
+  if(d.dmdraw!=null){if(G.r.pile.length&&!canPlay(G.t)){G.r.h[G.t].push(G.r.pile.pop());save();draw()}return}
+  if(d.dmpass!=null){if(!G.r.pile.length&&!canPlay(G.t))pass();return}
+  if(d.dmside){if(G.sel!=null)play(me,G.sel,d.dmside);return}
+  if(d.dmi!=null){const i=+d.dmi,tl=G.r.h[me][i],f=fits(G.r,tl);if(!f.length){U.toast(T("Lëvizja nuk lejohet"));return}
+   if(f.length==1||!G.r.line.length||G.r.L==G.r.R){play(me,i,f[0]);return}G.sel=G.sel==i?null:i;draw()}}};
+RG.rules.domino=()=>T("Rregullat")=="Rules"?
+ `<p>Double-six set, 7 tiles each. The highest double starts. Match one end of the line with the same number. If you can't play, draw from the boneyard; if it's empty, pass. Whoever runs out of tiles wins the round and scores the pips left in the opponent's hand. If nobody can play, the lower hand wins. First to 100 points wins.</p>`:
+ `<p>Seti deri te dyshja-gjashta, 7 pllaka secili. Fillon kush ka dyshen më të lartë. Vendos një pllakë që përputhet me një nga skajet. Nëse s'ke, merr nga stiva; nëse stiva mbaroi, kalo. Kush mbaron i pari pllakat fiton raundin dhe merr pikët që i kanë mbetur kundërshtarit. Nëse askush s'mund të luajë, fiton kush ka më pak pikë në dorë. Fiton loja kush arrin 100 pikë.</p>`;
+})();
+
+/* Mulli (9 gurë) */
+(function(){
+const RG=window.RodocGames,U=RG.api,T=U.T,esc=U.esc;
+// 24 pika: koordinata në rrjet 7x7
+const P=[[0,0],[3,0],[6,0],[1,1],[3,1],[5,1],[2,2],[3,2],[4,2],[0,3],[1,3],[2,3],[4,3],[5,3],[6,3],[2,4],[3,4],[4,4],[1,5],[3,5],[5,5],[0,6],[3,6],[6,6]];
+const ADJ=[[1,9],[0,2,4],[1,14],[4,10],[1,3,5,7],[4,13],[7,11],[4,6,8],[7,12],[0,10,21],[3,9,11,18],[6,10,15],[8,13,17],[5,12,14,20],[2,13,23],[11,16],[15,17,19],[12,16],[10,19],[16,18,20,22],[13,19],[9,22],[19,21,23],[14,22]];
+const MILLS=[[0,1,2],[3,4,5],[6,7,8],[9,10,11],[12,13,14],[15,16,17],[18,19,20],[21,22,23],[0,9,21],[3,10,18],[6,11,15],[1,4,7],[16,19,22],[8,12,17],[5,13,20],[2,14,23]];
+const init=()=>({b:Array(24).fill(0),t:1,hand:{1:9,2:9},rm:false});
+const cnt=(s,p)=>s.b.filter(x=>x==p).length;
+const inMill=(b,i,p)=>MILLS.some(m=>m.includes(i)&&m.every(k=>b[k]==p));
+function phase(s,p){return s.hand[p]>0?"place":cnt(s,p)==3?"fly":"move"}
+function moves(s,p){const ph=phase(s,p),r=[];
+ if(ph=="place"){for(let i=0;i<24;i++)if(!s.b[i])r.push({f:-1,t:i})}
+ else for(let i=0;i<24;i++){if(s.b[i]!=p)continue;const tg=ph=="fly"?[...Array(24).keys()]:ADJ[i];for(const t of tg)if(!s.b[t])r.push({f:i,t})}
+ return r}
+function removable(s,p){const o=3-p,all=[];for(let i=0;i<24;i++)if(s.b[i]==o)all.push(i);const free=all.filter(i=>!inMill(s.b,i,o));return free.length?free:all}
+function apply(s,p,m){const n={b:s.b.slice(),t:s.t,hand:{...s.hand},rm:false};if(m.f<0)n.hand[p]--;else n.b[m.f]=0;n.b[m.t]=p;
+ if(inMill(n.b,m.t,p)){n.rm=true;return n}n.t=3-p;return n}
+function doRemove(s,p,i){const n={b:s.b.slice(),t:3-p,hand:{...s.hand},rm:false};n.b[i]=0;return n}
+function lost(s,p){if(s.hand[p]==0&&cnt(s,p)<3)return true;if(s.hand[p]==0&&!moves(s,p).length)return true;return false}
+function ev(s,p){const o=3-p;let v=(cnt(s,p)+s.hand[p]-cnt(s,o)-s.hand[o])*30;
+ for(const m of MILLS){const a=m.filter(k=>s.b[k]==p).length,b=m.filter(k=>s.b[k]==o).length,e=m.filter(k=>!s.b[k]).length;
+  if(a==3)v+=8;if(b==3)v-=8;if(a==2&&e==1)v+=6;if(b==2&&e==1)v-=7}
+ v+=(moves({...s,t:p},p).length-moves({...s,t:o},o).length)*1.5;return v}
+function expand(s,p){// lëvizje të plota (përfshirë heqjen)
+ const r=[];for(const m of moves(s,p)){const n=apply(s,p,m);if(n.rm){for(const x of removable(n,p))r.push({m,x,s:doRemove(n,p,x)})}else r.push({m,s:n})}return r}
+function aiMove(s,p,lv){const opts=expand(s,p);if(!opts.length)return null;
+ const depth=lv==3?2:1;
+ const score=o=>{if(lost(o.s,3-p))return 1e6;if(depth==1)return ev(o.s,p);let worst=1e9;for(const r of expand(o.s,3-p)){const v=lost(r.s,p)?-1e6:ev(r.s,p);if(v<worst)worst=v}return worst==1e9?1e6:worst};
+ const sc=opts.map(o=>({o,v:score(o)+(lv==1?Math.random()*60:Math.random()*2)}));sc.sort((a,b)=>b.v-a.v);return sc[0].o}
+RG._mill={init,moves,apply,expand,lost,aiMove};
+
+let G=null;
+const name=p=>G.mode=="two"?(p==1?T("Lojtari 1"):T("Lojtari 2")):(p==1?T("Ti"):T("Telefoni"));
+function save(){if(!G.over)U.keep("mulli",{mode:G.mode,s:G.s},`${name(1)} ${cnt(G.s,1)+G.s.hand[1]} – ${cnt(G.s,2)+G.s.hand[2]} ${name(2)}`)}
+function draw(){const s=G.s,p=s.t,mine=G.mode=="two"||p==1;
+ const tg=new Set();let rmSet=new Set();
+ if(mine&&!G.over){if(s.rm)rmSet=new Set(removable(s,p));else{const ms=moves(s,p);if(phase(s,p)=="place")ms.forEach(m=>tg.add(m.t));else if(G.sel!=null)ms.filter(m=>m.f==G.sel).forEach(m=>tg.add(m.t))}}
+ const X=v=>8+v*14,lines=[[0,0,6,0],[1,1,5,1],[2,2,4,2],[0,6,6,6],[1,5,5,5],[2,4,4,4],[0,0,0,6],[1,1,1,5],[2,2,2,4],[6,0,6,6],[5,1,5,5],[4,2,4,4],[3,0,3,2],[3,4,3,6],[0,3,2,3],[4,3,6,3]];
+ const pts=P.map(([x,y],i)=>{const v=s.b[i];return `<g data-gmcell="${i}" class="mlp${tg.has(i)?" to":""}${rmSet.has(i)?" rm":""}${G.sel==i?" sel":""}${G.lm==i?" lm":""}"><circle class="hit" cx="${X(x)}" cy="${X(y)}" r="6.5"/><circle class="dot" cx="${X(x)}" cy="${X(y)}" r="1.6"/>${v?`<circle class="st s${v}" cx="${X(x)}" cy="${X(y)}" r="5"/><circle class="sh" cx="${X(x)-1.4}" cy="${X(y)-1.6}" r="1.6"/>`:""}</g>`}).join("");
+ const ph=phase(s,p),lbl=s.rm?T("Hiq një gur të kundërshtarit"):ph=="place"?T("Vendos"):ph=="fly"?T("Fluturo"):T("Lëviz");
+ const handRow=q=>`<span class="mlhand">${Array(s.hand[q]).fill(`<i class="s${q}"></i>`).join("")}</span>`;
+ U.frame(U.gameTop("mulli","Mulli")+`<div class="gmplay mulli">
+ <div class="chpl top"><i class="mlst s2"></i><b>${esc(name(2))}</b>${handRow(2)}</div>
+ <div class="mlbw"><svg viewBox="0 0 100 100" class="mlb"><rect x="1" y="1" width="98" height="98" rx="6" class="bg"/>${lines.map(l=>`<line x1="${X(l[0])}" y1="${X(l[1])}" x2="${X(l[2])}" y2="${X(l[3])}"/>`).join("")}${pts}</svg></div>
+ <div class="chpl"><i class="mlst s1"></i><b>${esc(name(1))}</b>${handRow(1)}</div>
+ <p class="gmstat${s.rm?" warn":""}">${esc(G.over?"":(mine?(G.mode=="two"?name(p)+" · ":"")+lbl:T("Telefoni po mendon…")))}</p></div>`,"gmgame")}
+function check(){const s=G.s,p=s.t;if(s.rm){draw();return}
+ if(lost(s,p)){const w=3-p;G.over=1;draw();if(G.mode=="two")U.end("mulli","d",name(w)+" · "+T("Fitove!"),"two");else{U.record("mulli",w==1?"w":"l");U.end("mulli",w==1?"w":"l",w==1?T("Fitove!"):T("Humbe"),G.mode)}return}
+ save();draw();if(G.mode!="two"&&p==2)setTimeout(ai,550)}
+async function ai(){if(!G||G.over||G.s.t!=2)return;const lv=+G.mode.slice(2)||2;const o=aiMove(G.s,2,lv);if(!o){check();return}
+ const n=apply(G.s,2,o.m);G.lm=o.m.t;G.s=n;draw();if(n.rm){await U.sleep(500);if(!G)return;G.s=doRemove(n,2,o.x);U.toast(T("Mulli!"))}check()}
+RG.mulli={open(mode,st){G={mode,s:st?st.s:init(),sel:null,lm:null};draw();if(mode!="two"&&G.s.t==2&&!G.s.rm)setTimeout(ai,500)},
+ leave(){if(G&&!G.over)save();G=null},
+ click(t){if(!G||G.over)return;const s=G.s,p=s.t;if(G.mode!="two"&&p!=1)return;const c=t.dataset.gmcell;if(c==null)return;const i=+c;
+  if(s.rm){if(removable(s,p).includes(i)){G.s=doRemove(s,p,i);G.sel=null;check()}return}
+  const ph=phase(s,p);
+  if(ph=="place"){if(!s.b[i]){G.s=apply(s,p,{f:-1,t:i});G.lm=i;if(G.s.rm)U.toast(T("Mulli!"));check()}return}
+  if(G.sel!=null&&!s.b[i]&&moves(s,p).some(m=>m.f==G.sel&&m.t==i)){G.s=apply(s,p,{f:G.sel,t:i});G.lm=i;G.sel=null;if(G.s.rm)U.toast(T("Mulli!"));check();return}
+  if(s.b[i]==p){G.sel=G.sel==i?null:i;draw()}}};
+RG.rules.mulli=()=>T("Rregullat")=="Rules"?
+ `<p>Each player has 9 pieces. First place them one by one on empty points. Three in a row along a line is a mill — then remove one opponent piece (not from a mill, unless all are in mills). After placing, move pieces to adjacent empty points. With only 3 pieces left you can fly to any empty point. You lose with fewer than 3 pieces or no legal moves.</p>`:
+ `<p>Secili ka 9 gurë. Fillimisht vendosen një nga një në pikat bosh. Tre gurë në një vijë bëjnë "mulli" — atëherë heq një gur të kundërshtarit (jo nga një mulli, përveç kur të gjithë janë në mulli). Pasi vendosen, gurët lëvizin në pikën fqinje bosh. Kur të mbeten vetëm 3 gurë, mund të "fluturosh" në çdo pikë bosh. Humb kush mbetet me më pak se 3 gurë ose pa lëvizje.</p>`;
+})();
+
+/* Murlan — 4 lojtarë (ti + 3 telefoni), 54 letra */
+(function(){
+const RG=window.RodocGames,U=RG.api,T=U.T,esc=U.esc;
+const SU=["♣","♦","♥","♠"],RL={3:"3",4:"4",5:"5",6:"6",7:"7",8:"8",9:"9",10:"10",11:"J",12:"Q",13:"K",14:"A",15:"2",16:"🃏",17:"🃏"};
+function deck(){const d=[];for(let r=3;r<=15;r++)for(let s=0;s<4;s++)d.push({r,s,id:r*4+s});d.push({r:16,s:-1,id:64});d.push({r:17,s:-1,id:65});return U.shuffle(d)}
+const sortH=h=>h.sort((a,b)=>a.r-b.r||a.s-b.s);
+// kombinimi i një grupi letrash
+function combo(cs){const n=cs.length;if(!n)return null;const rs=cs.map(c=>c.r).sort((a,b)=>a-b);
+ if(n==2&&rs[0]==16&&rs[1]==17)return {k:"jj",n:2,h:99};
+ if(rs.every(r=>r==rs[0])){if(n==1)return {k:"s",n,h:rs[0]};if(rs[0]>=16)return null;if(n==2)return {k:"p",n,h:rs[0]};if(n==3)return {k:"t",n,h:rs[0]};if(n==4)return {k:"b",n,h:rs[0]};return null}
+ if(n>=5&&rs[n-1]<=14&&rs.every((r,i)=>i==0||r==rs[i-1]+1))return {k:"st",n,h:rs[n-1]};
+ return null}
+const isBomb=c=>c&&(c.k=="b"||c.k=="jj");
+function beats(c,cur){if(!c)return false;if(!cur)return true;if(c.k=="jj")return true;if(cur.k=="jj")return false;
+ if(c.k=="b"&&cur.k!="b")return true;if(c.k!=cur.k||c.n!=cur.n)return false;return c.h>cur.h}
+// të gjitha kombinimet e mundshme nga dora (të thjeshtuara)
+function options(h){const by={};h.forEach(c=>{(by[c.r]=by[c.r]||[]).push(c)});const o=[];
+ for(const r in by){const g=by[r];o.push([g[0]]);if(g.length>=2&&+r<16)o.push(g.slice(0,2));if(g.length>=3)o.push(g.slice(0,3));if(g.length==4)o.push(g.slice(0,4))}
+ if(by[16]&&by[17])o.push([by[16][0],by[17][0]]);
+ for(let a=3;a<=10;a++){let len=0;while(a+len<=14&&by[a+len])len++;for(let L=5;L<=len;L++)o.push([...Array(L).keys()].map(k=>by[a+k][0]))}
+ return o.map(cs=>({cs,c:combo(cs)})).filter(x=>x.c)}
+let G=null;
+const NM=i=>i==0?T("Ti"):[ "", "Arta","Blerim","Dea"][i];
+function save(){if(!G.over)U.keep("murlan",{mode:G.mode,h:G.h,t:G.t,cur:G.cur,lead:G.lead,lastBy:G.lastBy,passes:G.passes,out:G.out,last:G.last},T("Renditja")+": "+(G.out.length?G.out.map(NM).join(", "):"—"))}
+function card(c,attr,cls){const red=c.s==1||c.s==2||c.r==17;return `<span class="mcard${red?" red":""}${c.r>=16?" jk":""}${cls?" "+cls:""}" ${attr||""}><b>${RL[c.r]}</b><i>${c.r>=16?(c.r==17?"★":"☆"):SU[c.s]}</i></span>`}
+function draw(){const me=G.h[0],sel=G.sel;
+ const opp=i=>`<div class="mlop p${i}${G.t==i&&!G.over?" on":""}"><span class="mlav">${NM(i)[0]}</span><b>${NM(i)}</b><small>${G.out.includes(i)?"🏁 "+T(["I pari","I dyti","I treti","I fundit"][G.out.indexOf(i)]):G.h[i].length+" "+T("letra")}</small>${G.pass&&G.pass[i]?`<em>${T("Pas")}</em>`:""}</div>`;
+ U.frame(U.gameTop("murlan","Murlan",`<button class="gmib" data-gmrules="murlan" aria-label="${T("Rregullat")}">?</button>`)+`<div class="gmplay murlan">
+ <div class="mltop">${opp(2)}</div><div class="mlmid">${opp(1)}<div class="mltable">${G.last?`<div class="mlplayed">${G.last.cs.map(c=>card(c)).join("")}</div><small>${esc(NM(G.lastBy))}${isBomb(G.cur)?" · "+T("Bombë!"):""}</small>`:`<small class="mlfree">${esc(NM(G.t))} · ${T("Luaj")}</small>`}</div>${opp(3)}</div>
+ <p class="gmstat">${esc(G.msg||"")}</p>
+ <div class="mlhandw"><div class="mlhandc">${me.map((c,i)=>card(c,`data-mc="${i}"`,sel.has(i)?"up":"")).join("")}</div></div>
+ ${G.t==0&&!G.over&&!G.out.includes(0)?`<div class="mlact"><button class="gmbig o" data-mlpass ${G.cur?"":"disabled"}>${T("Pas")}</button><button class="gmbig" data-mlplay>${T("Luaj")}</button></div>`:""}
+ </div>`,"gmgame mlgame")}
+function nextActive(i){for(let k=1;k<=4;k++){const j=(i+k)%4;if(!G.out.includes(j))return j}return i}
+function afterPlay(p){if(!G.h[p].length&&!G.out.includes(p)){G.out.push(p);G.msg=NM(p)+" "+T("mbaroi letrat");
+  if(G.out.length>=3){const last=[0,1,2,3].find(i=>!G.out.includes(i));G.out.push(last);finish();return true}}return false}
+function finish(){G.over=1;draw();const pos=G.out.indexOf(0);const res=pos==0?"w":pos==3?"l":"d";U.record("murlan",res=="w"?"w":res=="l"?"l":"d");
+ U.end("murlan",res,`${T("Renditja")}: ${G.out.map((i,k)=>(k+1)+". "+NM(i)).join(" · ")}`,G.mode)}
+function advance(){// kalon radhën
+ let n=nextActive(G.t);
+ // nëse të gjithë të tjerët kanë kaluar, ai që luajti i fundit fillon lirshëm
+ const active=[0,1,2,3].filter(i=>!G.out.includes(i));
+ if(G.cur&&G.passes>=active.length-(G.out.includes(G.lastBy)?0:1)){G.cur=null;G.last=null;G.passes=0;G.pass={};n=G.out.includes(G.lastBy)?nextActive(G.lastBy):G.lastBy}
+ G.t=n;save();draw();if(G.t!=0)setTimeout(ai,750)}
+function doPlay(p,cs){const c=combo(cs);G.h[p]=G.h[p].filter(x=>!cs.includes(x));G.cur=c;G.last={cs};G.lastBy=p;G.passes=0;G.pass={};if(isBomb(c))G.msg=NM(p)+" · "+T("Bombë!");else G.msg="";if(afterPlay(p))return;advance()}
+function doPass(p){G.passes++;G.pass=G.pass||{};G.pass[p]=1;advance()}
+function ai(){if(!G||G.over||G.t==0)return;const p=G.t,h=G.h[p];const ops=options(h);
+ const minOpp=Math.min(...[0,1,2,3].filter(i=>i!=p&&!G.out.includes(i)).map(i=>G.h[i].length));
+ if(!G.cur){// fillon: luaj më të ulëtin, preferon kombinime të gjata
+  const lead=ops.filter(o=>!isBomb(o.c)||ops.length<=2);lead.sort((a,b)=>(a.c.h-b.c.h)-(b.cs.length-a.cs.length)*0.8);
+  doPlay(p,(lead[0]||ops[0]).cs);return}
+ let ok=ops.filter(o=>beats(o.c,G.cur)&&!isBomb(o.c));
+ if(!ok.length&&(minOpp<=4||Math.random()<.15))ok=ops.filter(o=>beats(o.c,G.cur));
+ if(!ok.length){doPass(p);return}
+ ok.sort((a,b)=>a.c.h-b.c.h);
+ // mos djeg letrat e larta kur s'ka nevojë
+ if(ok[0].c.h>=15&&minOpp>5&&Math.random()<.5){doPass(p);return}
+ doPlay(p,ok[0].cs)}
+RG.murlan={open(mode,st){if(st){G={...st,mode,sel:new Set(),msg:""};G.pass={}}else{const d=deck();G={mode,h:[[],[],[],[]],sel:new Set(),cur:null,last:null,lastBy:-1,passes:0,out:[],pass:{},msg:""};d.forEach((c,i)=>G.h[i%4].push(c));G.h.forEach(sortH);
+  G.t=G.h.findIndex(h=>h.some(c=>c.r==3&&c.s==0));G.msg="3♣ → "+NM(G.t)}
+  draw();if(G.t!=0&&!G.over)setTimeout(ai,900)},
+ leave(){if(G&&!G.over)save();G=null},
+ click(t){if(!G||G.over)return;const d=t.dataset;
+  if(d.mc!=null){if(G.t!=0)return;const i=+d.mc;G.sel.has(i)?G.sel.delete(i):G.sel.add(i);draw();return}
+  if(G.t!=0)return;
+  if(d.mlpass!=null){if(!G.cur)return;G.sel.clear();doPass(0);return}
+  if(d.mlplay!=null){const cs=[...G.sel].map(i=>G.h[0][i]);if(!cs.length){U.toast(T("Zgjidh letrat"));return}const c=combo(cs);if(!c){U.toast(T("Kjo kombinim nuk vlen"));return}if(!beats(c,G.cur)){U.toast(T("Duhet më e lartë"));return}G.sel.clear();doPlay(0,cs)}}};
+RG.rules.murlan=()=>T("Rregullat")=="Rules"?
+ `<p>4 players, 54 cards with 2 jokers. Order from low to high: 3 4 5 6 7 8 9 10 J Q K A 2, small joker ☆, big joker ★. The player with 3♣ starts.</p><p>You can play: a single, a pair, three of a kind, a straight of 5+ cards (3 to A, no 2s or jokers), or a bomb (four of a kind). Follow with the same type and number of cards, but higher — or pass. A bomb beats anything except a higher bomb; the two jokers together beat everything. When everyone passes, the last player starts freely. Get rid of all your cards first!</p>`:
+ `<p>4 lojtarë, 54 letra me 2 xhokera. Renditja nga më e ulëta: 3 4 5 6 7 8 9 10 J Q K A 2, xhokeri i vogël ☆, xhokeri i madh ★. Fillon kush ka 3♣.</p><p>Mund të luash: një letër, çift, treshe, rresht me 5+ letra radhazi (nga 3 te A, pa 2 dhe xhokera) ose bombë (katër të njëjta). Përgjigjesh me të njëjtin lloj dhe numër letrash, por më të lartë — ose thua "Pas". Bomba mund çdo gjë përveç një bombe më të lartë; dy xhokerat bashkë mundin gjithçka. Kur të gjithë thonë "Pas", ai që luajti i fundit fillon lirshëm. Fiton kush mbaron i pari letrat!</p>`;
+})();
+
+/* Kuiz Shqipëria — përgjigja e parë është e sakta (përzihen në lojë) */
+(function(){
+const RG=window.RodocGames,U=RG.api,T=U.T,esc=U.esc;
+const Q=[
+ ["h","Në cilin vit u shpall Pavarësia e Shqipërisë?","In which year was Albania's independence declared?",["1912","1913","1920","1908"]],
+ ["h","Në cilin qytet u shpall Pavarësia?","In which city was independence declared?",["Vlorë","Tiranë","Durrës","Shkodër"],["Vlorë","Tirana","Durrës","Shkodër"]],
+ ["h","Kush e ngriti flamurin e Pavarësisë më 1912?","Who raised the flag of independence in 1912?",["Ismail Qemali","Fan Noli","Ahmet Zogu","Naim Frashëri"]],
+ ["h","Kush është Heroi Kombëtar i shqiptarëve?","Who is the national hero of the Albanians?",["Gjergj Kastrioti Skënderbeu","Ali Pashë Tepelena","Isa Boletini","Ismail Qemali"]],
+ ["h","Në cilin vit vdiq Skënderbeu?","In which year did Skanderbeg die?",["1468","1478","1443","1453"]],
+ ["h","Në cilin qytet vdiq Skënderbeu?","In which town did Skanderbeg die?",["Lezhë","Krujë","Shkodër","Durrës"]],
+ ["h","Cila kala lidhet më shumë me Skënderbeun?","Which castle is most associated with Skanderbeg?",["Kalaja e Krujës","Kalaja e Rozafës","Kalaja e Beratit","Kalaja e Gjirokastrës"],["Krujë Castle","Rozafa Castle","Berat Castle","Gjirokastër Castle"]],
+ ["h","Në cilin vit u mbajt Kongresi i Manastirit për alfabetin?","When was the Congress of Manastir (the alphabet) held?",["1908","1878","1912","1920"]],
+ ["h","Në cilin vit u themelua Lidhja e Prizrenit?","When was the League of Prizren founded?",["1878","1908","1881","1912"]],
+ ["h","Cili kongres e shpalli Tiranën kryeqytet në 1920?","Which congress made Tirana the capital in 1920?",["Kongresi i Lushnjës","Kongresi i Manastirit","Lidhja e Prizrenit","Kuvendi i Vlorës"],["Congress of Lushnjë","Congress of Manastir","League of Prizren","Assembly of Vlorë"]],
+ ["h","Në cilin qytet lindi Nënë Tereza?","In which city was Mother Teresa born?",["Shkup","Tiranë","Prishtinë","Shkodër"],["Skopje","Tirana","Pristina","Shkodër"]],
+ ["h","Në cilin vit mori Nënë Tereza Çmimin Nobel për Paqen?","In which year did Mother Teresa receive the Nobel Peace Prize?",["1979","1985","1972","1997"]],
+ ["h","Në cilin vit u bë Shqipëria anëtare e NATO-s?","In which year did Albania join NATO?",["2009","2004","2014","1999"]],
+ ["h","Në cilin vit shpalli Kosova pavarësinë?","In which year did Kosovo declare independence?",["2008","1999","2010","2006"]],
+ ["h","Në cilin vit u shpall Ahmet Zogu mbret?","In which year was Ahmet Zogu proclaimed king?",["1928","1924","1920","1939"]],
+ ["h","Cila ishte mbretëresha e njohur ilire?","Who was the famous Illyrian queen?",["Teuta","Rozafa","Donika","Geraldina"]],
+ ["h","Cila datë është Dita e Flamurit?","Which date is Flag Day?",["28 Nëntor","29 Nëntor","14 Mars","11 Janar"],["28 November","29 November","14 March","11 January"]],
+ ["h","Kush e shkroi tekstin e Himnit të Flamurit?","Who wrote the lyrics of the Albanian national anthem?",["Asdreni","Naim Frashëri","Gjergj Fishta","Ndre Mjeda"]],
+ ["h","Në cilin vit mori Shqipëria statusin e vendit kandidat për BE?","In which year did Albania become an EU candidate country?",["2014","2009","2019","2003"]],
+ ["h","Cili qytet antik pranë Sarandës është në listën e UNESCO-s?","Which ancient city near Sarandë is a UNESCO site?",["Butrinti","Apolonia","Bylisi","Antigonea"],["Butrint","Apollonia","Byllis","Antigonea"]],
+ ["h","Cilat dy qytete shqiptare janë bashkë në listën e UNESCO-s?","Which two Albanian towns are listed together by UNESCO?",["Berati dhe Gjirokastra","Korça dhe Pogradeci","Shkodra dhe Lezha","Durrësi dhe Kavaja"],["Berat and Gjirokastër","Korçë and Pogradec","Shkodër and Lezhë","Durrës and Kavajë"]],
+ ["h","Kush ishte Fan Noli?","Who was Fan Noli?",["Peshkop, shkrimtar dhe kryeministër","Mbret i Shqipërisë","Futbollist","Piktor"],["A bishop, writer and prime minister","King of Albania","A footballer","A painter"]],
+ ["g","Cili është mali më i lartë në Shqipëri?","What is the highest mountain in Albania?",["Korabi","Tomorri","Dajti","Jezerca"],["Korab","Tomorr","Dajti","Jezerca"]],
+ ["g","Cili është liqeni më i madh në Ballkan?","What is the largest lake in the Balkans?",["Liqeni i Shkodrës","Liqeni i Ohrit","Liqeni i Prespës","Liqeni i Bovillës"],["Lake Shkodër","Lake Ohrid","Lake Prespa","Lake Bovilla"]],
+ ["g","Cili është lumi më i gjatë në Shqipëri?","What is the longest river in Albania?",["Drini","Vjosa","Shkumbini","Osumi"],["Drin","Vjosa","Shkumbin","Osum"]],
+ ["g","Cilët dy dete lagin Shqipërinë?","Which two seas border Albania?",["Adriatiku dhe Joni","Egjeu dhe Joni","Adriatiku dhe Egjeu","Mesdheu dhe i Ziu"],["Adriatic and Ionian","Aegean and Ionian","Adriatic and Aegean","Mediterranean and Black"]],
+ ["g","Me cilin shtet e ndan Shqipëria Liqenin e Ohrit?","With which country does Albania share Lake Ohrid?",["Maqedonia e Veriut","Greqia","Mali i Zi","Kosova"],["North Macedonia","Greece","Montenegro","Kosovo"]],
+ ["g","Cili është kryeqyteti i Kosovës?","What is the capital of Kosovo?",["Prishtina","Prizreni","Peja","Mitrovica"],["Pristina","Prizren","Peja","Mitrovica"]],
+ ["g","Cili qytet njihet si \"qyteti i një mbi një dritareve\"?","Which town is known as the \"city of a thousand windows\"?",["Berati","Gjirokastra","Korça","Kruja"],["Berat","Gjirokastër","Korçë","Krujë"]],
+ ["g","Cili qytet njihet si \"qyteti i gurtë\"?","Which town is known as the \"stone city\"?",["Gjirokastra","Berati","Shkodra","Elbasani"],["Gjirokastër","Berat","Shkodër","Elbasan"]],
+ ["g","Pranë cilit qytet ndodhet Syri i Kaltër?","Near which town is the Blue Eye spring?",["Sarandë","Vlorë","Korçë","Kukës"]],
+ ["g","Cili është porti më i madh i Shqipërisë?","What is Albania's largest port?",["Durrësi","Vlora","Shëngjini","Saranda"],["Durrës","Vlorë","Shëngjin","Sarandë"]],
+ ["g","Me sa shtete kufizohet Shqipëria?","How many countries border Albania?",["4","3","5","6"]],
+ ["g","Si quhet monedha e Shqipërisë?","What is Albania's currency called?",["Leku","Euro","Dinari","Drahma"],["Lek","Euro","Dinar","Drachma"]],
+ ["g","Në cilat male ndodhet Valbona?","In which mountains is Valbona?",["Alpet Shqiptare","Mali i Tomorrit","Mali i Dajtit","Malet e Moravës"],["The Albanian Alps","Mount Tomorr","Mount Dajti","Morava Mountains"]],
+ ["g","Me sa shtete ndahet Liqeni i Prespës së Madhe?","How many countries share Great Prespa Lake?",["3","2","4","1"]],
+ ["g","Cili është ishulli më i madh i Shqipërisë?","What is Albania's largest island?",["Sazani","Ksamili","Zvërneci","Kunë"],["Sazan","Ksamil","Zvërnec","Kunë"]],
+ ["g","Cili qytet ndodhet në Rivierën Shqiptare?","Which town is on the Albanian Riviera?",["Himara","Korça","Elbasani","Kukësi"],["Himarë","Korçë","Elbasan","Kukës"]],
+ ["g","Në cilin qark ndodhet Thethi?","In which county is Theth?",["Shkodër","Kukës","Dibër","Lezhë"]],
+ ["c","Kush e shkroi romanin \"Gjenerali i ushtrisë së vdekur\"?","Who wrote the novel \"The General of the Dead Army\"?",["Ismail Kadare","Dritëro Agolli","Fatos Kongoli","Petro Marko"]],
+ ["c","Në cilin qytet lindi Ismail Kadare?","In which town was Ismail Kadare born?",["Gjirokastër","Tiranë","Berat","Vlorë"]],
+ ["c","Kush e shkroi poemën \"Bagëti e Bujqësi\"?","Who wrote the poem \"Bagëti e Bujqësi\"?",["Naim Frashëri","Gjergj Fishta","Ndre Mjeda","Migjeni"]],
+ ["c","Kush e shkroi \"Lahuta e Malcís\"?","Who wrote \"The Highland Lute\"?",["Gjergj Fishta","Naim Frashëri","Asdreni","Lasgush Poradeci"]],
+ ["c","Si quhet instrumenti tradicional me dy tela?","What is the traditional two-string instrument called?",["Çiftelia","Lahuta","Gajdja","Fyelli"],["Çifteli","Lahutë","Bagpipe","Flute"]],
+ ["c","Cila këngë popullore shqiptare është në listën e UNESCO-s?","Which Albanian folk music is on UNESCO's list?",["Iso-polifonia","Valle e Rugovës","Këngët e kreshnikëve","Kaba me klarinetë"],["Iso-polyphony","Rugova dance","Songs of the Frontier Warriors","Clarinet kaba"]],
+ ["c","Nga cili vend e ka origjinën këngëtarja Dua Lipa?","Where does singer Dua Lipa's family come from?",["Kosova","Maqedonia e Veriut","Mali i Zi","Shqipëria e Jugut"],["Kosovo","North Macedonia","Montenegro","Southern Albania"]],
+ ["c","Në cilin vit mori pjesë Shqipëria për herë të parë në Eurovizion?","In which year did Albania first take part in Eurovision?",["2004","2000","2008","1998"]],
+ ["c","Sa shkronja ka alfabeti i gjuhës shqipe?","How many letters are in the Albanian alphabet?",["36","32","26","30"]],
+ ["c","Si quhet kapela e bardhë tradicionale e burrave?","What is the traditional white felt cap called?",["Qeleshe","Fes","Kësulë e kuqe","Takije"],["Qeleshe","Fez","Red cap","Takije"]],
+ ["c","Nga cili qytet e ka origjinën Tava e Kosit?","Which town is Tavë Kosi from?",["Elbasani","Korça","Shkodra","Vlora"],["Elbasan","Korçë","Shkodër","Vlorë"]],
+ ["c","Kur festohet Dita e Verës?","When is Summer Day (Dita e Verës) celebrated?",["14 Mars","1 Maj","21 Qershor","28 Nëntor"],["14 March","1 May","21 June","28 November"]],
+ ["c","Kush e pikturoi \"Motra Tone\"?","Who painted \"Motra Tone\"?",["Kolë Idromeno","Ibrahim Kodra","Odhise Paskali","Vangjush Mio"]],
+ ["c","Në cilën familje gjuhësh bën pjesë shqipja?","Which language family does Albanian belong to?",["Indoevropiane, degë më vete","Sllave","Romane","Turke"],["Indo-European, its own branch","Slavic","Romance","Turkic"]],
+ ["c","Cili poet shkroi \"Vargjet e lira\"?","Which poet wrote \"Vargjet e lira\" (Free Verses)?",["Migjeni","Lasgush Poradeci","Ali Asllani","Çajupi"]],
+ ["c","Cilin festival muzikor organizon RTSH çdo dhjetor?","Which music festival does RTSH hold every December?",["Festivali i Këngës","Kënga Magjike","Top Fest","Netët e Klipit"],["Festivali i Këngës","Kënga Magjike","Top Fest","Netët e Klipit"]],
+ ["s","Në cilin Kampionat Europian mori pjesë Shqipëria për herë të parë?","At which European Championship did Albania play for the first time?",["Euro 2016","Euro 2012","Euro 2020","Euro 2008"]],
+ ["s","Kush shënoi golin e fitores kundër Rumanisë në Euro 2016?","Who scored the winning goal against Romania at Euro 2016?",["Armando Sadiku","Lorik Cana","Bekim Balaj","Ermir Lenjani"]],
+ ["s","Kush ishte kapiteni i Shqipërisë në Euro 2016?","Who captained Albania at Euro 2016?",["Lorik Cana","Etrit Berisha","Ansi Agolli","Taulant Xhaka"]],
+ ["s","Kush shënoi golin më të shpejtë në historinë e Kampionatit Europian (Euro 2024)?","Who scored the fastest goal in European Championship history (Euro 2024)?",["Nedim Bajrami","Armando Broja","Kristjan Asllani","Jasir Asani"]],
+ ["s","Kush fitoi medaljen e parë të artë olimpike për Kosovën?","Who won Kosovo's first Olympic gold medal?",["Majlinda Kelmendi","Nora Gjakova","Distria Krasniqi","Loriana Kuka"]],
+ ["s","Në cilin sport fitoi Majlinda Kelmendi në Rio 2016?","In which sport did Majlinda Kelmendi win at Rio 2016?",["Xhudo","Mundje","Boks","Peshëngritje"],["Judo","Wrestling","Boxing","Weightlifting"]],
+ ["s","Cila skuadër shqiptare ka më shumë tituj kampioni?","Which Albanian club has the most league titles?",["KF Tirana","Partizani","Dinamo","Vllaznia"]],
+ ["s","Për cilën kombëtare luan Granit Xhaka?","Which national team does Granit Xhaka play for?",["Zvicra","Shqipëria","Kosova","Gjermania"],["Switzerland","Albania","Kosovo","Germany"]],
+ ["s","Si quhet stadiumi kombëtar në Tiranë?","What is the national stadium in Tirana called?",["Arena Kombëtare","Stadiumi Qemal Stafa","Elbasan Arena","Stadiumi Loro Boriçi"],["Arena Kombëtare (National Arena)","Qemal Stafa Stadium","Elbasan Arena","Loro Boriçi Stadium"]],
+ ["s","Në cilin vend u zhvillua Euro 2016?","Where was Euro 2016 held?",["Francë","Gjermani","Poloni","Angli"],["France","Germany","Poland","England"]],
+ ["s","Në cilin qytet luan skuadra Vllaznia?","In which city does Vllaznia play?",["Shkodër","Tiranë","Durrës","Elbasan"]],
+ ["s","Nga cili vend e ka origjinën Xherdan Shaqiri?","Where does Xherdan Shaqiri's family come from?",["Kosova","Shqipëria","Maqedonia e Veriut","Mali i Zi"],["Kosovo","Albania","North Macedonia","Montenegro"]]
+];
+const CAT={h:"Histori",g:"Gjeografi",c:"Kulturë",s:"Sport",m:"Përzier"};
+let G=null;
+const en=()=>T("Rregullat")=="Rules";
+function menu(){const ic={h:"📜",g:"🏔️",c:"🎭",s:"⚽",m:"🎲"};U.sheet(`<div class="gmshh"><img src="${U.IMG("quiz")}" alt=""><b>${esc(U.N("kuiz","Kuiz Shqipëria"))}</b></div><p class="gmshl">${T("Zgjidh temën")} · 10 ${T("pyetje")}</p><div class="kzcats">${Object.keys(CAT).map(k=>`<button data-kzc="${k}"><span>${ic[k]}</span>${T(CAT[k])}</button>`).join("")}</div>`)}
+function start(cat){U.closeSheet();const pool=Q.filter(q=>cat=="m"||q[0]==cat);const qs=U.shuffle(pool.slice()).slice(0,10).map(q=>{const opts=q[3].map((o,i)=>({sq:o,en:(q[4]||q[3])[i],ok:i==0}));return {q:en()?q[2]:q[1],o:U.shuffle(opts)}});
+ G={cat,qs,i:0,score:0,right:0,ans:null};show()}
+function show(){clearInterval(G&&G.tm);if(!G)return;const q=G.qs[G.i];G.left=15;G.ans=null;draw();G.tm=setInterval(()=>{if(!G)return;G.left--;const b=RG.q(".kzbar i");if(b)b.style.width=(G.left/15*100)+"%";const n=RG.q(".kzt");if(n)n.textContent=G.left;if(G.left<=0){clearInterval(G.tm);answer(-1)}},1000)}
+function draw(){const q=G.qs[G.i];U.frame(U.gameTop("kuiz","Kuiz Shqipëria",`<span class="bgsc">${G.score}</span>`)+`<div class="gmplay kuiz">
+ <div class="kzhd"><span>${T("Pyetja")} ${G.i+1}/${G.qs.length}</span><span class="kzt">${G.left}</span></div><div class="kzbar"><i style="width:${G.left/15*100}%"></i></div>
+ <h2 class="kzq">${esc(q.q)}</h2>
+ <div class="kzo">${q.o.map((o,k)=>`<button data-kzo="${k}" class="${G.ans!=null?(o.ok?"ok":G.ans==k?"bad":"dim"):""}">${esc(en()?o.en:o.sq)}</button>`).join("")}</div>
+ ${G.ans!=null?`<p class="gmstat ${G.qs[G.i].o[G.ans]&&G.qs[G.i].o[G.ans].ok?"good":"warn"}">${G.ans==-1?T("Koha mbaroi"):G.qs[G.i].o[G.ans].ok?T("Saktë!"):T("Gabim")}</p><button class="gmbig" data-kznext>${G.i+1<G.qs.length?T("Pyetja")+" "+(G.i+2)+" →":T("Përfundim")}</button>`:""}
+ </div>`,"gmgame")}
+function answer(k){if(!G||G.ans!=null)return;clearInterval(G.tm);G.ans=k;const q=G.qs[G.i];if(k>=0&&q.o[k].ok){G.right++;G.score+=100+G.left*10}draw()}
+function finish(){const s=U.stat("kuiz");const rec=G.score>s.best;U.record("kuiz",null,G.score);const res=G.right>=7?"w":G.right>=4?"d":"l";const sc=G.score,r=G.right,cat=G.cat;G=null;
+ U.end("kuiz",res,`${r}/10 · ${T("Pikët")}: ${sc}${rec?" · 🏆 "+T("Rekordi"):""}`,"");}
+RG.kuiz={menu,open(){menu()},leave(){if(G)clearInterval(G.tm);G=null},
+ click(t){const d=t.dataset;if(d.kzc){RG._kzCur=1;start(d.kzc);return}if(!G)return;if(d.kzo!=null){answer(+d.kzo);return}if(d.kznext!=null){if(G.i+1<G.qs.length){G.i++;show()}else finish()}}};
+RG.rules.kuiz=()=>en()?`<p>10 questions, 15 seconds each. A correct answer gives 100 points plus 10 for every second left.</p>`:`<p>10 pyetje, 15 sekonda secila. Përgjigja e saktë jep 100 pikë plus 10 për çdo sekondë që mbetet.</p>`;
+})();
+

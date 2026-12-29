@@ -3595,7 +3595,7 @@ html body .upv .pbtn .p1.upmsg,html body .upv .pbtn .p1.upf:not(.done){backgroun
 .banov{position:fixed;inset:0;z-index:2147483000;background:#0b0d12f2;display:flex;align-items:center;justify-content:center;padding:24px}.banb{max-width:360px;width:100%;text-align:center;color:#f1f5f9}.banb .ei{width:64px;height:64px}.banb h2{margin:12px 0 8px;font-size:21px}.banb p{color:#cbd5e1;font-size:15px;line-height:1.4;margin:6px 0}.banb .banr{font-size:14px;color:#94a3b8}.banb button{display:block;width:100%;margin-top:10px;padding:14px;border-radius:14px;border:0;background:#2563eb;color:#fff;font-weight:700;font-size:16px}.banb button.o{background:transparent;border:1px solid #ffffff33}
 </style>
 <script>
-window.RODOC_BUILD="427";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
+window.RODOC_BUILD="428";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
  const noise=/ResizeObserver|^Script error\.?$|Failed to fetch|NetworkError|Load failed|AbortError|play\(\)|NotAllowedError|NotSupportedError|interrupted by a (new load|call to pause)|Network request failed|The operation was aborted/i;
  async function flush(){if(flush.b||!Q.length)return;const R=window.RB;if(!R||!R.f){clearTimeout(flush.t);flush.t=setTimeout(flush,4000);return}flush.b=1;while(Q.length){const x=Q.shift();try{await R.f("/rest/v1/app_errors",{m:"POST",body:x,h:{Prefer:"return=minimal"}})}catch(_){break}}flush.b=0}
  function add(msg,stack){msg=String(msg||"").slice(0,480);if(!msg||noise.test(msg))return;const k=msg.slice(0,120);if(seen.has(k)||n>=8)return;seen.add(k);n++;
@@ -3927,6 +3927,7 @@ function render(keep){document.body.classList.add("hl");
  <div class="box" style="margin-top:14px"><h3>Komunitetet e tua</h3>${[...S.joined].map(i=>`<div class="li" style="padding:6px 0"><b>${esc(COMS[i][0])}</b></div>`).join('')}</div>`;
 }
 
+function openGames(){const go=()=>{try{window.RodocGames.open({lang:()=>S.set.lang,tr,toast,close:()=>{closeOv();render(true)}})}catch(e){toast(String(e&&e.message||e))}};if(window.RodocGames)return go();const s=document.createElement("script");s.src="games.js?v="+window.RODOC_BUILD;s.onload=go;s.onerror=()=>toast(tr("Lojërat nuk u hapën. Provo sërish."));document.head.appendChild(s)}
 function openMenu(){
  $("#ovl").innerHTML=`<div class="dim" data-close><div class="menu" role="menu"><div class="grab"></div>${[["live","Shko LIVE","golive"],["story","Shto Story","addstory"],["post","Postim i ri","newpost"],["draft","Draftet","drafts"],["call","Video thirrje","callmenu"],["sell","Shit diçka","sell"],["group","Krijo grup","t:Grupi u krijua"],["tpl","Shabllone","tpl"],["gift","Dhurata","giftcat"],["game","Lojëra","game"]].map(([i,l,a])=>`<button data-act="${a}"><img class="pmi" src="img/pm/${i}.webp" alt="" aria-hidden="true">${l}</button>`).join('')}</div></div>`;
 }
@@ -7659,7 +7660,7 @@ function gridList(){const g=S.gt||"grid",all=[...myPosts(),...POSTS];
 try{if(window.Capacitor&&(Capacitor.getPlatform?Capacitor.getPlatform():"")=="android")document.documentElement.classList.add("andr")}catch(e){}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".dpanel button");if(b)S.fromDr=1;else if(e.target.closest&&e.target.closest("[data-dclose]"))S.fromDr=0},true);
 function drBack(){if(!S.fromDr)return false;const o=$("#ovl");if(o&&o.querySelector(".drawer")){S.fromDr=0;return false}S.fromDr=0;if(o&&o.children.length){closeOv()}else if(S.tab=="shop"){navBack.busy=true;let t=navBack.tabs.pop();while(t&&t==S.tab)t=navBack.tabs.pop();S.tab=t||"home";navBack.busy=false}render(true);openDrawer();return true}
-function navBack(){ if(typeof sdBack=="function"&&sdBack())return true;
+function navBack(){ if(window.RodocGames&&RodocGames.isOpen()&&RodocGames.back())return true; if(typeof sdBack=="function"&&sdBack())return true;
  {const sv=document.querySelector("#svs");if(sv){sv.remove();const st=document.querySelector(".story");if(st){const v=st.querySelector("video");if(v)v.play().catch(()=>{});else{clearTimeout(openStory.t);openStory.t=setTimeout(()=>{if($(".story")&&!$("#svs")){closeOv();render(true)}},4000)}const bi=st.querySelector(".sbar i");if(bi)bi.style.animationPlayState="running";return true}closeOv();render(true);return true}}
  for(const sel of ["#ctxs","#sxs","#mksheet","#cms","#acs","#rsheet","#msheet","#lpkc","#linv","#gp",".ov.lp","#modov","#rulesov","#upc_x"]){const el=document.querySelector(sel);if(el){const c=el.querySelector("[data-svclose2],[data-lpclose],[data-modclose]");if(c&&sel!="#gp")c.click();else el.remove();return true}}
  const o=$("#ovl");if(o&&o.children.length){if(o.querySelector(".lroom")&&typeof L!="undefined"&&L&&L.me){endMyLive();return true}if(drBack())return true;S.fromDr=0;closeOv();render(true);return true}
@@ -8243,7 +8244,7 @@ document.addEventListener("click",e=>{
   else if(a=="sell")sellView();
   else if(a=="addstory")pickFile("story");
   else if(a=="newpost"){pickFile("post")}
-  else if(a=="giftcat"){giftCatalog()} else if(a=="tpl"){tplGallery()} else if(a=="game"){ttt()} else if(a=="callmenu"){S.tab="msg";render();toast(tr("Zgjidh një bisedë dhe shtyp 📹"))} else if(a=="t:Grupi u krijua"){S.tab="com";render()} else toast(a.slice(2))}
+  else if(a=="giftcat"){giftCatalog()} else if(a=="tpl"){tplGallery()} else if(a=="game"){openGames()} else if(a=="callmenu"){S.tab="msg";render();toast(tr("Zgjidh një bisedë dhe shtyp 📹"))} else if(a=="t:Grupi u krijua"){S.tab="com";render()} else toast(a.slice(2))}
  else if(d.close!=null){if(drBack())return;closeOv();render(true)}
 });
 document.addEventListener("change",e=>{if(e.target.id=="lscm"){S.lset.cm=e.target.checked;saveL();return} if(e.target.id=="lswords"){S.lset.words=e.target.value;saveL();return} if(e.target.id=="lage"||e.target.id=="lrules"){const ok=$("#lrules").checked;$("#gobtn").disabled=!ok}});
