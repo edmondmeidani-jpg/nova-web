@@ -4975,16 +4975,20 @@ try{S.mkmsg=JSON.parse(localStorage.getItem("nova-mkmsg")||"{}")}catch(e){S.mkms
 const mkMsave=()=>{try{localStorage.setItem("nova-mkmsg",JSON.stringify(S.mkmsg))}catch(e){}};
 const mkMyName=()=>{try{return localStorage.getItem("nova-mkname")||ME.name}catch(e){return ME.name}};
 const mkUnread=()=>Object.values(S.mkmsg||{}).reduce((a,c)=>a+(c.u||0),0);
-function mkConv(x){const sel=x.mine?null:PEOPLE[x.sel!=null?x.sel:0],id="c"+x.id;if(!S.mkmsg[id])S.mkmsg[id]={id,it:x.id,n:sel?sel[0]:mkMyName(),si:x.sel||0,m:[],u:0,at:Date.now()};return S.mkmsg[id]}
-function mkSend(cid,t,o){const c=S.mkmsg[cid];if(!c||!String(t).trim())return;c.m.push({w:"me",t:String(t).trim(),at:Date.now(),...(o||{})});c.at=Date.now();mkMsave();
+function mkSelP(x){if(x&&x.seller){const n=x.selName||"Rodoc";return P(n)||[n,"u:"+x.seller,0]}return PEOPLE[x&&x.sel!=null?x.sel:0]||PEOPLE[0]}
+function mkConvP(c){return c.real?(P(c.n)||[c.n,"u:"+c.uid,0]):(PEOPLE[c.si]||PEOPLE[0])}
+function mkConv(x){if(x.seller&&x.rid&&!x.mine){const id="r"+x.rid+"_"+x.seller;if(!S.mkmsg[id])S.mkmsg[id]={id,it:x.id,rid:x.rid,uid:x.seller,real:1,n:x.selName||"Rodoc",m:[],u:0,at:Date.now()};return S.mkmsg[id]}
+ const sel=x.mine?null:PEOPLE[x.sel!=null?x.sel:0],id="c"+x.id;if(!S.mkmsg[id])S.mkmsg[id]={id,it:x.id,n:sel?sel[0]:mkMyName(),si:x.sel||0,m:[],u:0,at:Date.now()};return S.mkmsg[id]}
+function mkSend(cid,t,o){const c=S.mkmsg[cid];if(!c||!String(t).trim())return;const loc={w:"me",t:String(t).trim(),at:Date.now(),...(o||{})};c.m.push(loc);c.at=Date.now();mkMsave();
+ if(c.real){if(window.RB&&RB.mkMsgSend)RB.mkMsgSend(c,loc);return}if(isReal())return;
  clearTimeout(mkSend.r);mkSend.r=setTimeout(()=>{const x=mkFind(c.it),last=c.m[c.m.length-1];let r;
   if(last&&last.of){r=x&&last.of>=x.p*.85?tr("Mund ta pranoj këtë ofertë 👍"):tr("Pak e ulët… mund të bëjmë")+" "+mkE(Math.round((x?x.p:last.of)*.92))+"?"}
   else r=c.m.filter(z=>z.w=="t").length?[tr("Në rregull 😊"),tr("Po, sigurisht!"),tr("Faleminderit për interesin!"),tr("Mund ta shohësh nesër nëse do.")][Math.random()*4|0]:tr("Përshëndetje! Po, është ende në dispozicion 😊");
   c.m.push({w:"t",t:r,at:Date.now()});c.at=Date.now();if($("#mkchat")?.dataset.c==c.id)mkChatRefresh(c.id);else{c.u=(c.u||0)+1;try{SND.inc()}catch(e){}if(S.tab=="shop"&&!$("#ovl")?.children.length)render(true)}mkMsave()},2200)}
 function mkInbox(){const L=Object.values(S.mkmsg||{}).filter(c=>c.m.length).sort((a,b)=>b.at-a.at);
- return `<h3 class="mkh3">${tr("Mesazhet e Market-it")}</h3><p class="mkinh">🔒 ${tr("Këto biseda shihen vetëm këtu te Market-i, jo te mesazhet e profilit.")}</p>${L.length?`<div class="mkinb">${L.map(c=>{const x=mkFind(c.it),p=PEOPLE[c.si]||PEOPLE[0],lm=c.m[c.m.length-1];return `<button data-mkchat="${c.id}"><span class="mkinp">${x?mkPic(x):""}${av(p[1],26,p[2])}</span><span class="grow"><b class="notr">${esc(c.n)}</b><small class="mkint">${x?esc(tr(x.t))+" · "+mkE(x.p):""}</small><small>${lm.w=="me"?tr("Ti")+": ":""}${esc(lm.t)}</small></span>${c.u?`<i class="mkinu">${c.u}</i>`:""}</button>`}).join("")}</div>`:`<p class="mkempty">${tr("Ende s'ke biseda. Shtyp “Pyet shitësin” te një artikull.")}</p>`}`}
-function mkChat(cid){const c=S.mkmsg[cid];if(!c)return;c.u=0;mkMsave();const x=mkFind(c.it),p=PEOPLE[c.si]||PEOPLE[0];
- $("#ovl").innerHTML=`<div class="ov mkd" id="mkchat" data-c="${c.id}"><div class="mkdtop" style="position:static"><button class="ib" data-mkcx aria-label="Mbrapa">${ic("back")}</button><button class="mkchh" data-mkseller="${c.si}">${av(p[1],34,p[2])}<span><b class="notr">${esc(c.n)}</b><small>${tr("Shitës në Market")}</small></span></button><span class="sp"></span></div>
+ return `<h3 class="mkh3">${tr("Mesazhet e Market-it")}</h3><p class="mkinh">🔒 ${tr("Këto biseda shihen vetëm këtu te Market-i, jo te mesazhet e profilit.")}</p>${L.length?`<div class="mkinb">${L.map(c=>{const x=mkFind(c.it),p=mkConvP(c),lm=c.m[c.m.length-1];return `<button data-mkchat="${c.id}"><span class="mkinp">${x?mkPic(x):""}${av(p[1],26,p[2])}</span><span class="grow"><b class="notr">${esc(c.n)}</b><small class="mkint">${x?esc(tr(x.t))+" · "+mkE(x.p):""}</small><small>${lm.w=="me"?tr("Ti")+": ":""}${esc(lm.t)}</small></span>${c.u?`<i class="mkinu">${c.u}</i>`:""}</button>`}).join("")}</div>`:`<p class="mkempty">${tr("Ende s'ke biseda. Shtyp “Pyet shitësin” te një artikull.")}</p>`}`}
+function mkChat(cid){const c=S.mkmsg[cid];if(!c)return;c.u=0;mkMsave();const x=mkFind(c.it),p=mkConvP(c);
+ $("#ovl").innerHTML=`<div class="ov mkd" id="mkchat" data-c="${c.id}"><div class="mkdtop" style="position:static"><button class="ib" data-mkcx aria-label="Mbrapa">${ic("back")}</button><button class="mkchh" data-mkseller="${c.real?"n:"+esc(c.n):c.si}">${av(p[1],34,p[2])}<span><b class="notr">${esc(c.n)}</b><small>${tr("Shitës në Market")}</small></span></button><span class="sp"></span></div>
  ${x?`<button class="mkchit" data-mkit="${x.id}"><span class="mkmini">${mkPic(x)}</span><span class="grow"><b>${esc(x.t)}</b><small class="notr">${mkE(x.p)}${x.car?"":` · ${mkE(x.p+mkFee(x.p))} ${tr("me mbrojtje")}`}</small></span><span class="chev">›</span></button>`:""}
  <div class="mkchb" id="mkchb"></div><div class="mkchin"><input id="mkchv" placeholder="${tr("Shkruaj një mesazh…")}" enterkeyhint="send"><button data-mkcsend aria-label="Dërgo">${ic("igSend",22)}</button></div></div>`;mkChatRefresh(cid)}
 function mkChatRefresh(cid){const c=S.mkmsg[cid],b=$("#mkchb");if(!c||!b)return;c.u=0;b.innerHTML=c.m.map(z=>`<div class="mkcm ${z.w=="me"?"me":""}${z.of?" of":""}"><span>${esc(z.t)}</span></div>`).join("")+`<p class="mkchsafe">🛡 ${tr("Paguaj vetëm brenda Rodoc-ut. Mos dërgo para me transfertë.")}</p>`;b.scrollTop=1e6}
@@ -5036,7 +5040,7 @@ function mkOrders(){const o=S.mkord||[];if(!o.length)return `<p class="mkempty">
  return `<div class="mkol">${o.map((z,i)=>{const x=mkFind(z.id)||{k:"bag"},{h,dl}=mkOst(z),fin=mkStLbl(z),wait=z.dAt&&!z.st;
   return `<button class="mko" data-mkord="${i}"><span class="mkmini">${mkPic(x)}</span><div class="grow"><b>${esc(z.t)}</b><small class="notr">${mkE(z.tot)}</small><div class="mkstep">${MKST.map((s2,k)=>`<i class="${k<=h?"on":""}"></i>`).join('')}</div>
   ${fin?`<small class="mkfin ${z.st=="prob"?"pr":""}">${fin}</small>`:wait?`<small class="mkdue">⏳ <span>Konfirmo brenda</span> <b class="notr">${mkLeft(dl-Date.now())}</b></small>`:`<small><span>${MKST[h]}</span> · <span>Demo</span></small>`}</div><span class="chev">›</span></button>`}).join('')}</div>`}
-function mkOrder(i){const z=(S.mkord||[])[i];if(!z)return;S.mkcurOrd=i;const x=mkFind(z.id)||{k:"bag",t:z.t},{h,dl}=mkOst(z),sel=PEOPLE[z.sel||0],fin=mkStLbl(z),hrs=S.mkcfg.hrs||48;
+function mkOrder(i){const z=(S.mkord||[])[i];if(!z)return;S.mkcurOrd=i;const x=mkFind(z.id)||{k:"bag",t:z.t},{h,dl}=mkOst(z),sel=z.seller?mkSelP(z):PEOPLE[z.sel||0],fin=mkStLbl(z),hrs=S.mkcfg.hrs||48;
  const when=t=>new Date(t).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
  $("#ovl").innerHTML=`<div class="ov mkd"><div class="mkdtop" style="position:static"><button class="ib" data-mkx aria-label="Mbrapa">${ic("back")}</button><h2>Porosia</h2><span class="sp"></span></div><div class="mkdsc">
  <div class="mkrow" style="padding:10px 14px"><span class="mkmini">${mkPic(x)}</span><div class="grow"><b>${esc(z.t)}</b><small class="notr">${mkE(z.tot)}</small><small><span>Shitësi</span>: <span class="notr">${sel[0]}</span></small></div></div>
@@ -5081,7 +5085,7 @@ function mkFilterSheet(){const F=S.mkf=S.mkf||{},so=F.sort||"rel";
  <p class="mkfh">Çmimi (€)</p><div class="mkfp"><input id="mkfmin" type="number" min="0" inputmode="decimal" placeholder="Nga" value="${F.min||""}"><span>–</span><input id="mkfmax" type="number" min="0" inputmode="decimal" placeholder="Deri" value="${F.max||""}"></div>
  <button class="mkbtn" data-mkfgo>Shfaq rezultatet</button><button class="mkbtn o" data-mkfclr>Pastro filtrat</button>`)}
 function itemView(id){
- const x=mkFind(id);if(!x)return;S.mkcur=x.id;const sel=PEOPLE[x.sel!=null?x.sel:0],f=S.fav.has(x.id),fee=mkFee(x.p),ph=x.ph||[];
+ const x=mkFind(id);if(!x)return;S.mkcur=x.id;const sel=mkSelP(x),f=S.fav.has(x.id),fee=mkFee(x.p),ph=x.ph||[];
  $("#ovl").innerHTML=`<div class="ov mkd"><div class="mkdtop"><button class="ib" data-mkx aria-label="Mbrapa">${ic("back")}</button><span class="sp"></span><button class="ib" data-mkshare="${x.id}" aria-label="Shpërndaj">${ic("share")}</button></div>
  <div class="mkdsc"><div class="mkdp" id="mkdp">${mkPic(x)}<button class="mkh ${f?"on":""}" data-mkfav="${x.id}"><svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z" stroke-linejoin="round"/></svg><b>${(x.lk||0)+(f?1:0)||""}</b></button>${ph.length>1?`<div class="mkdots">${ph.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join('')}</div>`:""}</div>
  ${ph.length>1?`<div class="mkths">${ph.map((p,i)=>`<button data-mkph="${i}" data-mkid="${x.id}"><img decoding="async" loading="lazy" src="${p}" alt=""></button>`).join('')}</div>`:""}
@@ -5090,7 +5094,7 @@ function itemView(id){
  ${x.car?"":`<div class="mkprot">${i3d("wcamp",34)}<div><b>Mbrojtja e blerësit</b><span>Paratë të kthehen nëse artikulli nuk vjen ose nuk është si në përshkrim.</span></div></div>`}
  <h3 class="mkh3">Përshkrimi</h3><p class="mkdesc">${esc(x.d)}</p>
  <div class="mktab">${(x.car?[["Marka",x.br||"—"],["Viti",String(x.car.yr||"—")],["Kilometrat",mkKm(x.car.km)],["Karburanti",x.car.fu||"—"],["Kambio",x.car.gb||"—"],["Gjendja",MKCOND[x.cd||0]],["Vendndodhja",x.city],["Shitja","Takim në person"]]:[["Kategoria",x.c],["Marka",x.br||"—"],["Madhësia",x.sz||"—"],["Gjendja",MKCOND[x.cd||0]],["Vendndodhja",x.city],["Dërgesa","nga 2,99 €"]]).map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
- <h3 class="mkh3">Shitësi</h3><div class="mksel" ${x.mine?"":`data-mkseller="${x.sel||0}"`}>${x.mine?av(ME.seed,48,1):av(sel[1],48,sel[2])}<div class="grow"><b>${x.mine?esc(mkMyName()):sel[0]}</b><small>★★★★★ <span class="notr">(${37+(x.sel||0)*3})</span></small><small>📍 ${esc(x.city)}</small></div>${x.mine?"":`<span class="chev">›</span>`}</div>
+ <h3 class="mkh3">Shitësi</h3><div class="mksel" ${x.mine?"":`data-mkseller="${x.seller?"n:"+esc(sel[0]):x.sel||0}"`}>${x.mine?av(ME.seed,48,1):av(sel[1],48,sel[2])}<div class="grow"><b>${x.mine?esc(mkMyName()):sel[0]}</b>${x.seller?"":`<small>★★★★★ <span class="notr">(${37+(x.sel||0)*3})</span></small>`}<small>📍 ${esc(x.city)}</small></div>${x.mine?"":`<span class="chev">›</span>`}</div>
  ${(()=>{const sim=mkAll().filter(z=>z.c==x.c&&z.id!==x.id&&!z.sold).slice(0,4);return sim.length?`<h3 class="mkh3">Artikuj të ngjashëm</h3><div class="mkg">${sim.map(mkCard).join('')}</div>`:""})()}
  <p class="demo" style="padding-bottom:30px">🛡 Paguaj vetëm brenda Rodoc-ut. Mos dërgo para me transfertë apo jashtë aplikacionit.</p></div></div></div>`;
 }
@@ -5136,8 +5140,8 @@ document.addEventListener("click",e=>{
  closeOv();S.tab="shop";S.mkt="me";S.mkme="ord";render();toast("Porosia u krijua (demo · pa pagesë të vërtetë)");return}
  if(d.mkoffer!=null){const x=mkFind(d.mkoffer);mkSheet(`<h3>Bëj një ofertë</h3><p>Çmimi: <b class="notr">${mkE(x.p)}</b></p><div class="mkofq">${[.9,.85,.8].map(r=>`<button data-mkofs="${Math.round(x.p*r*2)/2}">${Math.round(x.p*r*2)/2} €<small class="notr">-${Math.round((1-r)*100)}%</small></button>`).join('')}</div><label class="mkofi"><input id="mkofv" type="number" min="1" inputmode="decimal" placeholder="Ose shkruaj shumën (€)"></label><button class="mkbtn" data-mkofs="">Dërgo ofertën</button>`);return}
  if(d.mkofs!=null){const v=d.mkofs||$("#mkofv")?.value;if(!v||+v<=0){toast("Shkruaj një shumë");return}const x=mkFind(S.mkcur);if(!x)return;const c=mkConv(x);$("#mksheet")?.remove();mkSend(c.id,"💶 "+tr("Ofertë")+": "+mkE(+v),{of:+v});mkChat(c.id);return}
- if(d.mkask!=null){const x=mkFind(d.mkask);if(!x){toast(tr("Ky artikull nuk gjendet më"));return}const c=mkConv(x);if(!c.m.length)mkSend(c.id,tr("Përshëndetje! A është ende në dispozicion?"));mkChat(c.id);return}
- if(d.mkseller!=null){mkSeller(+d.mkseller);return}
+ if(d.mkask!=null){const x=mkFind(d.mkask);if(!x){toast(tr("Ky artikull nuk gjendet më"));return}const c=mkConv(x);if(c.real){mkChat(c.id);const v=$("#mkchv");if(v&&!c.m.length){v.value=tr("Përshëndetje! A është ende në dispozicion?");v.focus()}return}if(!c.m.length)mkSend(c.id,tr("Përshëndetje! A është ende në dispozicion?"));mkChat(c.id);return}
+ if(d.mkseller!=null){if(String(d.mkseller).startsWith("n:")){closeOv();userProfile(d.mkseller.slice(2));return}mkSeller(+d.mkseller);return}
  if(d.mkfilter!=null){mkFilterSheet();return}
  if(d.mkfs!=null){const F=S.mkf=S.mkf||{};F.sort=d.mkfs;mkFilterSheet();return}
  if(d.mkfc!=null){const F=S.mkf=S.mkf||{},c=+d.mkfc;F.cond=F.cond||[];F.cond.includes(c)?F.cond.splice(F.cond.indexOf(c),1):F.cond.push(c);mkFilterSheet();return}
@@ -7037,6 +7041,22 @@ window.RB=(()=>{
   S.myItems=S.myItems.filter(z=>z.rid==null||rows.some(r=>r.id==z.rid));if(ch)saveMk();if(S.tab=="shop"&&!document.querySelector("#ovl>*"))render(true)}catch(_){}};
  R.mkPub=async x=>{if(!R.on||!x||x.rid||x.pubing)return;x.pubing=1;try{const ph=[];for(const p of (x.ph||[]).slice(0,5)){try{ph.push(/^(data|blob):/.test(p)?await R.upload(await toBlob(p)):p)}catch(_){}}
   const r=(await R.ins("market_items",{title:String(x.t).slice(0,80),price:+x.p||0,category:x.c||"",cond:x.cd|0,size:x.sz||"",brand:x.br||"",city:x.city||"",descr:String(x.d||"").slice(0,2000),photos:ph,car:x.car||null}))[0];x.rid=r.id;x.ph=ph;x.pubing=0;saveMk();toast(tr("Artikulli është tani në Rodoc Market për të gjithë"))}catch(e){x.pubing=0;toast(tr("Artikulli nuk u publikua në server. Provo sërish."))}};
+ R.mkLast=+(localStorage.getItem("nova-mkml")||0);
+ R.mkMsgSend=async(c,loc)=>{if(!R.on)return;try{const r=await R.ins("market_messages",{item_id:c.rid,receiver:c.uid,body:String(loc.t).slice(0,1000),offer:loc.of!=null?+loc.of:null});if(r&&r[0]){loc.sid=r[0].id;R.mkSeen.add(r[0].id);mkMsave()}R.push(c.uid,"msg")}catch(e){loc.fail=1;mkMsave();toast(tr("Mesazhi nuk u dërgua: ")+R.errMsg(e))}try{mkChatRefresh(c.id)}catch(_){}};
+ R.mkSeen=new Set();
+ R.mkPoll=async()=>{if(!R.on||R.mkPolling)return;R.mkPolling=1;try{const rows=await R.get("market_messages","select=*&or=(sender.eq."+ses.uid+",receiver.eq."+ses.uid+")&id=gt."+R.mkLast+"&order=id.asc&limit=300");
+   const miss=[...new Set(rows.map(r=>r.sender==ses.uid?r.receiver:r.sender).filter(id=>!R.BYID[id]))];
+   if(miss.length){try{(await R.get("profiles","id=in.("+miss.join(",")+")&select=id,name,username,bio,avatar_url,cover_url,verified")).forEach(p=>R.addUser(p))}catch(_){}}
+   let inc=0,openC=document.querySelector("#mkchat")?.dataset.c;
+   for(const r of rows){R.mkLast=Math.max(R.mkLast,r.id);if(R.mkSeen.has(r.id))continue;R.mkSeen.add(r.id);const mine=r.sender==ses.uid,oth=mine?r.receiver:r.sender,u=R.BYID[oth];if(!u)continue;
+    const it=(R.MK.find(z=>z.rid==r.item_id)||S.myItems.find(z=>z.rid==r.item_id)||{id:"r"+r.item_id}),id="r"+r.item_id+"_"+oth;
+    const c=S.mkmsg[id]=S.mkmsg[id]||{id,it:it.id,rid:r.item_id,uid:oth,real:1,n:u.n,m:[],u:0,at:0};c.n=u.n;
+    if(mine&&c.m.some(z=>z.sid==r.id))continue;
+    if(mine&&c.m.some(z=>!z.sid&&z.w=="me"&&z.t==r.body)){const z=c.m.find(z=>!z.sid&&z.w=="me"&&z.t==r.body);z.sid=r.id;continue}
+    const at=Date.parse(r.created_at)||Date.now();c.m.push({w:mine?"me":"t",t:r.body,at,sid:r.id,...(r.offer!=null?{of:+r.offer}:{})});c.m.sort((a,b)=>a.at-b.at);c.at=Math.max(c.at,at);
+    if(!mine&&openC!=id){c.u=(c.u||0)+1;inc++}}
+   localStorage.setItem("nova-mkml",String(R.mkLast));if(rows.length){mkMsave();if(openC)mkChatRefresh(openC);else if(S.tab=="shop"&&!document.querySelector("#ovl>*"))render(true)}
+   if(inc&&S.tab!="shop")toast("🛍 "+tr("Mesazh i ri në Market"))}catch(_){}finally{R.mkPolling=0}};
  R.mkUpd=x=>{if(R.on&&x&&x.rid)R.upd("market_items","id=eq."+x.rid,{price:+x.p||0,sold:!!x.sold}).catch(()=>{})};
  R.mkDel=rid=>{if(R.on&&rid)R.del("market_items","id=eq."+rid).catch(()=>{})};
  R.callProx=on=>{try{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Ringer;if(P&&P.proximity)P.proximity({on:!!on}).catch(()=>{})}catch(_){}};
@@ -7110,7 +7130,7 @@ window.RB=(()=>{
    const bl=await R.get("blocks","blocker=eq."+ses.uid+"&select=blocked");bl.forEach(b=>{const u=R.BYID[b.blocked];if(u)S.blocked.add(u.n)});
    fresh.slice(0,12).reverse().forEach(n=>{if(!SUGG.some(x=>x[0]==n)){SUGG.unshift([n,"u:"+R.RU[n].id,0,tr("Në Rodoc")])}});
    S.follow=new Set();SUGG.forEach((x,i)=>{if(S.fol.has(x[0]))S.follow.add(i)});
-   await R.loadPosts();await R.pollMsgs(true);render(true);setTimeout(()=>R.loadMarket(),1500);
+   await R.loadPosts();await R.pollMsgs(true);render(true);setTimeout(()=>R.loadMarket().then(()=>R.mkPoll()),1500);clearInterval(R.tmk);R.tmk=setInterval(()=>{if(!document.hidden)R.mkPoll()},10000);
   }catch(e){console.warn("Rodoc server:",e);R.quiet=0}
   clearInterval(R.ti);R.ti=setInterval(()=>{if(document.hidden)return;R.pollMsgs().catch(()=>{})},4000);
   clearInterval(R.tp);R.tp=setInterval(()=>{if(document.hidden)return;R.loadPosts().then(ch=>{if(ch&&S.tab=="home"&&!$("#ovl")?.children.length){const v=$("#view"),y=v?v.scrollTop:0;render(true);if(v)v.scrollTop=y}}).catch(()=>{})},30000)};
