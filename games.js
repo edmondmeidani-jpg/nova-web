@@ -61,6 +61,55 @@ function record(id,res,score){const s=stat(id);if(res=="w")s.w++;else if(res=="l
 function keep(id,state,sub){DB.save[id]=state;DB.last={id,at:Date.now(),sub:sub||""};save(DB)}
 function drop(id){delete DB.save[id];if(DB.last&&DB.last.id==id)delete DB.last;save(DB)}
 RG._db=DB;
+/* ---------- tingujt (të sintetizuar, origjinalë) ---------- */
+const SFX=(()=>{let ctx=null,master=null;
+ const ok=()=>!DB.mute;
+ function ac(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination)}if(ctx.state=="suspended")ctx.resume().catch(()=>{});return ctx}
+ function noise(dur){const c=ac(),b=c.createBuffer(1,Math.max(1,Math.floor(c.sampleRate*dur)),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;return s}
+ function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
+ // goditje druri / guri / qeramike
+ function knock(t,freq,q,dur,vol,tone){const c=ctx;const n=noise(dur+.02),f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=freq;f.Q.value=q;const g=c.createGain();env(g,t,.002,vol,dur);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+dur+.05);
+  if(tone){const o=c.createOscillator(),g2=c.createGain();o.type="sine";o.frequency.setValueAtTime(tone,t);o.frequency.exponentialRampToValueAtTime(tone*.6,t+dur);env(g2,t,.002,vol*.6,dur*1.2);o.connect(g2);g2.connect(master);o.start(t);o.stop(t+dur*1.4)}}
+ function tone(t,freq,dur,vol,type,to){const c=ctx;const o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(freq,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);env(g,t,.008,vol,dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)}
+ function swish(t,dur,vol,from,to){const c=ctx;const n=noise(dur+.02),f=c.createBiquadFilter();f.type="bandpass";f.Q.value=1.2;f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+dur);const g=c.createGain();env(g,t,dur*.3,vol,dur*.7);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+dur+.05)}
+ const P={
+  // shah: figurë druri në tabelë
+  move:t=>knock(t,1400,6,.07,.9,220),
+  capture:t=>{knock(t,1200,5,.06,.8,200);knock(t+.07,1700,6,.08,1,260)},
+  check:t=>{tone(t,1318,.35,.25,"triangle");tone(t+.02,1976,.3,.12,"sine")},
+  castle:t=>{knock(t,1400,6,.06,.8,220);knock(t+.12,1300,6,.06,.8,210)},
+  // tavëll
+  dice:t=>{for(let k=0;k<7;k++)knock(t+k*.055+Math.random()*.02,2600+Math.random()*1200,8,.03,.5+Math.random()*.3,0);knock(t+.45,1900,7,.05,.7,300);knock(t+.52,2100,7,.04,.5,0)},
+  checker:t=>knock(t,900,4,.08,1,160),
+  hit:t=>{knock(t,900,4,.07,1,160);knock(t+.06,600,3,.12,.8,110)},
+  bearoff:t=>{knock(t,700,3,.1,.7,140);tone(t+.04,880,.18,.12,"sine",1320)},
+  // domino: pllakë qeramike
+  tile:t=>{knock(t,3200,9,.05,.9,0);knock(t+.012,2400,7,.05,.6,0)},
+  drawt:t=>swish(t,.18,.35,800,2600),
+  // letrat
+  card:t=>swish(t,.12,.5,1500,4200),
+  cards:t=>{for(let k=0;k<4;k++)swish(t+k*.06,.1,.4,1400,4000)},
+  pass:t=>tone(t,330,.12,.12,"sine",260),
+  bomb:t=>{const c=ctx;const n=noise(.9),f=c.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(1200,t);f.frequency.exponentialRampToValueAtTime(80,t+.8);const g=c.createGain();env(g,t,.005,1.2,.8);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+1);tone(t,90,.6,.6,"sine",40)},
+  select:t=>tone(t,1600,.04,.12,"sine"),
+  // mulli: gur në tabelë
+  stone:t=>knock(t,650,3,.1,1,130),
+  mill:t=>{[784,988,1175].forEach((f,k)=>tone(t+k*.07,f,.35,.18,"triangle"))},
+  remove:t=>{knock(t,500,3,.1,.9,100);swish(t+.05,.2,.3,2000,600)},
+  // kuizi
+  correct:t=>{tone(t,880,.12,.25,"triangle");tone(t+.1,1320,.25,.25,"triangle")},
+  wrong:t=>{tone(t,220,.3,.25,"sawtooth",160);tone(t,233,.3,.12,"square",170)},
+  tick:t=>knock(t,4000,10,.02,.35,0),
+  // të përbashkëta
+  win:t=>{[523,659,784,1047].forEach((f,k)=>tone(t+k*.11,f,.4,.22,"triangle"));tone(t+.44,1568,.6,.12,"sine")},
+  lose:t=>{[523,466,392,330].forEach((f,k)=>tone(t+k*.14,f,.35,.18,"triangle"))},
+  draw:t=>{tone(t,523,.3,.18,"triangle");tone(t+.15,523,.4,.18,"triangle")},
+  pop:t=>tone(t,700,.09,.2,"sine",1300),
+  tap:t=>tone(t,1200,.035,.08,"sine")
+ };
+ return {play(n){if(!ok())return;try{const c=ac();if(!c||!P[n])return;P[n](c.currentTime+.01)}catch(_){}},unlock(){try{ac()}catch(_){}}}})();
+RG.sfx=SFX.play;
+
 
 /* ---------- lista e lojërave ---------- */
 const GAMES=[
@@ -92,7 +141,7 @@ function hub(){CUR=null;V.screen="hub";
  const match=g=>(V.cat=="Të gjitha"||g.cat==V.cat)&&(!V.q||N(g.id,g.sq).toLowerCase().includes(V.q.toLowerCase())||g.sq.toLowerCase().includes(V.q.toLowerCase()));
  const ok=GAMES.filter(g=>g.ok&&match(g)),soon=GAMES.filter(g=>!g.ok&&match(g));
  const tile=g=>`<button class="gmt${g.ok?"":" soon"}" data-gm="${g.id}"><span class="gmti"><img src="${IMG(g.ic)}" alt="" loading="lazy">${g.ok?(g.tag?`<i class="gmtag">${g.tag==4?"4 ":""}👤</i>`:""):`<i class="gmtag dk">${T("Së shpejti")}</i>`}</span><b>${esc(N(g.id,g.sq))}</b>${g.ok?`<small>${esc(subTxt(g))}</small>`:""}</button>`;
- frame(`<div class="gmtop"><button class="gmib" data-gmx aria-label="${T("Mbyll")}">‹</button><h2>${T("Lojëra")}</h2><button class="gmib" data-gmsearch aria-label="search">⌕</button></div>
+ frame(`<div class="gmtop"><button class="gmib" data-gmx aria-label="${T("Mbyll")}">‹</button><h2>${T("Lojëra")}</h2><button class="gmib" data-gmmute aria-label="sound">${DB.mute?"🔇":"🔊"}</button><button class="gmib" data-gmsearch aria-label="search">⌕</button></div>
  <div class="gmscroll">
  ${V.q!==""||V.search?`<div class="gmsr"><input id="gmq" value="${esc(V.q)}" placeholder="${T("Kërko lojë…")}" autocomplete="off"></div>`:""}
  <span class="gmoff">✈️ ${T("Luhen pa internet · për udhëtim")}</span><div id="gmnet"></div>
@@ -123,9 +172,9 @@ function pick(id){const g=GAMES.find(x=>x.id==id);if(!g)return;
 function start(id,mode){closeSheet();const G=RG[id];if(!G)return;
  let st=null;if(mode=="cont"){st=DB.save[id];mode=st&&st.mode||"ai2"}else drop(id);
  CUR={id};G.open(mode,st)}
-RG.api={T,N,esc,rnd,shuffle,sleep,IMG,frame,sheet,closeSheet,keep,drop,record,stat,hub:()=>hub(),toast:m=>A.toast(m),
+RG.api={sfx:n=>SFX.play(n),T,N,esc,rnd,shuffle,sleep,IMG,frame,sheet,closeSheet,keep,drop,record,stat,hub:()=>hub(),toast:m=>A.toast(m),
  gameTop:(id,sq,right)=>`<div class="gmtop gmdk"><button class="gmib" data-gmback aria-label="back">‹</button><h2>${esc(N(id,sq))}</h2>${right||""}</div>`,
- end:(id,res,msg,again)=>{RG.api.drop(id);sheet(`<div class="gmend ${res}"><div class="gmendi">${res=="w"?"🏆":res=="d"?"🤝":"😕"}</div><h3>${esc(msg)}</h3><button class="gmbig" data-gmagain="${id}|${again||""}">${T("Luaj sërish")}</button><button class="gmbig o" data-gmhub>${T("Kthehu te lojërat")}</button></div>`)},
+ end:(id,res,msg,again)=>{RG.api.drop(id);setTimeout(()=>SFX.play(res=="w"?"win":res=="l"?"lose":"draw"),250);sheet(`<div class="gmend ${res}"><div class="gmendi">${res=="w"?"🏆":res=="d"?"🤝":"😕"}</div><h3>${esc(msg)}</h3><button class="gmbig" data-gmagain="${id}|${again||""}">${T("Luaj sërish")}</button><button class="gmbig o" data-gmhub>${T("Kthehu te lojërat")}</button></div>`)},
  pass:(name,cb)=>{sheet(`<div class="gmend"><div class="gmendi">📱</div><h3>${T("Jepi telefonin")} ${esc(name)}</h3><button class="gmbig" data-gmpassok>${T("Gati")}</button></div>`);RG._passcb=cb}
 };
 RG.rules={};
@@ -160,7 +209,7 @@ function onRow(r){if(!r||!r.id)return;
 RG.onRow=onRow;RG._hubNet=hubNet;
 function showEnded(r){if(r.result!="resign")return;const me=A.net.me();const won=r.winner==me;if(!NET.recorded){NET.recorded=1;record(r.game,won?"w":"l")}
  sheet(`<div class="gmend ${won?"w":"l"}"><div class="gmendi">${won?"🏆":"🏳️"}</div><h3>${won?esc(NET.oppName)+" "+T("u dorëzua")+" · "+T("Fitove!"):T("U dorëzove")}</h3><button class="gmbig o" data-gmhub>${T("Kthehu te lojërat")}</button></div>`)}
-function bubble(t){const r=root();if(!r)return;r.querySelector(".gmbub")?.remove();r.insertAdjacentHTML("beforeend",`<div class="gmbub"><b>${esc(NET.oppName)}</b> ${esc(t)}</div>`);setTimeout(()=>r.querySelector(".gmbub")?.remove(),3500)}
+function bubble(t){const r=root();if(!r)return;SFX.play("pop");r.querySelector(".gmbub")?.remove();r.insertAdjacentHTML("beforeend",`<div class="gmbub"><b>${esc(NET.oppName)}</b> ${esc(t)}</div>`);setTimeout(()=>r.querySelector(".gmbub")?.remove(),3500)}
 function updDot(){const b=$("[data-gmchat]");if(b)b.classList.toggle("dot",NET.unread>0)}
 function chatDraw(){const box=$("#gmchl");if(!box)return;const me=A.net.me();const L=NET.chatArr||[];box.innerHTML=L.map(m=>`<div class="gmcm${m.u==me?" me":""}">${esc(m.t)}</div>`).join("")||`<p class="gmshl" style="text-align:center">💬</p>`;box.scrollTop=1e6}
 function chatOpen(){NET.unread=0;updDot();sheet(`<div id="gmchat"><h3 class="gmrt">${T("Chat")} · ${esc(NET.oppName)}</h3><div class="gmchl" id="gmchl"></div><div class="gmqe">${["😂","👏","🔥","😮","😡","🤝","GG"].map(x=>`<button data-gmsay="${x}">${x}</button>`).join("")}</div><div class="gmcin"><input id="gmcin" maxlength="200" placeholder="${T("Shkruaj…")}" autocomplete="off"><button data-gmsend>${T("Dërgo")}</button></div><button class="gmlink" data-gmresign style="color:#dc2626!important">🏳️ ${T("Dorëzohu")}</button></div>`);chatDraw()}
@@ -184,9 +233,10 @@ RG.api.netNames=()=>({me:T("Ti"),opp:NET.oppName||"…"});
 RG.api.netLeave=()=>{clearInterval(NET.tm);NET.sid=null};
 
 /* ---------- ngjarjet ---------- */
-function onClick(e){const r=root();if(!r||!r.contains(e.target))return;const t=e.target.closest("button,[data-gmcell],[data-dmi],[data-mc]");
+function onClick(e){const r=root();if(!r||!r.contains(e.target))return;SFX.unlock();const t=e.target.closest("button,[data-gmcell],[data-dmi],[data-mc]");
  if(e.target.id=="gmsh"){closeSheet();return}
  if(!t)return;const d=t.dataset;
+ if(d.gmmute!=null){DB.mute=!DB.mute;save(DB);t.textContent=DB.mute?"🔇":"🔊";if(!DB.mute)SFX.play("pop");return}
  if(d.gmx!=null){A.close();return}
  if(d.gmsearch!=null){V.search=!V.search;if(!V.search)V.q="";hub();return}
  if(d.gmcat){V.cat=d.gmcat;hub();return}
@@ -316,10 +366,11 @@ function after(local){const s=G.s,ms=legal(s);
   G.over=T("Pat — barazim");draw();if(G.mode!="two")U.record("shah","d");U.end("shah","d",G.over,G.mode);return}
  if(insufficient(s.b)||s.h>=100){G.over=T("Material i pamjaftueshëm — barazim");draw();if(G.mode!="two")U.record("shah","d");U.end("shah","d",G.over,G.mode);return}
  save();draw();if(G.mode!="two"&&s.t=="b")setTimeout(ai,350)}
-function ai(){if(!G||G.over||G.s.t!="b")return;const lv=+G.mode.slice(2)||2;const m=best(G.s,lv);if(!m)return;G.hist.push(G.s);G.s=make(G.s,m);G.last=m;G.sel=null;after()}
-function move(m){G.hist.push(G.s);G.s=make(G.s,m);G.last=m;G.sel=null;after(true)}
+function snd(m){U.sfx(m.cs?"castle":m.cap?"capture":"move");if(inCheck(G.s,G.s.t))setTimeout(()=>U.sfx("check"),140)}
+function ai(){if(!G||G.over||G.s.t!="b")return;const lv=+G.mode.slice(2)||2;const m=best(G.s,lv);if(!m)return;G.hist.push(G.s);G.s=make(G.s,m);G.last=m;G.sel=null;snd(m);after()}
+function move(m){G.hist.push(G.s);G.s=make(G.s,m);G.last=m;G.sel=null;snd(m);after(true)}
 RG.shah={netInit(){return {st:{s:init(),last:null},hostFirst:true}},
- netApply(st){if(!G)return;G.s=st.s;G.last=st.last||null;G.sel=null;after(false)},
+ netApply(st){if(!G)return;G.s=st.s;G.last=st.last||null;G.sel=null;if(G.last)snd(G.last);after(false)},
  open(mode,st){G={mode,s:st&&st.s?st.s:init(),hist:st&&st.hist||[],last:st&&st.last||null,sel:null,over:null};if(mode=="net"){G.side=U.net().role=="host"?"w":"b";after(false);return}draw();if(mode!="two"&&G.s.t=="b")setTimeout(ai,400)},
  leave(){if(G&&!G.over)save();G=null},
  click(t){if(!G)return;
@@ -407,12 +458,12 @@ function draw(){const s=G.s,av=myT()?avail():[],fromSet=new Set(av.map(m=>String
  <p class="gmstat">${esc(G.msg||"")}</p>
  ${mine&&!G.s.dice.length&&!G.over?`<button class="gmbig gmroll" data-bgroll>🎲 ${T("Hidh zaret")}</button>`:""}
  </div>`,"gmgame")}
-function roll(){const a=1+U.rnd(6),b=1+U.rnd(6);G.s.dice=[a,b];G.usedD=a==b?[0,0]:[0,0];G.done=[];G.base=JSON.parse(JSON.stringify(G.s));
+function roll(){U.sfx("dice");const a=1+U.rnd(6),b=1+U.rnd(6);G.s.dice=[a,b];G.usedD=a==b?[0,0]:[0,0];G.done=[];G.base=JSON.parse(JSON.stringify(G.s));
  G.seqs=sequences(G.s,G.s.t,G.s.dice);
  if(!G.seqs.length||!G.seqs[0].seq.length){G.msg=T("Nuk ke lëvizje");draw();setTimeout(endTurn,1300);return}
  G.msg=myT()?T("Radha jote"):T("Telefoni po mendon…");draw()}
 function markDice(){const dd=G.s.dice;if(dd[0]==dd[1]){const n=G.done.length;G.usedD=[n>=2?1:0,n>=4?1:0]}else G.usedD=dd.map(d=>G.done.some(m=>m.d==d)?1:0)}
-function step(m){const c=G.s.t;const ns=RG._bg.apply(G.s,c,{...m});ns.dice=G.s.dice;G.s=ns;G.done.push(m);G.sel=null;markDice();
+function step(m){const c=G.s.t;const mm={...m};const ns=RG._bg.apply(G.s,c,mm);U.sfx(mm.t=="off"?"bearoff":mm.hit?"hit":"checker");ns.dice=G.s.dice;G.s=ns;G.done.push(m);G.sel=null;markDice();
  if(G.s.off[c]==15){win(c);return}
  if(!avail().length){draw();setTimeout(endTurn,350);return}draw()}
 function win(c){G.over=1;const o=c=="w"?"b":"w";const gam=G.s.off[o]==0;if(!G.remoteEnd)G.sc[c]+=gam?2:1;draw();
@@ -426,7 +477,7 @@ function endTurn(){if(!G||G.over)return;G.s.dice=[];G.seqs=null;G.done=[];G.s.t=
 async function aiTurn(){if(!G||G.over)return;roll();if(!G.seqs||!G.seqs.length||!G.seqs[0].seq.length)return;const lv=+G.mode.slice(2)||2;const seq=aiPick(G.base,"b",G.s.dice,lv);
  for(const m of seq){await U.sleep(550);if(!G||G.over)return;step({f:m.f,t:m.t,d:m.d});if(G.over)return}}
 RG.tavell={netInit(){const s=init();const a=1+U.rnd(6);let b=1+U.rnd(6);while(b==a)b=1+U.rnd(6);s.t=a>b?"w":"b";return {st:{s,sc:{w:0,b:0},open:[a,b]},hostFirst:s.t=="w"}},
- netApply(st){if(!G)return;G.s=st.s;G.s.dice=[];G.sc=st.sc||G.sc;G.sel=null;G.done=[];G.seqs=null;
+ netApply(st){if(!G)return;U.sfx("checker");G.s=st.s;G.s.dice=[];G.sc=st.sc||G.sc;G.sel=null;G.done=[];G.seqs=null;
   if(st.won){G.remoteEnd=1;win(st.won);return}G.msg=myT()?T("Radha jote"):T("Po pret lëvizjen e")+" "+U.netNames().opp;draw()},
  open(mode,st){if(mode=="net"){G={mode,side:U.net().role=="host"?"w":"b",s:st.s,sc:st.sc||{w:0,b:0},sel:null,done:[],usedD:[0,0],msg:st.open&&!st.s.dice.length?`🎲 ${st.open[0]} : ${st.open[1]}`:""};
    if(st.won){RG.tavell.netApply(st);return}G.s.dice=[];G.msg=(G.msg?G.msg+" · ":"")+(myT()?T("Radha jote"):T("Po pret lëvizjen e")+" "+U.netNames().opp);draw();return}
@@ -498,15 +549,15 @@ function next(){G.sel=null;G.t=1-G.t;save();
  if(G.mode=="net"){G.rinfo=null;G.msg=G.t==G.side?T("Radha jote"):T("Po pret lëvizjen e")+" "+U.netNames().opp;U.netSend(st(),G.t==G.side,null,null);draw();return}
  if(G.mode=="two"){draw();U.pass(name(G.t),()=>{G.msg=name(G.t)+" · "+T("Luaj");draw()});return}
  G.msg=G.t==0?T("Radha jote"):T("Telefoni po mendon…");draw();turnStart()}
-function play(p,i,side){const t=G.r.h[p].splice(i,1)[0];place(G.r,t,side);G.passes=0;
+function play(p,i,side){U.sfx("tile");const t=G.r.h[p].splice(i,1)[0];place(G.r,t,side);G.passes=0;
  if(!G.r.h[p].length){draw();roundEnd(p,false);return}next()}
-function pass(){G.passes++;G.msg=name(G.t)+" · "+T("Kalo");if(G.passes>=2&&!G.r.pile.length){draw();roundEnd(null,true);return}next()}
+function pass(){U.sfx("pass");G.passes++;G.msg=name(G.t)+" · "+T("Kalo");if(G.passes>=2&&!G.r.pile.length){draw();roundEnd(null,true);return}next()}
 async function ai(){if(!G||G.over||G.t!=1)return;const r=G.r,lv=+G.mode.slice(2)||2;
  for(;;){const opts=[];r.h[1].forEach((t,i)=>fits(r,t).forEach(s=>opts.push({i,s,v:t[0]+t[1]+(t[0]==t[1]?3:0)})));
   if(opts.length){let o;if(lv==1)o=opts[U.rnd(opts.length)];else{opts.sort((a,b)=>b.v-a.v);o=opts[0]}play(1,o.i,o.s);return}
-  if(!r.pile.length){pass();return}r.h[1].push(r.pile.pop());G.msg=T("Telefoni")+" · "+T("Merr nga stiva");draw();await U.sleep(450);if(!G||G.over)return}}
+  if(!r.pile.length){pass();return}U.sfx("drawt");r.h[1].push(r.pile.pop());G.msg=T("Telefoni")+" · "+T("Merr nga stiva");draw();await U.sleep(450);if(!G||G.over)return}}
 RG.domino={netInit(){const r=deal();let best=-1,starter=0;for(let p=0;p<2;p++)for(const t of r.h[p]){const v=t[0]==t[1]?100+t[0]:t[0]+t[1];if(v>best){best=v;starter=p}}return {st:{r,t:starter,sc:[0,0],passes:0},hostFirst:starter==0}},
- netApply(s){if(!G)return;G.r=s.r;G.t=s.t;G.sc=s.sc;G.passes=s.passes||0;G.sel=null;
+ netApply(s){if(!G)return;if(G.r&&s.r&&s.r.line.length!=G.r.line.length)U.sfx("tile");G.r=s.r;G.t=s.t;G.sc=s.sc;G.passes=s.passes||0;G.sel=null;
   if(s.over){G.over=1;draw();const iw=s.over.w==G.side;U.record("domino",iw?"w":"l");U.end("domino",iw?"w":"l",(iw?T("Fitove!"):T("Humbe"))+` ${G.sc[G.side]} – ${G.sc[1-G.side]}`,"");return}
   G.msg=G.t==G.side?T("Radha jote"):T("Po pret lëvizjen e")+" "+U.netNames().opp;draw();if(s.rinfo&&s.rinfo.id!=G.rid){G.rid=s.rinfo.id;rinfoSheet(s.rinfo)}},
  open(mode,st){if(mode=="net"){G={mode,side:U.net().role=="host"?0:1,sel:null,msg:"",rid:st&&st.rinfo&&st.rinfo.id};RG.domino.netApply(st);return}
@@ -515,7 +566,7 @@ RG.domino={netInit(){const r=deal();let best=-1,starter=0;for(let p=0;p<2;p++)fo
  click(t){if(!G||G.over)return;const d=t.dataset;
   if(d.dmnext!=null){U.closeSheet();newRound(+d.dmnext);return}
   const me=G.mode=="net"?G.side:G.mode=="two"?G.t:0;if(G.mode=="net"?G.t!=G.side:(G.mode!="two"&&G.t!=0))return;
-  if(d.dmdraw!=null){if(G.r.pile.length&&!canPlay(G.t)){G.r.h[G.t].push(G.r.pile.pop());save();draw()}return}
+  if(d.dmdraw!=null){if(G.r.pile.length&&!canPlay(G.t)){U.sfx("drawt");G.r.h[G.t].push(G.r.pile.pop());save();draw()}return}
   if(d.dmpass!=null){if(!G.r.pile.length&&!canPlay(G.t))pass();return}
   if(d.dmside){if(G.sel!=null)play(me,G.sel,d.dmside);return}
   if(d.dmi!=null){const i=+d.dmi,tl=G.r.h[me][i],f=fits(G.r,tl);if(!f.length){U.toast(T("Lëvizja nuk lejohet"));return}
@@ -578,16 +629,16 @@ function check(local){const s=G.s,p=s.t;if(s.rm){draw();return}
  if(lost(s,p)){const w=3-p;G.over=1;draw();if(G.mode=="two")U.end("mulli","d",name(w)+" · "+T("Fitove!"),"two");else{U.record("mulli",w==1?"w":"l");U.end("mulli",w==1?"w":"l",w==1?T("Fitove!"):T("Humbe"),G.mode)}return}
  save();draw();if(G.mode!="two"&&p==2)setTimeout(ai,550)}
 async function ai(){if(!G||G.over||G.s.t!=2)return;const lv=+G.mode.slice(2)||2;const o=aiMove(G.s,2,lv);if(!o){check();return}
- const n=apply(G.s,2,o.m);G.lm=o.m.t;G.s=n;draw();if(n.rm){await U.sleep(500);if(!G)return;G.s=doRemove(n,2,o.x);U.toast(T("Mulli!"))}check()}
+ const n=apply(G.s,2,o.m);G.lm=o.m.t;G.s=n;U.sfx("stone");draw();if(n.rm){U.sfx("mill");await U.sleep(500);if(!G)return;G.s=doRemove(n,2,o.x);U.sfx("remove");U.toast(T("Mulli!"))}check()}
 RG.mulli={netInit(){return {st:{s:init(),lm:null},hostFirst:true}},
- netApply(st){if(!G)return;G.s=st.s;G.lm=st.lm;G.sel=null;check(false)},
+ netApply(st){if(!G)return;U.sfx("stone");G.s=st.s;G.lm=st.lm;G.sel=null;check(false)},
  open(mode,st){G={mode,s:st&&st.s?st.s:init(),sel:null,lm:null};if(mode=="net"){G.side=U.net().role=="host"?1:2;G.lm=st&&st.lm;check(false);return}draw();if(mode!="two"&&G.s.t==2&&!G.s.rm)setTimeout(ai,500)},
  leave(){if(G&&!G.over)save();G=null},
  click(t){if(!G||G.over)return;const s=G.s,p=s.t;if(G.mode=="net"?p!=G.side:(G.mode!="two"&&p!=1))return;const c=t.dataset.gmcell;if(c==null)return;const i=+c;
-  if(s.rm){if(removable(s,p).includes(i)){G.s=doRemove(s,p,i);G.sel=null;check(true)}return}
+  if(s.rm){if(removable(s,p).includes(i)){U.sfx("remove");G.s=doRemove(s,p,i);G.sel=null;check(true)}return}
   const ph=phase(s,p);
-  if(ph=="place"){if(!s.b[i]){G.s=apply(s,p,{f:-1,t:i});G.lm=i;if(G.s.rm)U.toast(T("Mulli!"));check(true)}return}
-  if(G.sel!=null&&!s.b[i]&&moves(s,p).some(m=>m.f==G.sel&&m.t==i)){G.s=apply(s,p,{f:G.sel,t:i});G.lm=i;G.sel=null;if(G.s.rm)U.toast(T("Mulli!"));check(true);return}
+  if(ph=="place"){if(!s.b[i]){G.s=apply(s,p,{f:-1,t:i});G.lm=i;U.sfx("stone");if(G.s.rm){U.toast(T("Mulli!"));setTimeout(()=>U.sfx("mill"),120)}check(true)}return}
+  if(G.sel!=null&&!s.b[i]&&moves(s,p).some(m=>m.f==G.sel&&m.t==i)){G.s=apply(s,p,{f:G.sel,t:i});G.lm=i;G.sel=null;U.sfx("stone");if(G.s.rm){U.toast(T("Mulli!"));setTimeout(()=>U.sfx("mill"),120)}check(true);return}
   if(s.b[i]==p){G.sel=G.sel==i?null:i;draw()}}};
 RG.rules.mulli=()=>T("Rregullat")=="Rules"?
  `<p>Each player has 9 pieces. First place them one by one on empty points. Three in a row along a line is a mill — then remove one opponent piece (not from a mill, unless all are in mills). After placing, move pieces to adjacent empty points. With only 3 pieces left you can fly to any empty point. You lose with fewer than 3 pieces or no legal moves.</p>`:
@@ -638,8 +689,8 @@ function advance(){// kalon radhën
  const active=[0,1,2,3].filter(i=>!G.out.includes(i));
  if(G.cur&&G.passes>=active.length-(G.out.includes(G.lastBy)?0:1)){G.cur=null;G.last=null;G.passes=0;G.pass={};n=G.out.includes(G.lastBy)?nextActive(G.lastBy):G.lastBy}
  G.t=n;save();draw();if(G.t!=0)setTimeout(ai,750)}
-function doPlay(p,cs){const c=combo(cs);G.h[p]=G.h[p].filter(x=>!cs.includes(x));G.cur=c;G.last={cs};G.lastBy=p;G.passes=0;G.pass={};if(isBomb(c))G.msg=NM(p)+" · "+T("Bombë!");else G.msg="";if(afterPlay(p))return;advance()}
-function doPass(p){G.passes++;G.pass=G.pass||{};G.pass[p]=1;advance()}
+function doPlay(p,cs){const c=combo(cs);U.sfx(isBomb(c)?"bomb":cs.length>1?"cards":"card");G.h[p]=G.h[p].filter(x=>!cs.includes(x));G.cur=c;G.last={cs};G.lastBy=p;G.passes=0;G.pass={};if(isBomb(c))G.msg=NM(p)+" · "+T("Bombë!");else G.msg="";if(afterPlay(p))return;advance()}
+function doPass(p){U.sfx("pass");G.passes++;G.pass=G.pass||{};G.pass[p]=1;advance()}
 function ai(){if(!G||G.over||G.t==0)return;const p=G.t,h=G.h[p];const ops=options(h);
  const minOpp=Math.min(...[0,1,2,3].filter(i=>i!=p&&!G.out.includes(i)).map(i=>G.h[i].length));
  if(!G.cur){// fillon: luaj më të ulëtin, preferon kombinime të gjata
@@ -653,11 +704,11 @@ function ai(){if(!G||G.over||G.t==0)return;const p=G.t,h=G.h[p];const ops=option
  if(ok[0].c.h>=15&&minOpp>5&&Math.random()<.5){doPass(p);return}
  doPlay(p,ok[0].cs)}
 RG.murlan={open(mode,st){if(st){G={...st,mode,sel:new Set(),msg:""};G.pass={}}else{const d=deck();G={mode,h:[[],[],[],[]],sel:new Set(),cur:null,last:null,lastBy:-1,passes:0,out:[],pass:{},msg:""};d.forEach((c,i)=>G.h[i%4].push(c));G.h.forEach(sortH);
-  G.t=G.h.findIndex(h=>h.some(c=>c.r==3&&c.s==0));G.msg="3♣ → "+NM(G.t)}
+  U.sfx("cards");G.t=G.h.findIndex(h=>h.some(c=>c.r==3&&c.s==0));G.msg="3♣ → "+NM(G.t)}
   draw();if(G.t!=0&&!G.over)setTimeout(ai,900)},
  leave(){if(G&&!G.over)save();G=null},
  click(t){if(!G||G.over)return;const d=t.dataset;
-  if(d.mc!=null){if(G.t!=0)return;const i=+d.mc;G.sel.has(i)?G.sel.delete(i):G.sel.add(i);draw();return}
+  if(d.mc!=null){if(G.t!=0)return;U.sfx("select");const i=+d.mc;G.sel.has(i)?G.sel.delete(i):G.sel.add(i);draw();return}
   if(G.t!=0)return;
   if(d.mlpass!=null){if(!G.cur)return;G.sel.clear();doPass(0);return}
   if(d.mlplay!=null){const cs=[...G.sel].map(i=>G.h[0][i]);if(!cs.length){U.toast(T("Zgjidh letrat"));return}const c=combo(cs);if(!c){U.toast(T("Kjo kombinim nuk vlen"));return}if(!beats(c,G.cur)){U.toast(T("Duhet më e lartë"));return}G.sel.clear();doPlay(0,cs)}}};
@@ -744,14 +795,14 @@ const en=()=>T("Rregullat")=="Rules";
 function menu(){const ic={h:"📜",g:"🏔️",c:"🎭",s:"⚽",m:"🎲"};U.sheet(`<div class="gmshh"><img src="${U.IMG("quiz")}" alt=""><b>${esc(U.N("kuiz","Kuiz Shqipëria"))}</b></div><p class="gmshl">${T("Zgjidh temën")} · 10 ${T("pyetje")}</p><div class="kzcats">${Object.keys(CAT).map(k=>`<button data-kzc="${k}"><span>${ic[k]}</span>${T(CAT[k])}</button>`).join("")}</div>`)}
 function start(cat){U.closeSheet();const pool=Q.filter(q=>cat=="m"||q[0]==cat);const qs=U.shuffle(pool.slice()).slice(0,10).map(q=>{const opts=q[3].map((o,i)=>({sq:o,en:(q[4]||q[3])[i],ok:i==0}));return {q:en()?q[2]:q[1],o:U.shuffle(opts)}});
  G={cat,qs,i:0,score:0,right:0,ans:null};show()}
-function show(){clearInterval(G&&G.tm);if(!G)return;const q=G.qs[G.i];G.left=15;G.ans=null;draw();G.tm=setInterval(()=>{if(!G)return;G.left--;const b=RG.q(".kzbar i");if(b)b.style.width=(G.left/15*100)+"%";const n=RG.q(".kzt");if(n)n.textContent=G.left;if(G.left<=0){clearInterval(G.tm);answer(-1)}},1000)}
+function show(){clearInterval(G&&G.tm);if(!G)return;const q=G.qs[G.i];G.left=15;G.ans=null;draw();G.tm=setInterval(()=>{if(!G)return;G.left--;const b=RG.q(".kzbar i");if(b)b.style.width=(G.left/15*100)+"%";const n=RG.q(".kzt");if(n)n.textContent=G.left;if(G.left<=5&&G.left>0)U.sfx("tick");if(G.left<=0){clearInterval(G.tm);answer(-1)}},1000)}
 function draw(){const q=G.qs[G.i];U.frame(U.gameTop("kuiz","Kuiz Shqipëria",`<span class="bgsc">${G.score}</span>`)+`<div class="gmplay kuiz">
  <div class="kzhd"><span>${T("Pyetja")} ${G.i+1}/${G.qs.length}</span><span class="kzt">${G.left}</span></div><div class="kzbar"><i style="width:${G.left/15*100}%"></i></div>
  <h2 class="kzq">${esc(q.q)}</h2>
  <div class="kzo">${q.o.map((o,k)=>`<button data-kzo="${k}" class="${G.ans!=null?(o.ok?"ok":G.ans==k?"bad":"dim"):""}">${esc(en()?o.en:o.sq)}</button>`).join("")}</div>
  ${G.ans!=null?`<p class="gmstat ${G.qs[G.i].o[G.ans]&&G.qs[G.i].o[G.ans].ok?"good":"warn"}">${G.ans==-1?T("Koha mbaroi"):G.qs[G.i].o[G.ans].ok?T("Saktë!"):T("Gabim")}</p><button class="gmbig" data-kznext>${G.i+1<G.qs.length?T("Pyetja")+" "+(G.i+2)+" →":T("Përfundim")}</button>`:""}
  </div>`,"gmgame")}
-function answer(k){if(!G||G.ans!=null)return;clearInterval(G.tm);G.ans=k;const q=G.qs[G.i];if(k>=0&&q.o[k].ok){G.right++;G.score+=100+G.left*10}draw()}
+function answer(k){if(!G||G.ans!=null)return;clearInterval(G.tm);G.ans=k;const q=G.qs[G.i];if(k>=0&&q.o[k].ok){G.right++;G.score+=100+G.left*10;U.sfx("correct")}else U.sfx("wrong");draw()}
 function finish(){const s=U.stat("kuiz");const rec=G.score>s.best;U.record("kuiz",null,G.score);const res=G.right>=7?"w":G.right>=4?"d":"l";const sc=G.score,r=G.right,cat=G.cat;G=null;
  U.end("kuiz",res,`${r}/10 · ${T("Pikët")}: ${sc}${rec?" · 🏆 "+T("Rekordi"):""}`,"");}
 RG.kuiz={menu,open(){menu()},leave(){if(G)clearInterval(G.tm);G=null},
