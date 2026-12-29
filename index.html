@@ -46,6 +46,7 @@ svg{display:block}
 .lfxp .lfxbd{position:absolute;top:4px;right:5px;font-size:13px;filter:drop-shadow(0 1px 2px #0009);font-weight:400}.lfxp .lfxup{background:none!important;border:0!important;box-shadow:none!important;color:#60a5fa;font:600 13px system-ui,sans-serif;padding:0 8px}
 .sdtx.txw{width:84%;white-space:normal!important;text-align:center}.sdtx.txw>span{display:block;white-space:normal!important;overflow-wrap:anywhere}
 .lrepc{position:absolute;left:10px;bottom:calc(100% + 6px);z-index:6;display:flex;align-items:center;gap:8px;padding:7px 8px 7px 14px;border-radius:14px;background:#000a;backdrop-filter:blur(8px);color:#fff;font-size:13px;width:max-content;max-width:calc(100% - 24px);pointer-events:auto}.lrepc b{color:#7dd3fc}.lrepc button{background:#ffffff26;border:0;color:#fff;width:24px;height:24px;border-radius:50%;font-size:12px}.lat{color:#7dd3fc;font-weight:700}.lat.me{color:#fde047}
+.lvo .lvoi{width:42px;height:42px;object-fit:contain;flex:none}
 </style>
 </head>
 <body>
@@ -4669,9 +4670,9 @@ function viewSheet(){$("#gp")?.remove();const ok=CAM.mode;$(".lroom,#ovl .lsu")?
  <button class="lvo ${ok=="photo"&&!CAM.img?"on":""}" data-lview="prof">👤<span>${tr("Foto e profilit")}<small>${tr("Pa kamerë, vetëm zëri")}</small></span></button>
  <button class="lvo ${ok=="photo"&&CAM.img?"on":""}" data-lview="pick">🖼️<span>${tr("Zgjidh një foto")}<small>${tr("Nga galeria e telefonit")}</small></span></button></div>`)}
 function moreSheet(){$("#gp")?.remove();$(".lroom").insertAdjacentHTML("beforeend",`<div class="gp lvs" id="gp"><div class="grab"></div>
- <button class="lvo" data-lview2>🖼️<span>${tr("Kamera ose foto")}<small>${tr("Zgjidh çfarë shohin shikuesit")}</small></span></button>
- <button class="lvo" data-lmod>🛡️<span>${tr("Moderimi")}<small>${tr("Hesht ose blloko shikues")}</small></span></button>
- <button class="lvo" data-lshare>↗️<span>${tr("Shpërndaj LIVE-in")}<small>${tr("Fto miqtë të shohin")}</small></span></button></div>`)}
+ <button class="lvo" data-lview2><img class="lvoi" src="img/act/lcam.webp" alt=""><span>${tr("Kamera ose foto")}<small>${tr("Zgjidh çfarë shohin shikuesit")}</small></span></button>
+ <button class="lvo" data-lmod><img class="lvoi" src="img/act/lmod.webp" alt=""><span>${tr("Moderimi")}<small>${tr("Hesht ose blloko shikues")}</small></span></button>
+ <button class="lvo" data-lshare><img class="lvoi" src="img/act/lshare.webp" alt=""><span>${tr("Shpërndaj LIVE-in")}<small>${tr("Fto miqtë të shohin")}</small></span></button></div>`)}
 function myCam(){const box=()=>$(".lroom .big");const go=()=>{camPaint();gridLayout()};
  if(CAM.mode=="photo"){go();if(navigator.mediaDevices&&!(CAM.st&&CAM.st.getAudioTracks().length))navigator.mediaDevices.getUserMedia({audio:true}).then(a=>{CAM.st=a}).catch(()=>{});return}
  if(CAM.st&&CAM.st.getVideoTracks().some(t=>t.readyState=="live"))go();else camGet(CAM.face).then(go).catch(()=>toast(tr("Lejo kamerën te cilësimet e telefonit për Rodoc")))}
