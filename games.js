@@ -221,7 +221,7 @@ function pick(id){const g=GAMES.find(x=>x.id==id);if(!g)return;
 function start(id,mode){closeSheet();const G=RG[id];if(!G)return;
  let st=null;if(mode=="cont"){st=DB.save[id];mode=st&&st.mode||"ai2"}else drop(id);
  CUR={id};G.open(mode,st)}
-RG.api={rail:bs=>{const b=bs.filter(Boolean);return b.length?`<div class="gmrail">${b.join("")}</div>`:""},sfx:n=>SFX.play(n),T,N,esc,rnd,shuffle,sleep,IMG,frame,sheet,closeSheet,keep,drop,record,stat,hub:()=>hub(),toast:m=>A.toast(m),
+RG.api={hd:(a,b)=>Math.round(a+Math.random()*(b-a)),rail:bs=>{const b=bs.filter(Boolean);return b.length?`<div class="gmrail">${b.join("")}</div>`:""},sfx:n=>SFX.play(n),T,N,esc,rnd,shuffle,sleep,IMG,frame,sheet,closeSheet,keep,drop,record,stat,hub:()=>hub(),toast:m=>A.toast(m),
  gameTop:(id,sq,right)=>`<div class="gmtop gmdk"><button class="gmib" data-gmback aria-label="back">‹</button><h2>${esc(N(id,sq))}</h2><button class="gmib gmrot" data-gmrot aria-label="rotate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M19 4a6 6 0 0 1 2 6"/><path d="M21 4v3h-3"/></svg></button>${right||""}</div>`,
  pill:(l,r,a,b,turn)=>`<div class="gmpill"><span class="${turn==0?"on":""}">${turn==0?'<i class="gmtm"></i>':""}${esc(l)} <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></span><b>${a} - ${b}</b><span class="${turn==1?"on":""}">${turn==1?'<i class="gmtm"></i>':""}<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg> ${esc(r)}</span></div>`,
  sc:id=>RG.SC[id]||(RG.SC[id]=[0,0]),
@@ -425,13 +425,13 @@ function after(local){const s=G.s,ms=legal(s);
    else{U.record("shah",winW?"w":"l");U.end("shah",winW?"w":"l",winW?T("Fitove!")+" "+T("Shah mat!"):T("Humbe")+" · "+T("Shah mat!"),G.mode)}return}
   G.over=T("Pat — barazim");draw();if(G.mode!="two")U.record("shah","d");U.end("shah","d",G.over,G.mode);return}
  if(insufficient(s.b)||s.h>=100){G.over=T("Material i pamjaftueshëm — barazim");draw();if(G.mode!="two")U.record("shah","d");U.end("shah","d",G.over,G.mode);return}
- save();draw();if(G.mode!="two"&&s.t=="b")setTimeout(ai,350)}
+ save();draw();if(G.mode!="two"&&s.t=="b")setTimeout(ai,U.hd(1100,2600))}
 function snd(m){U.sfx(m.cs?"castle":m.cap?"capture":"move");if(inCheck(G.s,G.s.t))setTimeout(()=>U.sfx("check"),140)}
 function ai(){if(!G||G.over||G.s.t!="b")return;const lv=+G.mode.slice(2)||2;const m=best(G.s,lv);if(!m)return;G.hist.push(G.s);G.s=make(G.s,m);G.last=m;G.sel=null;snd(m);after()}
 function move(m){G.hist.push(G.s);G.s=make(G.s,m);G.last=m;G.sel=null;snd(m);after(true)}
 RG.shah={netInit(){return {st:{s:init(),last:null},hostFirst:true}},
  netApply(st){if(!G)return;G.s=st.s;G.last=st.last||null;G.sel=null;if(G.last)snd(G.last);after(false)},
- open(mode,st){G={mode,s:st&&st.s?st.s:init(),hist:st&&st.hist||[],last:st&&st.last||null,sel:null,over:null};if(mode=="net"){G.side=U.net().role=="host"?"w":"b";after(false);return}draw();if(mode!="two"&&G.s.t=="b")setTimeout(ai,400)},
+ open(mode,st){G={mode,s:st&&st.s?st.s:init(),hist:st&&st.hist||[],last:st&&st.last||null,sel:null,over:null};if(mode=="net"){G.side=U.net().role=="host"?"w":"b";after(false);return}draw();if(mode!="two"&&G.s.t=="b")setTimeout(ai,U.hd(1100,2600))},
  leave(){if(G&&!G.over)save();G=null},
  drag:{src(el){const c=el.closest&&el.closest("[data-gmcell]");if(!c||!canAct())return null;const i=+c.dataset.gmcell,p=G.s.b[i];if(!p||col(p)!=G.s.t)return null;return {id:i,vis:el.getRootNode().querySelector(`img[data-pc="${i}"]`)}},
   dst(el){const c=el.closest&&el.closest("[data-gmcell]");return c?+c.dataset.gmcell:null},
@@ -556,9 +556,9 @@ function win(c){G.over=1;const o=c=="w"?"b":"w";const gam=G.s.off[o]==0;if(!G.re
 function endTurn(){if(!G||G.over)return;G.tn=(G.tn||0)+1;G.s.dice=[];G.seqs=null;G.done=[];G.s.t=G.s.t=="w"?"b":"w";G.msg="";save();
  if(G.mode=="net"){G.msg=T("Po pret lëvizjen e")+" "+U.netNames().opp;U.netSend({s:G.s,sc:G.sc},false,null,null);draw();return}
  if(G.mode=="two"){draw();U.pass(name(G.s.t),()=>{G.msg=T("Radha jote");draw()});return}
- if(G.s.t=="b"){G.msg=T("Telefoni po mendon…");draw();setTimeout(aiTurn,600)}else{G.msg=T("Radha jote");draw()}}
+ if(G.s.t=="b"){G.msg=T("Telefoni po mendon…");draw();setTimeout(aiTurn,U.hd(900,1500))}else{G.msg=T("Radha jote");draw()}}
 async function aiTurn(){if(!G||G.over)return;roll();if(!G.seqs||!G.seqs.length||!G.seqs[0].seq.length)return;const lv=+G.mode.slice(2)||2;const seq=aiPick(G.base,"b",G.s.dice,lv);
- for(const m of seq){await U.sleep(550);if(!G||G.over)return;step({f:m.f,t:m.t,d:m.d});if(G.over)return}}
+ for(const m of seq){await U.sleep(U.hd(850,1400));if(!G||G.over)return;step({f:m.f,t:m.t,d:m.d});if(G.over)return}}
 RG.tavell={netInit(){const s=init();const a=1+U.rnd(6);let b=1+U.rnd(6);while(b==a)b=1+U.rnd(6);s.t=a>b?"w":"b";return {st:{s,sc:{w:0,b:0},open:[a,b]},hostFirst:s.t=="w"}},
  netApply(st){if(!G)return;G.tn=(G.tn||0)+1;U.sfx("checker");G.s=st.s;G.s.dice=[];G.sc=st.sc||G.sc;G.sel=null;G.done=[];G.seqs=null;
   if(st.won){G.remoteEnd=1;win(st.won);return}G.msg=myT()?T("Radha jote"):T("Po pret lëvizjen e")+" "+U.netNames().opp;draw()},
@@ -567,7 +567,7 @@ RG.tavell={netInit(){const s=init();const a=1+U.rnd(6);let b=1+U.rnd(6);while(b=
   G={mode,s:st?st.s:init(),sc:st&&st.sc||{w:0,b:0},sel:null,done:[],usedD:[0,0],msg:""};
   if(st&&G.s.dice&&G.s.dice.length){G.s.dice=[]} // pas rihapjes fillon me hedhje zaresh
   if(!st){const a=1+U.rnd(6);let b=1+U.rnd(6);while(b==a)b=1+U.rnd(6);G.s.t=a>b?"w":"b";G.msg=`🎲 ${a} : ${b}`}
-  draw();if(mode!="two"&&G.s.t=="b")setTimeout(aiTurn,900)},
+  draw();if(mode!="two"&&G.s.t=="b")setTimeout(aiTurn,U.hd(1000,1600))},
  leave(){if(G&&!G.over&&G.mode!="net"){if(G.base&&G.done.length){G.s=G.base;G.s.dice=[]}save()}G=null},
  drag:{src(el){const h=el.closest&&el.closest(".tvhit");if(!h||!G||G.over||!myT()||!G.s.dice.length)return null;const c=h.dataset.gmcell;if(!own(c))return null;return {id:c,vis:el.getRootNode().querySelector(`.tvk[data-pt="${c}"]`)}},
   dst(el){const h=el.closest&&el.closest(".tvhit");return h?h.dataset.gmcell:null},
@@ -637,7 +637,7 @@ function roundEnd(winner,blocked){const r=G.r;let pts;
 function newRound(starter){G.r=deal();G.sel=null;G.passes=0;
  if(starter==null){let best=-1;for(let p=0;p<2;p++)for(const t of G.r.h[p]){const v=t[0]==t[1]?100+t[0]:t[0]+t[1];if(v>best){best=v;starter=p}}}
  G.t=starter;G.msg=name(G.t)+" · "+T("Luaj");save();draw();turnStart()}
-function turnStart(){if(G.over)return;if(G.mode=="two"||G.mode=="net"){draw();return}if(G.t==1)setTimeout(ai,700)}
+function turnStart(){if(G.over)return;if(G.mode=="two"||G.mode=="net"){draw();return}if(G.t==1)setTimeout(ai,U.hd(1200,2400))}
 function next(){G.sel=null;G.t=1-G.t;save();
  if(G.mode=="net"){G.rinfo=null;G.msg=G.t==G.side?T("Radha jote"):T("Po pret lëvizjen e")+" "+U.netNames().opp;U.netSend(st(),G.t==G.side,null,null);draw();return}
  if(G.mode=="two"){draw();U.pass(name(G.t),()=>{G.msg=name(G.t)+" · "+T("Luaj");draw()});return}
@@ -648,7 +648,7 @@ function pass(){U.sfx("pass");G.passes++;G.msg=name(G.t)+" · "+T("Kalo");if(G.p
 async function ai(){if(!G||G.over||G.t!=1)return;const r=G.r,lv=+G.mode.slice(2)||2;
  for(;;){const opts=[];r.h[1].forEach((t,i)=>fits(r,t).forEach(s=>opts.push({i,s,v:t[0]+t[1]+(t[0]==t[1]?3:0)})));
   if(opts.length){let o;if(lv==1)o=opts[U.rnd(opts.length)];else{opts.sort((a,b)=>b.v-a.v);o=opts[0]}play(1,o.i,o.s);return}
-  if(!r.pile.length){pass();return}U.sfx("drawt");r.h[1].push(r.pile.pop());G.msg=T("Telefoni")+" · "+T("Merr nga stiva");draw();await U.sleep(450);if(!G||G.over)return}}
+  if(!r.pile.length){pass();return}U.sfx("drawt");r.h[1].push(r.pile.pop());G.msg=T("Telefoni")+" · "+T("Merr nga stiva");draw();await U.sleep(U.hd(650,950));if(!G||G.over)return}}
 RG.domino={netInit(){const r=deal();let best=-1,starter=0;for(let p=0;p<2;p++)for(const t of r.h[p]){const v=t[0]==t[1]?100+t[0]:t[0]+t[1];if(v>best){best=v;starter=p}}return {st:{r,t:starter,sc:[0,0],passes:0},hostFirst:starter==0}},
  netApply(s){if(!G)return;if(G.r&&s.r&&s.r.line.length!=G.r.line.length)U.sfx("tile");G.r=s.r;G.t=s.t;G.sc=s.sc;G.passes=s.passes||0;G.sel=null;
   if(s.over){G.over=1;draw();const iw=s.over.w==G.side;U.record("domino",iw?"w":"l");U.end("domino",iw?"w":"l",(iw?T("Fitove!"):T("Humbe"))+` ${G.sc[G.side]} – ${G.sc[1-G.side]}`,"");return}
@@ -730,12 +730,12 @@ function check(local){const s=G.s,p=s.t;if(s.rm){draw();return}
  if(G.mode=="net"){const ls=lost(s,p),w=3-p,iw=ls?w==G.side:null;if(local&&p!=G.side)U.netSend({s:G.s,lm:G.lm},false,ls?"win":null,ls?iw:null);
   if(ls){G.over=1;draw();U.record("mulli",iw?"w":"l");U.end("mulli",iw?"w":"l",iw?T("Fitove!"):T("Humbe"),"");return}draw();return}
  if(lost(s,p)){const w=3-p;G.over=1;draw();if(G.mode=="two")U.end("mulli","d",name(w)+" · "+T("Fitove!"),"two");else{U.record("mulli",w==1?"w":"l");U.end("mulli",w==1?"w":"l",w==1?T("Fitove!"):T("Humbe"),G.mode)}return}
- save();draw();if(G.mode!="two"&&p==2)setTimeout(ai,550)}
+ save();draw();if(G.mode!="two"&&p==2)setTimeout(ai,U.hd(1000,2200))}
 async function ai(){if(!G||G.over||G.s.t!=2)return;const lv=+G.mode.slice(2)||2;const o=aiMove(G.s,2,lv);if(!o){check();return}
- const n=apply(G.s,2,o.m);G.lm=o.m.t;G.s=n;U.sfx("stone");draw();if(n.rm){U.sfx("mill");await U.sleep(500);if(!G)return;G.s=doRemove(n,2,o.x);U.sfx("remove");U.toast(T("Mulli!"))}check()}
+ const n=apply(G.s,2,o.m);G.lm=o.m.t;G.s=n;U.sfx("stone");draw();if(n.rm){U.sfx("mill");await U.sleep(U.hd(800,1200));if(!G)return;G.s=doRemove(n,2,o.x);U.sfx("remove");U.toast(T("Mulli!"))}check()}
 RG.mulli={netInit(){return {st:{s:init(),lm:null},hostFirst:true}},
  netApply(st){if(!G)return;U.sfx("stone");G.s=st.s;G.lm=st.lm;G.sel=null;check(false)},
- open(mode,st){G={mode,s:st&&st.s?st.s:init(),sel:null,lm:null};if(mode=="net"){G.side=U.net().role=="host"?1:2;G.lm=st&&st.lm;check(false);return}draw();if(mode!="two"&&G.s.t==2&&!G.s.rm)setTimeout(ai,500)},
+ open(mode,st){G={mode,s:st&&st.s?st.s:init(),sel:null,lm:null};if(mode=="net"){G.side=U.net().role=="host"?1:2;G.lm=st&&st.lm;check(false);return}draw();if(mode!="two"&&G.s.t==2&&!G.s.rm)setTimeout(ai,U.hd(1000,2200))},
  leave(){if(G&&!G.over)save();G=null},
  drag:{src(el){if(el.closest&&el.closest(".mlpile.me")&&canAct()&&!G.s.rm&&phase(G.s,G.s.t)=="place"){const ims=el.closest(".mlpile").querySelectorAll("img");return ims.length?{id:-1,vis:ims[ims.length-1]}:null}
   const q=el.closest&&el.closest(".mlq");if(!q||!canAct())return null;const s=G.s,p=s.t,i=+q.dataset.gmcell;if(s.rm||phase(s,p)=="place"||s.b[i]!=p)return null;return {id:i,vis:q.querySelector("img")}},
@@ -814,7 +814,7 @@ function advance(){// kalon radhën
  // nëse të gjithë të tjerët kanë kaluar, ai që luajti i fundit fillon lirshëm
  const active=[0,1,2,3].filter(i=>!G.out.includes(i));
  if(G.cur&&G.passes>=active.length-(G.out.includes(G.lastBy)?0:1)){G.cur=null;G.last=null;G.passes=0;G.pass={};n=G.out.includes(G.lastBy)?nextActive(G.lastBy):G.lastBy}
- G.t=n;save();draw();if(G.t!=0)setTimeout(ai,750)}
+ G.t=n;save();draw();if(G.t!=0)setTimeout(ai,U.hd(1200,2500))}
 function doPlay(p,cs){const c=combo(cs);U.sfx(isBomb(c)?"bomb":cs.length>1?"cards":"card");G.h[p]=G.h[p].filter(x=>!cs.includes(x));G.cur=c;G.last={cs};G.lastBy=p;G.passes=0;G.pass={};if(isBomb(c))G.msg=NM(p)+" · "+T("Bombë!");else G.msg="";if(afterPlay(p))return;advance()}
 function doPass(p){U.sfx("pass");G.passes++;G.pass=G.pass||{};G.pass[p]=1;advance()}
 function ai(){if(!G||G.over||G.t==0)return;const p=G.t,h=G.h[p];const ops=options(h);
@@ -831,7 +831,7 @@ function ai(){if(!G||G.over||G.t==0)return;const p=G.t,h=G.h[p];const ops=option
  doPlay(p,ok[0].cs)}
 RG.murlan={open(mode,st){if(st){G={...st,mode,sel:new Set(),msg:""};G.pass={}}else{const d=deck();G={mode,h:[[],[],[],[]],sel:new Set(),cur:null,last:null,lastBy:-1,passes:0,out:[],pass:{},msg:""};d.forEach((c,i)=>G.h[i%4].push(c));G.h.forEach(sortH);
   U.sfx("cards");G.t=G.h.findIndex(h=>h.some(c=>c.r==3&&c.s==0));G.msg="3♣ → "+NM(G.t)}
-  draw();if(G.t!=0&&!G.over)setTimeout(ai,900)},
+  draw();if(G.t!=0&&!G.over)setTimeout(ai,U.hd(1200,2200))},
  leave(){if(G&&!G.over)save();G=null},
  drag:{src(el){const c=el.closest&&el.closest("[data-mc]");if(!c||!G||G.over||G.out.includes(0))return null;return {id:+c.dataset.mc,vis:c}},
   dst(el,x,y){if(!G)return null;const c=el.closest&&el.closest("[data-mc]");if(c)return +c.dataset.mc;const w=el.closest&&el.closest(".mlhandw");if(!w)return null;
@@ -892,7 +892,7 @@ function newHand(){G.hand++;G.board=[];G.street=0;G.show=0;G.win=null;G.raise=0;
  pay(sb,B/2);pay(bbi,B);G.P[sb].last=T("Bllind");G.P[bbi].last=T("Bllind");G.cur=B;G.minR=B;
  G.need=new Set(inHand().filter(i=>!G.P[i].allin));G.t=nextOf(bbi,j=>G.need.has(j));
  U.sfx("shuffle");setTimeout(()=>U.sfx("cards"),350);step()}
-function step(){save();if(G.t<0||!G.need.size){endStreet();return}draw();if(G.t!=0){G.busy=1;setTimeout(ai,700+Math.random()*700)}}
+function step(){save();if(G.t<0||!G.need.size){endStreet();return}draw();if(G.t!=0){G.busy=1;setTimeout(ai,U.hd(1300,3000))}}
 function act(p,a,to){if(!G||G.over||G.t!=p||G.win)return;const q=G.P[p],call=G.cur-q.bet;G.busy=0;
  if(a=="f"){q.fold=1;q.last=T("Hiq");U.sfx("pass")}
  else if(a=="c"){if(call>0){pay(p,call);q.last=q.allin?"All-in":T("Thirr");U.sfx("tile")}else{q.last=T("Prit");U.sfx("tick")}}
@@ -953,7 +953,7 @@ function timer(){if(!G||G.over||G.t!=0||G.win){U.tstop();return}U.turn("pk"+G.ha
 function raiseSheet(){const me=G.P[0],P=pot(),B=bb(),mx=me.bet+me.ch,mn=Math.min(mx,G.cur+G.minR);
  const opts=[[T("Min"),mn],["½ "+T("Poti"),G.cur+Math.max(G.minR,Math.round(P/2/B)*B)],[T("Poti"),G.cur+Math.max(G.minR,Math.round(P/B)*B)],["All-in",mx]].map(([l,v])=>[l,Math.min(v,mx)]);
  const seen=new Set();U.sheet(`<div class="gmshh"><b>${T("Ngri")}</b></div><div class="pkrs">${opts.filter(([l,v])=>!seen.has(v)&&seen.add(v)).map(([l,v])=>`<button class="gmbig${v==mx?" o":""}" data-pkto="${v}">${esc(l)} · ${v}</button>`).join("")}</div>`)}
-RG.poker={_G:()=>G,open(mode,st){if(st&&st.P){G={...st,mode,need:new Set(st.need||[])};G.lv=+String(mode).slice(-1)||2;draw();if(G.win||G.t<0){G.win=null;newHand();return}if(G.t!=0)setTimeout(ai,800);return}
+RG.poker={_G:()=>G,open(mode,st){if(st&&st.P){G={...st,mode,need:new Set(st.need||[])};G.lv=+String(mode).slice(-1)||2;draw();if(G.win||G.t<0){G.win=null;newHand();return}if(G.t!=0)setTimeout(ai,U.hd(1200,2200));return}
   G={mode,lv:+String(mode).slice(-1)||2,hand:0,dealer:Math.random()*4|0,P:[0,1,2,3].map(()=>({ch:START,bet:0,tot:0,h:[],fold:0,allin:0,out:0,last:""})),board:[],need:new Set(),t:-1};newHand()},
  leave(){if(G&&!G.over&&!G.win)save();U.tstop();G=null},
  click(t){if(!G||G.over)return;const d=t.dataset;
@@ -1032,7 +1032,7 @@ function after(local){const s=G.s,ms=moves(s);
  if(!ms.length){const w=opp(s.t);G.over=(G.mode=="two"?name(w)+" · ":"")+(w=="r"?T("Fitove!"):T("Humbe"));draw();
   if(G.mode=="two")U.end("dama","d",name(w)+" · "+T("Fitove!"),"two");else{U.record("dama",w=="r"?"w":"l");U.end("dama",w=="r"?"w":"l",w=="r"?T("Fitove!"):T("Humbe"),G.mode)}return}
  if(s.h>=50){G.over=T("Barazim");draw();if(G.mode!="two")U.record("dama","d");U.end("dama","d",T("Barazim"),G.mode);return}
- save();draw();if(G.mode!="two"&&s.t=="b"){G.busy=1;setTimeout(ai,450)}}
+ save();draw();if(G.mode!="two"&&s.t=="b"){G.busy=1;setTimeout(ai,U.hd(1000,2300))}}
 function ai(){if(!G||G.over)return;const lv=+G.mode.slice(2)||2;const m=best(G.s,lv);G.busy=0;if(!m){after();return}U.sfx(m.caps.length?"capture":"checker");G.s=make(G.s,m);G.last=m;after()}
 /* lëvizja e lojtarit: f -> t (përfundimi, ose një kërcim i ndërmjetëm i marrjes) */
 function tryMove(f,t){const all=G.chain?G.chain.rest:moves(G.s);const fromF=all.filter(m=>(G.chain?G.chain.at:m.f)==f);
@@ -1046,7 +1046,7 @@ function tryMove(f,t){const all=G.chain?G.chain.rest:moves(G.s);const fromF=all.
  G.chain.rest=hop.map(m=>({f:t,path:m.path.slice(1),caps:m.caps.slice(1)}));G.s={...G.s,b};G.sel=t;U.sfx("capture");draw();return true}
 RG.dama={netInit(){return {st:{s:init(),last:null},hostFirst:true}},
  netApply(st){if(!G)return;G.s=st.s;G.last=st.last||null;G.sel=null;G.chain=null;U.sfx(G.last&&G.last.caps&&G.last.caps.length?"capture":"checker");after(false)},
- open(mode,st){G={mode,s:st&&st.s?st.s:init(),sel:null,last:st&&st.last||null,over:null,msg:"",chain:null};if(mode=="net"){G.side=U.net().role=="host"?"r":"b";after(false);return}draw();if(mode!="two"&&G.s.t=="b"){G.busy=1;setTimeout(ai,500)}},
+ open(mode,st){G={mode,s:st&&st.s?st.s:init(),sel:null,last:st&&st.last||null,over:null,msg:"",chain:null};if(mode=="net"){G.side=U.net().role=="host"?"r":"b";after(false);return}draw();if(mode!="two"&&G.s.t=="b"){G.busy=1;setTimeout(ai,U.hd(1000,2000))}},
  leave(){if(G&&!G.over){if(G.chain){G.s=G.chain.s0;G.chain=null}save()}G=null},
  drag:{src(el){const c=el.closest&&el.closest(".dqc");if(!c||!canAct())return null;const i=+c.dataset.gmcell,p=G.s.b[i];if(!own(p,G.s.t))return null;if(G.chain&&i!=G.chain.at)return null;return {id:i,vis:c.querySelector("img")}},
   dst(el){const c=el.closest&&el.closest(".dqc");return c?+c.dataset.gmcell:null},
@@ -1098,23 +1098,23 @@ async function roll(){if(G.rolling||G.dice||G.over)return;G.rolling=1;G.rollD=1+
  const mv=movable(k,d);
  if(!mv.length){G.msg=name(k)+" · "+T("Nuk ke lëvizje");draw();setTimeout(()=>{if(!G)return;G.dice=null;nextTurn()},1000);return}
  G.msg=human(k)?(G.mode=="two"?name(k)+" · ":"")+T("Zgjidh gurin"):"";draw();
- if(!human(k)){setTimeout(aiPick,550);return}
+ if(!human(k)){setTimeout(aiPick,U.hd(700,1300));return}
  const uniq=new Set(mv.map(i=>G.pc[k][i]));if(uniq.size==1)setTimeout(()=>{if(G&&G.dice&&cur()==k&&!G.anim)move(k,mv[0])},450)}
 async function move(k,i){const d=G.dice;if(!d||!canMove(k,i,d)||G.anim)return false;G.anim=1;G.dice=null;G.msg="";
  let p=G.pc[k][i];
  if(p<0){G.pc[k][i]=0;U.sfx("checker");draw();await U.sleep(200)}
- else for(let s=0;s<d;s++){G.pc[k][i]=++p;U.sfx("move");draw();await U.sleep(150);if(!G)return true}
+ else for(let s=0;s<d;s++){G.pc[k][i]=++p;U.sfx("move");draw();await U.sleep(260);if(!G)return true}
  if(!G)return true;p=G.pc[k][i];let bonus=d==6;G.lastP=[k,i];
  if(p<=50){const a=absIdx(k,p);if(!SAFE.has(a))for(const c of G.pl){if(c==k)continue;G.pc[c].forEach((q,j)=>{if(q>=0&&q<=50&&absIdx(c,q)==a){G.pc[c][j]=-1;bonus=true;U.sfx("hit");G.msg=name(k)+" → "+name(c)+" 🏠"}})}}
  if(p==56){U.sfx("bearoff");bonus=true}
  G.anim=0;
  if(G.pc[k].every(q=>q>=56)){G.over=name(k)+" · "+T("Fitove!");draw();const res=G.mode=="two"?"d":k=="r"?"w":"l";if(G.mode!="two")U.record("ludo",res);U.end("ludo",res,G.mode=="two"?name(k)+" · "+T("Fitove!"):k=="r"?T("Fitove!"):name(k)+" "+T("fitoi")+" · "+T("Humbe"),G.mode);return true}
  save();
- if(bonus){G.msg=(G.msg?G.msg+" · ":"")+name(k)+" · "+T("Hidh sërish");draw();if(!human(k))setTimeout(roll,600);return true}
+ if(bonus){G.msg=(G.msg?G.msg+" · ":"")+name(k)+" · "+T("Hidh sërish");draw();if(!human(k))setTimeout(roll,U.hd(900,1500));return true}
  nextTurn();return true}
 function nextTurn(){if(!G||G.over)return;G.sixes=0;G.t=(G.t+1)%G.pl.length;G.turnN=(G.turnN||0)+1;G.dice=null;const k=cur();save();
  if(G.mode=="two"){draw();U.pass(name(k),()=>{G.msg=name(k)+" · "+T("Hidh zarin");draw()});return}
- G.msg=human(k)?T("Radha jote"):name(k)+"…";draw();if(!human(k))setTimeout(roll,700)}
+ G.msg=human(k)?T("Radha jote"):name(k)+"…";draw();if(!human(k))setTimeout(roll,U.hd(900,1500))}
 function aiPick(){if(!G||G.over)return;const k=cur(),d=G.dice;const mv=movable(k,d);if(!mv.length)return;const lv=+G.mode.slice(2)||2;
  const score=i=>{const p=G.pc[k][i],np=p<0?0:p+d;let s=0;
   if(np==56)s+=60;if(p<0)s+=40;
@@ -1126,7 +1126,7 @@ function aiPick(){if(!G||G.over)return;const k=cur(),d=G.dice;const mv=movable(k
  mv.sort((a,b)=>score(b)-score(a));move(k,mv[0])}
 RG.ludo={
  open(mode,st){const pl=st&&st.pl||(mode=="two"?["r","b"]:["r","y","b","g"]);G={mode,pl,pc:st&&st.pc||Object.fromEntries(pl.map(k=>[k,[-1,-1,-1,-1]])),t:st&&st.t||0,dice:null,msg:"",turnN:0};
-  G.msg=human(cur())?(mode=="two"?name(cur())+" · ":"")+T("Hidh zarin"):"";draw();if(!human(cur()))setTimeout(roll,700)},
+  G.msg=human(cur())?(mode=="two"?name(cur())+" · ":"")+T("Hidh zarin"):"";draw();if(!human(cur()))setTimeout(roll,U.hd(900,1500))},
  leave(){if(G&&!G.over&&!G.anim){G.dice=null;save()}G=null},
  drag:{src(el){const im=el.closest&&el.closest(".ldp");if(!im||!G||G.over||G.anim||!G.dice)return null;const k=im.dataset.lp[0],i=+im.dataset.lp[1];if(k!=cur()||!human(k))return null;return {id:i,vis:im}},
   dst(el){return el.closest&&el.closest(".ldimg")?"go":null},
