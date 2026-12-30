@@ -229,7 +229,7 @@ RG.rules={};
 /* ---------- lojë me shokun (online) ---------- */
 const NET={sid:null};RG.NET=NET;
 const netOK=()=>!!(A&&A.net&&A.net.on());
-const NETG=["shah","tavell","domino","mulli"];
+const NETG=["shah","tavell","domino","mulli","dama"];
 Object.assign(EN,{"Luaj me një shok":"Play with a friend","Zgjidh shokun":"Choose a friend","Kërko shokun…":"Search friends…","Ndiq dikë që ta ftosh në lojë":"Follow someone to invite them to a game","Po pret":"Waiting for","Anulo ftesën":"Cancel invite","Ftesa u refuzua":"Invite declined","Ftesa u anulua":"Invite cancelled","Ftesat dhe lojërat online":"Invites & online games","të fton":"invites you","Prano":"Accept","Jo":"No","Radha e":"Turn:","Pret përgjigje":"Waiting for reply","Shkruaj…":"Type…","Dërgo":"Send","Dorëzohu":"Resign","Shtyp sërish për t'u dorëzuar":"Tap again to resign","u dorëzua":"resigned","U dorëzove":"You resigned","Lidhja u ndërpre — po provoj sërish":"Connection lost — retrying","Hyr në llogari për të luajtur me shokun":"Log in to play with a friend","Të ftova të luajmë":"I invited you to play","Hap Rodoc → + → Lojëra":"Open Rodoc → + → Games","Miq":"Friends","Duket se SQL-ja e lojërave online s'është ngjitur ende":"The online games SQL hasn't been added yet","Chat":"Chat","Po pret lëvizjen e":"Waiting for"});
 function netErr(e){const m=String(e&&e.message||e);if(/game_|schema cache|does not exist|404/.test(m))return T("Duket se SQL-ja e lojërave online s'është ngjitur ende");return m}
 const GAV=(n,seed,long)=>`<span class="gmav">${A.net.avatar(n)}</span>`;
@@ -873,27 +873,32 @@ function ab(s,d,a,bb){NODES++;const ms=moves(s);if(!ms.length)return s.t=="b"?-9
 function best(s,lv){const ms=moves(s);if(!ms.length)return null;if(lv==1&&Math.random()<.45)return ms[U.rnd(ms.length)];NODES=0;const d=lv==1?2:lv==2?4:6;
  let bm=null,bv=s.t=="b"?-1e9:1e9;for(const m of U.shuffle(ms.slice())){const v=ab(make(s,m),d-1,-1e9,1e9);if(s.t=="b"?v>bv:v<bv){bv=v;bm=m}}return bm||ms[0]}
 let G=null;
-const name=c=>G.mode=="two"?(c=="r"?T("Lojtari 1"):T("Lojtari 2")):(c=="r"?T("Ti"):T("Telefoni"));
-const canAct=()=>G&&!G.over&&!G.busy&&(G.mode=="two"||G.s.t=="r");
-function save(){if(!G.over)U.keep("dama",{mode:G.mode,s:G.s},`${name("r")} · ${name("b")}`)}
+const name=c=>G.mode=="net"?(c==G.side?U.netNames().me:U.netNames().opp):G.mode=="two"?(c=="r"?T("Lojtari 1"):T("Lojtari 2")):(c=="r"?T("Ti"):T("Telefoni"));
+const canAct=()=>G&&!G.over&&!G.busy&&(G.mode=="net"?G.s.t==G.side:(G.mode=="two"||G.s.t=="r"));
+function save(){if(G.mode=="net")return;if(!G.over)U.keep("dama",{mode:G.mode,s:G.s},`${name("r")} · ${name("b")}`)}
 function count(c){return G.s.b.filter(p=>p&&p[0]==c).length}
 function draw(){const s=G.s,lm=G.last;let cells="";
  const F=6,CW=88/8;
- for(let r=0;r<8;r++)for(let c=0;c<8;c++){if((r+c)%2==0)continue;const i=ix(r,c),p=s.b[i];
+ const fl=G.mode=="net"&&G.side=="b";
+ for(let rr=0;rr<8;rr++)for(let cc=0;cc<8;cc++){const r=fl?7-rr:rr,c=fl?7-cc:cc;if((r+c)%2==0)continue;const i=ix(r,c),p=s.b[i];
   const cls=(G.sel==i?" sel":"")+(lm&&(lm.f==i||lm.path.includes(i))?" lm":"");
-  cells+=`<div class="dqc${cls}" data-gmcell="${i}" style="left:${F+c*CW}%;top:${F+r*CW}%;width:${CW}%;height:${CW}%">${p?`<img src="img/gm/dm/${p[0]}${isK(p)?"k":""}.webp" alt="">`:""}</div>`}
+  cells+=`<div class="dqc${cls}" data-gmcell="${i}" style="left:${F+cc*CW}%;top:${F+rr*CW}%;width:${CW}%;height:${CW}%">${p?`<img src="img/gm/dm/${p[0]}${isK(p)?"k":""}.webp" alt="">`:""}</div>`}
  const lost=c=>`<span class="dqlost">${Array(12-count(c)).fill(`<img src="img/gm/dm/${c}.webp" alt="">`).join("")}</span>`;
- U.frame(U.gameTop("dama","Damë")+`<div class="gmplay dama gmhasrail">${U.pill(name("r"),name("b"),U.sc("dama")[0],U.sc("dama")[1],G.over?-1:s.t=="r"?0:1)}
- <div class="chpl top"><img class="mlst" src="img/gm/dm/b.webp" alt=""><b>${esc(name("b"))}</b>${lost("r")}</div>
+ const me=G.mode=="net"?G.side:"r",op=opp(me);
+ U.frame(U.gameTop("dama","Damë",G.mode=="net"?U.netTop():"")+`<div class="gmplay dama gmhasrail">${U.pill(name(me),name(op),U.sc("dama")[0],U.sc("dama")[1],G.over?-1:s.t==me?0:1)}
+ <div class="chpl top"><img class="mlst" src="img/gm/dm/${op}.webp" alt=""><b>${esc(name(op))}</b>${lost(me)}</div>
  <div class="dqbw"><div class="dqimg">${cells}</div></div>
- <div class="chpl"><img class="mlst" src="img/gm/dm/r.webp" alt=""><b>${esc(name("r"))}</b>${lost("b")}</div>
- <p class="gmstat">${esc(G.over||G.msg||(canAct()?(G.mode=="two"?name(s.t)+" · ":"")+T("Radha jote"):T("Telefoni po mendon…")))}</p>
+ <div class="chpl"><img class="mlst" src="img/gm/dm/${me}.webp" alt=""><b>${esc(name(me))}</b>${lost(op)}</div>
+ <p class="gmstat">${esc(G.over||G.msg||(canAct()?(G.mode=="two"?name(s.t)+" · ":"")+T("Radha jote"):G.mode=="net"?T("Po pret lëvizjen e")+" "+U.netNames().opp:T("Telefoni po mendon…")))}</p>
  ${U.rail([`<button class="gmrb" data-gmrules="dama" aria-label="${T("Rregullat")}">?</button>`])}</div>`,"gmgame");timer()}
-function timer(){if(G.mode!="two"||G.over){U.tstop();return}
- U.turn("dq"+G.s.b.join("")+G.s.t+(G.chain?1:0),60,()=>{if(!G||G.over)return;U.toast(T("Koha mbaroi"));const ms=G.chain?G.chain.rest:moves(G.s);if(ms.length)finishMove(ms[U.rnd(ms.length)])})}
+function timer(){if((G.mode!="two"&&G.mode!="net")||G.over){U.tstop();return}
+ U.turn("dq"+G.s.b.join("")+G.s.t+(G.chain?1:0),60,(G.mode=="net"&&G.s.t!=G.side)?null:()=>{if(!G||G.over)return;U.toast(T("Koha mbaroi"));const ms=G.chain?G.chain.rest:moves(G.s);if(ms.length)finishMove(ms[U.rnd(ms.length)])})}
 function finishMove(m){if(G.chain){const full={f:G.chain.f0,path:[...G.chain.done,...m.path],caps:[...G.chain.caps,...m.caps]};G.s=G.chain.s0;G.chain=null;m=full}
- U.sfx(m.caps.length?"capture":"checker");G.s=make(G.s,m);G.last=m;G.sel=null;G.msg="";after()}
-function after(){const s=G.s,ms=moves(s);
+ U.sfx(m.caps.length?"capture":"checker");G.s=make(G.s,m);G.last=m;G.sel=null;G.msg="";after(true)}
+function after(local){const s=G.s,ms=moves(s);
+ if(G.mode=="net"){let fin=null,iw=null,msg="";if(!ms.length){const w=opp(s.t);fin="win";iw=w==G.side;msg=iw?T("Fitove!"):T("Humbe")}else if(s.h>=50){fin="draw";msg=T("Barazim")}
+  if(local)U.netSend({s:G.s,last:G.last},s.t==G.side,fin,iw);
+  if(fin){G.over=msg;draw();U.record("dama",iw==null?"d":iw?"w":"l");U.end("dama",iw==null?"d":iw?"w":"l",msg,"");return}draw();return}
  if(!ms.length){const w=opp(s.t);G.over=(G.mode=="two"?name(w)+" · ":"")+(w=="r"?T("Fitove!"):T("Humbe"));draw();
   if(G.mode=="two")U.end("dama","d",name(w)+" · "+T("Fitove!"),"two");else{U.record("dama",w=="r"?"w":"l");U.end("dama",w=="r"?"w":"l",w=="r"?T("Fitove!"):T("Humbe"),G.mode)}return}
  if(s.h>=50){G.over=T("Barazim");draw();if(G.mode!="two")U.record("dama","d");U.end("dama","d",T("Barazim"),G.mode);return}
@@ -909,8 +914,9 @@ function tryMove(f,t){const all=G.chain?G.chain.rest:moves(G.s);const fromF=all.
  const m0=hop[0],cap=m0.caps[0];if(!G.chain)G.chain={f0:f,s0:G.s,done:[],caps:[]};
  const b=G.s.b.slice();b[t]=b[f];b[f]="";b[cap]="";G.chain.done.push(t);G.chain.caps.push(cap);G.chain.at=t;
  G.chain.rest=hop.map(m=>({f:t,path:m.path.slice(1),caps:m.caps.slice(1)}));G.s={...G.s,b};G.sel=t;U.sfx("capture");draw();return true}
-RG.dama={
- open(mode,st){G={mode,s:st&&st.s?st.s:init(),sel:null,last:null,over:null,msg:"",chain:null};draw();if(mode!="two"&&G.s.t=="b"){G.busy=1;setTimeout(ai,500)}},
+RG.dama={netInit(){return {st:{s:init(),last:null},hostFirst:true}},
+ netApply(st){if(!G)return;G.s=st.s;G.last=st.last||null;G.sel=null;G.chain=null;U.sfx(G.last&&G.last.caps&&G.last.caps.length?"capture":"checker");after(false)},
+ open(mode,st){G={mode,s:st&&st.s?st.s:init(),sel:null,last:st&&st.last||null,over:null,msg:"",chain:null};if(mode=="net"){G.side=U.net().role=="host"?"r":"b";after(false);return}draw();if(mode!="two"&&G.s.t=="b"){G.busy=1;setTimeout(ai,500)}},
  leave(){if(G&&!G.over){if(G.chain){G.s=G.chain.s0;G.chain=null}save()}G=null},
  drag:{src(el){const c=el.closest&&el.closest(".dqc");if(!c||!canAct())return null;const i=+c.dataset.gmcell,p=G.s.b[i];if(!own(p,G.s.t))return null;if(G.chain&&i!=G.chain.at)return null;return {id:i,vis:c.querySelector("img")}},
   dst(el){const c=el.closest&&el.closest(".dqc");return c?+c.dataset.gmcell:null},
