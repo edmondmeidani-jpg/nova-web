@@ -184,7 +184,7 @@ function tStop(){clearInterval(TM.iv);TM.iv=0;TM.cb=null;TM.key=null;const r=roo
 function tFill(){const left=Math.max(0,Math.ceil((TM.end-Date.now())/1000));const r=root();if(r)r.querySelectorAll(".gmtm").forEach(x=>{x.textContent=left;x.classList.toggle("low",left<=10)});return left}
 function tTick(){const left=tFill();if(left<=5&&left>0&&left!==TM.last){TM.last=left;SFX.play("tick")}if(left<=0){const cb=TM.cb;tStop();cb&&cb()}}
 function subTxt(g){const s=stat(g.id);if(g.id=="kuiz")return s.best?T("Rekordi")+": "+s.best:T(g.cat);return s.w?s.w+" "+T("fitore"):T(g.cat)}
-function hub(){CUR=null;V.screen="hub";tStop();
+function hub(){if(CUR&&CUR.id!="_wait"&&RG[CUR.id]&&RG[CUR.id].leave){try{RG[CUR.id].leave()}catch(_){}}CUR=null;V.screen="hub";tStop();
  const last=DB.last&&DB.save[DB.last.id]?GAMES.find(g=>g.id==DB.last.id):null;
  const cats=["Të gjitha","Tavolinë","Letra","Strategji","Arcade"];
  const match=g=>(V.cat=="Të gjitha"||g.cat==V.cat)&&(!V.q||N(g.id,g.sq).toLowerCase().includes(V.q.toLowerCase())||g.sq.toLowerCase().includes(V.q.toLowerCase()));
@@ -319,7 +319,7 @@ function onInput(e){if(e.target.id=="gmfq"){const q=e.target.value.toLowerCase()
 RG.back=()=>{const r=root();if(!r)return false;if($("#gmsh")){closeSheet();return true}
  if(CUR){if(CUR.id=="_wait"){clearInterval(NET.tm);NET.sid=null;CUR=null;hub();return true}const G=RG[CUR.id];try{G&&G.leave&&G.leave()}catch(_){}clearInterval(NET.tm);NET.sid=null;CUR=null;hub();return true}return false};
 RG.open=(api,after)=>{A=api;V.search=false;V.q="";hub();if(after)setTimeout(after,50)};
-RG.isOpen=()=>!!root();
+RG.isOpen=()=>!!root();RG.curId=()=>CUR&&CUR.id;
 })();
 
 /* Shah */
@@ -537,7 +537,7 @@ function draw(){
  <p class="gmstat">${esc(G.msg||"")}</p>
  ${U.rail([mine&&!s.dice.length&&!G.over?`<button class="gmrb hot" data-bgroll aria-label="${T("Hidh zaret")}">🎲</button>`:"",G.mode!="net"?`<button class="gmrb" data-gmrules="tavell" aria-label="${T("Rregullat")}">?</button>`:""])}
  </div>`,"gmgame");timer()}
-addEventListener("resize",()=>{clearTimeout(RG._tvrz);RG._tvrz=setTimeout(()=>{if(G&&RG.isOpen())try{draw()}catch(_){}},200)});
+addEventListener("resize",()=>{clearTimeout(RG._tvrz);RG._tvrz=setTimeout(()=>{if(G&&RG.isOpen()&&RG.curId&&RG.curId()=="tavell")try{draw()}catch(_){}},200)});
 function timer(){if((G.mode!="two"&&G.mode!="net")||G.over){U.tstop();return}
  U.turn("tv"+G.s.t+":"+(G.tn||0),60,(G.mode=="two"||G.s.t==G.side)?()=>{if(G&&!G.over){U.toast(T("Koha mbaroi"));G.sel=null;endTurn()}}:null)}
 function own(c){const s=G.s,t=s.t;if(c=="bar")return s.bar[t]>0;if(c=="off"||c==null)return false;return s.p[+c]*sgn(t)>0}
