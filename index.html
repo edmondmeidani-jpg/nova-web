@@ -3595,7 +3595,7 @@ html body .upv .pbtn .p1.upmsg,html body .upv .pbtn .p1.upf:not(.done){backgroun
 .banov{position:fixed;inset:0;z-index:2147483000;background:#0b0d12f2;display:flex;align-items:center;justify-content:center;padding:24px}.banb{max-width:360px;width:100%;text-align:center;color:#f1f5f9}.banb .ei{width:64px;height:64px}.banb h2{margin:12px 0 8px;font-size:21px}.banb p{color:#cbd5e1;font-size:15px;line-height:1.4;margin:6px 0}.banb .banr{font-size:14px;color:#94a3b8}.banb button{display:block;width:100%;margin-top:10px;padding:14px;border-radius:14px;border:0;background:#2563eb;color:#fff;font-weight:700;font-size:16px}.banb button.o{background:transparent;border:1px solid #ffffff33}
 </style>
 <script>
-window.RODOC_BUILD="432";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
+window.RODOC_BUILD="434";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
  const noise=/ResizeObserver|^Script error\.?$|Failed to fetch|NetworkError|Load failed|AbortError|play\(\)|NotAllowedError|NotSupportedError|interrupted by a (new load|call to pause)|Network request failed|The operation was aborted/i;
  async function flush(){if(flush.b||!Q.length)return;const R=window.RB;if(!R||!R.f){clearTimeout(flush.t);flush.t=setTimeout(flush,4000);return}flush.b=1;while(Q.length){const x=Q.shift();try{await R.f("/rest/v1/app_errors",{m:"POST",body:x,h:{Prefer:"return=minimal"}})}catch(_){break}}flush.b=0}
  function add(msg,stack){msg=String(msg||"").slice(0,480);if(!msg||noise.test(msg))return;const k=msg.slice(0,120);if(seen.has(k)||n>=8)return;seen.add(k);n++;
@@ -7116,6 +7116,7 @@ window.RB=(()=>{
   try{await PN.createChannel({id:"rodoc_msg",name:"Mesazhet",description:"Mesazhet e reja në Rodoc",importance:5,visibility:1,sound:"default",vibration:true})}catch(_){}try{await PN.createChannel({id:"rodoc_act",name:"Aktiviteti",description:"Ndjekës të rinj dhe aktivitet në Rodoc",importance:4,visibility:1,sound:"default",vibration:true})}catch(_){}
   await PN.addListener("registration",t=>{R.rpc("save_push_token",{t:t.value,p:"android"}).catch(()=>{})});
   await PN.addListener("registrationError",e=>{console.log("push err",e)});
+  await PN.addListener("pushNotificationReceived",n=>{try{const k=(n&&n.data&&n.data.kind)||"";if(k=="msg")R.pollMsgs().catch(()=>{});else if(k=="call"||k=="miss"||k=="missv")R.callPoll();else R.ntCount()}catch(_){}});
   await PN.addListener("pushNotificationActionPerformed",a=>{const dd=a&&a.notification&&a.notification.data||{},f=dd.from;if(f)setTimeout(()=>{try{if(dd.kind=="live"&&dd.room){R.liveWatchRoom(dd.room);return}if(dd.kind=="follow"){const u=Object.keys(R.RU||{}).find(k=>R.RU[k]&&R.RU[k].name==f);u?userProfile(u):(document.querySelector('[data-open="notif"]')||{click(){}}).click()}else openChat(f)}catch(_){}},600)});
   let st=await PN.checkPermissions();if(st.receive==="prompt"||st.receive==="prompt-with-rationale")st=await PN.requestPermissions();if(st.receive!=="granted")return;await PN.register()}catch(e){console.log("pushReg",e)}};
 
@@ -7304,7 +7305,17 @@ window.RB=(()=>{
  R.ONL=new Set();R.beat=async()=>{if(!R.on||document.hidden)return;try{await R.upd("profiles","id=eq."+ses.uid,{last_seen:new Date().toISOString()})}catch(_){}
     try{const t=new Date(Date.now()-150000).toISOString(),rows=await R.get("profiles","select=id,last_seen&last_seen=gt."+encodeURIComponent(t));const o=new Set();(rows||[]).forEach(r=>{const u=R.BYID[r.id];if(u&&r.id!==ses.uid)o.add(u.n)});const ch=[...o].sort().join()!=[...R.ONL].sort().join();R.ONL=o;if(ch&&!$("#ovl")?.children.length)render(true)}catch(_){}};
     document.addEventListener("visibilitychange",()=>{if(!document.hidden)R.beat()});
- R.ntCount=async()=>{if(!R.on)return;try{await Promise.all([R.loadNotifs(),R.loadReqs()]);const seen=+(localStorage.getItem("nova-ntseen")||0),n=(R.NOTIFS||[]).filter(x=>new Date(x.t)>seen).length+R.REQS.length;if(n!==S.ntUnseen){S.ntUnseen=n;if(S.tab=="home"&&!$("#ovl")?.children.length)render(true)}}catch(_){}};
+ R.ntKnown=null;R.ntCount=async()=>{if(!R.on||R.ntBusy)return;R.ntBusy=1;try{await Promise.all([R.loadNotifs(),R.loadReqs()]);const seen=+(localStorage.getItem("nova-ntseen")||0),n=(R.NOTIFS||[]).filter(x=>new Date(x.t)>seen).length+R.REQS.length;
+   /* njoftimet e reja që sapo erdhën: tregohen sa herë vijnë (flluska, zile, dridhje) */
+   const keys=new Set([...(R.NOTIFS||[]).map(x=>x.k+":"+x.uid+":"+x.t),...R.REQS.map(r=>"req:"+r.requester)]);
+   if(R.ntKnown){const fresh=(R.NOTIFS||[]).filter(x=>!R.ntKnown.has(x.k+":"+x.uid+":"+x.t)&&new Date(x.t)>seen&&!(S.blocked&&S.blocked.has((R.BYID[x.uid]||{}).n))),nreq=R.REQS.filter(r=>!R.ntKnown.has("req:"+r.requester)).length;
+    if(fresh.length||nreq){if(!actBubble.real||S.notifSeen)S.act={cmt:0,at:0,like:0,fol:0};const a=S.act||(S.act={cmt:0,at:0,like:0,fol:0});fresh.forEach(x=>{x.k=="cmt"?a.cmt++:x.k=="fol"?a.fol++:a.like++});a.fol+=nreq;S.notifSeen=0;actBubble.real=1;actBubble.shown=0;$("#actb")?.remove();
+     const k0=fresh[0]&&fresh[0].k,on=S.set.pnot!==false&&(k0=="fol"||nreq?true:S.set.nlike!==false);if(on&&!document.hidden){try{SND.ntf("like")}catch(_){}try{SND.vib([18,40,18])}catch(_){}}
+     clearTimeout(R.ntBt);R.ntBt=setTimeout(actBubble,n!==S.ntUnseen?450:50)}}
+   R.ntKnown=keys;
+   if(n!==S.ntUnseen){S.ntUnseen=n;if(S.tab=="home"&&!$("#ovl")?.children.length)render(true);else R.ntBadge()}else R.ntBadge()}catch(_){}finally{R.ntBusy=0}};
+  R.ntBadge=()=>{document.querySelectorAll('[data-open="notif"]').forEach(b=>{let e=b.querySelector(".nbadge");const n=S.ntUnseen||0;b.classList.toggle("bellred",!!n);if(!n){e&&e.remove();return}if(!e){b.insertAdjacentHTML("beforeend",'<span class="nbadge"></span>');e=b.querySelector(".nbadge")}e.textContent=n>99?"99+":n})};
+  setInterval(()=>{if(R.on&&!document.hidden)R.ntCount()},15000);
 
  R.cvDel=async()=>{if(!R.on)return;try{await R.upd("profiles","id=eq."+ses.uid,{cover_url:null})}catch(e){}};
 
