@@ -111,7 +111,7 @@ const SFX=(()=>{let ctx=null,master=null;
   pop:t=>tone(t,700,.09,.2,"sine",1300),
   tap:t=>tone(t,1200,.035,.08,"sine")
  };
- const SM={deal:["cc",4,1],move:["wl",5,1.3],capture:["wm",5,1],castle:["wl",5,.9,2],dice:["dice",4,1],checker:["wl",5,1.6,2],hit:["wm",5,1.5,2],bearoff:["cs",3,.9],tile:["cc",4,1.6,2],drawt:["ch",6,.8],card:["cp",4,1],cards:["fan",1,.9],shuffle:["shuffle",0,.9],pass:["shove",1,.5],select:["sl",[1,2,4,6],.45],stone:["wm",5,.9],remove:["ch",6,.8],tick:["click",0,.6],check:["bell",0,.8],mill:["mill",0,1],correct:["ok",0,.9],wrong:["no",0,.9],win:["win",0,1],lose:["lose",0,1],draw:["drw",0,.9],pop:["pop",0,.8],bomb:["bomb",0,1]};
+ const SM={deal:["cc",4,1],move:["wl",5,1.3],capture:["wm",5,1],castle:["wl",5,.9,2],dice:["dice",4,1],checker:["wl",5,1.6,2],hit:["wm",5,1.5,2],bearoff:["cs",3,.9],tile:["cc",4,1.6,2],drawt:["ch",6,.8],card:["cp",4,1],cards:["fan",1,.9],shuffle:["shuffle",0,.9],pass:["shove",1,.5],select:["sl",[1,2,4,6],.45],stone:["wm",5,1.6,2],remove:["ch",6,.8],tick:["click",0,.6],check:["bell",0,.8],mill:["mill",0,1],correct:["ok",0,.9],wrong:["no",0,.9],win:["win",0,1],lose:["lose",0,1],draw:["drw",0,.9],pop:["pop",0,.8],bomb:["bomb",0,1]};
  const BUF={},LOADING={};let base="";
  function file(n,i){return base+"snd/"+n+(i===""?"":i)+".m4a"}
  async function load(key){if(BUF[key]||LOADING[key])return;LOADING[key]=1;const c=ac();if(!c)return;try{const r=await fetch(file(...key.split("|")));const ab=await r.arrayBuffer();BUF[key]=await new Promise((res,rej)=>c.decodeAudioData(ab,res,rej))}catch(_){BUF[key]=null}}
@@ -710,7 +710,7 @@ function save(){if(G.mode=="net")return;if(!G.over)U.keep("mulli",{mode:G.mode,s
 function draw(){const s=G.s,p=s.t,mine=G.mode=="net"?p==G.side:(G.mode=="two"||p==1);const me=G.mode=="net"?G.side:1,op=3-me;
  const tg=new Set();let rmSet=new Set();
  if(mine&&!G.over){if(s.rm)rmSet=new Set(removable(s,p));else{const ms=moves(s,p);if(phase(s,p)=="place")ms.forEach(m=>tg.add(m.t));else if(G.sel!=null)ms.filter(m=>m.f==G.sel).forEach(m=>tg.add(m.t))}}
- const MP=[[14.1,14.1],[50,14.1],[85.9,14.1],[27.7,27.7],[50,27.7],[72.3,27.7],[39.7,39.7],[50,39.7],[60.3,39.7],[14.1,50],[27.7,50],[39.7,50],[60.3,50],[72.3,50],[85.9,50],[39.7,60.3],[50,60.3],[60.3,60.3],[27.7,72.3],[50,72.3],[72.3,72.3],[14.1,85.9],[50,85.9],[85.9,85.9]];
+ const MP=[[13.5,14.2],[50,14.2],[86.5,14.2],[25.4,25.7],[50,25.7],[74.3,25.7],[35.9,35.7],[50,35.7],[64.1,35.7],[13.5,50],[25.4,50],[35.9,50],[64.1,50],[74.3,50],[86.5,50],[35.9,64.3],[50,64.3],[64.1,64.3],[25.4,74.6],[50,74.6],[74.3,74.6],[13.5,85.7],[50,85.7],[86.5,85.7]];
  const pts=MP.map(([x,y],i)=>{const v=s.b[i];return `<div class="mlq${tg.has(i)?" to":""}${rmSet.has(i)?" rm":""}${G.sel==i?" sel":""}${G.lm==i?" lm":""}" data-gmcell="${i}" style="left:${x}%;top:${y}%">${v?`<img src="img/gm/ml/${v==1?"w":"b"}.webp" alt="">`:""}</div>`}).join("");
  const ph=phase(s,p),lbl=s.rm?T("Hiq një gur të kundërshtarit"):ph=="place"?T("Vendos"):ph=="fly"?T("Fluturo"):T("Lëviz");
  const handRow=q=>`<span class="mlhand">${Array(s.hand[q]).fill(`<img src="img/gm/ml/${q==1?"w":"b"}.webp" alt="">`).join("")}</span>`;
