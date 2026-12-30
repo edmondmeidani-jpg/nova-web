@@ -1,6 +1,24 @@
-/* Rodoc – njoftimet push për iPhone dhe shfletues. Nuk ruan faqe në cache. */
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+/* Rodoc – njoftimet push dhe hapja e shpejtë (ruan faqen dhe fotot në telefon). */
+const CV = "rodoc-v1";
+self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(CV).then((c) => c.addAll(["./", "./index.html"]).catch(() => {}))); });
+self.addEventListener("activate", (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== CV) await caches.delete(k); await self.clients.claim(); })()));
+self.addEventListener("fetch", (e) => {
+  const r = e.request; if (r.method !== "GET") return; const u = new URL(r.url);
+  if (u.origin !== self.location.origin || /\.apk$|sw\.js$/.test(u.pathname)) return;
+  const nav = r.mode === "navigate" || /\/(index\.html)?$/.test(u.pathname);
+  if (nav) { // faqja: nga interneti nëse vjen shpejt, përndryshe nga telefoni
+    e.respondWith((async () => { const c = await caches.open(CV);
+      const net = fetch(r).then((res) => { if (res.ok) c.put("./index.html", res.clone()); return res; });
+      const old = await c.match("./index.html");
+      if (!old) return net;
+      return Promise.race([net.catch(() => old), new Promise((ok) => setTimeout(() => ok(old), 1800))]); })());
+    return; }
+  if (/\.(webp|png|jpg|jpeg|svg|m4a|mp3|woff2?|js|css|json|webmanifest)$/.test(u.pathname)) { // fotot/tingujt: menjëherë nga telefoni, rifreskohen në sfond
+    e.respondWith((async () => { const c = await caches.open(CV); const old = await c.match(r);
+      const net = fetch(r).then((res) => { if (res.ok && res.type === "basic") c.put(r, res.clone()); return res; }).catch(() => old);
+      return old || net; })());
+  }
+});
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { title: "Rodoc", body: e.data ? e.data.text() : "" }; }
