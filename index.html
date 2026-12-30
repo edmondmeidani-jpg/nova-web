@@ -3609,7 +3609,7 @@ html body .upv .pbtn .p1.upmsg,html body .upv .pbtn .p1.upf:not(.done){backgroun
 .banov{position:fixed;inset:0;z-index:2147483000;background:#0b0d12f2;display:flex;align-items:center;justify-content:center;padding:24px}.banb{max-width:360px;width:100%;text-align:center;color:#f1f5f9}.banb .ei{width:64px;height:64px}.banb h2{margin:12px 0 8px;font-size:21px}.banb p{color:#cbd5e1;font-size:15px;line-height:1.4;margin:6px 0}.banb .banr{font-size:14px;color:#94a3b8}.banb button{display:block;width:100%;margin-top:10px;padding:14px;border-radius:14px;border:0;background:#2563eb;color:#fff;font-weight:700;font-size:16px}.banb button.o{background:transparent;border:1px solid #ffffff33}
 </style>
 <script>
-window.RODOC_BUILD="466";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
+window.RODOC_BUILD="467";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
  const noise=/ResizeObserver|^Script error\.?$|Failed to fetch|NetworkError|Load failed|AbortError|play\(\)|NotAllowedError|NotSupportedError|interrupted by a (new load|call to pause)|Network request failed|The operation was aborted/i;
  async function flush(){if(flush.b||!Q.length)return;const R=window.RB;if(!R||!R.f){clearTimeout(flush.t);flush.t=setTimeout(flush,4000);return}flush.b=1;while(Q.length){const x=Q.shift();try{await R.f("/rest/v1/app_errors",{m:"POST",body:x,h:{Prefer:"return=minimal"}})}catch(_){break}}flush.b=0}
  function add(msg,stack){msg=String(msg||"").slice(0,480);if(!msg||noise.test(msg))return;const k=msg.slice(0,120);if(seen.has(k)||n>=8)return;seen.add(k);n++;
@@ -5927,14 +5927,14 @@ function fxPick(k){if(!$(".sdo.adv")){const x=SD.fxl[0];if(k=="none"||(x&&x.k==k
 
 /* ===== Shabllone: zgjedh fotot/videot dhe Rodoc e bën videon vetë sipas ritmit të muzikës ===== */
 const TPL=[
- {k:"bday",n:"Ditëlindje",e:"🎂",mu:"golden",bt:2,fx:["zoom","confetti","flash","stars","shake"],tt:"Gëzuar ditëlindjen!",tr:"flash",c:"#f59e0b"},
- {k:"trip",n:"Udhëtim",e:"✈️",mu:"sunday",bt:4,fx:["kb","sweep","leak","hand"],tt:"Udhëtimi im",tr:"fade",c:"#0ea5e9"},
- {k:"love",n:"Dashuri",e:"❤️",mu:"dream",bt:4,fx:["hbokeh","dream","glow","hearts"],tt:"Ti dhe unë",tr:"fade",c:"#ef4444"},
- {k:"party",n:"Festë",e:"🎉",mu:"dembow",bt:2,fx:["shake","disco","strobe","confetti","rgb","zoom"],tt:"Mbrëmje e paharruar",tr:"flash",c:"#8b5cf6"},
- {k:"retro",n:"Kujtime",e:"📼",mu:"lofi",bt:4,fx:["vhs","film","cinema","bw"],tt:"Kujtime",tr:"fade",c:"#a16207"},
- {k:"power",n:"Energji",e:"⚡",mu:"neon",bt:2,fx:["glitch","speed","zoom","rgb","signal","split4"],tt:"GATI?",tr:"flash",c:"#06b6d4"},
- {k:"wed",n:"Dasmë",e:"💍",mu:"dasem",bt:4,fx:["glow","diamond","leak","hbokeh"],tt:"Dita jonë",tr:"fade",c:"#d4a373"},
- {k:"friends",n:"Me shokët",e:"🤝",mu:"valle",bt:2,fx:["zoom","kb","glitter","sweep"],tt:"Me shokët",tr:"flash",c:"#22c55e"},
+ {k:"bday",n:"Ditëlindje",e:"🎂",mu:"lib_candy",bt:2,fx:["zoom","confetti","flash","stars","shake"],tt:"Gëzuar ditëlindjen!",tr:"flash",c:"#f59e0b"},
+ {k:"trip",n:"Udhëtim",e:"✈️",mu:"lib_curtains",bt:4,fx:["kb","sweep","leak","hand"],tt:"Udhëtimi im",tr:"fade",c:"#0ea5e9"},
+ {k:"love",n:"Dashuri",e:"❤️",mu:"lib_stay",bt:4,fx:["hbokeh","dream","glow","hearts"],tt:"Ti dhe unë",tr:"fade",c:"#ef4444"},
+ {k:"party",n:"Festë",e:"🎉",mu:"lib_floor",bt:2,fx:["shake","disco","strobe","confetti","rgb","zoom"],tt:"Mbrëmje e paharruar",tr:"flash",c:"#8b5cf6"},
+ {k:"retro",n:"Kujtime",e:"📼",mu:"lib_quiet",bt:4,fx:["vhs","film","cinema","bw"],tt:"Kujtime",tr:"fade",c:"#a16207"},
+ {k:"power",n:"Energji",e:"⚡",mu:"lib_rise",bt:2,fx:["glitch","speed","zoom","rgb","signal","split4"],tt:"GATI?",tr:"flash",c:"#06b6d4"},
+ {k:"wed",n:"Dasmë",e:"💍",mu:"lib_glass",bt:4,fx:["glow","diamond","leak","hbokeh"],tt:"Dita jonë",tr:"fade",c:"#d4a373"},
+ {k:"friends",n:"Me shokët",e:"🤝",mu:"lib_crown",bt:2,fx:["zoom","kb","glitter","sweep"],tt:"Me shokët",tr:"flash",c:"#22c55e"},
 ];
 const tplClip=T=>{const b=(trk(T.mu)||{bpm:100}).bpm;return T.bt*60/b};
 function tplFrame(g,W,H,t,T,M,n){const cd=tplClip(T),i=Math.floor(t/cd),lt=t-i*cd,m=M[i%M.length];g.fillStyle="#000";g.fillRect(0,0,W,H);if(m)fxDraw(g,m,W,H,lt,T.fx[i%T.fx.length],.85);
