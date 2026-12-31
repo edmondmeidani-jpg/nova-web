@@ -53,7 +53,23 @@ svg{display:block}
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:2147483647;background:#6b7383;pointer-events:none;transition:opacity .2s ease"></div>
+<style>
+/* hapja: skeleti i aplikacionit (në vendet e vërteta) derisa të ngarkohet përmbajtja */
+#boot{position:fixed;inset:0;z-index:2147483647;pointer-events:none;transition:opacity .22s ease;background:linear-gradient(175deg,#aeaba6 0%,#86909e 14%,#5a6981 38%,#3a4964 65%,#222d44 100%);overflow:hidden}
+#boot i{position:absolute;display:block;overflow:hidden;background:linear-gradient(#ffffff38,#ffffff14);border:1px solid #ffffff40}
+#boot i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff2e 50%,transparent 70%);transform:translateX(-100%);animation:bootsh 1.3s ease-in-out infinite}
+@keyframes bootsh{to{transform:translateX(100%)}}
+#boot .bt{left:10px;right:10px;top:8px;height:58px;border-radius:34px}
+#boot .bt b{position:absolute;left:24px;top:50%;transform:translateY(-50%);font:800 30px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;letter-spacing:-.5px}
+#boot .s1{left:8px;top:94px;width:120px;height:120px;border-radius:34px}
+#boot .s2{left:161px;top:92px;width:87px;height:117px;border-radius:20px}
+#boot .s3{left:300px;top:92px;width:87px;height:117px;border-radius:20px}
+#boot .bp{left:3px;right:3px;top:283px;bottom:0;border-radius:30px 30px 0 0}
+#boot .bn{left:12px;right:12px;bottom:10px;height:66px;border-radius:30px;background:linear-gradient(#f4f5f8d9,#e6e9efcc);border-color:#ffffffaa}
+#boot.na{background:linear-gradient(180deg,#f3f1ec,#ebe7e0)}#boot.na i{display:none}
+</style>
+<div id="boot"><i class="bt"><b>Rodoc</b></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="bp"></i><i class="bn"></i></div>
+<script>try{if(!localStorage.getItem("rodoc-sb"))document.getElementById("boot").className="na"}catch(e){}</script>
 <style>
 #app{max-width:440px;margin:0 auto;height:var(--appH,100dvh);display:flex;flex-direction:column;position:relative;overflow:hidden;border-inline:1px solid #22303a}
 main{flex:1;overflow-y:auto;scrollbar-width:none}
@@ -4016,8 +4032,8 @@ html body .sdo.st2.tk .sttk{display:block;position:absolute;inset:0;pointer-even
 .tkrow{display:flex;align-items:center;gap:12px;background:#232327;border:0;color:#fff;border-radius:14px;padding:14px;font:600 14.5px system-ui;text-align:left}
 
 /* korniza e fotos së profilit: 2px, njësoj rreth gjithë katrorit */
-html body .p3 .pav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8),html body .upv .upav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6)>.av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8){position:relative!important;padding:0!important;box-sizing:border-box!important;border:2px solid #fff!important;border-radius:24px!important;overflow:hidden!important;background:#000 padding-box!important;box-shadow:0 10px 24px rgba(0,0,0,.25)!important;clip-path:none!important}
-html body .p3 .pav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8)>*,html body .upv .upav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6)>.av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8)>*{width:100%!important;height:100%!important;border-radius:0!important;clip-path:none!important;object-fit:cover;padding:0!important;margin:0!important;border:0!important}
+html body .p3 .pav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8),html body .upv .upav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6)>.av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8){position:relative!important;padding:0!important;box-sizing:border-box!important;border:2px solid #fff!important;border-radius:24px!important;overflow:hidden!important;background:#000 padding-box!important;isolation:isolate!important;-webkit-mask-image:-webkit-radial-gradient(#fff,#000)!important;box-shadow:0 10px 24px rgba(0,0,0,.25)!important;clip-path:none!important}
+html body .p3 .pav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8)>*,html body .upv .upav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6)>.av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8)>*{width:100%!important;height:100%!important;border-radius:22px!important;clip-path:none!important;object-fit:cover;padding:0!important;margin:0!important;border:0!important}
 html body .p3 .pav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8)::before,html body .upv .upav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6)>.av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8)::before{display:none!important}
 html body .p3 .pav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8)::after,html body .upv .upav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6)>.av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8)::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;padding:0!important;border:0!important;border-radius:24px!important;background:none!important;box-shadow:none!important;-webkit-mask:none!important;mask:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none;z-index:3}
 html body .upv .upav.online:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6)>.av:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8){border-color:#2ee27a!important}
@@ -4025,7 +4041,7 @@ html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav:not(.
 html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav.online:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8){box-shadow:0 0 16px rgba(46,226,122,.6)!important}
 </style>
 <script>
-window.RODOC_BUILD="498";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
+window.RODOC_BUILD="499";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
  const noise=/ResizeObserver|^Script error\.?$|Failed to fetch|NetworkError|Load failed|AbortError|play\(\)|NotAllowedError|NotSupportedError|interrupted by a (new load|call to pause)|Network request failed|The operation was aborted/i;
  async function flush(){if(flush.b||!Q.length)return;const R=window.RB;if(!R||!R.f){clearTimeout(flush.t);flush.t=setTimeout(flush,4000);return}flush.b=1;while(Q.length){const x=Q.shift();try{await R.f("/rest/v1/app_errors",{m:"POST",body:x,h:{Prefer:"return=minimal"}})}catch(_){break}}flush.b=0}
  function add(msg,stack){msg=String(msg||"").slice(0,480);if(!msg||noise.test(msg))return;const k=msg.slice(0,120);if(seen.has(k)||n>=8)return;seen.add(k);n++;
