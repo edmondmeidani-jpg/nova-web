@@ -72,7 +72,7 @@ svg{display:block}
 <script>try{if(!localStorage.getItem("rodoc-sb"))document.getElementById("boot").className="na"}catch(e){}
 /* skeleti zhduket sapo aplikacioni të jetë vizatuar (pa pritur pjesën tjetër të kodit) */
 (function(){const b=document.getElementById("boot");if(!b||b.className=="na")return;let d=0;const go=()=>{if(d||!b.isConnected)return;d=1;b.style.transition="opacity .15s ease";b.style.opacity="0";setTimeout(()=>b.remove(),170)};
- const mo=new MutationObserver(()=>{if(!document.querySelector("article.igpost"))return;const a=document.getElementById("auth");if(a&&a.offsetParent!==null)return;mo.disconnect();requestAnimationFrame(()=>requestAnimationFrame(go))});
+ const mo=new MutationObserver(()=>{if(!document.querySelector("article.igpost"))return;const a=document.getElementById("auth");if(a&&a.offsetParent!==null)return;mo.disconnect();d=1;window.__openMs=Math.round(performance.now());b.remove()});
  mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),6000)})();</script>
 <style>
 #app{max-width:440px;margin:0 auto;height:var(--appH,100dvh);display:flex;flex-direction:column;position:relative;overflow:hidden;border-inline:1px solid #22303a}
@@ -4044,8 +4044,6 @@ html body .upv .upav.online:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6
 html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8){padding:0!important;background:transparent!important;border-radius:24px!important;box-shadow:none!important}
 html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav.online:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8){box-shadow:0 0 16px rgba(46,226,122,.6)!important}
 </style>
-<script>window.RODOC_BUILD="504";</script>
-<script src="app.js?v=504"></script>
 <style>
 /* Kamera e Rodoc-ut brenda aplikacionit (filmo / foto) */
 #rcam{position:fixed;inset:0;z-index:2147483000;background:#000;color:#fff;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -4079,6 +4077,21 @@ html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav.onlin
 #rcam .rcmsg button{background:#fff;color:#111;border-radius:999px;padding:11px 22px;font-weight:700}
 #rcam .rcflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
 </style>
+<style>/* ikonat 3D te menyja e bisedave (Fluent Emoji, MIT) */
+.chpi .chpic.chp3{background:none!important;box-shadow:none!important;border:0!important;display:flex;align-items:center;justify-content:center}.chpi .chpic.chp3 img{width:40px;height:40px;display:block;filter:drop-shadow(0 2px 3px #0002)}</style>
+<style>.dver{text-align:center;font-size:12.5px;opacity:.55;padding:14px 0 22px}
+#updb{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);transform:translateX(-50%);z-index:2147482000;display:flex;align-items:center;gap:10px;width:max-content;max-width:94vw;box-sizing:border-box;background:#1d2433f2;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font:600 13.5px/1.25 system-ui,Roboto,sans-serif;box-shadow:0 8px 24px #0006;animation:updin .35s ease}
+#updb span{white-space:nowrap}#updb b{color:#7cc4ff}#updb button{flex:none}#updb button{border:0;border-radius:999px;font:700 13.5px system-ui;padding:8px 14px;background:#3b82f6;color:#fff}#updb .ux{background:#ffffff22;padding:8px 11px}
+@keyframes updin{from{transform:translate(-50%,-20px);opacity:0}}</style>
+<style>/* foto profili, varianti A: butoni + blu në cep, me buzë të bardhë */
+html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd,html body #view .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd{width:30px!important;height:30px!important;right:0!important;bottom:0!important;border-radius:50%!important;border:3px solid #fff!important;box-sizing:border-box!important;background:linear-gradient(#fff,#fff) center/12px 2.6px no-repeat,linear-gradient(#fff,#fff) center/2.6px 12px no-repeat,#3b82f6!important;box-shadow:0 2px 8px rgba(0,0,0,.3)!important;color:transparent!important;font-size:0!important;z-index:5!important}
+html body #view .p3 .pav.pav.pav:not(.z1):not(.z2):not(.z3):not(.z4):not(.z5):not(.z6):not(.z7):not(.z8),html body .ppan.p3.p3 .pav.pav.pav:not(.z1):not(.z2):not(.z3):not(.z4):not(.z5):not(.z6):not(.z7):not(.z8){width:116px!important;height:116px!important;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3))!important}
+html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::before,html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::after{display:none!important}</style>
+<style>/* tre pikat e postimit: të dukshme edhe mbi foto/video të errët */
+html body #view:has(> .hometop) .igpost .ph .ib.ib.ib[data-pmenu],html body #view .igpost .ph .ib.ib.ib.ib[data-pmenu],html body .igpost .ph .ib.ib.ib[data-pmenu]{color:#fff!important;text-shadow:0 0 2px #000,0 1px 5px #000b!important}</style>
+<script>window.RODOC_BUILD="505";</script>
+<script src="app.js?v=505"></script>
+
 <script>
 /* Kamera e Rodoc-ut: hapet nga "Postim i ri" / "Shto Story". Filmo me prekje, ose bëj foto; pastaj hapet editori. */
 (function(){
@@ -4185,12 +4198,8 @@ window.avTrim=avTrim;
  try{if(localStorage.getItem("rodoc-avfix")===u)return;localStorage.setItem("rodoc-avfix",u)}catch(_){return}
  try{const t=await avTrim(u);if(t&&window.__myPhoto===u){window.__myPhoto=t;try{render(true)}catch(_){}if(rb.meSync)rb.meSync()}}catch(_){}};setTimeout(tick,3000)})();
 </script>
-<style>/* ikonat 3D te menyja e bisedave (Fluent Emoji, MIT) */
-.chpi .chpic.chp3{background:none!important;box-shadow:none!important;border:0!important;display:flex;align-items:center;justify-content:center}.chpi .chpic.chp3 img{width:40px;height:40px;display:block;filter:drop-shadow(0 2px 3px #0002)}</style>
-<style>.dver{text-align:center;font-size:12.5px;opacity:.55;padding:14px 0 22px}
-#updb{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);transform:translateX(-50%);z-index:2147482000;display:flex;align-items:center;gap:10px;width:max-content;max-width:94vw;box-sizing:border-box;background:#1d2433f2;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font:600 13.5px/1.25 system-ui,Roboto,sans-serif;box-shadow:0 8px 24px #0006;animation:updin .35s ease}
-#updb span{white-space:nowrap}#updb b{color:#7cc4ff}#updb button{flex:none}#updb button{border:0;border-radius:999px;font:700 13.5px system-ui;padding:8px 14px;background:#3b82f6;color:#fff}#updb .ux{background:#ffffff22;padding:8px 11px}
-@keyframes updin{from{transform:translate(-50%,-20px);opacity:0}}</style>
+
+
 <script>
 /* Android: kur del version i ri i Rodoc-ut, lajmërohet përdoruesi (APK-ja nuk përditësohet vetë) */
 (function(){let nat=false;try{nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(_){}if(!nat)return;
@@ -4201,12 +4210,8 @@ window.avTrim=avTrim;
   document.body.insertAdjacentHTML("beforeend",`<div id="updb" role="status"><span>${T("Ka version të ri të Rodoc")} <b>${nb}</b></span><button data-updgo>${T("Përditëso")}</button><button class="ux" data-updx aria-label="${T("Mbyll")}">✕</button></div>`);
   document.getElementById("updb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();if(b.hasAttribute("data-updgo")){try{window.open(APK,"_blank")}catch(_){location.href=APK}}else{try{sessionStorage.setItem("rodoc-updx",String(nb))}catch(_){}document.getElementById("updb")?.remove()}})}catch(_){}},3500)})();
 </script>
-<style>/* foto profili, varianti A: butoni + blu në cep, me buzë të bardhë */
-html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd,html body #view .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd{width:30px!important;height:30px!important;right:0!important;bottom:0!important;border-radius:50%!important;border:3px solid #fff!important;box-sizing:border-box!important;background:linear-gradient(#fff,#fff) center/12px 2.6px no-repeat,linear-gradient(#fff,#fff) center/2.6px 12px no-repeat,#3b82f6!important;box-shadow:0 2px 8px rgba(0,0,0,.3)!important;color:transparent!important;font-size:0!important;z-index:5!important}
-html body #view .p3 .pav.pav.pav:not(.z1):not(.z2):not(.z3):not(.z4):not(.z5):not(.z6):not(.z7):not(.z8),html body .ppan.p3.p3 .pav.pav.pav:not(.z1):not(.z2):not(.z3):not(.z4):not(.z5):not(.z6):not(.z7):not(.z8){width:116px!important;height:116px!important;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3))!important}
-html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::before,html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::after{display:none!important}</style>
-<style>/* tre pikat e postimit: të dukshme edhe mbi foto/video të errët */
-html body #view:has(> .hometop) .igpost .ph .ib.ib.ib[data-pmenu],html body #view .igpost .ph .ib.ib.ib.ib[data-pmenu],html body .igpost .ph .ib.ib.ib[data-pmenu]{color:#fff!important;text-shadow:0 0 2px #000,0 1px 5px #000b!important}</style>
+
+
 <script>
 /* shpejtësia: animacionet që nuk duken në ekran ndalen (nisin sërish kur dalin), që telefoni të mos punojë kot */
 (function(){if(!("IntersectionObserver" in window)||!document.getAnimations)return;const seen=new WeakSet();
