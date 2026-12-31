@@ -4041,7 +4041,7 @@ html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav:not(.
 html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav.online:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8){box-shadow:0 0 16px rgba(46,226,122,.6)!important}
 </style>
 <script>
-window.RODOC_BUILD="501";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
+window.RODOC_BUILD="502";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
  const noise=/ResizeObserver|^Script error\.?$|Failed to fetch|NetworkError|Load failed|AbortError|play\(\)|NotAllowedError|NotSupportedError|interrupted by a (new load|call to pause)|Network request failed|The operation was aborted/i;
  async function flush(){if(flush.b||!Q.length)return;const R=window.RB;if(!R||!R.f){clearTimeout(flush.t);flush.t=setTimeout(flush,4000);return}flush.b=1;while(Q.length){const x=Q.shift();try{await R.f("/rest/v1/app_errors",{m:"POST",body:x,h:{Prefer:"return=minimal"}})}catch(_){break}}flush.b=0}
  function add(msg,stack){msg=String(msg||"").slice(0,480);if(!msg||noise.test(msg))return;const k=msg.slice(0,120);if(seen.has(k)||n>=8)return;seen.add(k);n++;
@@ -7103,7 +7103,7 @@ function openDrawer0(){
  <h4>Mjetet personale</h4>${row("clock","Qendra e aktivitetit","data-dgo=notif")}${row("igSave","Të ruajturat","data-dgo=saved",`<em>${S.saved.size}</em>`)}${row("qr","Kodi im QR","data-dgo=qr")}<hr>
  <h4>Mjetet e krijuesit</h4>${row("studio","Rodoc Studio","data-dgo=studio")}${row("vid","Shko LIVE","data-dgo=live")}${row("fire","Promovo","data-dgo=promo")}<hr>
  <h4>Siguria dhe ligji</h4>${row("book","Rregullat e komunitetit","data-rules")}${row("lock","Privatësia dhe ligji","data-dgo=legal")}${isReal()&&!isStaff()?"":row("shield","Paneli i moderimit","data-openmod")}${row("help","Ndihma dhe kontakti","data-dgo=help")}<hr>
- ${row("gear","Cilësimet dhe privatësia","data-dgo=settings")}<hr><button class="di" data-logout><span class="ti glti"><img src="img/gl/logout.webp" alt=""></span><span class="sp">${tr("Dil")}</span><span class="chev">›</span></button><button class="di ddel" data-legal="delete"><span class="ti glti"><img src="img/gl/delete.webp" alt=""></span><span class="sp">${tr("Fshi llogarinë")}</span><span class="chev">›</span></button></div></div>`;
+ ${row("gear","Cilësimet dhe privatësia","data-dgo=settings")}<hr><button class="di" data-logout><span class="ti glti"><img src="img/gl/logout.webp" alt=""></span><span class="sp">${tr("Dil")}</span><span class="chev">›</span></button><button class="di ddel" data-legal="delete"><span class="ti glti"><img src="img/gl/delete.webp" alt=""></span><span class="sp">${tr("Fshi llogarinë")}</span><span class="chev">›</span></button><div class="dver">Rodoc · ${tr("versioni")} ${window.RODOC_BUILD}</div></div></div>`;
 }
 const LEGAL=[
  ["terms","Kushtet e përdorimit","Marrëveshja mes teje dhe Rodoc-ut",`<p>Duke përdorur Rodoc-un pranon këto kushte. I shkruajmë thjesht që të kuptohen.</p>
@@ -9168,6 +9168,20 @@ window.avTrim=avTrim;
 </script>
 <style>/* ikonat 3D te menyja e bisedave (Fluent Emoji, MIT) */
 .chpi .chpic.chp3{background:none!important;box-shadow:none!important;border:0!important;display:flex;align-items:center;justify-content:center}.chpi .chpic.chp3 img{width:40px;height:40px;display:block;filter:drop-shadow(0 2px 3px #0002)}</style>
+<style>.dver{text-align:center;font-size:12.5px;opacity:.55;padding:14px 0 22px}
+#updb{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);transform:translateX(-50%);z-index:2147482000;display:flex;align-items:center;gap:10px;width:max-content;max-width:94vw;box-sizing:border-box;background:#1d2433f2;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font:600 13.5px/1.25 system-ui,Roboto,sans-serif;box-shadow:0 8px 24px #0006;animation:updin .35s ease}
+#updb span{white-space:nowrap}#updb b{color:#7cc4ff}#updb button{flex:none}#updb button{border:0;border-radius:999px;font:700 13.5px system-ui;padding:8px 14px;background:#3b82f6;color:#fff}#updb .ux{background:#ffffff22;padding:8px 11px}
+@keyframes updin{from{transform:translate(-50%,-20px);opacity:0}}</style>
+<script>
+/* Android: kur del version i ri i Rodoc-ut, lajmërohet përdoruesi (APK-ja nuk përditësohet vetë) */
+(function(){let nat=false;try{nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(_){}if(!nat)return;
+ const APK="https://edmondmeidani-jpg.github.io/nova-web/Rodoc.apk";
+ setTimeout(async()=>{try{const r=await fetch("https://edmondmeidani-jpg.github.io/nova-web/version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),nb=parseInt(j.build,10),cb=parseInt(window.RODOC_BUILD,10);if(!(nb>cb))return;
+  try{if(sessionStorage.getItem("rodoc-updx")==String(nb))return}catch(_){}
+  const T=s=>(typeof tr=="function"?tr(s):s);document.getElementById("updb")?.remove();
+  document.body.insertAdjacentHTML("beforeend",`<div id="updb" role="status"><span>${T("Ka version të ri të Rodoc")} <b>${nb}</b></span><button data-updgo>${T("Përditëso")}</button><button class="ux" data-updx aria-label="${T("Mbyll")}">✕</button></div>`);
+  document.getElementById("updb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();if(b.hasAttribute("data-updgo")){try{window.open(APK,"_blank")}catch(_){location.href=APK}}else{try{sessionStorage.setItem("rodoc-updx",String(nb))}catch(_){}document.getElementById("updb")?.remove()}})}catch(_){}},3500)})();
+</script>
 <style>/* foto profili, varianti A: butoni + blu në cep, me buzë të bardhë */
 html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd,html body #view .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd{width:30px!important;height:30px!important;right:-8px!important;bottom:-8px!important;border-radius:50%!important;border:3px solid #fff!important;box-sizing:border-box!important;background:linear-gradient(#fff,#fff) center/12px 2.6px no-repeat,linear-gradient(#fff,#fff) center/2.6px 12px no-repeat,#3b82f6!important;box-shadow:0 2px 8px rgba(0,0,0,.3)!important;color:transparent!important;font-size:0!important;z-index:5!important}
 html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::before,html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::after{display:none!important}</style>
