@@ -4025,7 +4025,7 @@ html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav:not(.
 html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav.online:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8){box-shadow:0 0 16px rgba(46,226,122,.6)!important}
 </style>
 <script>
-window.RODOC_BUILD="490";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
+window.RODOC_BUILD="491";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
  const noise=/ResizeObserver|^Script error\.?$|Failed to fetch|NetworkError|Load failed|AbortError|play\(\)|NotAllowedError|NotSupportedError|interrupted by a (new load|call to pause)|Network request failed|The operation was aborted/i;
  async function flush(){if(flush.b||!Q.length)return;const R=window.RB;if(!R||!R.f){clearTimeout(flush.t);flush.t=setTimeout(flush,4000);return}flush.b=1;while(Q.length){const x=Q.shift();try{await R.f("/rest/v1/app_errors",{m:"POST",body:x,h:{Prefer:"return=minimal"}})}catch(_){break}}flush.b=0}
  function add(msg,stack){msg=String(msg||"").slice(0,480);if(!msg||noise.test(msg))return;const k=msg.slice(0,120);if(seen.has(k)||n>=8)return;seen.add(k);n++;
@@ -7933,7 +7933,7 @@ window.RB=(()=>{
    const out=[];for(const r of rows){if(r.host==ses.uid)continue;if(!R.BYID[r.host]){try{const p=(await R.get("profiles","id=eq."+r.host+"&select=id,name,username,bio,avatar_url,cover_url,verified"))[0];if(p)R.addUser(p)}catch(_){}}const u=R.BYID[r.host];if(u)out.push({room:r.room,uid:r.host,n:u.n,title:r.title})}
    const sig=out.map(x=>x.room).join();if(sig!==R.lkSig){R.LIVES=out;R.lkSig=sig;if(S.tab=="home"&&!$("#ovl")?.children.length)render(true)}}catch(e){}};
  R.lkConnect=async(room,name)=>{const lk=await R.lkLib();const at=await tok();const r=await R.fnCall("rodoc-tts",{mode:"lk",at,room,name});const j=await r.json().catch(()=>null);if(!r.ok||!j||!j.token)throw new Error((j&&j.error)||("HTTP "+r.status));
-   const rm=new lk.Room({adaptiveStream:true,dynacast:true,videoCaptureDefaults:{resolution:{width:1920,height:1080,frameRate:30}},publishDefaults:{simulcast:true,videoEncoding:{maxBitrate:4500000,maxFramerate:30}}});R.lkRoom=rm;
+   const rm=new lk.Room({adaptiveStream:{pixelDensity:"screen"},dynacast:true,videoCaptureDefaults:{resolution:{width:1920,height:1080,frameRate:30}},publishDefaults:{simulcast:true,videoEncoding:{maxBitrate:3000000,maxFramerate:30}}});R.lkRoom=rm;
    const cnt=()=>{const e=$("#lv");if(e&&L)e.textContent=Math.max(0,rm.remoteParticipants.size-(L.me?0:1))};
    rm.on(lk.RoomEvent.DataReceived,(p)=>{try{const m=JSON.parse(new TextDecoder().decode(p));R.lkGot(m)}catch(_){}});
    rm.on(lk.RoomEvent.ParticipantConnected,p=>{cnt();if(L&&L.me&&p.name)ljoin(p.name);if(L){L.v=rm.remoteParticipants.size;L.peak=Math.max(L.peak||0,L.v)}});
@@ -7952,7 +7952,7 @@ window.RB=(()=>{
     for(let i=0;i<40&&!(CAM.st&&CAM.st.getVideoTracks().length);i++)await new Promise(r=>setTimeout(r,250));
     if(!CAM.st)throw new Error(tr("Lejo kamerën te cilësimet e telefonit për Rodoc"));
     const vt=CAM.st.getVideoTracks()[0],atk=CAM.st.getAudioTracks()[0];
-    if(vt)R.lkPubV=await rm.localParticipant.publishTrack(vt,{name:"cam",simulcast:true});try{if((CAM.fx&&CAM.fx!="n")||CAM.mask)R.lkLook(CAM.fx||"n")}catch(_){}
+    if(vt){const VP=lk.VideoPresets||{};const po={name:"cam",simulcast:true,videoEncoding:{maxBitrate:3000000,maxFramerate:30,priority:"high"}};if(VP.h360&&VP.h720)po.videoSimulcastLayers=[VP.h360,VP.h720];R.lkPubV=await rm.localParticipant.publishTrack(vt,po)}try{if((CAM.fx&&CAM.fx!="n")||CAM.mask)R.lkLook(CAM.fx||"n")}catch(_){}
     if(atk)await rm.localParticipant.publishTrack(atk,{name:"mic"});
     lc(tr("Je LIVE për real! Ndjekësit e tu po njoftohen."),"sys");
     R.fnCall("rodoc-tts",{mode:"golive",at:await tok()}).catch(()=>{});
