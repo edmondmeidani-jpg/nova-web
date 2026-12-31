@@ -1400,21 +1400,34 @@ nav .meav{display:grid;place-items:center}
 .rcb .rcno{background:#ef1d4a!important;color:#fff!important}.rcbar.rcinc .rcb button{width:72px;height:72px}.rcb .rcok{background:#22c55e;color:#fff;animation:rcpulse 1.3s infinite}
 .rcpill{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;border:0;background:#16a34a;color:#fff;font-size:14px;box-shadow:0 6px 20px #0006}
 
-/* stil metalik për thirrjet */
+/* stil xhami për thirrjet */
 #rcbar{width:auto!important;max-width:none!important;box-sizing:border-box!important;left:12px!important;right:12px!important}
-.rcmin{width:56px;height:56px;border:4px solid transparent!important;background:radial-gradient(circle at 50% 30%,#3d434c,#14171c 72%) padding-box,conic-gradient(from 210deg,#fafafa,#6d727a,#e9ebee,#4a4f57,#d5d8dc,#fafafa) border-box!important;box-shadow:0 6px 16px #000a,inset 0 2px 3px #ffffff22!important}
-.rcbar{background:linear-gradient(155deg,#41464e 0%,#23272d 38%,#1a1d22 62%,#2c3037 100%) padding-box,linear-gradient(160deg,#f4f5f7,#7a7f87 30%,#d9dbdf 55%,#5b6068 80%,#eceef0) border-box!important;border:4px solid transparent!important;box-shadow:0 18px 40px #000c,inset 0 2px 0 #ffffff30,inset 0 -2px 6px #0008!important;overflow:hidden}
-.rcbar::before{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 0 46%,#ffffff12 46% 62%,transparent 62%);pointer-events:none;border-radius:inherit}
-.rcbar.rcinc{background:transparent!important;border:0!important;box-shadow:none!important}.rcbar.rcinc::before{display:none}
-.rcb small{color:#fff;font-weight:500;font-size:13.5px;text-shadow:0 1px 2px #000}
-.rcb button{position:relative;width:70px;height:70px;border:5px solid transparent!important;background:radial-gradient(circle at 50% 28%,#4a5059 0%,#262a31 48%,#121418 100%) padding-box,conic-gradient(from 200deg,#ffffff,#5f646c,#e6e8eb,#3f444b,#cfd2d6,#ffffff) border-box!important;color:#eef0f3!important;box-shadow:0 8px 18px #000b,inset 0 2px 3px #ffffff2e,inset 0 -3px 6px #000a!important}
+.rcall{background:radial-gradient(55% 32% at 50% 37%,#5b4bb040,transparent 72%),radial-gradient(60% 40% at 100% 55%,#6d28d926,transparent 70%),radial-gradient(60% 40% at 0% 30%,#0e749026,transparent 70%),linear-gradient(180deg,#151c2e 0%,#0b0f1a 100%)}
+.rcmin,.rcside button,.rcb button{border:1px solid #ffffff30!important;background:radial-gradient(120% 90% at 50% 0%,#ffffff30,#ffffff0c 62%),#ffffff10!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 #ffffff50,inset 0 -8px 16px #0003,0 8px 22px #0005!important;color:#fff!important}
+.rcmin{width:56px;height:56px}
+.rcside button{width:58px;height:58px}
+.rcbar{background:linear-gradient(180deg,#ffffff1c,#ffffff0a)!important;-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border:1px solid #ffffff2a!important;box-shadow:inset 0 1px 0 #ffffff38,0 20px 50px #0007!important}
+.rcbar.rcinc{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.rcb small{color:#fff;font-weight:500;font-size:13.5px;text-shadow:0 1px 3px #0009}
+.rcb button{position:relative;width:70px;height:70px}
 .rcbar.row{justify-content:space-evenly!important;padding:12px 4px!important}.rcbar.row .rcb button{width:60px;height:60px}.rcbar.row .rcb{flex:0 0 auto}
-.rcb button.on{box-shadow:0 0 0 3px #5fd4ff inset,0 0 14px 2px #38c6ffaa,0 8px 18px #000b!important;color:#fff!important}
-.rcb .rcno,.rcb .rcok{background:radial-gradient(circle at 42% 30%,#ff7a7a 0%,#e0222e 42%,#8e0b14 100%) padding-box,conic-gradient(from 200deg,#ffffff,#6a6f77,#ececef,#454a51,#d3d6da,#ffffff) border-box!important;color:#fff!important}
-.rcb .rcok{background:radial-gradient(circle at 42% 30%,#7af0a0 0%,#18b553 45%,#0a6b2e 100%) padding-box,conic-gradient(from 200deg,#ffffff,#6a6f77,#ececef,#454a51,#d3d6da,#ffffff) border-box!important}
+.rcb button.on{border-color:#7fe3ff!important;box-shadow:0 0 0 2px #5fd8ff,0 0 20px 4px #38bdf899,inset 0 1px 0 #ffffff50!important;color:#fff!important}
+.rcb .rcno{border-color:#ffffff40!important;background:radial-gradient(circle at 45% 25%,#ff8a8a 0%,#ef2b3a 45%,#a50d1c 100%)!important;box-shadow:inset 0 1px 0 #ffffff70,0 0 26px 4px #ef444466,0 8px 22px #0006!important}
+.rcb .rcok{border-color:#ffffff40!important;background:radial-gradient(circle at 45% 25%,#86f5ad 0%,#22c55e 45%,#0b7a35 100%)!important;box-shadow:inset 0 1px 0 #ffffff70,0 0 26px 4px #22c55e66,0 8px 22px #0006!important}
 .rcb .rcno svg{transform:rotate(135deg)}
-.rcside button{width:58px;height:58px;border:4px solid transparent!important;background:radial-gradient(circle at 50% 28%,#4a5059,#16191e 75%) padding-box,conic-gradient(from 200deg,#ffffff,#5f646c,#e6e8eb,#3f444b,#cfd2d6,#ffffff) border-box!important;box-shadow:0 6px 16px #000b!important}
-.rcav{box-shadow:0 0 0 4px #c9ccd1,0 0 0 7px #4b5058,0 20px 50px #000a!important}
+.rcmid{pointer-events:none}
+.rcav{position:relative;overflow:visible!important;box-shadow:0 0 0 1px #ffffff50,0 0 60px 12px #22d3ee2e,0 0 120px 40px #8b5cf62a!important;animation:none!important}
+.rcav::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 18%,#ffffff45,transparent 52%);box-shadow:inset 0 0 0 26px #ffffff0e,inset 0 0 0 27.5px #ffffff38;pointer-events:none}
+.rcmid::before,.rcmid::after{content:"";position:absolute;left:50%;top:95px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.rcmid::before{width:226px;height:226px;padding:3px;box-sizing:border-box;background:conic-gradient(from 210deg,#7ee8fa,#a5b4fc,#d8b4fe,#c084fc,#7ee8fa);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.rcmid::after{width:430px;height:430px;background:repeating-radial-gradient(circle,transparent 0 22px,#a5c8ff30 22px 23.5px);-webkit-mask:radial-gradient(circle,transparent 0 118px,#000 126px,transparent 212px);mask:radial-gradient(circle,transparent 0 118px,#000 126px,transparent 212px)}
+.rcall:not(.on) .rcmid::after{animation:rcring 2.4s ease-out infinite}
+@keyframes rcring{0%{transform:translate(-50%,-50%) scale(.94);opacity:.5}50%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.06);opacity:.5}}
+.rcall:not(.on) #rcst::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px;background:#67dcff;box-shadow:0 0 8px 2px #38bdf8b0;animation:rcdot 1.4s ease-in-out infinite}
+@keyframes rcdot{50%{opacity:.35}}
+.rcall.rvid .rcbig::after{content:"";position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(180deg,#0009,transparent);pointer-events:none}
+.rcall.rvid .rcbar{background:linear-gradient(180deg,#ffffff2a,#ffffff12)!important}
+.rcbar.row small{display:block}.rcbar.row{padding:14px 4px 12px!important}
 
 /* faqja e hyrjes: stili i ri */
 #auth{background:radial-gradient(60% 40% at 0% 8%,#f6e6d4cc,transparent 70%),radial-gradient(55% 35% at 100% 18%,#efe3d8,transparent 70%),radial-gradient(60% 40% at 15% 95%,#f3e4d2,transparent 70%),radial-gradient(50% 35% at 95% 90%,#f5e7d6,transparent 70%),linear-gradient(180deg,#f3f1ec,#ebe7e0)!important;color:#1e1b18}
