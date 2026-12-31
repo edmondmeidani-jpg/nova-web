@@ -53,7 +53,7 @@ svg{display:block}
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .25s ease"><img src="img/rodoc-av.png?v=3" alt="" width="120" height="120" style="width:120px;height:120px;border-radius:28px;display:block"></div>
+<div id="boot" style="position:fixed;inset:0;z-index:2147483647;background:#6b7383;pointer-events:none;transition:opacity .2s ease"></div>
 <style>
 #app{max-width:440px;margin:0 auto;height:var(--appH,100dvh);display:flex;flex-direction:column;position:relative;overflow:hidden;border-inline:1px solid #22303a}
 main{flex:1;overflow-y:auto;scrollbar-width:none}
@@ -4025,7 +4025,7 @@ html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav:not(.
 html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav.online:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8){box-shadow:0 0 16px rgba(46,226,122,.6)!important}
 </style>
 <script>
-window.RODOC_BUILD="493";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
+window.RODOC_BUILD="494";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
  const noise=/ResizeObserver|^Script error\.?$|Failed to fetch|NetworkError|Load failed|AbortError|play\(\)|NotAllowedError|NotSupportedError|interrupted by a (new load|call to pause)|Network request failed|The operation was aborted/i;
  async function flush(){if(flush.b||!Q.length)return;const R=window.RB;if(!R||!R.f){clearTimeout(flush.t);flush.t=setTimeout(flush,4000);return}flush.b=1;while(Q.length){const x=Q.shift();try{await R.f("/rest/v1/app_errors",{m:"POST",body:x,h:{Prefer:"return=minimal"}})}catch(_){break}}flush.b=0}
  function add(msg,stack){msg=String(msg||"").slice(0,480);if(!msg||noise.test(msg))return;const k=msg.slice(0,120);if(seen.has(k)||n>=8)return;seen.add(k);n++;
@@ -8863,7 +8863,7 @@ document.addEventListener("click",e=>{
  else if(d.endcall!=null){SND.end();toast("Thirrja mbaroi");closeOv()}
  else if(d.tg!=null){b.classList.toggle("off");if(d.ctg){const on=b.classList.contains("off"),c=b.closest(".call");c&&c.classList.toggle(d.ctg=="mic"?"micoff":"camoff",on);toast(d.ctg=="mic"?(on?tr("Mikrofoni u fik"):tr("Mikrofoni u ndez")):(on?tr("Kamera u fik"):tr("Kamera u ndez")))}}
  else if(d.story)openStory(+d.story);
- else if(d.addstory!=null){closeOv();rodocCam("story")}
+ else if(d.addstory!=null){closeOv();pickFile("story")}
  else if(d.act){const a=d.act;closeOv();
   if(a=="golive")setupLive();
   else if(a=="sell")sellView();
@@ -9105,6 +9105,8 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&R.rec)stop
 })();
 </script>
 
+<style>/* tre pikat e postimit: të dukshme edhe mbi foto/video të errët */
+html body #view:has(> .hometop) .igpost .ph .ib.ib.ib[data-pmenu],html body #view .igpost .ph .ib.ib.ib.ib[data-pmenu],html body .igpost .ph .ib.ib.ib[data-pmenu]{color:#fff!important;text-shadow:0 0 2px #000,0 1px 5px #000b!important}</style>
 <script>
 /* shpejtësia: animacionet që nuk duken në ekran ndalen (nisin sërish kur dalin), që telefoni të mos punojë kot */
 (function(){if(!("IntersectionObserver" in window)||!document.getAnimations)return;const seen=new WeakSet();
@@ -9113,6 +9115,6 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&R.rec)stop
  setInterval(scan,1000);addEventListener("load",()=>setTimeout(scan,300));
 })();
 </script>
-<script>(function(){const b=document.getElementById("boot");if(!b)return;let d=0;const go=()=>{if(d)return;d=1;b.style.opacity="0";setTimeout(()=>b.remove(),300)};const rdy=()=>requestAnimationFrame(()=>requestAnimationFrame(go));if(document.readyState=="complete")rdy();else addEventListener("load",rdy,{once:true});setTimeout(go,1800)})();</script>
+<script>(function(){const b=document.getElementById("boot");if(!b)return;let d=0;const go=()=>{if(d)return;d=1;b.style.opacity="0";setTimeout(()=>b.remove(),300)};requestAnimationFrame(()=>requestAnimationFrame(go));setTimeout(go,1500)})();</script>
 </body>
 </html>
