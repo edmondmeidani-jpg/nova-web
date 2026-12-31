@@ -4025,7 +4025,7 @@ html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav:not(.
 html body .upv:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6) .upav.online:not(.q1):not(.q2):not(.q3):not(.q4):not(.q5):not(.q6):not(.q7):not(.q8){box-shadow:0 0 16px rgba(46,226,122,.6)!important}
 </style>
 <script>
-window.RODOC_BUILD="491";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
+window.RODOC_BUILD="492";(function(){const nudge=()=>{try{const d=document.documentElement;d.style.opacity=".999";requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.opacity="";try{window.dispatchEvent(new Event("resize"))}catch(_){}}))}catch(_){}};[60,400,1200,2500].forEach(t=>setTimeout(nudge,t));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudge,80)})})();(function(){const Q=[],seen=new Set();let n=0;
  const noise=/ResizeObserver|^Script error\.?$|Failed to fetch|NetworkError|Load failed|AbortError|play\(\)|NotAllowedError|NotSupportedError|interrupted by a (new load|call to pause)|Network request failed|The operation was aborted/i;
  async function flush(){if(flush.b||!Q.length)return;const R=window.RB;if(!R||!R.f){clearTimeout(flush.t);flush.t=setTimeout(flush,4000);return}flush.b=1;while(Q.length){const x=Q.shift();try{await R.f("/rest/v1/app_errors",{m:"POST",body:x,h:{Prefer:"return=minimal"}})}catch(_){break}}flush.b=0}
  function add(msg,stack){msg=String(msg||"").slice(0,480);if(!msg||noise.test(msg))return;const k=msg.slice(0,120);if(seen.has(k)||n>=8)return;seen.add(k);n++;
@@ -4868,7 +4868,7 @@ const LCOMS=["Përshëndetje nga Milano! 👋","Sa bukur 😍","Këndo prapë at
 S.coins=S.coins??500;S.rulesOk=S.rulesOk??false;S.reported=S.reported||0;
 try{const o=JSON.parse(localStorage.getItem("nova-live")||"null");if(o){S.coins=o.c;S.rulesOk=o.r;S.lset=o.ls||null}}catch(e){}
 const saveL=()=>{try{localStorage.setItem("nova-live",JSON.stringify({c:S.coins,r:S.rulesOk,ls:S.lset}))}catch(e){}};
-let L=null;
+let L=null;window.__liveMe=()=>!!(L&&L.me);
 function stopLive(){if(!CAM.keep&&((L&&L.me)||$("#lprev")))camStop();if(L){clearInterval(L.t);clearInterval(L.ct);clearInterval(L.gt);clearTimeout(L.is);clearTimeout(L.it);if(L.pk){clearInterval(L.pk.t);clearTimeout(L.pk.e)}clearTimeout(L.pks)}L=null}
 function lc(html,cls=""){const b=$("#lcm");if(!b)return;if(L&&L.me&&S.lset&&cls!="sys"&&cls!="gift"){if(!S.lset.cm&&/^<b>/.test(html)&&!html.startsWith(`<b>${ME.name}</b>`))return;const ws=(S.lset.words||"").toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);if(ws.length&&ws.some(w=>html.toLowerCase().includes(w)))return}if(L&&L.ban&&cls!="sys"){const mm=/^<b>(.*?)<\/b>/.exec(html);if(mm&&L.ban.has(mm[1]))return}const d=document.createElement("div");const m=/^<b>(.*?)<\/b>([\s\S]*)$/.exec(html);
  if(m&&cls!="sys"){const n=m[1],pp=PEOPLE.find(p=>p[0]==n),isMe=n==ME.name,host=L&&(L.host==n||(L.me&&isMe));
@@ -5139,7 +5139,7 @@ document.addEventListener("click",e=>{if(window.__lfxT&&Date.now()-window.__lfxT
 document.addEventListener("focusin",e=>{if(e.target&&e.target.id=="ltitle"&&window.__lfxT&&Date.now()-window.__lfxT<450){e.target.blur()}},true);
 function fxShow(n){const box=document.querySelector("video.camv")?.parentElement;if(!box||!n)return;let c=box.querySelector(".lfxnm");if(!c){c=document.createElement("div");c.className="lfxnm";box.appendChild(c)}c.textContent=n;c.classList.remove("show");void c.offsetWidth;c.classList.add("show")}
 function lsSheet(html){$("#gp")?.remove();($(".lroom")||$("#ovl .lsu")).insertAdjacentHTML("beforeend",`<div class="gp lvs" id="gp"><div class="grab"></div>${html}</div>`)}
-const CAM={st:null,face:"user",mode:"cam",img:null};const POSTER="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const CAM={st:null,face:"user",mode:"cam",img:null};window.__CAM=CAM;window.__camGet=f=>camGet(f);const POSTER="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 function camStop(){try{CAM.st&&CAM.st.getTracks().forEach(t=>t.stop())}catch(e){}CAM.st=null;try{if(window.RB&&RB.lkProc&&!RB.lkPubV){RB.lkProc.stop();RB.lkProc=null}}catch(_){}}
 async function camGet(face){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("nocam");
  const old=CAM.st;let aud=old&&old.getAudioTracks().find(t=>t.readyState=="live");try{old&&old.getVideoTracks().forEach(t=>t.stop())}catch(e){}
@@ -8280,7 +8280,7 @@ function gridList(){const g=S.gt||"grid",all=[...myPosts(),...POSTS];
 try{if(window.Capacitor&&(Capacitor.getPlatform?Capacitor.getPlatform():"")=="android")document.documentElement.classList.add("andr")}catch(e){}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".dpanel button");if(b)S.fromDr=1;else if(e.target.closest&&e.target.closest("[data-dclose]"))S.fromDr=0},true);
 function drBack(){if(!S.fromDr)return false;const o=$("#ovl");if(o&&o.querySelector(".drawer")){S.fromDr=0;return false}S.fromDr=0;if(o&&o.children.length){closeOv()}else if(S.tab=="shop"){navBack.busy=true;let t=navBack.tabs.pop();while(t&&t==S.tab)t=navBack.tabs.pop();S.tab=t||"home";navBack.busy=false}render(true);openDrawer();return true}
-function navBack(){ if(window.RodocGames&&RodocGames.isOpen()&&RodocGames.back())return true; if(typeof sdBack=="function"&&sdBack())return true;
+function navBack(){ if(window.rodocCamClose&&rodocCamClose())return true; if(window.RodocGames&&RodocGames.isOpen()&&RodocGames.back())return true; if(typeof sdBack=="function"&&sdBack())return true;
  {const sv=document.querySelector("#svs");if(sv){sv.remove();const st=document.querySelector(".story");if(st){const v=st.querySelector("video");if(v)v.play().catch(()=>{});else{clearTimeout(openStory.t);openStory.t=setTimeout(()=>{if($(".story")&&!$("#svs")){closeOv();render(true)}},4000)}const bi=st.querySelector(".sbar i");if(bi)bi.style.animationPlayState="running";return true}closeOv();render(true);return true}}
  for(const sel of ["#ctxs","#sxs","#mksheet","#cms","#acs","#rsheet","#msheet","#lpkc","#linv","#gp",".ov.lp","#modov","#rulesov","#upc_x"]){const el=document.querySelector(sel);if(el){const c=el.querySelector("[data-svclose2],[data-lpclose],[data-modclose]");if(c&&sel!="#gp")c.click();else el.remove();return true}}
  const o=$("#ovl");if(o&&o.children.length){if(o.querySelector(".lroom")&&typeof L!="undefined"&&L&&L.me){endMyLive();return true}if(drBack())return true;S.fromDr=0;closeOv();render(true);return true}
@@ -8858,12 +8858,12 @@ document.addEventListener("click",e=>{
  else if(d.endcall!=null){SND.end();toast("Thirrja mbaroi");closeOv()}
  else if(d.tg!=null){b.classList.toggle("off");if(d.ctg){const on=b.classList.contains("off"),c=b.closest(".call");c&&c.classList.toggle(d.ctg=="mic"?"micoff":"camoff",on);toast(d.ctg=="mic"?(on?tr("Mikrofoni u fik"):tr("Mikrofoni u ndez")):(on?tr("Kamera u fik"):tr("Kamera u ndez")))}}
  else if(d.story)openStory(+d.story);
- else if(d.addstory!=null){closeOv();pickFile("story")}
+ else if(d.addstory!=null){closeOv();rodocCam("story")}
  else if(d.act){const a=d.act;closeOv();
   if(a=="golive")setupLive();
   else if(a=="sell")sellView();
-  else if(a=="addstory")pickFile("story");
-  else if(a=="newpost"){pickFile("post")}
+  else if(a=="addstory")rodocCam("story");
+  else if(a=="newpost"){rodocCam("post")}
   else if(a=="giftcat"){giftCatalog()} else if(a=="tpl"){tplGallery()} else if(a=="game"){openGames()} else if(a=="callmenu"){S.tab="msg";render();toast(tr("Zgjidh një bisedë dhe shtyp 📹"))} else if(a=="t:Grupi u krijua"){S.tab="com";render()} else toast(a.slice(2))}
  else if(d.close!=null){if(drBack())return;closeOv();render(true)}
 });
@@ -9005,6 +9005,101 @@ function scan(root){(root.querySelectorAll?root:document).querySelectorAll("vide
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType==1){if(n.matches&&n.matches("video"))scan(n.parentNode||document);else if(n.querySelector&&n.querySelector("video"))scan(n)}}).observe(document.documentElement,{childList:true,subtree:true});
 scan(document)})();
 </script>
+<style>
+/* Kamera e Rodoc-ut brenda aplikacionit (filmo / foto) */
+#rcam{position:fixed;inset:0;z-index:2147483000;background:#000;color:#fff;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#rcam .rcv{position:relative;flex:1;margin:calc(env(safe-area-inset-top,0px) + 6px) 0 0;border-radius:22px;overflow:hidden;background:#111}
+#rcam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#rcam button{background:none;border:0;color:#fff;font:inherit;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rcam .rcx{position:absolute;top:14px;left:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 3px #0009)}
+#rcam .rcside{position:absolute;top:12px;right:8px;display:flex;flex-direction:column;gap:14px;align-items:center}
+#rcam .rcside button{width:52px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;filter:drop-shadow(0 1px 3px #000a)}
+#rcam .rcside button.on{color:#ffd54a}
+#rcam .rcside button[hidden]{display:none}
+#rcam .rcbot{position:absolute;left:0;right:0;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:16px}
+#rcam .rclen{display:flex;gap:6px;align-items:center}
+#rcam .rclen button{padding:7px 14px;border-radius:999px;font-weight:700;font-size:15px;color:#ffffffd0;text-shadow:0 1px 3px #000a}
+#rcam .rclen button.on{background:#fff;color:#111;text-shadow:none}
+#rcam .rcrow{width:100%;display:flex;align-items:center;justify-content:center;position:relative;height:96px}
+#rcam .rcgo{width:84px;height:84px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:conic-gradient(#fe2c55 var(--p,0%),#ffffffd9 0)}
+#rcam .rcgo::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#0000004d}
+#rcam .rcgo i{position:relative;width:64px;height:64px;border-radius:50%;background:#fe2c55;transition:all .2s ease}
+#rcam.photo .rcgo{background:#fff}#rcam.photo .rcgo i{background:#fff;box-shadow:0 0 0 3px #000 inset}
+#rcam.rec .rcgo i{width:30px;height:30px;border-radius:8px}
+#rcam .rcgal{position:absolute;left:24px;width:46px;height:46px;border-radius:12px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;background:#ffffff26}
+#rcam .rcflip2{position:absolute;right:24px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffffff26}
+#rcam .rctime{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:#fe2c55;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;display:none}
+#rcam.rec .rctime{display:block}
+#rcam.rec .rclen,#rcam.rec .rcside,#rcam.rec .rcgal,#rcam.rec .rcflip2,#rcam.rec .rcx{visibility:hidden}
+#rcam .rccd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:800;text-shadow:0 4px 20px #000a;pointer-events:none}
+#rcam .rcmodes{display:flex;justify-content:center;gap:34px;padding:16px 0 calc(env(safe-area-inset-bottom,0px) + 16px);font-weight:700;font-size:15px;letter-spacing:.5px}
+#rcam .rcmodes button{color:#ffffff80}#rcam .rcmodes button.on{color:#fff}
+#rcam .rcmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center;font-size:15px;color:#ddd}
+#rcam .rcmsg button{background:#fff;color:#111;border-radius:999px;padding:11px 22px;font-weight:700}
+#rcam .rcflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+</style>
+<script>
+/* Kamera e Rodoc-ut: hapet nga "Postim i ri" / "Shto Story". Filmo me prekje, ose bëj foto; pastaj hapet editori. */
+(function(){
+const CAM=new Proxy({},{get:(o,k)=>(window.__CAM||{})[k],set:(o,k,v)=>{(window.__CAM||{})[k]=v;return true}});const camGet=f=>window.__camGet(f);
+const SV=(p,w=28)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={x:SV('<path d="M18 6 6 18M6 6l12 12"/>',30),flip:SV('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>'),
+ fl:SV('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),tm:SV('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>'),gal:SV('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/>',24)};
+const R={dest:null,len:60,photo:false,rec:null,ch:[],t0:0,iv:0,timer:0,torch:false,cd:0};
+const el=()=>document.getElementById("rcam");
+const T=s=>(typeof tr=="function"?tr(s):s);
+const lim=()=>R.dest=="story"?180:300;
+function lens(){const m=lim();return [[m,m==180?"3 min":"5 min"],[60,"60 s"],[15,"15 s"]]}
+function liveBusy(){try{return (window.__liveMe&&__liveMe())||!!document.querySelector(".lroom,#lprev")}catch(_){return false}}
+function stopCam(){if(liveBusy())return;try{camStop()}catch(_){}}
+function show(){const v=el()&&el().querySelector("video");if(!v||!CAM.st)return;v.srcObject=CAM.st;v.muted=true;v.style.transform=CAM.face=="user"?"scaleX(-1)":"none";v.play().catch(()=>{});torchUI()}
+function vtrack(){return CAM.st&&CAM.st.getVideoTracks()[0]}
+function torchUI(){const b=el()&&el().querySelector("[data-rc=fl]");if(!b)return;let ok=false;try{const c=vtrack().getCapabilities&&vtrack().getCapabilities();ok=!!(c&&c.torch)}catch(_){}b.hidden=!ok;R.torch=false;b.classList.remove("on")}
+async function open(face){try{await camGet(face||CAM.face||"user");show()}catch(e){const v=el()&&el().querySelector(".rcv");if(v)v.insertAdjacentHTML("beforeend",`<div class="rcmsg"><div>${T("Lejo kamerën te cilësimet e telefonit për Rodoc")}</div><button data-rc="gal">${T("Zgjidh nga galeria")}</button></div>`)}}
+function paint(){const r=el();if(!r)return;r.classList.toggle("photo",R.photo);
+ r.querySelector(".rclen").innerHTML=lens().map(([s,l])=>`<button data-rclen="${s}" class="${!R.photo&&R.len==s?"on":""}">${l}</button>`).join("")+`<button data-rclen="ph" class="${R.photo?"on":""}">${T("FOTO")}</button>`;
+ const tb=r.querySelector("[data-rc=tm]");tb.classList.toggle("on",!!R.timer);tb.querySelector("span").textContent=R.timer?R.timer+"s":T("Kohëmatës");
+ r.querySelectorAll("[data-rcmode]").forEach(b=>b.classList.toggle("on",b.dataset.rcmode==(R.dest=="story"?"story":"cam")))}
+window.rodocCam=function(dest){if(el())return;R.dest=dest=="story"?"story":null;R.photo=false;R.len=R.dest=="story"?15:60;R.timer=0;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder=="undefined"){pickFile(R.dest=="story"?"story":"post");return}
+ document.body.insertAdjacentHTML("beforeend",`<div id="rcam" role="dialog" aria-label="${T("Kamera")}"><div class="rcv"><video autoplay playsinline muted></video><div class="rcflash"></div>
+ <button class="rcx" data-rc="x" aria-label="${T("Mbyll")}">${I.x}</button><div class="rctime">0:00</div>
+ <div class="rcside"><button data-rc="flip" aria-label="${T("Kthe kamerën")}">${I.flip}<span>${T("Kthe")}</span></button><button data-rc="fl" hidden aria-label="${T("Blici")}">${I.fl}<span>${T("Blici")}</span></button><button data-rc="tm" aria-label="${T("Kohëmatës")}">${I.tm}<span></span></button></div>
+ <div class="rcbot"><div class="rclen"></div><div class="rcrow"><button class="rcgal" data-rc="gal" aria-label="${T("Galeria")}">${I.gal}</button><button class="rcgo" data-rc="go" aria-label="${T("Filmo")}"><i></i></button><button class="rcflip2" data-rc="flip" aria-label="${T("Kthe kamerën")}">${SV('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',24)}</button></div></div></div>
+ <div class="rcmodes"><button data-rcmode="live">LIVE</button><button data-rcmode="cam">${T("POSTIM")}</button><button data-rcmode="story">STORY</button></div></div>`);
+ paint();open(CAM.face)};
+function close(){const r=el();if(!r)return;if(R.rec){R.cancel=1;try{R.rec.stop()}catch(_){}}clearInterval(R.iv);clearInterval(R.cdI);R.cd=0;r.remove();stopCam()}
+window.rodocCamClose=()=>{if(!el())return false;close();return true};
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function done(url,dur,photo){const d=R.dest;close();try{stopMusic()}catch(_){}photo?studio({photo:url,dur:5,dest:d}):studio({video:url,dur:Math.max(1,Math.round(dur*10)/10),dest:d})}
+function snap(){const v=el().querySelector("video");if(!v||!v.videoWidth){toast(T("Kamera nuk është gati"));return}const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);
+ const f=el().querySelector(".rcflash");f.style.opacity=".9";setTimeout(()=>f.style.opacity="0",120);setTimeout(()=>done(c.toDataURL("image/jpeg",.92),0,1),260)}
+function startRec(){const st=CAM.st;if(!st||!vtrack()){toast(T("Kamera nuk është gati"));return}
+ const mt=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
+ let r;try{r=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:8e6,audioBitsPerSecond:128000}:undefined)}catch(e){try{r=new MediaRecorder(st)}catch(e2){toast(T("Ky telefon nuk lejon filmimin këtu"));return}}
+ R.rec=r;R.ch=[];R.cancel=0;r.ondataavailable=e=>{if(e.data&&e.data.size)R.ch.push(e.data)};
+ r.onstop=()=>{clearInterval(R.iv);const d=(performance.now()-R.t0)/1000;const ch=R.ch;R.rec=null;const x=el();if(x){x.classList.remove("rec");x.querySelector(".rcgo").style.setProperty("--p","0%")}
+  if(R.cancel)return;if(d<1){toast(T("Mbaje më gjatë për të filmuar"));return}const type=(r.mimeType||mt||"video/webm").split(";")[0];const b=new Blob(ch,{type});if(!b.size){toast(T("Videoja nuk u regjistrua"));return}done(URL.createObjectURL(b),d,0)};
+ r.start(1000);R.t0=performance.now();el().classList.add("rec");const go=el().querySelector(".rcgo"),tm=el().querySelector(".rctime");
+ R.iv=setInterval(()=>{const s=(performance.now()-R.t0)/1000;go.style.setProperty("--p",Math.min(100,s/R.len*100)+"%");tm.textContent=fmt(s);if(s>=R.len)stopRec()},100)}
+function stopRec(){if(R.rec&&R.rec.state!="inactive"){try{R.rec.requestData()}catch(_){}try{R.rec.stop()}catch(_){}}}
+function shoot(){if(R.rec){stopRec();return}if(R.cd)return;const act=()=>R.photo?snap():startRec();
+ if(!R.timer){act();return}let n=R.timer;R.cd=1;const v=el().querySelector(".rcv");v.insertAdjacentHTML("beforeend",`<div class="rccd">${n}</div>`);const c=v.querySelector(".rccd");
+ R.cdI=setInterval(()=>{n--;if(!el()){clearInterval(R.cdI);return}if(n<=0){clearInterval(R.cdI);c.remove();R.cd=0;act()}else c.textContent=n},1000)}
+document.addEventListener("click",e=>{const r=el();if(!r||!r.contains(e.target))return;const b=e.target.closest("[data-rc],[data-rclen],[data-rcmode]");if(!b)return;e.stopPropagation();e.preventDefault();const d=b.dataset;
+ if(d.rclen){if(R.rec)return;if(d.rclen=="ph")R.photo=true;else{R.photo=false;R.len=+d.rclen}paint();return}
+ if(d.rcmode){if(R.rec)return;if(d.rcmode=="live"){close();setupLive();return}R.dest=d.rcmode=="story"?"story":null;if(!R.photo&&R.len>lim())R.len=lim();if(!lens().some(x=>x[0]==R.len))R.len=lens()[0][0];paint();return}
+ const a=d.rc;if(a=="x"){close();return}
+ if(a=="go"){shoot();return}
+ if(a=="gal"){const k=R.dest=="story"?"story":"post";close();pickFile(k);return}
+ if(a=="flip"){if(R.rec)return;open(CAM.face=="user"?"environment":"user");return}
+ if(a=="tm"){R.timer=R.timer==0?3:R.timer==3?10:0;paint();return}
+ if(a=="fl"){const t=vtrack();if(!t)return;R.torch=!R.torch;t.applyConstraints({advanced:[{torch:R.torch}]}).then(()=>b.classList.toggle("on",R.torch)).catch(()=>{R.torch=false;b.hidden=true});return}
+},true);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&R.rec)stopRec()});
+})();
+</script>
+
 <script>(function(){const b=document.getElementById("boot");if(!b)return;let d=0;const go=()=>{if(d)return;d=1;b.style.opacity="0";setTimeout(()=>b.remove(),300)};requestAnimationFrame(()=>requestAnimationFrame(go));setTimeout(go,4000)})();</script>
 </body>
 </html>
