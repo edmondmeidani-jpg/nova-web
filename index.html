@@ -2684,7 +2684,7 @@ img.camimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;dis
 .cth{position:absolute;top:-2.5px;bottom:-2.5px;width:16px;background:#fff;display:grid;place-items:center;pointer-events:auto;touch-action:none;z-index:2}
 .cth.l{left:-16px;border-radius:7px 0 0 7px}.cth.r{right:-16px;border-radius:0 7px 7px 0}.cth i{width:3px;height:40%;border-radius:2px;background:#111}.cth.drag{background:#ffd84d}
 .ctrk{position:relative;height:26px;margin-top:6px}.ctrk:first-of-type{margin-top:0}
-#ctfx{margin-top:64px}
+#ctau{margin-top:64px}#ctfx{margin-top:6px}
 .ctb{position:absolute;top:0;height:26px;border-radius:5px;display:flex;align-items:center;padding:0 7px;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:visible;box-sizing:border-box}
 .ctb span{overflow:hidden;text-overflow:ellipsis}
 .ctb.fx{background:#6d4bd8}.ctb.tx{background:#c98a12}.ctb.au{background:#16806b}
@@ -4089,6 +4089,10 @@ html body #ctl .ctin{height:200px}
 html body #ctl .ctth{border-radius:6px;background:#1a1a1a}
 html body #ctl .ctth canvas,html body #ctl .ctth .ctphc{flex:none!important;min-width:0;height:100%}
 html body #ctau .ctb.cmu{max-width:none!important}
+/* buzët e shiritave kapen me gisht edhe pa i zgjedhur më parë (si CapCut) */
+html body #ctau .ctb.cmu .cwc{position:absolute;inset:0;overflow:hidden;border-radius:5px;pointer-events:none}
+/* pronari: pa vijën e bardhë vertikale */html body #ctl .ctph{display:none!important}
+#ctsc .cedge{position:absolute;top:-4px;bottom:-4px;width:24px;touch-action:none;z-index:4;background:transparent}#ctsc .cedge.l{left:-4px}#ctsc .cedge.r{right:-4px}
 /* kur editori është hapur, faqja poshtë tij pushon (pa animacione e pa përpunim), që tërheqja të jetë e butë */
 body.sdopen #view,body.sdopen #nav{content-visibility:hidden}
 /* dorezat më të gjera dhe më të lehta për t'u kapur me gisht (si CapCut) */
@@ -4112,8 +4116,8 @@ html body #view .p3 .pav.pav.pav:not(.z1):not(.z2):not(.z3):not(.z4):not(.z5):no
 html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::before,html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::after{display:none!important}</style>
 <style>/* tre pikat e postimit: të dukshme edhe mbi foto/video të errët */
 html body #view:has(> .hometop) .igpost .ph .ib.ib.ib[data-pmenu],html body #view .igpost .ph .ib.ib.ib.ib[data-pmenu],html body .igpost .ph .ib.ib.ib[data-pmenu]{color:#fff!important;text-shadow:0 0 2px #000,0 1px 5px #000b!important}</style>
-<script>window.RODOC_BUILD="512";</script>
-<script src="app.js?v=512"></script>
+<script>window.RODOC_BUILD="513";</script>
+<script src="app.js?v=513"></script>
 
 <script>
 /* Kamera e Rodoc-ut: hapet nga "Postim i ri" / "Shto Story". Filmo me prekje, ose bëj foto; pastaj hapet editori. */
