@@ -4089,6 +4089,14 @@ html body #ctl .ctin{height:200px}
 html body #ctl .ctth{border-radius:6px;background:#1a1a1a}
 html body #ctl .ctth canvas,html body #ctl .ctth .ctphc{flex:none!important;min-width:0;height:100%}
 html body #ctau .ctb.cmu{max-width:none!important}
+/* kur editori është hapur, faqja poshtë tij pushon (pa animacione e pa përpunim), që tërheqja të jetë e butë */
+body.sdopen #view,body.sdopen #nav{content-visibility:hidden}
+/* dorezat më të gjera dhe më të lehta për t'u kapur me gisht (si CapCut) */
+html body #ctl .ctvsel .cth,html body #ctl .ctb .cth{width:20px!important}
+html body #ctl .ctvsel .cth.l,html body #ctl .ctb .cth.l{left:-20px!important}
+html body #ctl .ctvsel .cth.r,html body #ctl .ctb .cth.r{right:-20px!important;left:auto!important}
+html body #ctl .cth::after{content:"";position:absolute;top:-10px;bottom:-10px;left:-12px;right:-12px}
+html body #ctl .cth i{width:3px;height:16px;border-radius:2px;background:#222}
 html body #ctl #ctau{height:42px}
 html body #ctau .ctb{height:42px}
 html body #ctau .ctb.cmu{background:#173f47!important;border:0!important;border-radius:5px!important;box-shadow:none!important;overflow:visible}
@@ -4104,8 +4112,8 @@ html body #view .p3 .pav.pav.pav:not(.z1):not(.z2):not(.z3):not(.z4):not(.z5):no
 html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::before,html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::after{display:none!important}</style>
 <style>/* tre pikat e postimit: të dukshme edhe mbi foto/video të errët */
 html body #view:has(> .hometop) .igpost .ph .ib.ib.ib[data-pmenu],html body #view .igpost .ph .ib.ib.ib.ib[data-pmenu],html body .igpost .ph .ib.ib.ib[data-pmenu]{color:#fff!important;text-shadow:0 0 2px #000,0 1px 5px #000b!important}</style>
-<script>window.RODOC_BUILD="510";</script>
-<script src="app.js?v=510"></script>
+<script>window.RODOC_BUILD="511";</script>
+<script src="app.js?v=511"></script>
 
 <script>
 /* Kamera e Rodoc-ut: hapet nga "Postim i ri" / "Shto Story". Filmo me prekje, ose bëj foto; pastaj hapet editori. */
@@ -4225,6 +4233,10 @@ window.avTrim=avTrim;
 </script>
 
 
+<script>
+/* editori i hapur: faqja poshtë tij pushon */
+(function(){const o=document.getElementById("ovl");if(!o)return;const f=()=>{const on=!!o.querySelector(".sdo");if(document.body.classList.contains("sdopen")!==on)document.body.classList.toggle("sdopen",on)};new MutationObserver(f).observe(o,{childList:true});setInterval(f,1000);f()})();
+</script>
 <script>
 /* shpejtësia: animacionet që nuk duken në ekran ndalen (nisin sërish kur dalin), që telefoni të mos punojë kot */
 (function(){if(!("IntersectionObserver" in window)||!document.getAnimations)return;const seen=new WeakSet();
