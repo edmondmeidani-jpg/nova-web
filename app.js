@@ -4609,7 +4609,7 @@ function userProfile(n,force){if(n=="Rodoc"&&!force){novaProfile();return}const 
  const grid2=T=="vid"?(vg.length?vg.map(p=>`<div class="npt" data-pfull="${p.id}"><video src="${p.video}" ${p.am?'data-am="1"':""} muted playsinline preload="none" style="width:100%;height:100%;object-fit:cover;background:#15171c;pointer-events:none"></video><span class="nptv">${ic("play",15)}</span></div>`).join(""):""):grid;
  const empty=!grid2?`<div class="upempty"><b>${T=="vid"?tr("Asnjë video ende"):tr("Asnjë postim ende")}</b></div>`:"";
  sub(`${esc(n.toLowerCase())}<button class="ib upmore" data-umenu="${esc(n)}" aria-label="Më shumë">⋯</button>`,`<div class="pv2 upv"><div class="pcov">${cv?`<img decoding="async" src="${esc(cv)}" alt="" style="object-fit:cover">`:starsCover()}<div class="pshade"></div></div>
- <div class="ppan p3"><div class="p3hd"><div class="upav ${isOnline(n)?"online":""}">${av(pe[1],0,pe[2]).replace('width:0px;height:0px','')}</div>
+ <div class="ppan p3"><div class="p3hd"><div class="upav ${isOnline(n)?"online":""}${hasStory(n)?" has":""}">${av(pe[1],0,pe[2]).replace('width:0px;height:0px','')}</div>
  <h2 class="phandle notr">${un}${n=="Rodoc"||(RU0&&RU0.p.verified)?VB("Rodoc"):""}</h2><div class="pname notr">${esc(n)}</div></div>
  <div class="p3st"><button class="pst" data-flist="fr|${esc(n)}"><b class="notr" data-rbc="fr">${RU0?(RU0.fr??"…"):fmt(h%9000+600+(fol?1:0))}</b><span>${tr("Ndjekës")}</span></button><button class="pst" data-flist="fg|${esc(n)}"><b class="notr" data-rbc="fg">${RU0?(RU0.fg??"…"):h%300+40}</b><span>${tr("Ndjek")}</span></button><div class="pst"><b class="notr">${fmt(lk)}</b><span>${tr("Pëlqime")}</span></div></div>
  ${bio?`<p class="pbio">${bio}</p>`:""}
