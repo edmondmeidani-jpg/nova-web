@@ -4089,8 +4089,8 @@ html body #view .p3 .pav.pav.pav:not(.z1):not(.z2):not(.z3):not(.z4):not(.z5):no
 html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::before,html body .p3 .pav:not(.z1):not(.z2):not(.z3) .padd.padd.padd::after{display:none!important}</style>
 <style>/* tre pikat e postimit: të dukshme edhe mbi foto/video të errët */
 html body #view:has(> .hometop) .igpost .ph .ib.ib.ib[data-pmenu],html body #view .igpost .ph .ib.ib.ib.ib[data-pmenu],html body .igpost .ph .ib.ib.ib[data-pmenu]{color:#fff!important;text-shadow:0 0 2px #000,0 1px 5px #000b!important}</style>
-<script>window.RODOC_BUILD="506";</script>
-<script src="app.js?v=506"></script>
+<script>window.RODOC_BUILD="507";</script>
+<script src="app.js?v=507"></script>
 
 <script>
 /* Kamera e Rodoc-ut: hapet nga "Postim i ri" / "Shto Story". Filmo me prekje, ose bëj foto; pastaj hapet editori. */
@@ -4168,6 +4168,7 @@ async function avTrim(src){
  const E=[edge(row(0)),edge(row(H-1)),edge(col(0)),edge(col(W-1))].filter(e=>e.u>=.96);if(!E.length)return null;
  /* sfondi B = ngjyra e anëve të njëtrajtshme (grupi më i madh) */
  let B=null,best=0;for(const e of E){const n=E.filter(f=>Math.abs(f.C[0]-e.C[0])+Math.abs(f.C[1]-e.C[1])+Math.abs(f.C[2]-e.C[2])<=T).length;if(n>best){best=n;B=e.C}}
+ if(!B||(B[0]+B[1]+B[2])/3<200)return null; /* vetëm sfond i bardhë/i çelur; sfondet e errëta (p.sh. logo e zezë) nuk preken */
  /* kufiri i figurës: rreshtat/kolonat me mjaft piksele jo-sfond */
  const rc=new Uint32Array(H),cc=new Uint32Array(W);for(let y=0;y<H;y++){let i=y*W*4;for(let x=0;x<W;x++,i+=4)if(dist(i,B)>T){rc[y]++;cc[x]++}}
  const mr=Math.max(2,W*.004),mc=Math.max(2,H*.004);let y0=0,y1=H-1,x0=0,x1=W-1;while(y0<H&&rc[y0]<=mr)y0++;while(y1>y0&&rc[y1]<=mr)y1--;while(x0<W&&cc[x0]<=mc)x0++;while(x1>x0&&cc[x1]<=mc)x1--;
@@ -4193,10 +4194,7 @@ async function avTrim(src){
  return o.toDataURL("image/jpeg",.93)}
 window.avTrim=avTrim;
 
-/* fotoja ekzistuese e profilit rregullohet vetë një herë (kur hap aplikacionin) dhe ruhet në server */
-(function(){let n=0;const tick=async()=>{n++;const u=window.__myPhoto,rb=window.RB;if(!rb||!rb.on||!u||/^(data|blob):/.test(u)){if(n<30)setTimeout(tick,2000);return}
- try{if(localStorage.getItem("rodoc-avfix")===u)return;localStorage.setItem("rodoc-avfix",u)}catch(_){return}
- try{const t=await avTrim(u);if(t&&window.__myPhoto===u){window.__myPhoto=t;try{render(true)}catch(_){}if(rb.meSync)rb.meSync()}}catch(_){}};setTimeout(tick,3000)})();
+
 </script>
 
 
