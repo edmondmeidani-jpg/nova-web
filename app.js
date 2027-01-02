@@ -4811,7 +4811,7 @@ document.addEventListener("click",e=>{
  if(d.svtab!=null){storySheet(d.svtab);return}
  if(d.svhl!=null){toast("U ruajt te Kujtimet e profilit ⭐");return}
  if(d.svboost!=null){toast("Promovimi i story-ve vjen në versionin e plotë");return}
- if(d.svdel!=null){if(!b.classList.contains("arm")){b.classList.add("arm");const g=b.querySelector(".grow");const o=g&&g.textContent;if(g)g.textContent=tr("Shtyp sërish për ta fshirë");if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}setTimeout(()=>{b.classList.remove("arm");if(g&&o)g.textContent=o},4000);return}try{window.RB&&RB.storyDel&&RB.storyDel(S.myStory)}catch(_){}S.myStory=null;try{saveM();IDB.del("story")}catch(er){}$("#svs")?.remove();closeOv();render(true);toast("Story u fshi");return}
+ if(d.svdel!=null){try{window.RB&&RB.storyDel&&RB.storyDel(S.myStory)}catch(_){}S.myStory=null;try{saveM();IDB.del("story")}catch(er){}$("#svs")?.remove();closeOv();render(true);toast("Story u fshi");return}
  if(d.nemo!=null){const i=document.getElementById(d.nemo);if(i){const a=i.selectionStart??i.value.length,z=i.selectionEnd??a,v=i.value.slice(0,a)+d.e+i.value.slice(z);if(v.length<=40){i.value=v;i.focus();try{i.setSelectionRange(a+d.e.length,a+d.e.length)}catch(er){}}}return}
  if(d.sact!=null){storySheet();return}
  if(d.svclose!=null){if(e.target===b){b.remove();closeOv();render(true)}return}
