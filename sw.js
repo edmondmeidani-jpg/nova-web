@@ -1,5 +1,5 @@
 /* Rodoc – njoftimet push dhe hapja e shpejtë (ruan faqen dhe fotot në telefon). */
-const CV = "rodoc-v61";
+const CV = "rodoc-v62";
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(CV).then((c) => c.addAll(["./", "./index.html"]).catch(() => {}))); });
 self.addEventListener("activate", (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== CV) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener("fetch", (e) => {
