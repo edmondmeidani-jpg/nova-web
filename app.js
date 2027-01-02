@@ -3541,13 +3541,13 @@ window.RB=(()=>{
   R.ins("reports",{reporter:ses.uid,target_type:type,target_id:String(id),reason:String(reason).slice(0,500)}).catch(()=>{})};
 
  /* mesazhet */
- const parse=b=>{if(b&&b[0]=="{"){try{const o=JSON.parse(b);if(o&&typeof o=="object")return o}catch(e){}}return {t:b}};
+ const parse=b=>{if(b&&b[0]=="{"){try{const o=JSON.parse(b);if(o&&typeof o=="object"){if(o.rs&&/^[sc]\d+$/.test(o.rs)){o.st="r:"+o.rs;delete o.t;delete o.rs}return o}}catch(e){}}return {t:b}};
  const chatRow=(n,txt,ts,inc)=>{let c=CHATS.find(c=>c[0]==n);if(!c){c=[n,"","",0];CHATS.unshift(c)}else if(inc){CHATS.splice(CHATS.indexOf(c),1);CHATS.unshift(c)}
   c[1]=txt;c[2]=hhmm(ts);if(inc&&$("#send")?.dataset.n!=n){c[3]=(c[3]||0)+1;S.unread=(S.unread||0)+1;S.read=S.read||{};S.read[n]=0}};
  R.sendMsg=(n,m)=>{const loc={w:"me",...m,ts:new Date().toISOString()};(S.msgs[n]=S.msgs[n]||[]).push(loc);save();chatRefresh(n);try{SND.sent()}catch(e){}
   const u=R.RU[n];chatRow(n,m.au?"🎤 "+tr("Mesazh zanor"):m.img?"📷":(m.st&&/^[re]:/.test(m.st)?"✨ Sticker":m.st)||m.t||"",new Date());
   (async()=>{try{let mm={...m};if(mm.img&&/^(data|blob):/.test(mm.img))mm.img=await R.upload(await toBlob(mm.img));if(mm.au&&/^(data|blob):/.test(mm.au)){mm.au=await R.upload(await toBlob(mm.au));loc.au=mm.au;save()}
-    const body=mm.t&&!mm.st&&!mm.img&&!mm.sr&&mm.t[0]!="{"?mm.t:JSON.stringify(mm);const row=await R.ins("messages",{sender:ses.uid,receiver:u.id,body});try{if(row&&row[0])loc.rid=row[0].id}catch(_){}R.push(u.id)}
+    const body=mm.st&&/^r:[sc]\d+$/.test(mm.st)?JSON.stringify({rs:mm.st.slice(2),t:"✨ Sticker"}):mm.t&&!mm.st&&!mm.img&&!mm.sr&&mm.t[0]!="{"?mm.t:JSON.stringify(mm);const row=await R.ins("messages",{sender:ses.uid,receiver:u.id,body});try{if(row&&row[0])loc.rid=row[0].id}catch(_){}R.push(u.id)}
    catch(e){toast(tr("Mesazhi nuk u dërgua: ")+R.errMsg(e))}})()};
  R.seen=new Set();R.pollMsgs=async first=>{if(R.polling)return;R.polling=1;try{await R._poll(first)}finally{R.polling=0}};
  R._poll=async first=>{const rows=await R.get("messages","select=*&or=(sender.eq."+ses.uid+",receiver.eq."+ses.uid+")&id=gt."+R.lastMsg+"&order=id.asc&limit=500");
