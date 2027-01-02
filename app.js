@@ -546,7 +546,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  a.onended=()=>{w.classList.remove("pl","on");bars.forEach(x=>x.classList.remove("f"));t.textContent=d0;if(VM.el===w){VM.el=null;VM.a=null}};
  a.onerror=()=>{w.classList.remove("pl","on");toast(tr("Mesazhi zanor nuk u luajt"))};a.play().catch(()=>{w.classList.remove("pl","on")})},true);
 const VR={};
-function vmStop(send){const r=VR.r;if(!r)return;VR.send=send;try{r.state!="inactive"&&r.stop()}catch(_){}clearInterval(VR.ti);$("#vmrec")?.remove();$("#send")?.classList.remove("vmon")}
+function vmStop(send){VR.lock=0;const r=VR.r;if(!r)return;VR.send=send;try{r.state!="inactive"&&r.stop()}catch(_){}clearInterval(VR.ti);$("#vmrec")?.remove();$("#send")?.classList.remove("vmon")}
 async function vmStart(n,x){if(VR.r)return;if(!navigator.mediaDevices||!window.MediaRecorder){toast(tr("Ky telefon nuk lejon regjistrimin e zërit këtu"));return}
  VR.n=n;VR.x=x;VR.want=1;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){VR.want=0;toast(tr("Lejo mikrofonin te cilësimet e telefonit për Rodoc"));return}
  if(!VR.want){st.getTracks().forEach(t=>t.stop());return}
@@ -555,13 +555,18 @@ async function vmStart(n,x){if(VR.r)return;if(!navigator.mediaDevices||!window.M
  r.onstop=()=>{st.getTracks().forEach(t=>t.stop());const d=(Date.now()-VR.t0)/1000,send=VR.send,nn=VR.n;VR.r=null;if(!send)return;if(d<0.8){toast(tr("Mbaje shtypur më gjatë për të regjistruar"));return}
   const type=(r.mimeType||mt||"audio/webm").split(";")[0];const blob=new Blob(ch,{type});if(!blob.size){toast(tr("Zëri nuk u regjistrua"));return}sendMsg(nn,{au:URL.createObjectURL(blob),d:Math.round(d)})};
  r.start(250);try{SND.vib&&SND.vib(20)}catch(_){}
- const bar=$("#send");if(bar){bar.classList.add("vmon");bar.insertAdjacentHTML("beforeend",`<div id="vmrec" class="vmrec"><span class="vmdot"></span><b id="vmrt">0:00</b><span class="vmhint">‹ ${tr("Rrëshqit për ta anuluar")}</span></div>`)}
+ const bar=$("#send");if(bar){bar.classList.add("vmon");bar.insertAdjacentHTML("beforeend",`<div id="vmrec" class="vmrec"><span class="vmdot"></span><b id="vmrt">0:00</b><span class="vmhint">‹ ${tr("Rrëshqit për ta anuluar")}</span></div>`);if(VR.lock)vmLockUI()}
  VR.ti=setInterval(()=>{const e=$("#vmrt");if(e)e.textContent=vmFmt((Date.now()-VR.t0)/1000);if(Date.now()-VR.t0>120000)vmStop(true)},250)}
-document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-vmic]");if(!b)return;e.preventDefault();try{b.setPointerCapture&&b.setPointerCapture(e.pointerId)}catch(_){}VR.down=1;VR.px=e.clientX;vmStart(b.dataset.vmic,e.clientX)},true);
-document.addEventListener("pointermove",e=>{if(!VR.down)return;const dx=e.clientX-(VR.px||0);const h=$("#vmrec .vmhint");if(h)h.style.transform=`translateX(${Math.min(0,dx)}px)`;if(dx<-90){VR.down=0;VR.want=0;vmStop(false);toast(tr("U anulua"))}},true);
-["pointerup","pointercancel"].forEach(k=>document.addEventListener(k,e=>{if(!VR.down)return;if(k=="pointercancel"&&(VR.r||VR.want)&&e.pointerType=="touch"){VR.pc=1;return}VR.down=0;VR.pc=0;if(!VR.r){VR.want=0;if(k=="pointerup")toast(tr("Mbaj shtypur për mesazh zanor"));return}vmStop(k=="pointerup")},true));
-/* në Android shfletuesi ndonjëherë e "anulon" prekjen (pointercancel) ndërsa gishti është ende mbi mikrofon: atëherë e mbyllim me touchend */
-["touchend","touchcancel"].forEach(k=>document.addEventListener(k,e=>{if(!VR.down||!VR.pc)return;VR.down=0;VR.pc=0;if(VR.r)vmStop(k=="touchend");else{VR.want=0;toast(tr("Mbaj shtypur për mesazh zanor"))}},true));
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-vmic]");if(!b)return;e.preventDefault();try{b.setPointerCapture&&b.setPointerCapture(e.pointerId)}catch(_){}VR.down=1;VR.lock=0;VR.pd=Date.now();VR.px=e.clientX;vmStart(b.dataset.vmic,e.clientX)},true);
+document.addEventListener("pointermove",e=>{if(!VR.down||VR.lock)return;const dx=e.clientX-(VR.px||0);const h=$("#vmrec .vmhint");if(h)h.style.transform=`translateX(${Math.min(0,dx)}px)`;if(dx<-90){VR.down=0;VR.want=0;vmStop(false);toast(tr("U anulua"))}},true);
+/* mesazhi zanor: mbaje shtypur dhe lëshoje për ta dërguar; me një prekje të shkurtër (ose kur Android-i e anulon prekjen) regjistrimi vazhdon dhe dalin butonat Anulo / Dërgo */
+function vmLockUI(){VR.lock=1;const rec=$("#vmrec");if(!rec||rec.querySelector("[data-vmok]"))return;const h=rec.querySelector(".vmhint");if(h)h.remove();rec.insertAdjacentHTML("beforeend",`<span class="sp" style="flex:1"></span><button type="button" class="vmx" data-vmx aria-label="${tr("Anulo")}">✕</button><button type="button" class="vmok" data-vmok aria-label="${tr("Dërgo")}">${ic("igSend",20)}</button>`)}
+["pointerup","pointercancel"].forEach(k=>document.addEventListener(k,e=>{if(!VR.down)return;VR.down=0;const quick=Date.now()-(VR.pd||0)<600;
+ if(k=="pointercancel"){if(VR.r)vmLockUI();else if(VR.want)VR.lock=1;return}
+ if(!VR.r){if(VR.want)VR.lock=1;return}
+ if(quick||VR.lock){vmLockUI();return}
+ vmStop(true)},true));
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vmx],[data-vmok]");if(!b)return;e.preventDefault();e.stopPropagation();if(b.dataset.vmx!=null){vmStop(false);toast(tr("U anulua"))}else vmStop(true)},true);
 document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("[data-vmic]"))e.preventDefault()},true);
 function sendMsg(n,m){if(window.RB&&RB.isReal(n)&&RB.on)return RB.sendMsg(n,m);(S.msgs[n]=S.msgs[n]||[]).push({w:"me",...m});save();chatRefresh(n);try{SND.sent()}catch(e){}
  {const fx=m.st||(m.t&&emoOnly(m.t)?m.t.trim():null);if(fx)setTimeout(()=>{const els=document.querySelectorAll("#bub .mr.me .bb2.st");emoFx(fx,els[els.length-1])},60)}
